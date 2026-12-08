@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -8,6 +9,10 @@ from fastapi.testclient import TestClient
 
 from lumora.api.app import API_PREFIX, create_app
 from lumora.config import Settings
+
+# Tests must not depend on the host: never detect a real Ollama unless a test opts in.
+os.environ["LUMORA_OLLAMA_URL"] = ""
+os.environ["LUMORA_NO_AUTOSTART"] = "1"
 
 TOKEN = "test-token"
 

@@ -1,30 +1,87 @@
 {
-  "app": { "name": "Lumora", "tagline": "Atelier d'étude et d'écriture privé et hors ligne" },
+  "app": {
+    "name": "Lumora",
+    "tagline": "Atelier d'étude et d'écriture privé et hors ligne"
+  },
   "nav": {
-    "home": "Accueil", "create": "Créer", "study": "Étudier", "library": "Bibliothèque",
-    "research": "Recherche", "models": "Modèles", "packs": "Packs de connaissances", "settings": "Paramètres",
+    "home": "Accueil",
+    "create": "Créer",
+    "study": "Étudier",
+    "library": "Bibliothèque",
+    "research": "Recherche",
+    "models": "Modèles",
+    "packs": "Packs de connaissances",
+    "settings": "Paramètres",
     "chat": "Discussion"
   },
   "actions": {
-    "commandPalette": "Rechercher une action…", "collapse": "Réduire le panneau", "expand": "Développer le panneau",
-    "save": "Enregistrer", "cancel": "Annuler", "retry": "Réessayer", "stop": "Arrêter", "close": "Fermer",
-    "delete": "Supprimer", "undo": "Annuler", "redo": "Rétablir", "send": "Envoyer", "back": "Retour", "next": "Suivant"
+    "commandPalette": "Rechercher une action…",
+    "collapse": "Réduire le panneau",
+    "expand": "Développer le panneau",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "retry": "Réessayer",
+    "stop": "Arrêter",
+    "close": "Fermer",
+    "delete": "Supprimer",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "send": "Envoyer",
+    "back": "Retour",
+    "next": "Suivant"
   },
   "status": {
-    "backendOk": "Moteur prêt", "backendDown": "Moteur injoignable", "connecting": "Démarrage du moteur…",
-    "offline": "Mode hors ligne", "online": "Recherche en ligne activée"
+    "backendOk": "Moteur prêt",
+    "backendDown": "Moteur injoignable",
+    "connecting": "Démarrage du moteur…",
+    "offline": "Mode hors ligne",
+    "online": "Recherche en ligne activée"
   },
   "settings": {
-    "title": "Paramètres", "language": "Langue", "theme": "Thème", "themeLight": "Clair",
-    "themeDark": "Sombre", "themeSystem": "Système", "textSize": "Taille du texte",
-    "dyslexiaFont": "Police adaptée à la dyslexie", "online": "Recherche en ligne",
+    "title": "Paramètres",
+    "language": "Langue",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "textSize": "Taille du texte",
+    "dyslexiaFont": "Police adaptée à la dyslexie",
+    "online": "Recherche en ligne",
     "onlineHelp": "Désactivée par défaut. Seules les requêtes de recherche sortent ; vos documents ne quittent jamais cet appareil."
   },
   "home": {
     "welcome": "Que souhaitez-vous faire ?",
-    "createTitle": "Créer un document", "createBody": "Transformez une consigne ou vos fichiers en rapport, dissertation ou diaporama.",
-    "studyTitle": "Étudier un document", "studyBody": "Importez un PDF et posez des questions avec citations de pages.",
-    "chatTitle": "Interroger le modèle", "chatBody": "Discutez avec votre modèle local, entièrement hors ligne."
+    "createTitle": "Créer un document",
+    "createBody": "Transformez une consigne ou vos fichiers en rapport, dissertation ou diaporama.",
+    "studyTitle": "Étudier un document",
+    "studyBody": "Importez un PDF et posez des questions avec citations de pages.",
+    "chatTitle": "Interroger le modèle",
+    "chatBody": "Discutez avec votre modèle local, entièrement hors ligne."
   },
-  "errors": { "generic": "Une erreur s'est produite.", "notFound": "Page introuvable" }
+  "errors": {
+    "generic": "Une erreur s'est produite.",
+    "notFound": "Page introuvable"
+  },
+  "palette": {
+    "title": "Palette de commandes",
+    "placeholder": "Saisissez une commande…",
+    "empty": "Aucune action correspondante",
+    "groups": {
+      "navigate": "Aller à",
+      "view": "Affichage",
+      "chat": "Discussion",
+      "language": "Langue"
+    },
+    "toggleTheme": "Basculer le mode sombre",
+    "toggleSidebar": "Afficher/masquer la barre latérale",
+    "toggleRightPanel": "Afficher/masquer le panneau latéral",
+    "newChat": "Nouvelle discussion",
+    "goTo": "Aller à {{page}}",
+    "switchTo": "Changer la langue en {{language}}",
+    "lang": {
+      "en": "Changer la langue en English",
+      "fr": "Changer la langue en Français",
+      "ar": "Changer la langue en العربية"
+    }
+  }
 }

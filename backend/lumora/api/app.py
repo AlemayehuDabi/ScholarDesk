@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+import os
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI
@@ -13,7 +14,12 @@ from lumora.api.deps import AppContext, require_token
 from lumora.api.registry import ROUTES
 from lumora.config import Settings
 from lumora.jobs.manager import JobManager
+from lumora.llm.handle import LLMHandle
+from lumora.models.manager import ModelManager
+from lumora.net import OnlineGate
+from lumora.settings_store import load_app_settings
 from lumora.storage.db import Database
+from lumora.system.hardware import Hardware
 
 API_PREFIX = "/api/v1"
 # Origins used by the Tauri webview and the Vite dev server.
@@ -27,11 +33,17 @@ ALLOWED_ORIGINS = [
 ]
 
 
-def build_context(settings: Settings) -> AppContext:
+def build_context(settings: Settings, hardware: Callable[[], Hardware] | None = None) -> AppContext:
     settings.ensure_dirs()
     db = Database(settings.db_path)
     db.migrate()
-    return AppContext(settings=settings, db=db, jobs=JobManager(db))
+    llm = LLMHandle()
+    gate = OnlineGate(lambda: load_app_settings(settings).online_enabled)
+    ctx = AppContext(settings=settings, db=db, jobs=JobManager(db))
+    ctx.services.update(
+        llm=llm, gate=gate, models=ModelManager(settings, gate, llm, hardware=hardware)
+    )
+    return ctx
 
 
 def create_app(settings: Settings | None = None, ctx: AppContext | None = None) -> FastAPI:
@@ -39,8 +51,14 @@ def create_app(settings: Settings | None = None, ctx: AppContext | None = None) 
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        models: ModelManager = ctx.services["models"]
+        if (active := models.active_id()) and os.environ.get("LUMORA_NO_AUTOSTART") != "1":
+            ctx.jobs.submit(
+                "model.activate", lambda jc: models.activate(active, jc)
+            )  # load last model in the background
         yield
         ctx.jobs.shutdown()
+        models.shutdown()
         ctx.db.close()
 
     app = FastAPI(

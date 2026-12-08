@@ -38,9 +38,46 @@ class AppSettings(BaseModel):
     contact_email: str = ""  # optional, only sent to providers that ask for it
     default_citation_style: Literal["apa", "mla", "ieee", "harvard"] = "apa"
     onboarding_done: bool = False
+    ui_language_confirmed: bool = False
     telemetry: bool = False
     feature_flags: dict[str, bool] = Field(default_factory=dict)
 
 
 class ErrorBody(BaseModel):
     detail: str
+
+
+class ModelIdBody(BaseModel):
+    id: str
+
+
+class ImportBody(BaseModel):
+    path: str
+    name: str | None = None
+
+
+class ConnectBody(BaseModel):
+    url: str
+    token: str = ""
+    model: str | None = None
+
+
+class ChatCreate(BaseModel):
+    mode: str = "free"
+    scope: dict[str, Any] = Field(default_factory=dict)
+    title: str | None = None
+    project_id: str | None = None
+
+
+class MessageBody(BaseModel):
+    text: str = Field(min_length=1, max_length=20000)
+
+
+class ProjectBody(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+
+
+class Project(BaseModel):
+    id: str
+    name: str
+    created_at: str

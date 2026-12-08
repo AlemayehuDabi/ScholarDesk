@@ -1,0 +1,21 @@
+{
+  "title": "Discussion",
+  "newChat": "Nouvelle discussion",
+  "placeholder": "Posez une question…",
+  "send": "Envoyer",
+  "stop": "Arrêter",
+  "noModel": "Aucun modèle n'est actif.",
+  "chooseModel": "Choisir un modèle",
+  "empty": "Commencez une conversation. Tout reste sur cet ordinateur.",
+  "example1": "Explique simplement la photosynthèse",
+  "example2": "Aide-moi à structurer une dissertation sur le changement climatique",
+  "example3": "Interroge-moi sur la Révolution française",
+  "you": "Vous",
+  "assistant": "Lumora",
+  "history": "Historique des discussions",
+  "deleteChat": "Supprimer la discussion",
+  "failed": "La réponse a échoué : {{error}}",
+  "stopped": "Arrêté",
+  "thinking": "Réflexion…",
+  "messageLabel": "Votre message"
+}

@@ -34,6 +34,10 @@ class Settings:
     llm_base_url: str = ""
     llm_token: str = ""
     llama_server_path: str = ""
+    # Ollama is offered as an alternative engine when detected. Empty string disables detection.
+    ollama_url: str = field(
+        default_factory=lambda: os.environ.get("LUMORA_OLLAMA_URL", "http://127.0.0.1:11434")
+    )
 
     @property
     def workspace_dir(self) -> Path:

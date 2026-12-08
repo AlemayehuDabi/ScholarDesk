@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
 
+from lumora.errors import UserError
 from lumora.storage.db import Database
 
 EVENT_KINDS = ("progress", "token", "op", "done", "error")
@@ -118,7 +119,7 @@ class JobManager:
         except JobCancelled:
             self._finish(job, "cancelled")
         except Exception as exc:  # noqa: BLE001 - job boundary: report everything
-            job.error = f"{type(exc).__name__}: {exc}"
+            job.error = str(exc) if isinstance(exc, UserError) else f"{type(exc).__name__}: {exc}"
             job.message = traceback.format_exc(limit=3) if _debug() else job.error
             self._emit(job, "error", {"error": job.error})
             self._finish(job, "error")

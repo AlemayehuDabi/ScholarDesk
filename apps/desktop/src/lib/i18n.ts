@@ -34,12 +34,13 @@ export function applyDocumentLanguage(lang: string): void {
 
 export async function initI18n(lang: Language = "en"): Promise<typeof i18n> {
   if (!i18n.isInitialized) {
+    const resources = buildResources();
     await i18n.use(initReactI18next).init({
-      resources: buildResources(),
+      resources,
       lng: lang,
       fallbackLng: "en",
       defaultNS: "common",
-      ns: ["common"],
+      ns: Object.keys(resources.en ?? { common: {} }),
       interpolation: { escapeValue: false },
     });
   } else {

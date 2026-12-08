@@ -1,0 +1,21 @@
+{
+  "title": "Chat",
+  "newChat": "New chat",
+  "placeholder": "Ask anything…",
+  "send": "Send",
+  "stop": "Stop",
+  "noModel": "No model is active.",
+  "chooseModel": "Choose a model",
+  "empty": "Start a conversation. Everything stays on this computer.",
+  "example1": "Explain photosynthesis simply",
+  "example2": "Help me outline an essay on climate change",
+  "example3": "Quiz me on the French Revolution",
+  "you": "You",
+  "assistant": "Lumora",
+  "history": "Chat history",
+  "deleteChat": "Delete chat",
+  "failed": "The reply failed: {{error}}",
+  "stopped": "Stopped",
+  "thinking": "Thinking…",
+  "messageLabel": "Your message"
+}

@@ -1,30 +1,87 @@
 {
-  "app": { "name": "Lumora", "tagline": "Private, offline study and writing studio" },
+  "app": {
+    "name": "Lumora",
+    "tagline": "Private, offline study and writing studio"
+  },
   "nav": {
-    "home": "Home", "create": "Create", "study": "Study", "library": "Library",
-    "research": "Research", "models": "Models", "packs": "Knowledge packs", "settings": "Settings",
+    "home": "Home",
+    "create": "Create",
+    "study": "Study",
+    "library": "Library",
+    "research": "Research",
+    "models": "Models",
+    "packs": "Knowledge packs",
+    "settings": "Settings",
     "chat": "Chat"
   },
   "actions": {
-    "commandPalette": "Search actions…", "collapse": "Collapse panel", "expand": "Expand panel",
-    "save": "Save", "cancel": "Cancel", "retry": "Try again", "stop": "Stop", "close": "Close",
-    "delete": "Delete", "undo": "Undo", "redo": "Redo", "send": "Send", "back": "Back", "next": "Next"
+    "commandPalette": "Search actions…",
+    "collapse": "Collapse panel",
+    "expand": "Expand panel",
+    "save": "Save",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "stop": "Stop",
+    "close": "Close",
+    "delete": "Delete",
+    "undo": "Undo",
+    "redo": "Redo",
+    "send": "Send",
+    "back": "Back",
+    "next": "Next"
   },
   "status": {
-    "backendOk": "Engine ready", "backendDown": "Engine not reachable", "connecting": "Starting engine…",
-    "offline": "Offline mode", "online": "Online research on"
+    "backendOk": "Engine ready",
+    "backendDown": "Engine not reachable",
+    "connecting": "Starting engine…",
+    "offline": "Offline mode",
+    "online": "Online research on"
   },
   "settings": {
-    "title": "Settings", "language": "Language", "theme": "Theme", "themeLight": "Light",
-    "themeDark": "Dark", "themeSystem": "System", "textSize": "Text size",
-    "dyslexiaFont": "Dyslexia-friendly font", "online": "Online research",
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "textSize": "Text size",
+    "dyslexiaFont": "Dyslexia-friendly font",
+    "online": "Online research",
     "onlineHelp": "Off by default. Only search queries go out; your documents never leave this device."
   },
   "home": {
     "welcome": "What would you like to do?",
-    "createTitle": "Create a document", "createBody": "Turn a prompt or your files into a report, essay or slides.",
-    "studyTitle": "Study a document", "studyBody": "Upload a PDF and ask questions with page citations.",
-    "chatTitle": "Ask the model", "chatBody": "Chat with your local model, fully offline."
+    "createTitle": "Create a document",
+    "createBody": "Turn a prompt or your files into a report, essay or slides.",
+    "studyTitle": "Study a document",
+    "studyBody": "Upload a PDF and ask questions with page citations.",
+    "chatTitle": "Ask the model",
+    "chatBody": "Chat with your local model, fully offline."
   },
-  "errors": { "generic": "Something went wrong.", "notFound": "Page not found" }
+  "errors": {
+    "generic": "Something went wrong.",
+    "notFound": "Page not found"
+  },
+  "palette": {
+    "title": "Command palette",
+    "placeholder": "Type a command…",
+    "empty": "No matching actions",
+    "groups": {
+      "navigate": "Go to",
+      "view": "View",
+      "chat": "Chat",
+      "language": "Language"
+    },
+    "toggleTheme": "Toggle dark mode",
+    "toggleSidebar": "Toggle sidebar",
+    "toggleRightPanel": "Toggle side panel",
+    "newChat": "New chat",
+    "goTo": "Go to {{page}}",
+    "switchTo": "Switch language to {{language}}",
+    "lang": {
+      "en": "Switch language to English",
+      "fr": "Switch language to Français",
+      "ar": "Switch language to العربية"
+    }
+  }
 }

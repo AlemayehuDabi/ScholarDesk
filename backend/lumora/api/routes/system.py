@@ -14,6 +14,9 @@ from lumora.api.deps import Ctx
 from lumora.api.registry import ROUTES, RouterSpec
 from lumora.api.schemas import AppSettings, Health, JobInfo
 from lumora.jobs.manager import TERMINAL
+from lumora.registry import describe_registries
+from lumora.settings_store import load_app_settings, save_app_settings
+from lumora.system.hardware import Hardware
 
 public = APIRouter(tags=["system"])
 router = APIRouter(tags=["system"])
@@ -31,28 +34,27 @@ def health(ctx: Ctx) -> Health:
     )
 
 
-def load_settings_file(ctx: Ctx) -> AppSettings:
-    path = ctx.settings.config_path
-    if path.exists():
-        try:
-            return AppSettings.model_validate_json(path.read_text())
-        except Exception:  # corrupt file: fall back to defaults rather than crash on boot
-            return AppSettings()
-    return AppSettings()
-
-
 @router.get("/settings", response_model=AppSettings)
 def get_settings(ctx: Ctx) -> AppSettings:
-    return load_settings_file(ctx)
+    return load_app_settings(ctx.settings)
 
 
 @router.put("/settings", response_model=AppSettings)
 def put_settings(body: AppSettings, ctx: Ctx) -> AppSettings:
-    ctx.settings.config_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = ctx.settings.config_path.with_suffix(".tmp")
-    tmp.write_text(body.model_dump_json(indent=2))
-    tmp.replace(ctx.settings.config_path)
+    save_app_settings(ctx.settings, body)
     return body
+
+
+@router.get("/system/hardware", response_model=Hardware)
+def hardware(ctx: Ctx) -> Hardware:
+    hw: Hardware = ctx.services["models"].hardware()
+    return hw
+
+
+@router.get("/system/registries")
+def registries() -> dict[str, list[dict[str, object]]]:
+    """Which providers/backends/parsers/etc. are registered (diagnostics, dynamic UIs)."""
+    return describe_registries()
 
 
 @router.get("/jobs/{job_id}", response_model=JobInfo)

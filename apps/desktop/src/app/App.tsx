@@ -1,17 +1,23 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
-import { HashRouter, Route, Routes } from "react-router-dom";
-import { Placeholder } from "@/components/Placeholder";
-import { HomePage } from "@/features/HomePage";
-import { SettingsPage } from "@/features/SettingsPage";
+import { HashRouter, useRoutes } from "react-router-dom";
+import { Onboarding } from "@/features/onboarding";
+import { loadFeatures } from "@/features/load";
+import { FEATURES } from "@/features/registry";
+import { api } from "@/lib/api";
 import { setLanguage } from "@/lib/i18n";
 import { applyUiToDocument, useUi } from "@/stores/ui";
 import { Layout } from "./Layout";
+import { registerSystemCommands } from "./systemCommands";
 
 export const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 5_000, refetchOnWindowFocus: false } },
 });
+
+// Features register themselves on import (registry), the app only reads the registry.
+loadFeatures();
+registerSystemCommands();
 
 function UiEffects() {
   const { theme, textScale, dyslexiaFont, language } = useUi();
@@ -26,21 +32,28 @@ function NotFound() {
 }
 
 export function AppRoutes() {
+  const features = useSyncExternalStore(FEATURES.subscribe, FEATURES.all);
+  return useRoutes([
+    {
+      element: <Layout />,
+      children: [...features.flatMap((f) => f.routes), { path: "*", element: <NotFound /> }],
+    },
+  ]);
+}
+
+/** Shows first-launch onboarding until the user finishes it (stored in backend settings). */
+export function Gate() {
+  const [dismissed, setDismissed] = useState(false);
+  const settings = useQuery({
+    queryKey: ["settings"], retry: false,
+    queryFn: async () => (await (await api()).GET("/api/v1/settings")).data,
+  });
+  const needsOnboarding = settings.data?.onboarding_done === false && !dismissed;
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<HomePage />} />
-        <Route path="chat" element={<Placeholder titleKey="nav.chat" />} />
-        <Route path="create" element={<Placeholder titleKey="nav.create" />} />
-        <Route path="study" element={<Placeholder titleKey="nav.study" />} />
-        <Route path="library" element={<Placeholder titleKey="nav.library" />} />
-        <Route path="research" element={<Placeholder titleKey="nav.research" />} />
-        <Route path="models" element={<Placeholder titleKey="nav.models" />} />
-        <Route path="packs" element={<Placeholder titleKey="nav.packs" />} />
-        <Route path="settings" element={<SettingsPage />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <>
+      <AppRoutes />
+      {needsOnboarding && <Onboarding onFinished={() => setDismissed(true)} />}
+    </>
   );
 }
 
@@ -48,7 +61,7 @@ export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <UiEffects />
-      <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><AppRoutes /></HashRouter>
+      <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Gate /></HashRouter>
     </QueryClientProvider>
   );
 }
