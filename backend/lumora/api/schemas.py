@@ -1,0 +1,46 @@
+"""Pydantic models shared by several routers."""
+
+from __future__ import annotations
+
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+
+class Health(BaseModel):
+    status: Literal["ok"] = "ok"
+    version: str
+    schema_version: int
+    vector_search: bool
+    embed_model: str | None = None
+
+
+class JobRef(BaseModel):
+    jobId: str
+
+
+class JobInfo(BaseModel):
+    id: str
+    kind: str
+    status: Literal["queued", "running", "done", "error", "cancelled"]
+    progress: float
+    message: str = ""
+    result: Any | None = None
+    error: str | None = None
+
+
+class AppSettings(BaseModel):
+    language: Literal["en", "fr", "ar"] = "en"
+    theme: Literal["light", "dark", "system"] = "system"
+    text_scale: float = Field(1.0, ge=0.9, le=1.5)
+    dyslexia_font: bool = False
+    online_enabled: bool = False  # PRODUCT 4.5: off by default
+    contact_email: str = ""  # optional, only sent to providers that ask for it
+    default_citation_style: Literal["apa", "mla", "ieee", "harvard"] = "apa"
+    onboarding_done: bool = False
+    telemetry: bool = False
+    feature_flags: dict[str, bool] = Field(default_factory=dict)
+
+
+class ErrorBody(BaseModel):
+    detail: str

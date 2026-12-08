@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Calm, content-first palette: neutrals plus one accent (PRODUCT.md §7). */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f4f4f2;
+  --border: #e6e5e1;
+  --text: #1c1b19;
+  --muted: #6b6a65;
+  --accent: #3b5bdb;
+  --accent-contrast: #ffffff;
+  --danger: #c92a2a;
+  --ok: #2b8a3e;
+  --font-scale: 1;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Arabic", sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #121211;
+  --surface: #1a1a18;
+  --surface-2: #232321;
+  --border: #33322f;
+  --text: #ecebe7;
+  --muted: #a3a29b;
+  --accent: #748ffc;
+  --accent-contrast: #0e0e0d;
+  --danger: #ff8787;
+  --ok: #69db7c;
+}
+[data-font="dyslexia"] {
+  --font-body: "Atkinson Hyperlegible", "OpenDyslexic", "Comic Sans MS", system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

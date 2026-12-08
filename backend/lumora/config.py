@@ -1,0 +1,62 @@
+"""Runtime configuration. Everything is local; no network defaults."""
+
+from __future__ import annotations
+
+import os
+import secrets
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+def default_data_dir() -> Path:
+    override = os.environ.get("LUMORA_DATA_DIR")
+    if override:
+        return Path(override)
+    if os.name == "nt":
+        base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
+    elif os.uname().sysname == "Darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+    return base / "Lumora"
+
+
+@dataclass(slots=True)
+class Settings:
+    data_dir: Path = field(default_factory=default_data_dir)
+    token: str = field(
+        default_factory=lambda: os.environ.get("LUMORA_TOKEN") or secrets.token_urlsafe(24)
+    )
+    host: str = "127.0.0.1"
+    port: int = 0
+    workspace_id: str = "default"
+    # Base URL of an OpenAI-compatible server. Empty = not running yet.
+    llm_base_url: str = ""
+    llm_token: str = ""
+    llama_server_path: str = ""
+
+    @property
+    def workspace_dir(self) -> Path:
+        return self.data_dir / "workspaces" / self.workspace_id
+
+    @property
+    def db_path(self) -> Path:
+        return self.workspace_dir / "lumora.db"
+
+    @property
+    def models_dir(self) -> Path:
+        return self.data_dir / "models"
+
+    @property
+    def packs_dir(self) -> Path:
+        return self.data_dir / "packs"
+
+    @property
+    def config_path(self) -> Path:
+        return self.data_dir / "config.json"
+
+    def ensure_dirs(self) -> None:
+        for sub in ("files/originals", "files/derived", "exports", "backups"):
+            (self.workspace_dir / sub).mkdir(parents=True, exist_ok=True)
+        self.models_dir.mkdir(parents=True, exist_ok=True)
+        self.packs_dir.mkdir(parents=True, exist_ok=True)
