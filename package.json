@@ -1,0 +1,13 @@
+{
+  "name": "lumora",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "dev": "pnpm --filter @lumora/desktop dev",
+    "build": "pnpm --filter @lumora/desktop build",
+    "test": "pnpm --filter @lumora/desktop test",
+    "lint": "pnpm --filter @lumora/desktop lint",
+    "typecheck": "pnpm --filter @lumora/desktop typecheck"
+  }
+}

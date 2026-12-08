@@ -1,0 +1,28 @@
+# repo-local toolchains and caches (see scripts/bootstrap.sh)
+.tools/
+.cache/
+.pnpm-store/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+target/
+*.egg-info/
+coverage/
+.coverage
+playwright-report/
+test-results/
+.DS_Store
+# local runtime data
+.lumora-dev/
+
+# build outputs
+apps/desktop/src-tauri/binaries/*
+!apps/desktop/src-tauri/binaries/.gitkeep
+apps/desktop/src-tauri/gen/
+backend/openapi.json.tmp
