@@ -222,5 +222,45 @@
     "equation": "معادلة",
     "diagram": "مخطط",
     "pageBreak": "فاصل صفحة"
+  },
+  "export": {
+    "button": "تصدير",
+    "title": "تصدير",
+    "format": "الصيغة",
+    "theme": "النمط",
+    "citationStyle": "نمط الاقتباس",
+    "styleDefault": "استخدام اختياري الافتراضي",
+    "start": "إنشاء الملف",
+    "close": "إغلاق",
+    "working": "جارٍ إنشاء الملف…",
+    "ready": "الملف {{name}} جاهز.",
+    "save": "حفظ نسخة…",
+    "saved": "تم الحفظ: {{where}}",
+    "failed": "فشل التصدير: {{error}}",
+    "preview": "معاينة",
+    "previewError": "تعذّر عرض المعاينة.",
+    "formats": {
+      "pdf": "PDF",
+      "docx": "وورد (.docx)",
+      "pptx": "باوربوينت (.pptx)",
+      "md": "ماركداون",
+      "html": "صفحة ويب (HTML)"
+    },
+    "styles": {
+      "apa": "APA",
+      "mla": "MLA",
+      "ieee": "IEEE",
+      "harvard": "هارفارد"
+    },
+    "themes": {
+      "academic": "أكاديمي",
+      "minimal": "بسيط",
+      "modern": "عصري",
+      "classic-report": "تقرير كلاسيكي",
+      "bold-pitch": "عرض جريء",
+      "dark-slides": "شرائح داكنة",
+      "teacher": "المعلّم",
+      "resume": "سيرة ذاتية"
+    }
   }
 }

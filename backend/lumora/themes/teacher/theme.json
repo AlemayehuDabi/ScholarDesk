@@ -1,0 +1,86 @@
+{
+  "colors": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "muted": "#5f5e5a",
+    "accent": "#26793a",
+    "accent2": "#8a5a00",
+    "heading": "#1b5e20",
+    "rule": "#c9c7c0",
+    "tableHeader": "#26793a",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#f4f3ef",
+    "codeBg": "#f1f0ec",
+    "callout": {
+      "info": "#e7f0fb",
+      "warning": "#fdeaea",
+      "tip": "#e6f4ea"
+    },
+    "chart": [
+      "#2b8a3e",
+      "#e8590c",
+      "#1c7ed6",
+      "#ae3ec9",
+      "#f08c00",
+      "#e03131"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 13,
+    "h1": 26,
+    "h2": 18,
+    "h3": 15,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.6,
+    "paragraphSpacing": 8
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      25,
+      22,
+      25,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "bar",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "title": "#1b5e20",
+    "accent": "#26793a",
+    "accentBar": "left",
+    "titleSize": 34,
+    "bodySize": 28,
+    "titleAlign": "left",
+    "titleBlock": false
+  },
+  "id": "teacher",
+  "name": "Teacher",
+  "description": "Friendly, clear and large text.",
+  "bestFor": "Lesson plans, handouts",
+  "kinds": [
+    "lesson_plan",
+    "notes",
+    "report",
+    "essay",
+    "custom",
+    "slides"
+  ]
+}

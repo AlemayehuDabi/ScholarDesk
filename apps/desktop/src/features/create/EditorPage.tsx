@@ -1,6 +1,6 @@
 import type { Editor } from "@tiptap/core";
 import { useQueryClient } from "@tanstack/react-query";
-import { BarChart3, Redo2, Undo2 } from "lucide-react";
+import { BarChart3, Download, Redo2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -12,6 +12,7 @@ import { applySectionUpdate, diffDocument, wordCount, type DocSettings, type Doc
 import { streamJob } from "@/lib/sse";
 import { useUi } from "@/stores/ui";
 import { DataDialog } from "./DataDialog";
+import { ExportDialog } from "./ExportDialog";
 import { SaveError, fetchDocument, postOps } from "./hooks";
 import { OutlineEditor } from "./OutlineEditor";
 import { PropertiesPanel } from "./PropertiesPanel";
@@ -37,6 +38,7 @@ export function EditorPage() {
   const [panel, setPanel] = useState<"history" | "properties">("history");
   const [dataOpen, setDataOpen] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
   const editorRef = useRef<Editor | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const jobId = useRef<string | null>(null);
@@ -189,6 +191,7 @@ export function EditorPage() {
         <Button size="icon" variant="ghost" aria-label={t("editor.undo")} disabled={locked} onClick={() => void historyCall("undo")}><Undo2 className="size-4" /></Button>
         <Button size="icon" variant="ghost" aria-label={t("editor.redo")} disabled={locked} onClick={() => void historyCall("redo")}><Redo2 className="size-4" /></Button>
         <Button size="sm" variant="secondary" disabled={locked || planned} onClick={() => setDataOpen(true)}><BarChart3 className="size-4" aria-hidden />{t("editor.insertData")}</Button>
+        <Button size="sm" variant="secondary" disabled={locked || planned} onClick={() => void flush().then((ok) => ok && setExportOpen(true))}><Download className="size-4" aria-hidden />{t("export.button")}</Button>
         {!planned && written < local.sections.length && <Button size="sm" disabled={locked} onClick={() => void startWrite()}>{t("outline.write")}</Button>}
         <Button size="sm" variant="ghost" onClick={() => { useUi.getState().openRightPanel(); setPanel(panel === "history" ? "properties" : "history"); }}>{panel === "history" ? t("editor.properties") : t("history.title")}</Button>
       </header>
@@ -221,6 +224,7 @@ export function EditorPage() {
       </div>
 
       {dataOpen && <DataDialog error={dataError} onClose={() => { setDataOpen(false); setDataError(null); }} onInsert={(k, text, ct) => void insertData(k, text, ct)} />}
+      {exportOpen && <ExportDialog doc={server ?? local} onClose={() => setExportOpen(false)} />}
       <RightPanel>
         <div className="flex border-b border-border text-sm" role="tablist">
           {(["history", "properties"] as const).map((p) => (

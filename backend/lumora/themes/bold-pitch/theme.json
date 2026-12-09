@@ -1,0 +1,83 @@
+{
+  "colors": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "muted": "#5f5e5a",
+    "accent": "#c2410c",
+    "accent2": "#0f172a",
+    "heading": "#9a3412",
+    "rule": "#c9c7c0",
+    "tableHeader": "#c2410c",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#f4f3ef",
+    "codeBg": "#f1f0ec",
+    "callout": {
+      "info": "#e7f0fb",
+      "warning": "#fdeaea",
+      "tip": "#e6f4ea"
+    },
+    "chart": [
+      "#c2410c",
+      "#0f172a",
+      "#0d9488",
+      "#7c3aed",
+      "#ca8a04",
+      "#be123c"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 28,
+    "h2": 19,
+    "h3": 14,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.4,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      25,
+      22,
+      25,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "bar",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#ffffff",
+    "text": "#0f172a",
+    "title": "#ffffff",
+    "accent": "#c2410c",
+    "accentBar": "none",
+    "titleSize": 40,
+    "bodySize": 28,
+    "titleAlign": "left",
+    "titleBlock": true
+  },
+  "id": "bold-pitch",
+  "name": "Bold Pitch",
+  "description": "Large type and strong colour blocks.",
+  "bestFor": "Presentations",
+  "kinds": [
+    "slides",
+    "proposal",
+    "custom"
+  ]
+}

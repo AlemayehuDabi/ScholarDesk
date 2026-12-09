@@ -347,4 +347,96 @@ describe("slides", () => {
   });
 });
 
+describe("export", () => {
+  const THEMES = [
+    { id: "academic", name: "Academic", description: "", bestFor: "", kinds: ["report"], colors: { bg: "#ffffff", text: "#111111", accent: "#1d4ed8", heading: "#111111", chart: ["#1d4ed8", "#d97706"] }, slides: { bg: "#fff", text: "#111", title: "#111", accent: "#1d4ed8", titleBlock: false }, fonts: { body: "Noto Serif", heading: "Noto Serif" } },
+    { id: "dark-slides", name: "Dark slides", description: "", bestFor: "", kinds: ["slides", "report"], colors: { bg: "#0f172a", text: "#e2e8f0", accent: "#38bdf8", heading: "#f8fafc", chart: ["#38bdf8", "#f59e0b"] }, slides: { bg: "#0f172a", text: "#e2e8f0", title: "#f8fafc", accent: "#38bdf8", titleBlock: false }, fonts: { body: "Noto Sans", heading: "Noto Sans" } },
+    { id: "resume", name: "Resume", description: "", bestFor: "", kinds: ["cv"], colors: { bg: "#fff", text: "#111", accent: "#111", heading: "#111", chart: ["#111"] }, slides: { bg: "#fff", text: "#111", title: "#111", accent: "#111", titleBlock: false }, fonts: { body: "Noto Sans", heading: "Noto Sans" } },
+  ];
+  const FORMATS = [{ key: "md", label: "Markdown", ext: ".md" }, { key: "pdf", label: "PDF", ext: ".pdf" }, { key: "docx", label: "Word", ext: ".docx" }];
+  const html = (body: string) => new Response(`<html><body>${body}</body></html>`, { status: 200, headers: { "content-type": "text/html" } });
+  const previews = (m: Mock) => m.calls.filter((c) => c.path === "/api/v1/documents/doc1/preview");
+  const setup = (extra: Record<string, unknown> = {}) => mockApi(base(written(), {
+    "GET /api/v1/themes": THEMES, "GET /api/v1/export/formats": FORMATS,
+    "GET /api/v1/documents/doc1/preview": ({ url }: { url: URL }) => html(`theme=${url.searchParams.get("theme_id")}`),
+    ...extra,
+  }));
+
+  it("offers the formats and only the themes that fit the document, with a live preview", async () => {
+    setup();
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Export" }));
+    const dialog = await screen.findByRole("dialog", { name: "Export" });
+    expect(await within(dialog).findByRole("radio", { name: "PDF" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("radio", { name: "Word (.docx)" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("radio", { name: "Academic" })).toHaveAttribute("aria-checked", "true"); // the document's own theme
+    expect(within(dialog).queryByRole("radio", { name: "Résumé" })).not.toBeInTheDocument(); // a cv theme does not fit a report
+    expect(within(dialog).getByLabelText("Citation style")).toBeInTheDocument();
+    await waitFor(() => expect(within(dialog).getByTitle("Preview")).toHaveAttribute("srcdoc", expect.stringContaining("theme=academic")));
+    expect(within(dialog).getByTitle("Preview")).toHaveAttribute("sandbox", ""); // exported content can never run scripts
+  });
+
+  it("re-renders the preview when the theme changes, without saving or generating anything", async () => {
+    const mock = setup();
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Export" }));
+    const dialog = await screen.findByRole("dialog", { name: "Export" });
+    await user.click(await within(dialog).findByRole("radio", { name: "Dark slides" }));
+    await waitFor(() => expect(within(dialog).getByTitle("Preview")).toHaveAttribute("srcdoc", expect.stringContaining("theme=dark-slides")));
+    expect(previews(mock).length).toBe(2);
+    expect(opsCalls(mock).length).toBe(0);
+    expect(mock.calls.some((c) => c.path.endsWith("/generate") || c.path.endsWith("/outline") || c.path.includes("/chats"))).toBe(false);
+  });
+
+  it("exports with the chosen format, theme and citation style, shows warnings, and downloads in a browser", async () => {
+    const mock = setup({
+      "POST /api/v1/documents/doc1/export": { jobId: "ex1" },
+      "GET /api/v1/jobs/ex1/events": sseResponse([["progress", { progress: 0.5, message: "Creating PDF" }], ["done", { result: { file: "My-report-v3-dark-slides.pdf", filename: "My-report.pdf", bytes: 1234, format: "pdf", warnings: ["Arabic text in this PDF may not copy correctly."] } }]]),
+      "GET /api/v1/exports/My-report-v3-dark-slides.pdf": new Response("%PDF-1.7", { status: 200, headers: { "content-type": "application/pdf" } }),
+    });
+    const created = vi.fn(() => "blob:x");
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: created, revokeObjectURL: vi.fn() }));
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Export" }));
+    const dialog = await screen.findByRole("dialog", { name: "Export" });
+    await user.click(await within(dialog).findByRole("radio", { name: "PDF" }));
+    await user.click(within(dialog).getByRole("radio", { name: "Dark slides" }));
+    await user.selectOptions(within(dialog).getByLabelText("Citation style"), "ieee");
+    await user.click(within(dialog).getByRole("button", { name: "Create file" }));
+    expect(await within(dialog).findByText("My-report.pdf is ready.")).toBeInTheDocument();
+    expect(within(dialog).getByText(/Arabic text in this PDF/)).toBeInTheDocument();
+    expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/documents/doc1/export")?.body).toMatchObject({ format: "pdf", theme_id: "dark-slides", citation_style: "ieee", branch: "main" });
+    await user.click(within(dialog).getByRole("button", { name: "Save a copy…" }));
+    await waitFor(() => expect(created).toHaveBeenCalledTimes(1));
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(await within(dialog).findByText("Saved: My-report.pdf")).toBeInTheDocument();
+    click.mockRestore();
+  });
+
+  it("shows a readable error when the export fails, and can be closed", async () => {
+    setup({
+      "POST /api/v1/documents/doc1/export": { jobId: "bad" },
+      "GET /api/v1/jobs/bad/events": sseResponse([["error", { error: "Typst could not build the PDF." }]]),
+    });
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Export" }));
+    const dialog = await screen.findByRole("dialog", { name: "Export" });
+    await user.click(await within(dialog).findByRole("button", { name: "Create file" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("Export failed: Typst could not build the PDF.");
+    await user.click(within(dialog).getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog", { name: "Export" })).not.toBeInTheDocument();
+  });
+
+  it("is not offered until the document has been written", async () => {
+    mockApi(base(document()));
+    renderAt("/create/doc1");
+    expect(await screen.findByRole("button", { name: "Export" })).toBeDisabled();
+  });
+});
+
 function document_(): globalThis.Document { return globalThis.document; }

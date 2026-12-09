@@ -1,0 +1,42 @@
+[
+ {
+  "lines": [
+   "Photosynthesis: a short ",
+   "report",
+   "First-year biology",
+   "By Ada Student",
+   "1 Introduction",
+   "Plants convert light into chemical energy using ATP (Smith & Doe, 2020). See also (A. ",
+   "Teacher, 2024).",
+   "Tip: Remember: light reactions come first.",
+   "• Chlorophyll absorbs light",
+   "• Water is split",
+   "• Sugar is made (Smith & Doe, 2020)",
+   "1.1 Method"
+  ],
+  "images": 0
+ },
+ {
+  "lines": [
+   "Photosynthesis: a short report",
+   "2 Results",
+   "Figure 1: Sales by quarter",
+   "6𝐶𝑂2 + 6𝐻2𝑂→𝐶6𝐻12𝑂6 + 6𝑂2",
+   "graph TD; Light-->Sugar;",
+   "Listing 1: Flow",
+   "Page 2"
+  ],
+  "images": 0
+ },
+ {
+  "lines": [
+   "Photosynthesis: a short report",
+   "Special characters: # $ % & _ { } ~ ^ \\ <tag> @mention star and a | pipe.",
+   "References",
+   "Smith, J., & Doe, J. (2020). Photosynthesis in C4 plants. Plant Journal, 12, 1–10.",
+   "A. Teacher. (2024). Introductory Biology.",
+   "Page 3"
+  ],
+  "images": 0
+ }
+]

@@ -1,0 +1,85 @@
+{
+  "colors": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "muted": "#5f5e5a",
+    "accent": "#1f3a5f",
+    "accent2": "#8a5a00",
+    "heading": "#1c1b19",
+    "rule": "#c9c7c0",
+    "tableHeader": "#1f3a5f",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#f4f3ef",
+    "codeBg": "#f1f0ec",
+    "callout": {
+      "info": "#e7f0fb",
+      "warning": "#fdeaea",
+      "tip": "#e6f4ea"
+    },
+    "chart": [
+      "#1f77b4",
+      "#d95f02",
+      "#1b9e77",
+      "#7570b3",
+      "#e7298a",
+      "#66a61e"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Serif",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Naskh Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 22,
+    "h2": 16,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.4,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      25,
+      22,
+      25,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": true,
+    "headerFooter": true,
+    "headingStyle": "rule",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "title": "#1f3a5f",
+    "accent": "#1f3a5f",
+    "accentBar": "left",
+    "titleSize": 34,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false
+  },
+  "id": "academic",
+  "name": "Academic",
+  "description": "Serif body, numbered headings, formal.",
+  "bestFor": "Reports, theses, papers",
+  "kinds": [
+    "report",
+    "essay",
+    "proposal",
+    "notes",
+    "custom"
+  ]
+}

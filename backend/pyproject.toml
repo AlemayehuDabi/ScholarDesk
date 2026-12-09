@@ -34,6 +34,8 @@ dependencies = [
   # embeddings (in-process, see D-003)
   "onnxruntime>=1.19",
   "tokenizers>=0.20",
+  "arabic-reshaper>=3.1.0",
+  "python-bidi>=0.6.12",
 ]
 
 [project.optional-dependencies]
@@ -87,7 +89,7 @@ addopts = "-q"
 override-dependencies = ["opencv-python; sys_platform == 'never'"]
 
 [[tool.mypy.overrides]]
-# PyMuPDF ships no type information; calls into it are inherently untyped.
-module = ["lumora.ingest.parsers.pdf"]
+# PyMuPDF, python-pptx and python-docx ship no type information; calls into them are inherently untyped.
+module = ["lumora.ingest.parsers.pdf", "lumora.render.formats.pptx", "lumora.render.formats.docx"]
 disallow_untyped_calls = false
 disable_error_code = ["no-any-return"]

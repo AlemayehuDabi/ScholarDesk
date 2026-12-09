@@ -1,0 +1,90 @@
+{
+  "colors": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "muted": "#5f5e5a",
+    "accent": "#0b5cad",
+    "accent2": "#8a5a00",
+    "heading": "#0b3a6e",
+    "rule": "#c9c7c0",
+    "tableHeader": "#0b5cad",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#f4f3ef",
+    "codeBg": "#f1f0ec",
+    "callout": {
+      "info": "#e7f0fb",
+      "warning": "#fdeaea",
+      "tip": "#e6f4ea"
+    },
+    "chart": [
+      "#0b5cad",
+      "#e8590c",
+      "#2f9e44",
+      "#9c36b5",
+      "#c92a2a",
+      "#0c8599"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 26,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.4,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      25,
+      22,
+      25,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "bar",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "title": "#0b3a6e",
+    "accent": "#0b5cad",
+    "accentBar": "top",
+    "titleSize": 34,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false
+  },
+  "id": "modern",
+  "name": "Modern",
+  "description": "Accent colour bars and bold headings.",
+  "bestFor": "Proposals, business plans",
+  "kinds": [
+    "report",
+    "essay",
+    "slides",
+    "cv",
+    "letter",
+    "notes",
+    "lesson_plan",
+    "proposal",
+    "minutes",
+    "custom"
+  ]
+}

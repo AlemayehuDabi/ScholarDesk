@@ -222,5 +222,45 @@
     "equation": "Equation",
     "diagram": "Diagram",
     "pageBreak": "Page break"
+  },
+  "export": {
+    "button": "Export",
+    "title": "Export",
+    "format": "Format",
+    "theme": "Theme",
+    "citationStyle": "Citation style",
+    "styleDefault": "Use my default",
+    "start": "Create file",
+    "close": "Close",
+    "working": "Creating the file…",
+    "ready": "{{name}} is ready.",
+    "save": "Save a copy…",
+    "saved": "Saved: {{where}}",
+    "failed": "Export failed: {{error}}",
+    "preview": "Preview",
+    "previewError": "The preview could not be shown.",
+    "formats": {
+      "pdf": "PDF",
+      "docx": "Word (.docx)",
+      "pptx": "PowerPoint (.pptx)",
+      "md": "Markdown",
+      "html": "Web page (HTML)"
+    },
+    "styles": {
+      "apa": "APA",
+      "mla": "MLA",
+      "ieee": "IEEE",
+      "harvard": "Harvard"
+    },
+    "themes": {
+      "academic": "Academic",
+      "minimal": "Minimal",
+      "modern": "Modern",
+      "classic-report": "Classic report",
+      "bold-pitch": "Bold pitch",
+      "dark-slides": "Dark slides",
+      "teacher": "Teacher",
+      "resume": "Résumé"
+    }
   }
 }

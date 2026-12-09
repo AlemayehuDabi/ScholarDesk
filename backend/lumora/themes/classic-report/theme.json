@@ -1,0 +1,84 @@
+{
+  "colors": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "muted": "#5f5e5a",
+    "accent": "#7a1f1f",
+    "accent2": "#8a5a00",
+    "heading": "#4a1010",
+    "rule": "#c9c7c0",
+    "tableHeader": "#7a1f1f",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#f4f3ef",
+    "codeBg": "#f1f0ec",
+    "callout": {
+      "info": "#e7f0fb",
+      "warning": "#fdeaea",
+      "tip": "#e6f4ea"
+    },
+    "chart": [
+      "#7a1f1f",
+      "#1f3a5f",
+      "#2b6e3f",
+      "#8a6d00",
+      "#5b3a7a",
+      "#087f8c"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Serif",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Naskh Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 22,
+    "h2": 16,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.4,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      25,
+      22,
+      25,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": true,
+    "toc": true,
+    "numberedHeadings": true,
+    "headerFooter": true,
+    "headingStyle": "rule",
+    "titleAlign": "center"
+  },
+  "slides": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "title": "#4a1010",
+    "accent": "#7a1f1f",
+    "accentBar": "left",
+    "titleSize": 34,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false
+  },
+  "id": "classic-report",
+  "name": "Classic Report",
+  "description": "Cover page, table of contents, headers and footers.",
+  "bestFor": "Formal reports",
+  "kinds": [
+    "report",
+    "proposal",
+    "essay",
+    "custom"
+  ]
+}

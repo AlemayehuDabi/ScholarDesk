@@ -1,0 +1,90 @@
+{
+  "colors": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "muted": "#5f5e5a",
+    "accent": "#333333",
+    "accent2": "#8a5a00",
+    "heading": "#111111",
+    "rule": "#c9c7c0",
+    "tableHeader": "#333333",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#f4f3ef",
+    "codeBg": "#f1f0ec",
+    "callout": {
+      "info": "#e7f0fb",
+      "warning": "#fdeaea",
+      "tip": "#e6f4ea"
+    },
+    "chart": [
+      "#4c78a8",
+      "#f58518",
+      "#54a24b",
+      "#b279a2",
+      "#e45756",
+      "#72b7b2"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 15,
+    "h3": 12,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.55,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      30,
+      28,
+      30,
+      28
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": false,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#ffffff",
+    "text": "#1c1b19",
+    "title": "#111111",
+    "accent": "#333333",
+    "accentBar": "none",
+    "titleSize": 34,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false
+  },
+  "id": "minimal",
+  "name": "Minimal",
+  "description": "Clean sans-serif with lots of whitespace.",
+  "bestFor": "Notes, essays",
+  "kinds": [
+    "report",
+    "essay",
+    "slides",
+    "cv",
+    "letter",
+    "notes",
+    "lesson_plan",
+    "proposal",
+    "minutes",
+    "custom"
+  ]
+}

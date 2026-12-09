@@ -1,0 +1,114 @@
+[
+ [
+  "Title",
+  "Photosynthesis: a short report"
+ ],
+ [
+  "Subtitle",
+  "First-year biology"
+ ],
+ [
+  "Normal",
+  "By Ada Student"
+ ],
+ [
+  "Heading 1",
+  "1  Introduction"
+ ],
+ [
+  "Normal",
+  "Plants convert light into chemical energy using AT"
+ ],
+ [
+  "Normal",
+  "Tip: Remember: light reactions come first."
+ ],
+ [
+  "List Bullet",
+  "Chlorophyll absorbs light"
+ ],
+ [
+  "List Bullet",
+  "Water is split"
+ ],
+ [
+  "List Bullet",
+  "Sugar is made (Smith & Doe, 2020)"
+ ],
+ [
+  "Heading 2",
+  "1.1  Method"
+ ],
+ [
+  "Heading 3",
+  "Materials"
+ ],
+ [
+  "List Number",
+  "Leaf discs"
+ ],
+ [
+  "List Number",
+  "Bicarbonate solution"
+ ],
+ [
+  "List Number",
+  "Lamp"
+ ],
+ [
+  "Caption",
+  "Table 1: Observations"
+ ],
+ [
+  "Quote",
+  "Nothing in biology makes sense except in the light"
+ ],
+ [
+  "Normal",
+  "— Dobzhansky"
+ ],
+ [
+  "Heading 1",
+  "2  Results"
+ ],
+ [
+  "Caption",
+  "Figure 1: Sales by quarter"
+ ],
+ [
+  "Normal",
+  "6CO_2 + 6H_2O \\rightarrow C_6H_{12}O_6 + 6O_2"
+ ],
+ [
+  "Normal",
+  "graph TD; Light-->Sugar;"
+ ],
+ [
+  "Caption",
+  "Figure 2: Flow"
+ ],
+ [
+  "Normal",
+  "Special characters: # $ % & _ { } ~ ^ \\ <tag> @men"
+ ],
+ [
+  "Heading 1",
+  "References"
+ ],
+ [
+  "Normal",
+  "Smith, J., & Doe, J. (2020). Photosynthesis in C4 "
+ ],
+ [
+  "Normal",
+  "A. Teacher. (2024). Introductory Biology."
+ ],
+ [
+  "TABLES",
+  1
+ ],
+ [
+  "PICTURES",
+  1
+ ]
+]

@@ -44,6 +44,9 @@ def main() -> None:
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'storage' / 'migrations'}:lumora/storage/migrations",
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'prompts'}:lumora/prompts",
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'schemas'}:lumora/schemas",
+        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'fonts'}:lumora/fonts",
+        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'csl'}:lumora/csl",
+        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'themes'}:lumora/themes",
         "--exclude-module", "tkinter", "--exclude-module", "pytest",
         str(ROOT / "backend" / "lumora" / "main.py"),
     ]

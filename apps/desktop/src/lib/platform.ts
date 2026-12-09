@@ -8,3 +8,11 @@ export async function pickFile(extensions: string[]): Promise<string | null> {
   const picked = await open({ multiple: false, filters: [{ name: "Files", extensions }] });
   return typeof picked === "string" ? picked : null;
 }
+
+/** Ask the OS where to save a file (native dialog in the desktop app). Null in a plain browser or
+ *  when the user cancels in the desktop app: use `canPickSavePath()` to tell them apart. */
+export async function pickSavePath(defaultName: string, extension: string): Promise<string | null> {
+  if (!isTauri()) return null;
+  const { save } = await import("@tauri-apps/plugin-dialog");
+  return (await save({ defaultPath: defaultName, filters: [{ name: extension.toUpperCase(), extensions: [extension] }] })) ?? null;
+}

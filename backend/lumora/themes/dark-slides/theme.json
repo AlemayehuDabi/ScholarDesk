@@ -1,0 +1,83 @@
+{
+  "colors": {
+    "bg": "#0f172a",
+    "text": "#f1f5f9",
+    "muted": "#94a3b8",
+    "accent": "#60a5fa",
+    "accent2": "#fbbf24",
+    "heading": "#ffffff",
+    "rule": "#334155",
+    "tableHeader": "#1e3a8a",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#1e293b",
+    "codeBg": "#1e293b",
+    "callout": {
+      "info": "#1e3a5f",
+      "warning": "#5f1e1e",
+      "tip": "#1e5f3a"
+    },
+    "chart": [
+      "#60a5fa",
+      "#fbbf24",
+      "#34d399",
+      "#c084fc",
+      "#f87171",
+      "#22d3ee"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 22,
+    "h2": 16,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.4,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      25,
+      22,
+      25,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "rule",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#0f172a",
+    "text": "#f1f5f9",
+    "title": "#ffffff",
+    "accent": "#60a5fa",
+    "accentBar": "left",
+    "titleSize": 36,
+    "bodySize": 26,
+    "titleAlign": "left",
+    "titleBlock": false
+  },
+  "id": "dark-slides",
+  "name": "Dark Slides",
+  "description": "Dark background with high contrast.",
+  "bestFor": "Lectures, tech talks",
+  "kinds": [
+    "slides",
+    "notes",
+    "custom"
+  ]
+}

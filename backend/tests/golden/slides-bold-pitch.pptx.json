@@ -1,0 +1,66 @@
+[
+ {
+  "title": "Photosynthesis",
+  "shapes": [
+   "PLACEHOLDER",
+   "TEXT_BOX"
+  ],
+  "notes": "Welcome everyone."
+ },
+ {
+  "title": "Key idea 1",
+  "shapes": [
+   "AUTO_SHAPE",
+   "PLACEHOLDER",
+   "TEXT_BOX"
+  ],
+  "notes": "Explain idea 1."
+ },
+ {
+  "title": "Key idea 2",
+  "shapes": [
+   "AUTO_SHAPE",
+   "PLACEHOLDER",
+   "TEXT_BOX"
+  ],
+  "notes": "Explain idea 2."
+ },
+ {
+  "title": "Key idea 3",
+  "shapes": [
+   "AUTO_SHAPE",
+   "PLACEHOLDER",
+   "TEXT_BOX"
+  ],
+  "notes": "Explain idea 3."
+ },
+ {
+  "title": "Results",
+  "shapes": [
+   "AUTO_SHAPE",
+   "CHART",
+   "PLACEHOLDER",
+   "TEXT_BOX"
+  ],
+  "notes": "Look at the chart."
+ },
+ {
+  "title": "Data",
+  "shapes": [
+   "AUTO_SHAPE",
+   "PLACEHOLDER",
+   "TABLE",
+   "TEXT_BOX"
+  ],
+  "notes": ""
+ },
+ {
+  "title": "References",
+  "shapes": [
+   "AUTO_SHAPE",
+   "PLACEHOLDER",
+   "TEXT_BOX"
+  ],
+  "notes": ""
+ }
+]
