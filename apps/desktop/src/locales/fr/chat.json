@@ -26,5 +26,6 @@
   "scopeDoc": "Document : {{name}}",
   "sources": "Sources",
   "openSource": "Ouvrir {{label}} dans {{title}}",
-  "noDocsYet": "Ajoutez des documents dans la bibliothèque pour poser des questions à leur sujet."
+  "noDocsYet": "Ajoutez des documents dans la bibliothèque pour poser des questions à leur sujet.",
+  "modeTutor": "Tuteur (socratique)"
 }

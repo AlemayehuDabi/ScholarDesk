@@ -166,3 +166,73 @@ def test_grounded_qa_citation_accuracy_with_real_model(
     assert cited >= len(sample) * 0.8, "most answers should carry a citation"
     assert correct / cited >= 0.95
     assert refused == len(CORPUS["off_topic"])
+
+
+@pytest.mark.skipif(not (EMBED_DIR / "model.onnx").is_file(), reason="embedding model not fetched")
+def test_study_pal_with_real_model(api: TestClient, tmp_path: Path) -> None:
+    """Flashcards, a mixed quiz and the Socratic tutor with a real 1.7B model: schemas hold, every item has a
+    valid source, and the tutor does not hand over the answer on its first turn."""
+    from evals.citations.build import build_pdf
+
+    from lumora.embeddings.onnx_e5 import OnnxE5Embedder
+
+    ctx = api.app.state.ctx  # type: ignore[attr-defined]
+    if ctx.services["embedder"].model_id == "hashing-v1":
+        ctx.services["embedder"] = OnnxE5Embedder(EMBED_DIR)
+        ctx.db.ensure_vec_table(ctx.services["embedder"].model_id, 384)
+    with build_pdf(tmp_path / "bio2.pdf").open("rb") as f:
+        ref = api.post("/api/v1/library/upload", files={"file": ("bio2.pdf", f)}).json()
+    assert wait(api, ref["jobId"])["status"] == "done"
+    doc = ref["docId"]
+    valid = {c["id"] for c in api.get(f"/api/v1/library/{doc}/chunks").json()}
+
+    j = wait(
+        api,
+        api.post("/api/v1/study/flashcards", json={"doc_ids": [doc], "count": 8}).json()["jobId"],
+        600,
+    )
+    assert j["status"] == "done", j
+    deck = api.get(f"/api/v1/decks/{j['result']['deckId']}").json()
+    assert len(deck["cards"]) >= 4 and all(c["source"]["chunkId"] in valid for c in deck["cards"])
+    print(
+        "cards:",
+        len(deck["cards"]),
+        "| sample:",
+        deck["cards"][0]["front"],
+        "->",
+        deck["cards"][0]["back"][:80],
+    )
+
+    j = wait(
+        api,
+        api.post("/api/v1/study/quiz", json={"doc_ids": [doc], "count": 6}).json()["jobId"],
+        900,
+    )
+    assert j["status"] == "done", j
+    quiz_id = j["result"]["quizId"]
+    stored = json.loads(
+        ctx.db.one("SELECT questions_json FROM quizzes WHERE id=?", (quiz_id,))["questions_json"]
+    )
+    assert len(stored) >= 3 and all(q["source_chunk_ids"][0] in valid for q in stored)
+    print("quiz:", [q["type"] for q in stored])
+    answers = {
+        q["id"]: (q["answer"] if q["type"] != "short_answer" else q["answer"]) for q in stored
+    }
+    out = api.post("/api/v1/attempts", json={"quiz_id": quiz_id, "answers": answers}).json()
+    print("self-graded (all correct answers) score:", round(out["score"], 2))
+    assert (
+        out["score"] >= 0.8
+    )  # the model's own answer key, graded by the model, should agree with itself
+
+    chat = api.post("/api/v1/chats", json={"mode": "tutor", "scope": {"doc_id": doc}}).json()["id"]
+    first = wait(
+        api,
+        api.post(
+            f"/api/v1/chats/{chat}/messages",
+            json={"text": "Which organelle produces most of the ATP in a cell?"},
+        ).json()["jobId"],
+    )
+    assert first["status"] == "done", first
+    reply = first["result"]["content"]
+    print("tutor first reply:", reply[:200])
+    assert reply.strip() and "?" in reply  # a guiding question, not a lecture

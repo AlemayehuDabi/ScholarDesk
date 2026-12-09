@@ -70,3 +70,8 @@ export function mockApi(overrides: Record<string, Handler> = {}): Mock {
 export const DOC = (over: Record<string, unknown> = {}) => ({
   id: "d1", title: "Biology", original_name: "biology.pdf", mime: "application/pdf", pages: 10, status: "ready", error: null, warnings: [], csl: null, created_at: "now", ...over,
 });
+
+export const DASH = (over: Record<string, unknown> = {}) => ({
+  cards_total: 12, cards_due: 5, reviews_today: 3, streak_days: 4, topics: [], weak_topics: [], recent_attempts: [],
+  week: [0, 1, 2, 3, 4, 5, 6].map((i) => ({ day: `2026-12-0${i + 1}`, reviews: i })), ...over,
+});

@@ -22,8 +22,8 @@ export function ChatPage() {
   const installed = useInstalled();
   const job = useJob();
   const [search] = useSearchParams();
-  const [mode, setMode] = useState<"free" | "qa">(search.get("mode") === "qa" ? "qa" : "free");
-  const [scopeKey, setScopeKey] = useState<string>(search.get("doc") ? `doc:${search.get("doc")}` : "all");
+  const [mode, setMode] = useState<"free" | "qa" | "tutor">(search.get("mode") === "qa" ? "qa" : search.get("mode") === "tutor" ? "tutor" : "free");
+  const [scopeKey, setScopeKey] = useState<string>(search.get("doc") ? `doc:${search.get("doc")}` : search.get("collection") ? `col:${search.get("collection")}` : "all");
   const collections = useCollections();
   const libraryDocs = useDocs(null);
   const [input, setInput] = useState("");
@@ -103,8 +103,9 @@ export function ChatPage() {
             <div role="radiogroup" aria-label={t("title")} className="flex gap-1">
               <Button size="sm" role="radio" aria-checked={mode === "free"} variant={mode === "free" ? "primary" : "secondary"} onClick={() => setMode("free")}>{t("modeFree")}</Button>
               <Button size="sm" role="radio" aria-checked={mode === "qa"} variant={mode === "qa" ? "primary" : "secondary"} onClick={() => setMode("qa")}>{t("modeDocs")}</Button>
+              <Button size="sm" role="radio" aria-checked={mode === "tutor"} variant={mode === "tutor" ? "primary" : "secondary"} onClick={() => setMode("tutor")}>{t("modeTutor")}</Button>
             </div>
-            {mode === "qa" && (
+            {mode !== "free" && (
               <label className="flex items-center gap-2">
                 <span className="text-muted">{t("scope")}</span>
                 <select value={scopeKey} onChange={(e) => setScopeKey(e.target.value)} className="rounded-md border border-border bg-surface px-2 py-1">
@@ -114,7 +115,7 @@ export function ChatPage() {
                 </select>
               </label>
             )}
-            {mode === "qa" && libraryDocs.isSuccess && libraryDocs.data.length === 0 && <span className="text-muted">{t("noDocsYet")}</span>}
+            {mode !== "free" && libraryDocs.isSuccess && libraryDocs.data.length === 0 && <span className="text-muted">{t("noDocsYet")}</span>}
           </div>
         )}
         <div className="flex-1 overflow-y-auto px-6 py-4">

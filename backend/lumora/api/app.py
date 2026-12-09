@@ -53,6 +53,7 @@ def build_context(settings: Settings, hardware: Callable[[], Hardware] | None = 
         models=ModelManager(settings, gate, llm, hardware=hardware),
     )
     import lumora.rag.qa  # noqa: F401  (registers the grounded Q&A chat mode)
+    import lumora.study.tutor  # noqa: F401  (registers the Socratic tutor chat mode)
 
     return ctx
 
