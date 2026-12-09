@@ -3,44 +3,149 @@
   "note": "Entries are data, not code (D-008). Sizes and sha256 come from the Hugging Face file listings; 'verified' becomes true once evals/ has been run for the model.",
   "models": [
     {
-      "id": "qwen3-1.7b-q4km", "kind": "chat", "name": "Qwen3 1.7B (tiny)", "family": "qwen3", "params": "1.7B", "quant": "Q4_K_M",
+      "id": "qwen3-1.7b-q4km",
+      "kind": "chat",
+      "name": "Qwen3 1.7B (tiny)",
+      "family": "qwen3",
+      "params": "1.7B",
+      "quant": "Q4_K_M",
       "file_url": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf",
       "filename": "Qwen3-1.7B-Q4_K_M.gguf",
-      "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897", "size_bytes": 1107409472,
-      "context": 32768, "min_ram_gb": 4, "tier": "lite", "default_for_tier": false,
-      "license": "Apache-2.0", "license_url": "https://huggingface.co/Qwen/Qwen3-1.7B/blob/main/LICENSE",
-      "chat_template_kwargs": {"enable_thinking": false}, "languages": ["en", "fr", "ar"], "verified": false,
+      "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+      "size_bytes": 1107409472,
+      "context": 32768,
+      "min_ram_gb": 4,
+      "tier": "lite",
+      "default_for_tier": false,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3-1.7B/blob/main/LICENSE",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "languages": [
+        "en",
+        "fr",
+        "ar"
+      ],
+      "verified": false,
       "notes": "For machines with under 6 GB free RAM. Arabic quality is limited at this size."
     },
     {
-      "id": "qwen3-4b-q4km", "kind": "chat", "name": "Qwen3 4B (small)", "family": "qwen3", "params": "4B", "quant": "Q4_K_M",
+      "id": "qwen3-4b-q4km",
+      "kind": "chat",
+      "name": "Qwen3 4B (small)",
+      "family": "qwen3",
+      "params": "4B",
+      "quant": "Q4_K_M",
       "file_url": "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
       "filename": "Qwen3-4B-Q4_K_M.gguf",
-      "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a", "size_bytes": 2497281312,
-      "context": 32768, "min_ram_gb": 6, "tier": "lite", "default_for_tier": true,
-      "license": "Apache-2.0", "license_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/LICENSE",
-      "chat_template_kwargs": {"enable_thinking": false}, "languages": ["en", "fr", "ar"], "verified": false,
+      "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+      "size_bytes": 2497281312,
+      "context": 32768,
+      "min_ram_gb": 6,
+      "tier": "lite",
+      "default_for_tier": true,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/LICENSE",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "languages": [
+        "en",
+        "fr",
+        "ar"
+      ],
+      "verified": false,
       "notes": "Recommended for 8 GB laptops without a GPU."
     },
     {
-      "id": "qwen3-8b-q4km", "kind": "chat", "name": "Qwen3 8B (standard)", "family": "qwen3", "params": "8B", "quant": "Q4_K_M",
+      "id": "qwen3-8b-q4km",
+      "kind": "chat",
+      "name": "Qwen3 8B (standard)",
+      "family": "qwen3",
+      "params": "8B",
+      "quant": "Q4_K_M",
       "file_url": "https://huggingface.co/unsloth/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf",
       "filename": "Qwen3-8B-Q4_K_M.gguf",
-      "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4", "size_bytes": 5027784512,
-      "context": 32768, "min_ram_gb": 12, "tier": "standard", "default_for_tier": true,
-      "license": "Apache-2.0", "license_url": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/LICENSE",
-      "chat_template_kwargs": {"enable_thinking": false}, "languages": ["en", "fr", "ar"], "verified": false,
+      "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4",
+      "size_bytes": 5027784512,
+      "context": 32768,
+      "min_ram_gb": 12,
+      "tier": "standard",
+      "default_for_tier": true,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/LICENSE",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "languages": [
+        "en",
+        "fr",
+        "ar"
+      ],
+      "verified": false,
       "notes": "Good across all features on 16 GB machines."
     },
     {
-      "id": "qwen3-14b-q4km", "kind": "chat", "name": "Qwen3 14B (pro)", "family": "qwen3", "params": "14B", "quant": "Q4_K_M",
+      "id": "qwen3-14b-q4km",
+      "kind": "chat",
+      "name": "Qwen3 14B (pro)",
+      "family": "qwen3",
+      "params": "14B",
+      "quant": "Q4_K_M",
       "file_url": "https://huggingface.co/unsloth/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q4_K_M.gguf",
       "filename": "Qwen3-14B-Q4_K_M.gguf",
-      "sha256": "5eaa0870bd81ed3b58a630a271234cfa604e43ffb3a19cd68e54a80dd9d52a66", "size_bytes": 9001753984,
-      "context": 32768, "min_ram_gb": 20, "tier": "pro", "default_for_tier": true,
-      "license": "Apache-2.0", "license_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/LICENSE",
-      "chat_template_kwargs": {"enable_thinking": false}, "languages": ["en", "fr", "ar"], "verified": false,
+      "sha256": "5eaa0870bd81ed3b58a630a271234cfa604e43ffb3a19cd68e54a80dd9d52a66",
+      "size_bytes": 9001753984,
+      "context": 32768,
+      "min_ram_gb": 20,
+      "tier": "pro",
+      "default_for_tier": true,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/LICENSE",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "languages": [
+        "en",
+        "fr",
+        "ar"
+      ],
+      "verified": false,
       "notes": "Best writing quality; needs 32 GB RAM or an 8 GB+ VRAM GPU."
+    },
+    {
+      "id": "multilingual-e5-small-int8",
+      "kind": "embedding",
+      "name": "Multilingual search model (e5-small, int8)",
+      "family": "e5",
+      "params": "118M",
+      "quant": "int8",
+      "file_url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/model_qint8_avx512_vnni.onnx",
+      "filename": "model.onnx",
+      "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+      "size_bytes": 118346824,
+      "context": 512,
+      "min_ram_gb": 2,
+      "tier": "lite",
+      "default_for_tier": true,
+      "license": "MIT",
+      "license_url": "https://huggingface.co/intfloat/multilingual-e5-small/blob/main/LICENSE",
+      "languages": [
+        "en",
+        "fr",
+        "ar"
+      ],
+      "verified": true,
+      "extra_files": [
+        {
+          "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/tokenizer.json",
+          "filename": "tokenizer.json",
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+          "size_bytes": 17082730
+        }
+      ],
+      "notes": "Used for search across your documents. Works offline once downloaded."
     }
   ]
 }

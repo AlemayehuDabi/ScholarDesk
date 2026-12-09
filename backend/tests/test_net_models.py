@@ -216,3 +216,52 @@ def test_delete_unknown_or_missing_file(tmp_path: Path) -> None:
     mm, _ = make_manager(tmp_path, entries=[])
     with pytest.raises(ModelError, match="not installed"):
         mm.delete("nope")
+
+
+# -- search (embedding) model component ----------------------------------------------------------------
+def test_embedding_download_verifies_and_rejects_a_corrupt_model(tmp_path: Path) -> None:
+    from fastapi.testclient import TestClient
+
+    from lumora.api.app import build_context, create_app
+
+    from .conftest import TOKEN
+
+    model, tok = b"not really onnx " * 100, b'{"fake": "tokenizer"}'
+    with serve_bytes(model) as murl, serve_bytes(tok) as turl:
+        entry_ = {
+            "id": "emb",
+            "kind": "embedding",
+            "name": "emb",
+            "file_url": murl,
+            "filename": "model.onnx",
+            "sha256": sha(model),
+            "size_bytes": len(model),
+            "tier": "lite",
+            "min_ram_gb": 1,
+            "extra_files": [
+                {
+                    "url": turl,
+                    "filename": "tokenizer.json",
+                    "sha256": sha(tok),
+                    "size_bytes": len(tok),
+                }
+            ],
+        }
+        (tmp_path / "catalog").mkdir()
+        (tmp_path / "catalog" / "models.json").write_text(
+            json.dumps({"version": 1, "models": [entry_]})
+        )
+        ctx = build_context(Settings(data_dir=tmp_path, token=TOKEN))
+        with TestClient(create_app(ctx=ctx), headers={"Authorization": f"Bearer {TOKEN}"}) as c:
+            st = c.get("/api/v1/models/embedding").json()
+            assert (
+                st["installed"] is False
+                and st["active_model"] == "hashing-v1"
+                and st["download_id"] == "emb"
+            )
+            ref = c.post("/api/v1/models/embedding/download").json()
+            job = ctx.jobs.wait(ref["jobId"], timeout=30)
+            # the files verify, but they are not a loadable model: it is removed and search keeps working
+            assert job.status == "error" and "could not be loaded" in (job.error or "")
+            assert c.get("/api/v1/models/embedding").json()["installed"] is False
+            assert ctx.services["embedder"].model_id == "hashing-v1"

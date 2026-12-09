@@ -17,5 +17,14 @@
   "failed": "The reply failed: {{error}}",
   "stopped": "Stopped",
   "thinking": "Thinking…",
-  "messageLabel": "Your message"
+  "messageLabel": "Your message",
+  "modeFree": "Free chat",
+  "modeDocs": "Ask your documents",
+  "scope": "Search in",
+  "scopeAll": "Whole library",
+  "scopeCollection": "Collection: {{name}}",
+  "scopeDoc": "Document: {{name}}",
+  "sources": "Sources",
+  "openSource": "Open {{label}} in {{title}}",
+  "noDocsYet": "Add documents in the Library to ask questions about them."
 }

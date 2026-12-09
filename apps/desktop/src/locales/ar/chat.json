@@ -17,5 +17,14 @@
   "failed": "فشل الرد: {{error}}",
   "stopped": "تم الإيقاف",
   "thinking": "جارٍ التفكير…",
-  "messageLabel": "رسالتك"
+  "messageLabel": "رسالتك",
+  "modeFree": "محادثة حرة",
+  "modeDocs": "اسأل مستنداتك",
+  "scope": "البحث في",
+  "scopeAll": "المكتبة كاملة",
+  "scopeCollection": "المجموعة: {{name}}",
+  "scopeDoc": "المستند: {{name}}",
+  "sources": "المصادر",
+  "openSource": "افتح {{label}} في {{title}}",
+  "noDocsYet": "أضف مستندات في المكتبة لتطرح أسئلة عنها."
 }

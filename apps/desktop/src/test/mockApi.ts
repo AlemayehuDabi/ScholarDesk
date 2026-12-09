@@ -39,6 +39,10 @@ export function mockApi(overrides: Record<string, Handler> = {}): Mock {
       "GET /api/v1/models/installed": [],
       "GET /api/v1/models/engine": { found: true, path: "/x", running: false, model_id: null, log_tail: "", backends: [] },
       "GET /api/v1/chats": [],
+      "GET /api/v1/library": [],
+      "GET /api/v1/collections": [],
+      "GET /api/v1/library/supported": { extensions: [".pdf", ".docx", ".pptx"], ocr: { available: false, engines: [] } },
+      "GET /api/v1/models/embedding": { installed: true, active_model: "multilingual-e5-small-onnx", download_id: "e", size_bytes: 1, license: "MIT" },
       "POST /api/v1/projects": { id: "p1", name: "P", created_at: "now" },
       ...overrides,
     },
@@ -62,3 +66,7 @@ export function mockApi(overrides: Record<string, Handler> = {}): Mock {
   );
   return mock;
 }
+
+export const DOC = (over: Record<string, unknown> = {}) => ({
+  id: "d1", title: "Biology", original_name: "biology.pdf", mime: "application/pdf", pages: 10, status: "ready", error: null, warnings: [], csl: null, created_at: "now", ...over,
+});

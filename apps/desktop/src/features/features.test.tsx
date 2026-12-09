@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/app/App";
 import { Gate } from "@/app/App";
 import { initI18n } from "@/lib/i18n";
-import { MODEL, SETTINGS, mockApi, sseResponse } from "@/test/mockApi";
+import { DOC, MODEL, SETTINGS, mockApi, sseResponse } from "@/test/mockApi";
 
 function renderAt(path: string, withGate = false) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -143,5 +143,42 @@ describe("onboarding", () => {
     expect(mock.calls.find((c) => c.path === "/api/v1/projects")?.body).toEqual({ name: "My first project" });
     const saved = mock.calls.filter((c) => c.method === "PUT" && c.path === "/api/v1/settings").at(-1)?.body as { onboarding_done: boolean };
     expect(saved.onboarding_done).toBe(true);
+  });
+});
+
+describe("grounded Q&A in chat", () => {
+  const active = [{ id: "m", name: "M", filename: "m", size_bytes: 1, sha256: "s", catalog_id: null, context: 4096, chat_template_kwargs: {}, backend: "llama-server", active: true }];
+  const cite = { n: 1, chunkId: "c1", docId: "d1", title: "Biology", label: "p. 2", page: 2, pageEnd: 2, slide: null, heading: "C3 plants", boxes: [], quote: "RuBisCO" };
+
+  it("renders [n] markers as chips that open the reader at the cited page", async () => {
+    mockApi({
+      "GET /api/v1/models/installed": active,
+      "GET /api/v1/chats/c1": { id: "c1", title: "q", mode: "qa", messages: [
+        { id: "u", role: "user", content: "Which enzyme?" },
+        { id: "a", role: "assistant", content: "C3 plants use RuBisCO [1]. Odd marker [7].", citations: [cite] },
+      ] },
+    });
+    renderAt("/chat/c1");
+    const inline = (await screen.findAllByRole("link", { name: "Open p. 2 in Biology" }))[0]!;
+    expect(inline).toHaveAttribute("href", "/reader/d1?page=2&hl=c1");
+    expect(screen.getByText(/Odd marker \[7\]/)).toBeInTheDocument(); // unknown markers never become fake chips
+    expect(screen.getByLabelText("Sources")).toHaveTextContent("1 · Biology · p. 2");
+  });
+
+  it("starts a grounded chat scoped to one document from the library's Ask button", async () => {
+    const mock = mockApi({
+      "GET /api/v1/models/installed": active,
+      "GET /api/v1/library": [DOC()],
+      "POST /api/v1/chats": { id: "c9", title: "x", mode: "qa", messages: [] },
+      "GET /api/v1/chats/c9": { id: "c9", title: "x", mode: "qa", messages: [] },
+      "POST /api/v1/chats/c9/messages": { jobId: "q" },
+      "GET /api/v1/jobs/q/events": sseResponse([["done", { result: {} }]]),
+    });
+    renderAt("/chat?mode=qa&doc=d1");
+    const user = userEvent.setup();
+    expect(await screen.findByRole("radio", { name: "Ask your documents", checked: true })).toBeInTheDocument();
+    expect(await screen.findByDisplayValue("Document: Biology")).toBeInTheDocument();
+    await user.type(await screen.findByLabelText("Your message"), "What is the Calvin cycle?{Enter}");
+    await waitFor(() => expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/chats")?.body).toEqual({ mode: "qa", scope: { doc_id: "d1" }, title: null, project_id: null }));
   });
 });

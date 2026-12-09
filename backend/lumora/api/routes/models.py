@@ -10,6 +10,7 @@ from lumora.api.deps import Ctx
 from lumora.api.registry import ROUTES, RouterSpec
 from lumora.api.schemas import ConnectBody, ImportBody, JobRef, ModelIdBody
 from lumora.jobs.manager import JobContext
+from lumora.models import embedding
 from lumora.models.manager import (
     CatalogView,
     EngineStatus,
@@ -89,3 +90,16 @@ def delete(model_id: str, ctx: Ctx) -> dict[str, bool]:
 
 
 __all__ = ["router", "JobContext"]
+
+
+# -- search (embedding) model ----------------------------------------------------------------------------
+@router.get("/embedding", response_model=embedding.EmbeddingStatus)
+def embedding_status(ctx: Ctx) -> embedding.EmbeddingStatus:
+    return embedding.status(ctx)
+
+
+@router.post("/embedding/download", response_model=JobRef)
+def embedding_download(ctx: Ctx) -> JobRef:
+    return JobRef(
+        jobId=ctx.jobs.submit("model.embedding", lambda jc: embedding.download(ctx, jc)).id
+    )

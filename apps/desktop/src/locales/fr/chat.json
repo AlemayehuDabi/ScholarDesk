@@ -17,5 +17,14 @@
   "failed": "La réponse a échoué : {{error}}",
   "stopped": "Arrêté",
   "thinking": "Réflexion…",
-  "messageLabel": "Votre message"
+  "messageLabel": "Votre message",
+  "modeFree": "Discussion libre",
+  "modeDocs": "Interroger vos documents",
+  "scope": "Rechercher dans",
+  "scopeAll": "Toute la bibliothèque",
+  "scopeCollection": "Collection : {{name}}",
+  "scopeDoc": "Document : {{name}}",
+  "sources": "Sources",
+  "openSource": "Ouvrir {{label}} dans {{title}}",
+  "noDocsYet": "Ajoutez des documents dans la bibliothèque pour poser des questions à leur sujet."
 }

@@ -85,3 +85,9 @@ addopts = "-q"
 # D-004 size budget: rapidocr pulls the full opencv-python (GUI + ffmpeg, ~290 MB). Replace it with the
 # headless build, which provides the same `cv2` module.
 override-dependencies = ["opencv-python; sys_platform == 'never'"]
+
+[[tool.mypy.overrides]]
+# PyMuPDF ships no type information; calls into it are inherently untyped.
+module = ["lumora.ingest.parsers.pdf"]
+disallow_untyped_calls = false
+disable_error_code = ["no-any-return"]

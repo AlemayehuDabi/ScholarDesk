@@ -10,9 +10,12 @@ import math
 import re
 import struct
 from collections.abc import Sequence
-from typing import Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 from lumora.registry import Registry, registry
+
+if TYPE_CHECKING:
+    from lumora.config import Settings
 
 
 @runtime_checkable
@@ -52,3 +55,16 @@ class HashingEmbedder:
 
 def pack(vec: Sequence[float]) -> bytes:
     return struct.pack(f"{len(vec)}f", *vec)
+
+
+def select_embedder(settings: Settings) -> Embedder:
+    """Best available embedder: the highest-priority registered one whose model is installed."""
+    EMBEDDERS.autodiscover("lumora.embeddings")
+    for entry in EMBEDDERS.entries():
+        cls = entry.obj
+        avail = getattr(cls, "available", None)
+        if avail is None or avail(settings):
+            create = getattr(cls, "create", None)
+            instance: Embedder = create(settings) if create else cls()
+            return instance
+    return HashingEmbedder()

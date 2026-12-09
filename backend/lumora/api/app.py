@@ -13,6 +13,8 @@ from lumora import __version__
 from lumora.api.deps import AppContext, require_token
 from lumora.api.registry import ROUTES
 from lumora.config import Settings
+from lumora.embeddings import select_embedder
+from lumora.ingest.ocr import add_component_paths
 from lumora.jobs.manager import JobManager
 from lumora.llm.handle import LLMHandle
 from lumora.models.manager import ModelManager
@@ -40,9 +42,18 @@ def build_context(settings: Settings, hardware: Callable[[], Hardware] | None = 
     llm = LLMHandle()
     gate = OnlineGate(lambda: load_app_settings(settings).online_enabled)
     ctx = AppContext(settings=settings, db=db, jobs=JobManager(db))
+    add_component_paths(settings)  # optional components (OCR) installed under data_dir/components
+    embedder = select_embedder(settings)
+    needs_reindex = db.ensure_vec_table(embedder.model_id, embedder.dim)
     ctx.services.update(
-        llm=llm, gate=gate, models=ModelManager(settings, gate, llm, hardware=hardware)
+        llm=llm,
+        gate=gate,
+        embedder=embedder,
+        needs_reindex=needs_reindex,
+        models=ModelManager(settings, gate, llm, hardware=hardware),
     )
+    import lumora.rag.qa  # noqa: F401  (registers the grounded Q&A chat mode)
+
     return ctx
 
 
@@ -56,6 +67,12 @@ def create_app(settings: Settings | None = None, ctx: AppContext | None = None) 
             ctx.jobs.submit(
                 "model.activate", lambda jc: models.activate(active, jc)
             )  # load last model in the background
+        if ctx.services.get(
+            "needs_reindex"
+        ):  # the embedding model changed: rebuild vectors in the background
+            from lumora.ingest.pipeline import reindex_all
+
+            ctx.jobs.submit("library.reindex", lambda jc: reindex_all(ctx, jc))
         yield
         ctx.jobs.shutdown()
         models.shutdown()

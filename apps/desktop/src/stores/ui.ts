@@ -18,6 +18,7 @@ interface UiState {
   setDyslexiaFont: (v: boolean) => void;
   toggleSidebar: () => void;
   toggleRightPanel: () => void;
+  openRightPanel: () => void;
   setPaletteOpen: (v: boolean) => void;
 }
 
@@ -37,6 +38,7 @@ export const useUi = create<UiState>()(
       setDyslexiaFont: (dyslexiaFont) => set({ dyslexiaFont }),
       toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
       toggleRightPanel: () => set((s) => ({ rightPanelOpen: !s.rightPanelOpen })),
+      openRightPanel: () => set({ rightPanelOpen: true }),
       setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
     }),
     {

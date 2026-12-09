@@ -12,6 +12,13 @@ from pydantic import BaseModel, Field, computed_field
 PACKAGED = Path(__file__).resolve().parent.parent / "catalog"
 
 
+class ExtraFile(BaseModel):
+    url: str
+    filename: str
+    sha256: str | None = None
+    size_bytes: int = 0
+
+
 class CatalogModel(BaseModel):
     id: str
     kind: Literal["chat", "embedding"] = "chat"
@@ -33,6 +40,7 @@ class CatalogModel(BaseModel):
     languages: list[str] = Field(default_factory=list)
     verified: bool = False
     notes: str = ""
+    extra_files: list[ExtraFile] = Field(default_factory=list)
 
     @computed_field  # type: ignore[prop-decorator]
     @property

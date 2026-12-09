@@ -2,15 +2,17 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MessageSquarePlus, Send, Square, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Button, Card } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { useJob } from "@/lib/jobs";
+import { splitCitations, readerLink, type Citation } from "@/lib/citations";
 import { useInstalled } from "../models/hooks";
+import { useCollections, useDocs } from "../library/hooks";
 
-interface Message { id: string; role: string; content: string }
-interface ChatData { id: string; title: string; messages: Message[] }
+interface Message { id: string; role: string; content: string; citations?: Citation[] }
+interface ChatData { id: string; title: string; mode?: string; messages: Message[] }
 
 export function ChatPage() {
   const { t } = useTranslation("chat");
@@ -19,6 +21,11 @@ export function ChatPage() {
   const qc = useQueryClient();
   const installed = useInstalled();
   const job = useJob();
+  const [search] = useSearchParams();
+  const [mode, setMode] = useState<"free" | "qa">(search.get("mode") === "qa" ? "qa" : "free");
+  const [scopeKey, setScopeKey] = useState<string>(search.get("doc") ? `doc:${search.get("doc")}` : "all");
+  const collections = useCollections();
+  const libraryDocs = useDocs(null);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState<string | null>(null); // the user's message while the reply streams
   const bottom = useRef<HTMLDivElement>(null);
@@ -34,7 +41,8 @@ export function ChatPage() {
   useEffect(() => { bottom.current?.scrollIntoView?.({ block: "end" }); }, [chat.data?.messages.length, job.state.text]);
 
   const newChat = async () => {
-    const c = unwrap(await (await api()).POST("/api/v1/chats", { body: { mode: "free", scope: {}, title: null, project_id: null } })) as unknown as ChatData;
+    const scope = scopeKey.startsWith("doc:") ? { doc_id: scopeKey.slice(4) } : scopeKey.startsWith("col:") ? { collection_id: scopeKey.slice(4) } : {};
+    const c = unwrap(await (await api()).POST("/api/v1/chats", { body: { mode, scope, title: null, project_id: null } })) as unknown as ChatData;
     await qc.invalidateQueries({ queryKey: ["chats"] });
     navigate(`/chat/${c.id}`);
     return c.id;
@@ -90,6 +98,25 @@ export function ChatPage() {
             {t("noModel")} <Link to="/models" className="font-medium text-accent underline">{t("chooseModel")}</Link>
           </div>
         )}
+        {!chatId && (
+          <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 text-sm">
+            <div role="radiogroup" aria-label={t("title")} className="flex gap-1">
+              <Button size="sm" role="radio" aria-checked={mode === "free"} variant={mode === "free" ? "primary" : "secondary"} onClick={() => setMode("free")}>{t("modeFree")}</Button>
+              <Button size="sm" role="radio" aria-checked={mode === "qa"} variant={mode === "qa" ? "primary" : "secondary"} onClick={() => setMode("qa")}>{t("modeDocs")}</Button>
+            </div>
+            {mode === "qa" && (
+              <label className="flex items-center gap-2">
+                <span className="text-muted">{t("scope")}</span>
+                <select value={scopeKey} onChange={(e) => setScopeKey(e.target.value)} className="rounded-md border border-border bg-surface px-2 py-1">
+                  <option value="all">{t("scopeAll")}</option>
+                  {collections.data?.map((c) => <option key={c.id} value={`col:${c.id}`}>{t("scopeCollection", { name: c.name })}</option>)}
+                  {libraryDocs.data?.filter((d) => d.status === "ready").map((d) => <option key={d.id} value={`doc:${d.id}`}>{t("scopeDoc", { name: d.title })}</option>)}
+                </select>
+              </label>
+            )}
+            {mode === "qa" && libraryDocs.isSuccess && libraryDocs.data.length === 0 && <span className="text-muted">{t("noDocsYet")}</span>}
+          </div>
+        )}
         <div className="flex-1 overflow-y-auto px-6 py-4">
           <div className="mx-auto max-w-3xl space-y-4" aria-live="polite">
             {messages.length === 0 && !pending && (
@@ -102,7 +129,7 @@ export function ChatPage() {
                 </div>
               </div>
             )}
-            {messages.map((m) => <Bubble key={m.id} role={m.role} text={m.content} />)}
+            {messages.map((m) => <Bubble key={m.id} role={m.role} text={m.content} citations={m.citations} />)}
             {pending && <Bubble role="user" text={pending} />}
             {streaming && <Bubble role="assistant" text={job.state.text || t("thinking")} muted={!job.state.text} />}
             {job.state.status === "error" && <Card role="alert" className="border-danger text-danger">{t("failed", { error: job.state.error })}</Card>}
@@ -132,15 +159,40 @@ export function ChatPage() {
   );
 }
 
-function Bubble({ role, text, muted }: { role: string; text: string; muted?: boolean }) {
+function Bubble({ role, text, muted, citations }: { role: string; text: string; muted?: boolean; citations?: Citation[] }) {
   const { t } = useTranslation("chat");
   const mine = role === "user";
+  const cites = citations ?? [];
+  const byN = new Map(cites.map((c) => [c.n, c]));
+  const segments = cites.length ? splitCitations(text, new Set(byN.keys())) : null;
   return (
     <div className={cn("flex", mine ? "justify-end" : "justify-start")}>
       <div className={cn("max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed", mine ? "bg-accent text-accent-contrast" : "border border-border bg-surface", muted && "text-muted")}>
         <div className="mb-0.5 text-xs font-medium opacity-70">{mine ? t("you") : t("assistant")}</div>
-        {text}
+        {segments
+          ? segments.map((seg, i) => seg.kind === "text" ? <span key={i}>{seg.text}</span> : <CitationChip key={i} c={byN.get(seg.n)!} compact />)
+          : text}
+        {cites.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-border pt-2" aria-label={t("sources")}>
+            <span className="text-xs text-muted">{t("sources")}:</span>
+            {cites.map((c) => <CitationChip key={c.n} c={c} />)}
+          </div>
+        )}
       </div>
     </div>
+  );
+}
+
+/** A citation chip: clicking opens the source at the exact page with the passage highlighted. */
+function CitationChip({ c, compact }: { c: Citation; compact?: boolean }) {
+  const { t } = useTranslation("chat");
+  const inferred = Boolean((c as Citation & { inferred?: boolean }).inferred);
+  return (
+    <Link
+      to={readerLink(c)} aria-label={t("openSource", { label: c.label, title: c.title })} title={`${c.title}${c.label ? ` · ${c.label}` : ""}`}
+      className={cn("inline-flex items-center rounded-full border border-accent/50 bg-accent/10 px-2 text-xs font-medium text-accent no-underline hover:bg-accent/20", compact ? "mx-0.5 align-baseline" : "py-0.5", inferred && "border-dashed")}
+    >
+      {compact ? c.n : `${c.n} · ${c.title}${c.label ? ` · ${c.label}` : ""}`}
+    </Link>
   );
 }

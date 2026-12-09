@@ -1,0 +1,208 @@
+{
+ "title": "Introductory Biology",
+ "pages": [
+  {
+   "heading": "Photosynthesis",
+   "text": "Photosynthesis converts light energy into chemical energy stored in glucose. It takes place in the chloroplasts of plant cells, where chlorophyll absorbs mostly red and blue light. The light-dependent reactions split water molecules, release oxygen and produce ATP and NADPH. The Calvin cycle then uses this ATP and NADPH to fix carbon dioxide into sugar molecules in the stroma."
+  },
+  {
+   "heading": "C3 plants",
+   "text": "C3 plants such as wheat, rice and soybean fix carbon dioxide directly in the Calvin cycle using the enzyme RuBisCO. In hot and dry conditions RuBisCO also binds oxygen, a wasteful process called photorespiration that lowers the efficiency of C3 plants. Most plant species on Earth use the C3 pathway because it works well in cool, moist climates."
+  },
+  {
+   "heading": "C4 plants",
+   "text": "C4 plants such as maize and sugarcane separate carbon fixation in space. Mesophyll cells first fix carbon dioxide into a four-carbon compound using PEP carboxylase, which does not bind oxygen. The compound is then passed to bundle sheath cells where the Calvin cycle runs at a high carbon dioxide concentration, which greatly reduces photorespiration in hot climates."
+  },
+  {
+   "heading": "Mitochondria",
+   "text": "Mitochondria are the organelles that produce most of the ATP in eukaryotic cells. They have a double membrane, and the folded inner membrane called the cristae holds the electron transport chain. Oxidative phosphorylation uses the proton gradient across this membrane to drive ATP synthase, which is why mitochondria are called the powerhouse of the cell."
+  },
+  {
+   "heading": "DNA replication",
+   "text": "DNA replication is semiconservative, meaning each new double helix contains one original strand and one new strand. The enzyme helicase unwinds the double helix at the replication fork, and DNA polymerase adds nucleotides to the growing strand. Because polymerase only works from five prime to three prime, the lagging strand is built in short Okazaki fragments joined by ligase."
+  },
+  {
+   "heading": "Krebs cycle",
+   "text": "The Krebs cycle, also called the citric acid cycle, takes place in the mitochondrial matrix. It oxidises acetyl-CoA to carbon dioxide and produces the electron carriers NADH and FADH2 together with a small amount of ATP. These carriers deliver electrons to the electron transport chain, linking the breakdown of food molecules to ATP production."
+  },
+  {
+   "heading": "Osmosis",
+   "text": "Osmosis is the diffusion of water across a selectively permeable membrane from a region of low solute concentration to a region of high solute concentration. In a hypotonic solution an animal cell swells and may burst, while a plant cell becomes turgid because its cell wall resists the pressure. In a hypertonic solution cells lose water and shrink."
+  },
+  {
+   "heading": "Enzymes",
+   "text": "Enzymes are biological catalysts that lower the activation energy of chemical reactions. Each enzyme has an active site whose shape fits a specific substrate, the induced fit model. Enzyme activity depends on temperature and pH, and high temperatures denature the protein so that the active site loses its shape. Competitive inhibitors slow a reaction by blocking the active site."
+  },
+  {
+   "heading": "Cell membrane",
+   "text": "The cell membrane is described by the fluid mosaic model, a phospholipid bilayer with embedded proteins that can move laterally. Hydrophilic heads face the watery environment while hydrophobic tails face inward. Channel and carrier proteins allow transport of ions and glucose, and cholesterol helps keep the membrane fluid across temperatures."
+  },
+  {
+   "heading": "Natural selection",
+   "text": "Natural selection is the mechanism of evolution proposed by Charles Darwin. Individuals in a population vary, some variations are heritable, and organisms that are better suited to their environment tend to survive and reproduce more. Over many generations beneficial traits become more common, as seen in the changing beak sizes of the Galapagos finches."
+  }
+ ],
+ "questions": [
+  {
+   "q": "What does photosynthesis convert light energy into?",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "q": "Which pigment absorbs red and blue light in chloroplasts?",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "q": "What is the Calvin cycle used for?",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "q": "Which enzyme do C3 plants use to fix carbon dioxide?",
+   "pages": [
+    2
+   ]
+  },
+  {
+   "q": "What is photorespiration and why is it wasteful?",
+   "pages": [
+    2
+   ]
+  },
+  {
+   "q": "Name examples of C3 plants.",
+   "pages": [
+    2
+   ]
+  },
+  {
+   "q": "How do C4 plants reduce photorespiration?",
+   "pages": [
+    3
+   ]
+  },
+  {
+   "q": "Which cells do the Calvin cycle in C4 plants, bundle sheath cells or mesophyll cells?",
+   "pages": [
+    3
+   ]
+  },
+  {
+   "q": "What is the role of PEP carboxylase in maize?",
+   "pages": [
+    3
+   ]
+  },
+  {
+   "q": "Why are mitochondria called the powerhouse of the cell?",
+   "pages": [
+    4
+   ]
+  },
+  {
+   "q": "Where is the electron transport chain located?",
+   "pages": [
+    4
+   ]
+  },
+  {
+   "q": "What drives ATP synthase in oxidative phosphorylation?",
+   "pages": [
+    4
+   ]
+  },
+  {
+   "q": "What does helicase do during DNA replication?",
+   "pages": [
+    5
+   ]
+  },
+  {
+   "q": "Why is the lagging strand made of Okazaki fragments?",
+   "pages": [
+    5
+   ]
+  },
+  {
+   "q": "What does semiconservative replication mean?",
+   "pages": [
+    5
+   ]
+  },
+  {
+   "q": "Where does the Krebs cycle take place?",
+   "pages": [
+    6
+   ]
+  },
+  {
+   "q": "Which electron carriers does the citric acid cycle produce?",
+   "pages": [
+    6
+   ]
+  },
+  {
+   "q": "What happens to an animal cell in a hypotonic solution?",
+   "pages": [
+    7
+   ]
+  },
+  {
+   "q": "Define osmosis.",
+   "pages": [
+    7
+   ]
+  },
+  {
+   "q": "How does temperature affect enzyme activity?",
+   "pages": [
+    8
+   ]
+  },
+  {
+   "q": "What is the induced fit model of an enzyme active site?",
+   "pages": [
+    8
+   ]
+  },
+  {
+   "q": "What do competitive inhibitors do?",
+   "pages": [
+    8
+   ]
+  },
+  {
+   "q": "What is the fluid mosaic model?",
+   "pages": [
+    9
+   ]
+  },
+  {
+   "q": "What is the role of cholesterol in the cell membrane?",
+   "pages": [
+    9
+   ]
+  },
+  {
+   "q": "Who proposed natural selection?",
+   "pages": [
+    10
+   ]
+  },
+  {
+   "q": "What did the Galapagos finches show about beaks?",
+   "pages": [
+    10
+   ]
+  }
+ ],
+ "off_topic": [
+  "What is the capital of Australia?",
+  "Explain how to bake sourdough bread.",
+  "Who won the football world cup in 2010?"
+ ]
+}

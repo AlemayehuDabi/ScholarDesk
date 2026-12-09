@@ -117,3 +117,52 @@ def test_arabic_and_french_prompts(api: TestClient) -> None:
     )
     assert fr.strip()
     print("fr:", fr.strip()[:100])
+
+
+EMBED_DIR = ROOT / ".tools" / "models" / "embeddings" / "multilingual-e5-small"
+
+
+@pytest.mark.skipif(not (EMBED_DIR / "model.onnx").is_file(), reason="embedding model not fetched")
+def test_grounded_qa_citation_accuracy_with_real_model(
+    api: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """PRODUCT success metric: >= 95% of cited pages actually contain the supporting text."""
+    from evals.citations.build import CORPUS, build_pdf
+
+    from lumora.embeddings.onnx_e5 import OnnxE5Embedder
+
+    ctx = api.app.state.ctx  # type: ignore[attr-defined]
+    ctx.services["embedder"] = OnnxE5Embedder(EMBED_DIR)
+    ctx.db.ensure_vec_table(ctx.services["embedder"].model_id, 384)
+    pdf = build_pdf(tmp_path / "biology.pdf")
+    with pdf.open("rb") as f:
+        ref = api.post("/api/v1/library/upload", files={"file": ("biology.pdf", f)}).json()
+    assert wait(api, ref["jobId"])["status"] == "done"
+    chat = api.post("/api/v1/chats", json={"mode": "qa", "scope": {"doc_id": ref["docId"]}}).json()[
+        "id"
+    ]
+    cited = correct = answered = refused = 0
+    sample = CORPUS["questions"][::2]  # 13 questions keeps the run to a few minutes on CPU
+    for item in sample:
+        j = wait(
+            api,
+            api.post(f"/api/v1/chats/{chat}/messages", json={"text": item["q"]}).json()["jobId"],
+        )
+        assert j["status"] == "done", j
+        res = j["result"]
+        answered += 1
+        for c in res["citations"]:
+            cited += 1
+            correct += c["page"] in item["pages"] or (c["pageEnd"] or 0) in item["pages"]
+        print(
+            f"Q: {item['q']} -> {res['content'][:110]!r} cites={[c['page'] for c in res['citations']]} gold={item['pages']}"
+        )
+    for q in CORPUS["off_topic"]:
+        j = wait(api, api.post(f"/api/v1/chats/{chat}/messages", json={"text": q}).json()["jobId"])
+        refused += not j["result"]["citations"] and "couldn't find" in j["result"]["content"]
+    print(
+        f"citation accuracy: {correct}/{cited}; answered {answered}; off-topic refused {refused}/{len(CORPUS['off_topic'])}"
+    )
+    assert cited >= len(sample) * 0.8, "most answers should carry a citation"
+    assert correct / cited >= 0.95
+    assert refused == len(CORPUS["off_topic"])

@@ -11,7 +11,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Protocol
 
 from lumora.errors import UserError
 from lumora.storage.db import Database
@@ -61,6 +61,14 @@ class Job:
             "result": self.result,
             "error": self.error,
         }
+
+
+class ProgressSink(Protocol):
+    """What long-running helpers need from a job: report progress and honour cancellation."""
+
+    @property
+    def cancelled(self) -> bool: ...
+    def progress(self, fraction: float, message: str = "") -> None: ...
 
 
 class JobContext:
