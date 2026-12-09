@@ -1,0 +1,226 @@
+{
+  "title": "إنشاء",
+  "subtitle": "اكتب مستندات وعروضًا تقديمية بذكائك الاصطناعي المحلي ثم صدّرها.",
+  "kinds": {
+    "document": "مستند",
+    "presentation": "عرض تقديمي"
+  },
+  "docKind": {
+    "report": "تقرير",
+    "essay": "مقال",
+    "slides": "شرائح",
+    "cv": "سيرة ذاتية",
+    "letter": "رسالة",
+    "notes": "ملاحظات",
+    "lesson_plan": "خطة درس",
+    "proposal": "مقترح",
+    "minutes": "محضر",
+    "custom": "مستند"
+  },
+  "gallery": {
+    "templates": "ابدأ من قالب",
+    "blank": "فارغ",
+    "blankDesc": "صفحة فارغة. صف ما تريد أدناه أو اكتبه بنفسك.",
+    "describe": "صف ما تريد",
+    "promptPlaceholder": "مثال: مقدمة عن التمثيل الضوئي لطلاب السنة الأولى في الأحياء، 12 شريحة",
+    "sources": "استخدم مستنداتي كمصادر",
+    "noSources": "لا توجد مستندات في مكتبتك بعد.",
+    "slideCount": "عدد الشرائح",
+    "targetWords": "الطول (بالكلمات)",
+    "tone": "النبرة",
+    "level": "مستوى القراءة",
+    "create": "إنشاء",
+    "creating": "جارٍ الإنشاء…",
+    "yourDocs": "مستنداتك",
+    "noDocs": "لا شيء بعد. اختر قالبًا لتبدأ.",
+    "open": "فتح",
+    "confirmDelete": "هل تريد حذف «{{title}}»؟ لا يمكن التراجع عن ذلك.",
+    "delete": "حذف"
+  },
+  "tones": {
+    "neutral": "محايدة",
+    "formal": "رسمية",
+    "friendly": "ودّية",
+    "persuasive": "إقناعية"
+  },
+  "levels": {
+    "school": "مدرسي",
+    "undergrad": "جامعي",
+    "graduate": "دراسات عليا",
+    "expert": "خبير"
+  },
+  "templates": {
+    "lab_report": {
+      "label": "تقرير مخبري",
+      "description": "هدف التجربة وطريقتها ونتائجها ومناقشتها."
+    },
+    "thesis_chapter": {
+      "label": "فصل من أطروحة",
+      "description": "فصل منظّم بأقسام واقتباسات."
+    },
+    "research_proposal": {
+      "label": "مقترح بحثي",
+      "description": "المشكلة والأهداف والمنهج والجدول الزمني والأثر المتوقع."
+    },
+    "essay": {
+      "label": "مقال",
+      "description": "مقدمة وعرض مُحاجَج وخاتمة."
+    },
+    "lesson_plan": {
+      "label": "خطة درس",
+      "description": "أهداف وأنشطة وتقييم لدرس واحد."
+    },
+    "cv": {
+      "label": "سيرة ذاتية",
+      "description": "سيرة ذاتية مختصرة في صفحة واحدة."
+    },
+    "cover_letter": {
+      "label": "خطاب تقديم",
+      "description": "رسالة من صفحة واحدة لطلب وظيفة."
+    },
+    "business_plan": {
+      "label": "خطة عمل",
+      "description": "المشكلة والحل والسوق والنموذج والمالية."
+    },
+    "meeting_minutes": {
+      "label": "محضر اجتماع",
+      "description": "الحضور والقرارات والمهام."
+    },
+    "study_notes": {
+      "label": "ملاحظات دراسية",
+      "description": "ملاحظات واضحة عن موضوع مع المصطلحات والأمثلة."
+    },
+    "lecture_slides": {
+      "label": "شرائح محاضرة",
+      "description": "عرض تعليمي مع ملاحظات للمتحدث."
+    }
+  },
+  "editor": {
+    "placeholder": "اكتب هنا، أو اكتب / لإدراج كتل…",
+    "label": "المستند",
+    "slidePlaceholder": "محتوى الشريحة… اكتب / للكتل",
+    "slideLabel": "محتوى الشريحة",
+    "saved": "تم حفظ جميع التغييرات",
+    "saving": "جارٍ الحفظ…",
+    "saveError": "تعذّر الحفظ",
+    "conflict": "تم تغيير هذا المستند في مكان آخر. أعد التحميل للمتابعة.",
+    "reload": "إعادة التحميل",
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "history": "السجل",
+    "words": "{{count}} كلمة",
+    "title": "العنوان",
+    "back": "العودة إلى المستندات",
+    "notes": "ملاحظات المتحدث",
+    "notesPlaceholder": "ماذا ستقول في هذه الشريحة؟",
+    "layout": "التخطيط",
+    "slide": "الشريحة {{n}}",
+    "addSlide": "إضافة شريحة",
+    "insertData": "إدراج من بيانات",
+    "dataTitle": "جدول أو رسم بياني من بيانات",
+    "dataHelp": "الصق صفوفًا من جدول بيانات أو ملف CSV. الصف الأول هو العنوان.",
+    "dataAsTable": "جدول",
+    "dataAsChart": "رسم بياني",
+    "dataInsert": "إدراج",
+    "dataCancel": "إلغاء",
+    "dataPlaceholder": "الشهر,المبيعات\nيناير,120\nفبراير,150",
+    "readOnlyWhileWriting": "المستند للقراءة فقط أثناء كتابته.",
+    "properties": "الإعدادات",
+    "dataLabel": "البيانات"
+  },
+  "outline": {
+    "title": "المخطط",
+    "hint": "راجع الخطة. أعد الترتيب أو غيّر الأسماء أو احذف أجزاء ثم اكتب المستند.",
+    "write": "اكتب المستند",
+    "writeSection": "اكتب هذا القسم",
+    "writing": "جارٍ الكتابة…",
+    "stop": "إيقاف",
+    "empty": "لا توجد أقسام بعد. صف ما تريد أو أضف قسمًا.",
+    "add": "إضافة قسم",
+    "addSlide": "إضافة شريحة",
+    "sectionTitle": "عنوان القسم",
+    "intent": "ما يجب أن يغطيه",
+    "level": "المستوى",
+    "moveUp": "نقل لأعلى",
+    "moveDown": "نقل لأسفل",
+    "remove": "إزالة",
+    "planning": "جارٍ تخطيط البنية…",
+    "status": {
+      "outline": "مخطَّط",
+      "generating": "قيد الكتابة",
+      "done": "مكتوب"
+    },
+    "failed": "تعذّرت كتابة {{count}} من الأجزاء. حاول مرة أخرى.",
+    "genError": "حدث خطأ: {{error}}"
+  },
+  "layouts": {
+    "title": "عنوان",
+    "title_bullets": "عنوان ونقاط",
+    "two_column": "عمودان",
+    "image_text": "صورة ونص",
+    "chart": "رسم بياني",
+    "quote": "اقتباس",
+    "section_header": "رأس قسم",
+    "table": "جدول"
+  },
+  "history": {
+    "title": "السجل",
+    "current": "الحالية",
+    "restore": "استعادة",
+    "versionLabel": "الإصدار {{n}}",
+    "author": {
+      "user": "أنت",
+      "ai_outline": "مخطط الذكاء الاصطناعي",
+      "ai_write": "كتابة الذكاء الاصطناعي",
+      "ai_refine": "تعديل الذكاء الاصطناعي"
+    },
+    "kind": {
+      "create": "أُنشئ",
+      "edit": "عُدّل",
+      "undo": "تم التراجع",
+      "redo": "أُعيد",
+      "revert": "استُعيد",
+      "merge": "دُمج"
+    },
+    "restored": "تمت استعادة الإصدار {{n}}",
+    "empty": "لا يوجد سجل بعد."
+  },
+  "block": {
+    "headerCell": "العنوان {{n}}",
+    "cell": "الصف {{row}}، العمود {{col}}",
+    "addRow": "إضافة صف",
+    "addColumn": "إضافة عمود",
+    "removeRow": "حذف الصف الأخير",
+    "column": "عمود",
+    "caption": "التسمية التوضيحية",
+    "chartType": "نوع الرسم",
+    "chart_bar": "أعمدة",
+    "chart_line": "خطي",
+    "chart_pie": "دائري",
+    "chart_scatter": "نقطي",
+    "chartTitle": "عنوان الرسم",
+    "chartData": "البيانات (العمود الأول هو التسمية)",
+    "equation": "معادلة",
+    "diagram": "مخطط (Mermaid)",
+    "diagramError": "يحتوي هذا المخطط على خطأ.",
+    "diagramRendering": "جارٍ رسم المخطط…",
+    "image": "صورة",
+    "alt": "الوصف",
+    "pageBreak": "فاصل صفحة"
+  },
+  "slash": {
+    "title": "إدراج كتلة",
+    "heading1": "عنوان 1",
+    "heading2": "عنوان 2",
+    "heading3": "عنوان 3",
+    "bullets": "قائمة نقطية",
+    "numbered": "قائمة مرقّمة",
+    "quote": "اقتباس",
+    "callout": "ملاحظة بارزة",
+    "table": "جدول",
+    "chart": "رسم بياني",
+    "equation": "معادلة",
+    "diagram": "مخطط",
+    "pageBreak": "فاصل صفحة"
+  }
+}

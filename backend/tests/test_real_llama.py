@@ -236,3 +236,56 @@ def test_study_pal_with_real_model(api: TestClient, tmp_path: Path) -> None:
     reply = first["result"]["content"]
     print("tutor first reply:", reply[:200])
     assert reply.strip() and "?" in reply  # a guiding question, not a lecture
+
+
+def test_document_generation_end_to_end_with_real_model(api: TestClient) -> None:
+    """Phase 5 acceptance on a real 1.7B model: outline + every section schema-valid. (The 20-run version
+    of this runs with the scripted model in test_create.py; real runs are slow on CPU, so a sample here.)"""
+    runs = [
+        (
+            "slides",
+            {"slideCount": 6},
+            "Introduction to photosynthesis for first-year biology, 6 slides",
+        ),
+        ("slides", {"slideCount": 5}, "How vaccines train the immune system, 5 slides"),
+        (
+            "report",
+            {"targetWords": 700},
+            "A short report on the water cycle for high-school students",
+        ),
+    ]
+    for kind, settings, request in runs:
+        d = api.post(
+            "/api/v1/documents", json={"kind": kind, "title": "Draft", "settings": settings}
+        ).json()
+        j = wait(
+            api,
+            api.post(f"/api/v1/documents/{d['id']}/outline", json={"request": request}).json()[
+                "jobId"
+            ],
+            600,
+        )
+        assert j["status"] == "done", (kind, j)
+        j = wait(
+            api, api.post(f"/api/v1/documents/{d['id']}/generate", json={}).json()["jobId"], 1500
+        )
+        assert j["status"] == "done", (kind, j)
+        doc = api.get(f"/api/v1/documents/{d['id']}").json()
+        plain = [s for s in doc["sections"] if s["status"] == "done"]
+        fallback = [
+            e.data.get("warning")
+            for e in api.app.state.ctx.jobs.get(j["id"]).events
+            if e.kind == "op" and e.data.get("warning")
+        ]  # type: ignore[attr-defined]
+        print(
+            f"{kind}: '{doc['title']}' {len(doc['sections'])} sections, {len(plain)} written, {doc['sections'][0]['title']!r}, "
+            f"{sum(len(s['blocks']) for s in doc['sections'])} blocks, {doc['version']} versions, fallbacks={len(fallback)}"
+        )
+        assert len(plain) == len(doc["sections"]) and all(s["blocks"] for s in doc["sections"])
+        assert fallback == [], (
+            fallback
+        )  # the model followed the schema without needing the plain-text fallback
+        if kind == "slides":
+            assert doc["sections"][0]["layout"] == "title" and all(
+                s["notes"] for s in doc["sections"]
+            )

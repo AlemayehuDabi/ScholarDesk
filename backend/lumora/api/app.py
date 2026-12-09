@@ -5,9 +5,11 @@ from __future__ import annotations
 import os
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from typing import Any
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from lumora import __version__
 from lumora.api.deps import AppContext, require_token
@@ -52,6 +54,7 @@ def build_context(settings: Settings, hardware: Callable[[], Hardware] | None = 
         needs_reindex=needs_reindex,
         models=ModelManager(settings, gate, llm, hardware=hardware),
     )
+    import lumora.create.templates  # noqa: F401  (registers the document templates)
     import lumora.rag.qa  # noqa: F401  (registers the grounded Q&A chat mode)
     import lumora.study.tutor  # noqa: F401  (registers the Socratic tutor chat mode)
 
@@ -86,6 +89,7 @@ def create_app(settings: Settings | None = None, ctx: AppContext | None = None) 
         openapi_url=f"{API_PREFIX}/openapi.json",
     )
     app.state.ctx = ctx
+    _register_error_handlers(app)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=ALLOWED_ORIGINS,
@@ -101,3 +105,21 @@ def create_app(settings: Settings | None = None, ctx: AppContext | None = None) 
             spec.router, prefix=API_PREFIX, dependencies=None if spec.public else secured
         )
     return app
+
+
+def _register_error_handlers(app: FastAPI) -> None:
+    """Domain errors become the right HTTP status with a message the UI can show as-is."""
+    from lumora.docmodel.ops import OpError
+    from lumora.docmodel.store import ConflictError, NotFound
+    from lumora.errors import UserError
+
+    def reply(status: int) -> Any:
+        async def handler(_: Request, exc: Exception) -> JSONResponse:
+            return JSONResponse({"detail": str(exc)}, status_code=status)
+
+        return handler
+
+    app.add_exception_handler(NotFound, reply(404))
+    app.add_exception_handler(ConflictError, reply(409))
+    app.add_exception_handler(OpError, reply(422))
+    app.add_exception_handler(UserError, reply(422))

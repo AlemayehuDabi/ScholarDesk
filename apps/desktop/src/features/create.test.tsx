@@ -1,0 +1,350 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, useLocation } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AppRoutes } from "@/app/App";
+import { initI18n } from "@/lib/i18n";
+import type { Block, Document, Section } from "@/lib/document";
+import { DOC, mockApi, sseResponse, type Mock } from "@/test/mockApi";
+
+function Where() { const l = useLocation(); return <div data-testid="where">{l.pathname + l.search}</div>; }
+function renderAt(path: string) {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={qc}>
+      <MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><AppRoutes /><Where /></MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+beforeEach(async () => { vi.unstubAllGlobals(); await initI18n("en"); });
+afterEach(() => { vi.useRealTimers(); });
+
+const TEMPLATES = [
+  { id: "essay", label: "Essay", kind: "essay", description: "Introduction, argued body and conclusion.", theme: "minimal", settings: { targetWords: 1200, tone: "neutral" }, sections: [] },
+  { id: "lab_report", label: "Lab report", kind: "report", description: "Aim, method, results and discussion.", theme: "academic", settings: { targetWords: 1500, tone: "formal" }, sections: [] },
+  { id: "lecture_slides", label: "Lecture slides", kind: "slides", description: "A teaching deck.", theme: "bold-pitch", settings: { slideCount: 6 }, sections: [] },
+];
+const sec = (id: string, title: string, over: Partial<Section> = {}): Section => ({ id, title, level: 1, layout: null, blocks: [], notes: null, status: "outline", intent: `About ${title}`, ...over });
+const para = (id: string, text: string): Block => ({ id, type: "paragraph", text });
+const document = (over: Partial<Document> = {}): Document => ({
+  id: "doc1", kind: "report", title: "My report", subtitle: null, authors: null, language: "en", themeId: "academic", settings: { tone: "neutral" },
+  sections: [sec("s1", "Introduction"), sec("s2", "Method")], bibliography: [], version: 1, updatedAt: "2026-12-09T10:00:00Z", ...over,
+});
+const written = (): Document => document({
+  version: 3,
+  sections: [sec("s1", "Introduction", { status: "done", blocks: [para("b1", "Plants make **sugar** from light.")] }), sec("s2", "Method", { status: "done", blocks: [para("b2", "We measured oxygen.")] })],
+});
+const opsCalls = (m: Mock) => m.calls.filter((c) => c.method === "POST" && c.path === "/api/v1/documents/doc1/ops");
+const VERSIONS = [{ version: 3, author: "ai:write", created_at: "2026-12-09T10:05:00Z", kind: "edit", branch: "main", parent: 2, summary: {}, label: "" }, { version: 1, author: "user", created_at: "2026-12-09T10:00:00Z", kind: "create", branch: "main", parent: null, summary: {}, label: "" }];
+const base = (doc: Document, extra: Record<string, unknown> = {}) => ({
+  "GET /api/v1/documents/doc1": doc, "GET /api/v1/documents": [], "GET /api/v1/templates": TEMPLATES, "GET /api/v1/documents/doc1/versions": VERSIONS, ...extra,
+});
+
+describe("create gallery", () => {
+  it("shows templates for the chosen kind, with translated names, and a blank option", async () => {
+    mockApi(base(document()));
+    renderAt("/create");
+    expect(await screen.findByRole("button", { name: /Lab report/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Blank/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: /Lecture slides/ })).not.toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole("radio", { name: /Presentation/ }));
+    expect(screen.getByRole("button", { name: /Lecture slides/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Lab report/ })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Number of slides")).toBeInTheDocument();
+  });
+
+  it("creates from a template with its defaults, the prompt and the chosen sources, then opens the editor", async () => {
+    const mock = mockApi(base(document(), { "GET /api/v1/library": [DOC()], "POST /api/v1/documents": { ...document(), id: "new1" } }));
+    renderAt("/create");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: /Lab report/ }));
+    expect(screen.getByLabelText("Length (words)")).toHaveValue(1500); // template default
+    await user.type(screen.getByLabelText("Describe what you want"), "Osmosis in potato cells");
+    await user.click(await screen.findByRole("checkbox", { name: "Biology" }));
+    await user.click(screen.getByRole("button", { name: "Create" }));
+    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/new1?request=Osmosis+in+potato+cells&src=d1"));
+    expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/documents")?.body).toMatchObject({ template_id: "lab_report", kind: "report", settings: { targetWords: 1500, tone: "formal" } });
+  });
+
+  it("creates a blank presentation with the chosen slide count", async () => {
+    const mock = mockApi(base(document(), { "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s9" } }));
+    renderAt("/create");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("radio", { name: /Presentation/ }));
+    const n = screen.getByLabelText("Number of slides");
+    await user.clear(n); await user.type(n, "12");
+    await user.click(screen.getByRole("button", { name: "Create" }));
+    await waitFor(() => expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/documents")?.body).toMatchObject({ kind: "slides", template_id: null, settings: { slideCount: 12 } }));
+    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/s9"));
+  });
+
+  it("lists and deletes existing documents after confirmation", async () => {
+    const mock = mockApi(base(document(), { "GET /api/v1/documents": [{ id: "doc1", project_id: null, kind: "report", title: "My report", head_version: 2, updated_at: "2026-12-09T10:00:00Z" }], "DELETE /api/v1/documents/doc1": { ok: true } }));
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    renderAt("/create");
+    expect(await screen.findByRole("link", { name: "My report" })).toHaveAttribute("href", "/create/doc1");
+    await userEvent.setup().click(screen.getByRole("button", { name: "Delete: My report" }));
+    await waitFor(() => expect(mock.calls.some((c) => c.method === "DELETE")).toBe(true));
+  });
+});
+
+describe("outline stage", () => {
+  it("shows the planned sections for editing and saves changes as operations after a pause", async () => {
+    const mock = mockApi(base(document(), { "POST /api/v1/documents/doc1/ops": ({ body }: { body: { ops: unknown[] } }) => ({ ...document(), version: 2, title: "My report", sections: [sec("s1", "Intro renamed"), sec("s2", "Method")], _ops: body.ops }) }));
+    renderAt("/create/doc1");
+    const title = (await screen.findAllByLabelText("Section title"))[0]!;
+    expect(title).toHaveValue("Introduction");
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await act(async () => { const u = userEvent.setup({ advanceTimers: vi.advanceTimersByTime }); await u.clear(title); await u.type(title, "Intro renamed"); });
+    expect(screen.getByText("Saving…")).toBeInTheDocument();
+    expect(opsCalls(mock)).toHaveLength(0); // debounced: not saved on every keystroke
+    await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+    await waitFor(() => expect(opsCalls(mock)).toHaveLength(1));
+    const sent = opsCalls(mock)[0]!.body as { ops: { op: string; section: { title: string } }[]; base_version: number; coalesce: boolean };
+    expect(sent.base_version).toBe(1);
+    expect(sent.coalesce).toBe(true);
+    expect(sent.ops).toHaveLength(1);
+    expect(sent.ops[0]).toMatchObject({ op: "replace_section", section: { id: "s1", title: "Intro renamed" } });
+    expect(await screen.findByText("All changes saved")).toBeInTheDocument();
+  });
+
+  it("reorders, adds and removes sections", async () => {
+    const mock = mockApi(base(document(), { "POST /api/v1/documents/doc1/ops": document({ version: 2 }) }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Move down: Introduction" }));
+    await user.click(screen.getByRole("button", { name: "Add section" }));
+    await user.click(screen.getByRole("button", { name: "Remove: Method" }));
+    await waitFor(() => expect(opsCalls(mock).length).toBeGreaterThan(0), { timeout: 4000 });
+    const ops = (opsCalls(mock).at(-1)!.body as { ops: { op: string }[] }).ops.map((o) => o.op);
+    expect(ops).toEqual(expect.arrayContaining(["delete_section", "insert_section"]));
+    expect(screen.getAllByLabelText("Section title")).toHaveLength(2);
+  });
+
+  it("disables writing until every section has a title", async () => {
+    mockApi(base(document({ sections: [sec("s1", "Introduction"), sec("s2", "")] })));
+    renderAt("/create/doc1");
+    expect(await screen.findByRole("button", { name: "Write the document" })).toBeDisabled();
+  });
+
+  it("plans the document at once when opened from the gallery with a request", async () => {
+    const mock = mockApi(base(document({ sections: [] }), {
+      "POST /api/v1/documents/doc1/outline": { jobId: "o1" },
+      "GET /api/v1/jobs/o1/events": sseResponse([["progress", { progress: 0.3, message: "Planning the structure" }], ["done", { result: { version: 2, sections: 2 } }]]),
+    }));
+    renderAt("/create/doc1?request=Osmosis+essay&src=d1,d2");
+    await waitFor(() => expect(mock.calls.find((c) => c.path === "/api/v1/documents/doc1/outline")?.body).toEqual({ request: "Osmosis essay", doc_ids: ["d1", "d2"], collection_id: null }));
+    await waitFor(() => expect(screen.getByTestId("where")).not.toHaveTextContent("request="));
+  });
+});
+
+describe("writing", () => {
+  it("writes the sections, streams each into the editor as it completes, and finishes by reloading", async () => {
+    let finished = false;
+    const result = written();
+    const mock = mockApi(base(document(), {
+      "GET /api/v1/documents/doc1": () => (finished ? result : document()),
+      "POST /api/v1/documents/doc1/generate": { jobId: "g1" },
+      "GET /api/v1/jobs/g1/events": () => {
+        finished = true;
+        return sseResponse([
+          ["progress", { progress: 0.1, message: "Writing “Introduction” (1 of 2)" }],
+          ["op", { op: "replace_section", section: result.sections[0], version: 2 }],
+          ["op", { op: "replace_section", section: result.sections[1], version: 3 }],
+          ["done", { result: { written: 2, failed: [], version: 3 } }],
+        ]);
+      },
+    }));
+    renderAt("/create/doc1?src=d1");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Write the document" }));
+    expect(await screen.findByText(/Plants make/, {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(screen.getByText("We measured oxygen.")).toBeInTheDocument();
+    expect(mock.calls.find((c) => c.path === "/api/v1/documents/doc1/generate")?.body).toEqual({ section_ids: null, doc_ids: ["d1"], collection_id: null });
+    expect(screen.getByText("Introduction", { selector: "[data-section-title]" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Write the document" })).not.toBeInTheDocument(); // everything is written
+  });
+
+  it("reports sections that could not be written", async () => {
+    mockApi(base(document(), {
+      "POST /api/v1/documents/doc1/generate": { jobId: "g2" },
+      "GET /api/v1/jobs/g2/events": sseResponse([["done", { result: { written: 1, failed: [{ sectionId: "s2", error: "x" }], version: 2 } }]]),
+    }));
+    renderAt("/create/doc1");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Write the document" }));
+    expect(await screen.findByText("1 part(s) could not be written. Try again.")).toBeInTheDocument();
+  });
+
+  it("shows a readable error when generation fails (for example no model)", async () => {
+    mockApi(base(document(), {
+      "POST /api/v1/documents/doc1/generate": { jobId: "g3" },
+      "GET /api/v1/jobs/g3/events": sseResponse([["error", { error: "No model is active. Open Models and choose one first." }]]),
+    }));
+    renderAt("/create/doc1");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Write the document" }));
+    expect(await screen.findByText(/No model is active/)).toBeInTheDocument();
+  });
+
+  it("can be stopped", async () => {
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => { release = r; });
+    const mock = mockApi(base(document(), {
+      "POST /api/v1/documents/doc1/generate": { jobId: "g4" },
+      "POST /api/v1/jobs/g4/cancel": { id: "g4", status: "cancelled" },
+      "GET /api/v1/jobs/g4/events": () => new Response(new ReadableStream({ async start(c) { c.enqueue(new TextEncoder().encode('event: progress\ndata: {"progress":0.2,"message":"Writing “Introduction” (1 of 2)"}\n\n')); await gate; c.close(); } }), { status: 200, headers: { "content-type": "text/event-stream" } }),
+    }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Write the document" }));
+    await user.click(await screen.findByRole("button", { name: "Stop" }));
+    await waitFor(() => expect(mock.calls.some((c) => c.path === "/api/v1/jobs/g4/cancel")).toBe(true));
+    release();
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Stop" })).not.toBeInTheDocument());
+  });
+});
+
+describe("editing a written document", () => {
+  it("renders sections and formatted blocks, and the toolbar reflects the document", async () => {
+    mockApi(base(written()));
+    renderAt("/create/doc1");
+    expect(await screen.findByText("Plants make", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("sugar").tagName).toBe("STRONG");
+    expect(screen.getAllByText(/Introduction|Method/, { selector: "[data-section-title]" })).toHaveLength(2);
+    expect(screen.getByText("8 words")).toBeInTheDocument();
+    expect(screen.getByText("All changes saved")).toBeInTheDocument();
+  });
+
+  it("autosaves an edit as a minimal replace_block operation and treats the response as the new base", async () => {
+    let doc = written();
+    const mock = mockApi(base(doc, { "POST /api/v1/documents/doc1/ops": ({ body }: { body: { ops: { block: { text: string } }[] } }) => { doc = { ...doc, version: 4, sections: [{ ...doc.sections[0]!, blocks: [para("b1", body.ops[0]!.block.text)] }, doc.sections[1]!] }; return doc; } }));
+    let editor: import("@tiptap/core").Editor | null = null;
+    vi.doMock("@/editor/DocumentEditor", async (orig) => orig());
+    renderAt("/create/doc1");
+    await screen.findByText("We measured oxygen.");
+    const pm = document_().querySelector(".ProseMirror") as HTMLElement & { editor?: import("@tiptap/core").Editor };
+    editor = pm.editor ?? null;
+    expect(editor).not.toBeNull();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await act(async () => { editor!.chain().focus("end").insertContent(" More text.").run(); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+    await waitFor(() => expect(opsCalls(mock)).toHaveLength(1));
+    const sent = opsCalls(mock)[0]!.body as { ops: { op: string; blockId: string; block: { text: string } }[]; base_version: number };
+    expect(sent.base_version).toBe(3);
+    expect(sent.ops).toHaveLength(1);
+    expect(sent.ops[0]).toMatchObject({ op: "replace_block", blockId: "b2" });
+    expect(sent.ops[0]!.block.text).toContain("More text.");
+    vi.useRealTimers();
+    expect(await screen.findByText("All changes saved")).toBeInTheDocument();
+    await act(async () => { await new Promise((r) => setTimeout(r, 1600)); });
+    expect(opsCalls(mock)).toHaveLength(1); // saving again would mean the saved copy differs from the editor: an echo loop
+  });
+
+  it("shows a conflict when the document changed elsewhere, and reloads on request", async () => {
+    let doc = written();
+    const mock = mockApi(base(doc, {
+      "GET /api/v1/documents/doc1": () => doc,
+      "POST /api/v1/documents/doc1/ops": () => new Response(JSON.stringify({ detail: "This document changed (now version 9). Reload and try again." }), { status: 409, headers: { "content-type": "application/json" } }),
+    }));
+    renderAt("/create/doc1");
+    const title = await screen.findByLabelText("Title");
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await act(async () => { const u = userEvent.setup({ advanceTimers: vi.advanceTimersByTime }); await u.type(title, "!"); await vi.advanceTimersByTimeAsync(1500); });
+    vi.useRealTimers();
+    expect(await screen.findByText("This document was changed elsewhere. Reload to continue.")).toBeInTheDocument();
+    doc = { ...doc, title: "Changed elsewhere", version: 9 };
+    await userEvent.setup().click(screen.getByRole("button", { name: "Reload" }));
+    await waitFor(() => expect(screen.getByLabelText("Title")).toHaveValue("Changed elsewhere"));
+    expect(mock.calls.filter((c) => c.method === "GET" && c.path === "/api/v1/documents/doc1").length).toBeGreaterThan(1);
+  });
+
+  it("undo flushes pending changes first, then replaces the document with the result", async () => {
+    const earlier = document({ title: "Earlier title", version: 4, sections: written().sections });
+    const mock = mockApi(base(written(), { "POST /api/v1/documents/doc1/undo": { changed: true, document: earlier } }));
+    renderAt("/create/doc1");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Undo" }));
+    await waitFor(() => expect(screen.getByLabelText("Title")).toHaveValue("Earlier title"));
+    expect(mock.calls.some((c) => c.path === "/api/v1/documents/doc1/undo")).toBe(true);
+  });
+
+  it("lists the version history with who made each change and restores a version", async () => {
+    const restored = document({ title: "Version one", version: 4 });
+    const mock = mockApi(base(written(), { "POST /api/v1/documents/doc1/revert": restored }));
+    renderAt("/create/doc1");
+    const list = await screen.findByRole("list", { name: "History" });
+    expect(within(list).getByText("Version 3")).toBeInTheDocument();
+    expect(within(list).getByText("Current")).toBeInTheDocument();
+    expect(within(list).getByText(/AI writing/)).toBeInTheDocument();
+    expect(within(list).getByText(/You · Created/)).toBeInTheDocument();
+    await userEvent.setup().click(within(list).getByRole("button", { name: "Restore" }));
+    await waitFor(() => expect(mock.calls.find((c) => c.path === "/api/v1/documents/doc1/revert")?.body).toEqual({ version: 1 }));
+    await waitFor(() => expect(screen.getByLabelText("Title")).toHaveValue("Version one"));
+  });
+
+  it("changes tone and length settings through set_meta", async () => {
+    const mock = mockApi(base(written(), { "POST /api/v1/documents/doc1/ops": { ...written(), version: 4, settings: { tone: "friendly" } } }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("tab", { name: "Settings" }));
+    await user.selectOptions(screen.getByLabelText("Tone"), "friendly");
+    await waitFor(() => expect(opsCalls(mock).at(-1)?.body).toMatchObject({ ops: [{ op: "set_meta", patch: { settings: { tone: "friendly" } } }], base_version: 3, coalesce: false }));
+  });
+
+  it("inserts a table from pasted data and shows backend validation errors", async () => {
+    let call = 0;
+    const withTable = document({ ...written(), version: 4, sections: [written().sections[0]!, { ...written().sections[1]!, blocks: [...written().sections[1]!.blocks, { id: "t1", type: "table", caption: null, header: ["A", "B"], rows: [["1", "2"]] } as never] }] });
+    const mock = mockApi(base(written(), { "POST /api/v1/documents/doc1/blocks/from-data": () => (++call === 1 ? new Response(JSON.stringify({ detail: "No numeric columns were found to chart." }), { status: 422, headers: { "content-type": "application/json" } }) : withTable) }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Insert from data" }));
+    const dialog = await screen.findByRole("dialog");
+    await user.type(within(dialog).getByLabelText("Data"), "x,y{Enter}a,b");
+    await user.click(within(dialog).getByRole("radio", { name: "Chart" }));
+    await user.click(within(dialog).getByRole("button", { name: "Insert" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("No numeric columns");
+    await user.click(within(dialog).getByRole("radio", { name: "Table" }));
+    await user.click(within(dialog).getByRole("button", { name: "Insert" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(mock.calls.filter((c) => c.path.endsWith("/from-data")).at(-1)?.body).toMatchObject({ section_id: "s2", after_block_id: "b2", kind: "table", base_version: 3 });
+    expect(await screen.findByRole("textbox", { name: "Header 1" })).toHaveValue("A");
+  });
+});
+
+describe("slides", () => {
+  const deck = (): Document => document({ kind: "slides", themeId: "bold-pitch", version: 3, sections: [
+    sec("p1", "Photosynthesis", { layout: "title", status: "done", blocks: [para("a", "An introduction")], notes: "Welcome everyone." }),
+    sec("p2", "The Calvin cycle", { layout: "title_bullets", status: "done", blocks: [{ id: "b", type: "bullets", ordered: false, items: ["Fixes carbon", "Needs ATP"] } as never], notes: "Explain the cycle." }),
+  ] as never });
+
+  it("shows a thumbnail strip, the selected slide's editor and speaker notes", async () => {
+    mockApi(base(deck()));
+    renderAt("/create/doc1");
+    expect(await screen.findByRole("button", { name: "Slide 1: Photosynthesis" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByLabelText("Speaker notes")).toHaveValue("Welcome everyone.");
+    expect(screen.getAllByText("An introduction").length).toBeGreaterThanOrEqual(2); // thumbnail + the editor
+    await userEvent.setup().click(screen.getByRole("button", { name: "Slide 2: The Calvin cycle" }));
+    expect(screen.getByLabelText("Speaker notes")).toHaveValue("Explain the cycle.");
+    expect((await screen.findAllByText(/Fixes carbon/)).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByLabelText("Layout")).toHaveValue("title_bullets");
+  });
+
+  it("saves layout, notes and title edits for the selected slide", async () => {
+    const mock = mockApi(base(deck(), { "POST /api/v1/documents/doc1/ops": { ...deck(), version: 4 } }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await screen.findByRole("button", { name: "Slide 1: Photosynthesis" });
+    await user.selectOptions(screen.getByLabelText("Layout"), "quote");
+    await waitFor(() => expect(opsCalls(mock).length).toBe(1), { timeout: 4000 });
+    expect(opsCalls(mock)[0]!.body).toMatchObject({ ops: [{ op: "replace_section", section: { id: "p1", layout: "quote" } }] });
+  });
+
+  it("adds a slide", async () => {
+    const mock = mockApi(base(deck(), { "POST /api/v1/documents/doc1/ops": { ...deck(), version: 4 } }));
+    renderAt("/create/doc1");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Add slide" }));
+    await waitFor(() => expect(opsCalls(mock).length).toBe(1), { timeout: 4000 });
+    expect((opsCalls(mock)[0]!.body as { ops: { op: string }[] }).ops[0]!.op).toBe("insert_section");
+    expect(await screen.findByRole("button", { name: /Slide 3/ })).toBeInTheDocument();
+  });
+});
+
+function document_(): globalThis.Document { return globalThis.document; }

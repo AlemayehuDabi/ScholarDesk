@@ -1,0 +1,226 @@
+{
+  "title": "Créer",
+  "subtitle": "Rédigez des documents et des diaporamas avec votre IA locale, puis exportez-les.",
+  "kinds": {
+    "document": "Document",
+    "presentation": "Présentation"
+  },
+  "docKind": {
+    "report": "Rapport",
+    "essay": "Dissertation",
+    "slides": "Diaporama",
+    "cv": "CV",
+    "letter": "Lettre",
+    "notes": "Notes",
+    "lesson_plan": "Plan de cours",
+    "proposal": "Proposition",
+    "minutes": "Compte rendu",
+    "custom": "Document"
+  },
+  "gallery": {
+    "templates": "Partir d'un modèle",
+    "blank": "Vide",
+    "blankDesc": "Une page vierge. Décrivez ce que vous voulez ci-dessous, ou écrivez-le vous-même.",
+    "describe": "Décrivez ce que vous voulez",
+    "promptPlaceholder": "ex. Introduction à la photosynthèse pour la première année de biologie, 12 diapositives",
+    "sources": "Utiliser mes documents comme sources",
+    "noSources": "Aucun document dans votre bibliothèque pour l'instant.",
+    "slideCount": "Nombre de diapositives",
+    "targetWords": "Longueur (mots)",
+    "tone": "Ton",
+    "level": "Niveau de lecture",
+    "create": "Créer",
+    "creating": "Création…",
+    "yourDocs": "Vos documents",
+    "noDocs": "Rien pour l'instant. Choisissez un modèle pour commencer.",
+    "open": "Ouvrir",
+    "confirmDelete": "Supprimer « {{title}} » ? Cette action est irréversible.",
+    "delete": "Supprimer"
+  },
+  "tones": {
+    "neutral": "Neutre",
+    "formal": "Formel",
+    "friendly": "Chaleureux",
+    "persuasive": "Persuasif"
+  },
+  "levels": {
+    "school": "Scolaire",
+    "undergrad": "Licence",
+    "graduate": "Master / doctorat",
+    "expert": "Expert"
+  },
+  "templates": {
+    "lab_report": {
+      "label": "Rapport de laboratoire",
+      "description": "Objectif, méthode, résultats et discussion d'une expérience."
+    },
+    "thesis_chapter": {
+      "label": "Chapitre de thèse",
+      "description": "Un chapitre structuré avec sections et citations."
+    },
+    "research_proposal": {
+      "label": "Projet de recherche",
+      "description": "Problème, objectifs, méthode, calendrier et impact attendu."
+    },
+    "essay": {
+      "label": "Dissertation",
+      "description": "Introduction, développement argumenté et conclusion."
+    },
+    "lesson_plan": {
+      "label": "Plan de cours",
+      "description": "Objectifs, activités et évaluation pour une leçon."
+    },
+    "cv": {
+      "label": "CV",
+      "description": "Un CV compact d'une page."
+    },
+    "cover_letter": {
+      "label": "Lettre de motivation",
+      "description": "Une lettre d'une page pour une candidature."
+    },
+    "business_plan": {
+      "label": "Plan d'affaires",
+      "description": "Problème, solution, marché, modèle et finances."
+    },
+    "meeting_minutes": {
+      "label": "Compte rendu de réunion",
+      "description": "Participants, décisions et actions à mener."
+    },
+    "study_notes": {
+      "label": "Notes de cours",
+      "description": "Notes claires sur un sujet avec termes clés et exemples."
+    },
+    "lecture_slides": {
+      "label": "Diaporama de cours",
+      "description": "Un diaporama pédagogique avec notes de l'intervenant."
+    }
+  },
+  "editor": {
+    "placeholder": "Écrivez ici, ou tapez / pour insérer des blocs…",
+    "label": "Document",
+    "slidePlaceholder": "Contenu de la diapositive… tapez / pour des blocs",
+    "slideLabel": "Contenu de la diapositive",
+    "saved": "Toutes les modifications sont enregistrées",
+    "saving": "Enregistrement…",
+    "saveError": "Enregistrement impossible",
+    "conflict": "Ce document a été modifié ailleurs. Rechargez pour continuer.",
+    "reload": "Recharger",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "history": "Historique",
+    "words": "{{count}} mots",
+    "title": "Titre",
+    "back": "Retour aux documents",
+    "notes": "Notes de l'intervenant",
+    "notesPlaceholder": "Que direz-vous sur cette diapositive ?",
+    "layout": "Disposition",
+    "slide": "Diapositive {{n}}",
+    "addSlide": "Ajouter une diapositive",
+    "insertData": "Insérer depuis des données",
+    "dataTitle": "Tableau ou graphique à partir de données",
+    "dataHelp": "Collez des lignes d'un tableur ou d'un CSV. La première ligne est l'en-tête.",
+    "dataAsTable": "Tableau",
+    "dataAsChart": "Graphique",
+    "dataInsert": "Insérer",
+    "dataCancel": "Annuler",
+    "dataPlaceholder": "Mois,Ventes\nJanv,120\nFévr,150",
+    "readOnlyWhileWriting": "Le document est en lecture seule pendant la rédaction.",
+    "properties": "Réglages",
+    "dataLabel": "Données"
+  },
+  "outline": {
+    "title": "Plan",
+    "hint": "Vérifiez le plan. Réordonnez, renommez ou supprimez des parties, puis rédigez le document.",
+    "write": "Rédiger le document",
+    "writeSection": "Rédiger cette section",
+    "writing": "Rédaction…",
+    "stop": "Arrêter",
+    "empty": "Aucune section. Décrivez ce que vous voulez, ou ajoutez-en une.",
+    "add": "Ajouter une section",
+    "addSlide": "Ajouter une diapositive",
+    "sectionTitle": "Titre de la section",
+    "intent": "Ce qu'elle doit couvrir",
+    "level": "Niveau",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "remove": "Supprimer",
+    "planning": "Élaboration de la structure…",
+    "status": {
+      "outline": "Prévue",
+      "generating": "En rédaction",
+      "done": "Rédigée"
+    },
+    "failed": "{{count}} partie(s) n'ont pas pu être rédigées. Réessayez.",
+    "genError": "Une erreur s'est produite : {{error}}"
+  },
+  "layouts": {
+    "title": "Titre",
+    "title_bullets": "Titre et puces",
+    "two_column": "Deux colonnes",
+    "image_text": "Image et texte",
+    "chart": "Graphique",
+    "quote": "Citation",
+    "section_header": "En-tête de section",
+    "table": "Tableau"
+  },
+  "history": {
+    "title": "Historique",
+    "current": "Actuelle",
+    "restore": "Restaurer",
+    "versionLabel": "Version {{n}}",
+    "author": {
+      "user": "Vous",
+      "ai_outline": "Plan par l'IA",
+      "ai_write": "Rédaction par l'IA",
+      "ai_refine": "Modification par l'IA"
+    },
+    "kind": {
+      "create": "Créé",
+      "edit": "Modifié",
+      "undo": "Annulé",
+      "redo": "Rétabli",
+      "revert": "Restauré",
+      "merge": "Fusionné"
+    },
+    "restored": "Version {{n}} restaurée",
+    "empty": "Pas encore d'historique."
+  },
+  "block": {
+    "headerCell": "En-tête {{n}}",
+    "cell": "Ligne {{row}}, colonne {{col}}",
+    "addRow": "Ajouter une ligne",
+    "addColumn": "Ajouter une colonne",
+    "removeRow": "Supprimer la dernière ligne",
+    "column": "Colonne",
+    "caption": "Légende",
+    "chartType": "Type de graphique",
+    "chart_bar": "Barres",
+    "chart_line": "Courbe",
+    "chart_pie": "Secteurs",
+    "chart_scatter": "Nuage de points",
+    "chartTitle": "Titre du graphique",
+    "chartData": "Données (la première colonne sert d'étiquette)",
+    "equation": "Équation",
+    "diagram": "Diagramme (Mermaid)",
+    "diagramError": "Ce diagramme contient une erreur.",
+    "diagramRendering": "Dessin du diagramme…",
+    "image": "Image",
+    "alt": "Description",
+    "pageBreak": "Saut de page"
+  },
+  "slash": {
+    "title": "Insérer un bloc",
+    "heading1": "Titre 1",
+    "heading2": "Titre 2",
+    "heading3": "Titre 3",
+    "bullets": "Liste à puces",
+    "numbered": "Liste numérotée",
+    "quote": "Citation",
+    "callout": "Encadré",
+    "table": "Tableau",
+    "chart": "Graphique",
+    "equation": "Équation",
+    "diagram": "Diagramme",
+    "pageBreak": "Saut de page"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "title": "Create",
+  "subtitle": "Write documents and slide decks with your local AI, then export them.",
+  "kinds": {
+    "document": "Document",
+    "presentation": "Presentation"
+  },
+  "docKind": {
+    "report": "Report",
+    "essay": "Essay",
+    "slides": "Slides",
+    "cv": "CV",
+    "letter": "Letter",
+    "notes": "Notes",
+    "lesson_plan": "Lesson plan",
+    "proposal": "Proposal",
+    "minutes": "Minutes",
+    "custom": "Document"
+  },
+  "gallery": {
+    "templates": "Start from a template",
+    "blank": "Blank",
+    "blankDesc": "An empty page. Describe what you want below, or write it yourself.",
+    "describe": "Describe what you want",
+    "promptPlaceholder": "e.g. Introduction to photosynthesis for first-year biology, 12 slides",
+    "sources": "Use my documents as sources",
+    "noSources": "No documents in your Library yet.",
+    "slideCount": "Number of slides",
+    "targetWords": "Length (words)",
+    "tone": "Tone",
+    "level": "Reading level",
+    "create": "Create",
+    "creating": "Creating…",
+    "yourDocs": "Your documents",
+    "noDocs": "Nothing yet. Pick a template to begin.",
+    "open": "Open",
+    "confirmDelete": "Delete “{{title}}”? This cannot be undone.",
+    "delete": "Delete"
+  },
+  "tones": {
+    "neutral": "Neutral",
+    "formal": "Formal",
+    "friendly": "Friendly",
+    "persuasive": "Persuasive"
+  },
+  "levels": {
+    "school": "School",
+    "undergrad": "Undergraduate",
+    "graduate": "Graduate",
+    "expert": "Expert"
+  },
+  "templates": {
+    "lab_report": {
+      "label": "Lab report",
+      "description": "Aim, method, results and discussion of an experiment."
+    },
+    "thesis_chapter": {
+      "label": "Thesis chapter",
+      "description": "A structured chapter with sections and citations."
+    },
+    "research_proposal": {
+      "label": "Research proposal",
+      "description": "Problem, aims, method, timeline and expected impact."
+    },
+    "essay": {
+      "label": "Essay",
+      "description": "Introduction, argued body and conclusion."
+    },
+    "lesson_plan": {
+      "label": "Lesson plan",
+      "description": "Objectives, activities and assessment for one lesson."
+    },
+    "cv": {
+      "label": "CV / résumé",
+      "description": "A compact one-page CV."
+    },
+    "cover_letter": {
+      "label": "Cover letter",
+      "description": "A one-page letter for a job application."
+    },
+    "business_plan": {
+      "label": "Business plan",
+      "description": "Problem, solution, market, model and finances."
+    },
+    "meeting_minutes": {
+      "label": "Meeting minutes",
+      "description": "Attendees, decisions and action items."
+    },
+    "study_notes": {
+      "label": "Study notes",
+      "description": "Clear notes on a topic with key terms and examples."
+    },
+    "lecture_slides": {
+      "label": "Lecture slides",
+      "description": "A teaching deck with speaker notes."
+    }
+  },
+  "editor": {
+    "placeholder": "Write here, or type / for blocks…",
+    "label": "Document",
+    "slidePlaceholder": "Slide content… type / for blocks",
+    "slideLabel": "Slide content",
+    "saved": "All changes saved",
+    "saving": "Saving…",
+    "saveError": "Could not save",
+    "conflict": "This document was changed elsewhere. Reload to continue.",
+    "reload": "Reload",
+    "undo": "Undo",
+    "redo": "Redo",
+    "history": "History",
+    "words": "{{count}} words",
+    "title": "Title",
+    "back": "Back to documents",
+    "notes": "Speaker notes",
+    "notesPlaceholder": "What will you say on this slide?",
+    "layout": "Layout",
+    "slide": "Slide {{n}}",
+    "addSlide": "Add slide",
+    "insertData": "Insert from data",
+    "dataTitle": "Table or chart from data",
+    "dataHelp": "Paste rows from a spreadsheet or CSV. The first row is the header.",
+    "dataAsTable": "Table",
+    "dataAsChart": "Chart",
+    "dataInsert": "Insert",
+    "dataCancel": "Cancel",
+    "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
+    "readOnlyWhileWriting": "The document is read-only while it is being written.",
+    "properties": "Settings",
+    "dataLabel": "Data"
+  },
+  "outline": {
+    "title": "Outline",
+    "hint": "Check the plan. Reorder, rename or remove parts, then write the document.",
+    "write": "Write the document",
+    "writeSection": "Write this section",
+    "writing": "Writing…",
+    "stop": "Stop",
+    "empty": "No sections yet. Describe what you want, or add one.",
+    "add": "Add section",
+    "addSlide": "Add slide",
+    "sectionTitle": "Section title",
+    "intent": "What it should cover",
+    "level": "Level",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove",
+    "planning": "Planning the structure…",
+    "status": {
+      "outline": "Planned",
+      "generating": "Writing",
+      "done": "Written"
+    },
+    "failed": "{{count}} part(s) could not be written. Try again.",
+    "genError": "Something went wrong: {{error}}"
+  },
+  "layouts": {
+    "title": "Title",
+    "title_bullets": "Title and bullets",
+    "two_column": "Two columns",
+    "image_text": "Image and text",
+    "chart": "Chart",
+    "quote": "Quote",
+    "section_header": "Section header",
+    "table": "Table"
+  },
+  "history": {
+    "title": "History",
+    "current": "Current",
+    "restore": "Restore",
+    "versionLabel": "Version {{n}}",
+    "author": {
+      "user": "You",
+      "ai_outline": "AI outline",
+      "ai_write": "AI writing",
+      "ai_refine": "AI edit"
+    },
+    "kind": {
+      "create": "Created",
+      "edit": "Edited",
+      "undo": "Undone",
+      "redo": "Redone",
+      "revert": "Restored",
+      "merge": "Merged"
+    },
+    "restored": "Restored version {{n}}",
+    "empty": "No history yet."
+  },
+  "block": {
+    "headerCell": "Header {{n}}",
+    "cell": "Row {{row}}, column {{col}}",
+    "addRow": "Add row",
+    "addColumn": "Add column",
+    "removeRow": "Remove last row",
+    "column": "Column",
+    "caption": "Caption",
+    "chartType": "Chart type",
+    "chart_bar": "Bar",
+    "chart_line": "Line",
+    "chart_pie": "Pie",
+    "chart_scatter": "Scatter",
+    "chartTitle": "Chart title",
+    "chartData": "Data (first column is the label)",
+    "equation": "Equation",
+    "diagram": "Diagram (Mermaid)",
+    "diagramError": "This diagram has an error.",
+    "diagramRendering": "Drawing the diagram…",
+    "image": "Image",
+    "alt": "Description",
+    "pageBreak": "Page break"
+  },
+  "slash": {
+    "title": "Insert block",
+    "heading1": "Heading 1",
+    "heading2": "Heading 2",
+    "heading3": "Heading 3",
+    "bullets": "Bulleted list",
+    "numbered": "Numbered list",
+    "quote": "Quote",
+    "callout": "Callout",
+    "table": "Table",
+    "chart": "Chart",
+    "equation": "Equation",
+    "diagram": "Diagram",
+    "pageBreak": "Page break"
+  }
+}
