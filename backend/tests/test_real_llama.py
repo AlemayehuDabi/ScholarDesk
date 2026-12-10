@@ -289,3 +289,81 @@ def test_document_generation_end_to_end_with_real_model(api: TestClient) -> None
             assert doc["sections"][0]["layout"] == "title" and all(
                 s["notes"] for s in doc["sections"]
             )
+
+
+def test_refine_and_proofread_with_real_model(api: TestClient) -> None:
+    """Eval cases from evals/refine/cases.json against the real model, then the scope guarantee end to end."""
+    from evals.refine.run import CASES, run_case
+
+    llm = api.app.state.ctx.services["llm"]  # type: ignore[attr-defined]
+    results = []
+    for case in json.loads(CASES.read_text()):
+        ok, detail = run_case(llm, case)
+        results.append(ok)
+        print(("PASS" if ok else "FAIL"), case["id"], detail[:100])
+    assert sum(results) >= len(results) - 1, "at most one eval case may miss with the 1.7B model"
+
+    doc = api.post("/api/v1/documents", json={"kind": "report", "title": "Plants"}).json()
+    ops = [
+        {
+            "op": "insert_section",
+            "afterSectionId": None,
+            "section": {
+                "id": "s1",
+                "title": "Intro",
+                "level": 1,
+                "status": "done",
+                "blocks": [
+                    {
+                        "id": "p1",
+                        "type": "paragraph",
+                        "text": "Plants make sugar from light, water and carbon dioxide in a process called photosynthesis, which happens in the leaves.",
+                    },
+                    {
+                        "id": "p2",
+                        "type": "paragraph",
+                        "text": "Roots take up water and minerals from the soil.",
+                    },
+                    {
+                        "id": "p3",
+                        "type": "paragraph",
+                        "text": "Chlorophyll is the green pigment that absorbs light.",
+                    },
+                ],
+            },
+        }
+    ]
+    api.post(f"/api/v1/documents/{doc['id']}/ops", json={"ops": ops}).raise_for_status()
+    before = api.get(f"/api/v1/documents/{doc['id']}").json()
+    ref = api.post(
+        f"/api/v1/documents/{doc['id']}/refine",
+        json={"selection": {"sectionId": "s1", "blockIds": ["p1"]}, "action": "shorten"},
+    ).json()
+    j = wait(api, ref["jobId"])
+    assert j["status"] == "done", j
+    prop = j["result"]
+    print("refine:", [c["after"][0].get("text") for c in prop["changes"]])
+    print("skipped:", prop["skipped"])
+    assert {c["blockId"] for c in prop["changes"]} <= {"p1"} and prop["changes"], prop["skipped"]
+    assert not prop["changes"][0].get("drift"), "the rewrite must stay about the selected paragraph"
+    r = api.post(
+        f"/api/v1/documents/{doc['id']}/refine/apply",
+        json={
+            "selection": prop["selection"],
+            "changes": [{"blockId": c["blockId"], "after": c["after"]} for c in prop["changes"]],
+            "base_version": prop["baseVersion"],
+        },
+    )
+    assert r.status_code == 200, r.text
+    after = r.json()
+    old = {b["id"]: b for s in before["sections"] for b in s["blocks"]}
+    new = {b["id"]: b for s in after["sections"] for b in s["blocks"]}
+    assert (
+        new["p2"] == old["p2"] and new["p3"] == old["p3"] and new["p1"] != old["p1"]
+    )  # nothing outside the selection moved
+    print(
+        "shortened:", len(old["p1"]["text"]), "->", len(new["p1"]["text"])
+    )  # quality is measured by the evals; this test checks scope
+    pf = wait(api, api.post(f"/api/v1/documents/{doc['id']}/proofread", json={}).json()["jobId"])
+    assert pf["status"] == "done", pf
+    print("proofread:", pf["result"]["suggestions"][:2])

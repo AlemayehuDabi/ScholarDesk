@@ -172,7 +172,8 @@
       "user": "You",
       "ai_outline": "AI outline",
       "ai_write": "AI writing",
-      "ai_refine": "AI edit"
+      "ai_refine": "AI edit",
+      "ai_proofread": "AI proofreading"
     },
     "kind": {
       "create": "Created",
@@ -261,6 +262,133 @@
       "dark-slides": "Dark slides",
       "teacher": "Teacher",
       "resume": "Résumé"
+    }
+  },
+  "refine": {
+    "button": "Refine",
+    "tab": "Refine",
+    "title": "Refine with AI",
+    "noTarget": "Click in a paragraph or select some text to refine it.",
+    "target": "{{count}} block(s) in “{{section}}”",
+    "targetSnippet": "The selected words in “{{section}}”",
+    "untitled": "Untitled",
+    "scope": "What to refine",
+    "scopeSelection": "Selection",
+    "scopeSection": "Whole section",
+    "quick": "Quick actions",
+    "language": "Language",
+    "lang": {
+      "en": "English",
+      "fr": "French",
+      "ar": "Arabic"
+    },
+    "actions": {
+      "shorten": "Shorten",
+      "expand": "Expand",
+      "formalize": "Make it formal",
+      "simplify": "Simplify",
+      "translate": "Translate",
+      "add_example": "Add an example",
+      "fix_grammar": "Fix grammar"
+    },
+    "instruction": "Or say what to change",
+    "placeholder": "For example: make this more convincing, and add a short example.",
+    "run": "Refine",
+    "working": "Rewriting…",
+    "review": "Review the changes",
+    "nothingChanged": "The AI did not change anything.",
+    "acceptChange": "Accept change {{n}}",
+    "change": "Change {{n}}",
+    "blockType": {
+      "paragraph": "Paragraph",
+      "heading": "Heading",
+      "bullets": "List",
+      "quote": "Quote",
+      "table": "Table",
+      "chart": "Chart",
+      "callout": "Callout",
+      "equation": "Equation",
+      "diagram": "Diagram",
+      "image": "Image"
+    },
+    "splitInto": "becomes {{count}} blocks",
+    "droppedCitations": "This change removes {{count}} citation(s).",
+    "snippetFallback": "Your selection crosses formatting, so the whole paragraph was rewritten.",
+    "skipped": "Not changed",
+    "skipReason": {
+      "not_text": "A block that is not text was left as it is.",
+      "failed": "The AI could not rewrite one block, so it was left as it is.",
+      "invalid": "The AI returned something unusable for one block, so it was left as it is.",
+      "unchanged": "One block did not need any change."
+    },
+    "conflict": "The document changed since this was proposed. Refine again to continue.",
+    "again": "Refine again",
+    "failed": "Could not refine: {{error}}",
+    "apply": "Apply {{count}} selected",
+    "discard": "Discard",
+    "close": "Close",
+    "removed": "Removed",
+    "added": "Added",
+    "toolbar": "AI tools for the selected text",
+    "ask": "Ask AI…",
+    "controls": "Tone, length and level",
+    "formality": "Tone",
+    "formalitySteps": {
+      "n2": "Very casual",
+      "n1": "Relaxed",
+      "zero": "As it is",
+      "p1": "Formal",
+      "p2": "Very formal"
+    },
+    "length": "Length",
+    "lengthSteps": {
+      "n2": "Much shorter",
+      "n1": "Shorter",
+      "zero": "As it is",
+      "p1": "Longer",
+      "p2": "Much longer"
+    },
+    "level": "Reading level",
+    "levelKeep": "As it is",
+    "resetControls": "Reset controls",
+    "drift": "This rewrite may have drifted from the original meaning. Check it carefully."
+  },
+  "proofread": {
+    "title": "Proofread",
+    "hint": "Find spelling, grammar, clarity and repetition problems. You accept or reject each suggestion.",
+    "run": "Check the document",
+    "running": "Checking the text…",
+    "none": "No problems found.",
+    "found": "{{count}} suggestion(s)",
+    "truncated": "Only the first part of the document was checked.",
+    "failedParts": "{{count}} part(s) could not be checked.",
+    "skipped": "{{count}} suggestion(s) no longer matched the text and were skipped.",
+    "accept": "Accept the change to “{{original}}”",
+    "apply": "Apply {{count}} selected",
+    "kind": {
+      "spelling": "Spelling",
+      "grammar": "Grammar",
+      "clarity": "Clarity",
+      "repetition": "Repetition"
+    }
+  },
+  "compare": {
+    "button": "Compare",
+    "title": "Compare versions",
+    "from": "From",
+    "to": "To",
+    "branch": "Branch: {{name}}",
+    "error": "Could not compare these versions.",
+    "same": "These two versions are the same.",
+    "summary": "{{added}} added, {{removed}} removed, {{changed}} changed",
+    "words": "{{before}} → {{after}} words",
+    "moved": "Moved",
+    "withCurrent": "Compare version {{n}} with the current one",
+    "status": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed",
+      "moved": "Moved"
     }
   }
 }

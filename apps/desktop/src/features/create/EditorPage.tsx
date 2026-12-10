@@ -1,6 +1,6 @@
 import type { Editor } from "@tiptap/core";
 import { useQueryClient } from "@tanstack/react-query";
-import { BarChart3, Download, Redo2, Undo2 } from "lucide-react";
+import { BarChart3, Download, GitCompare, Redo2, Sparkles, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -13,6 +13,12 @@ import { streamJob } from "@/lib/sse";
 import { useUi } from "@/stores/ui";
 import { DataDialog } from "./DataDialog";
 import { ExportDialog } from "./ExportDialog";
+import { CompareDialog } from "@/features/refine/CompareDialog";
+import { ProofreadPanel } from "@/features/refine/ProofreadPanel";
+import { RefinePanel } from "@/features/refine/RefinePanel";
+import { SelectionToolbar } from "@/features/refine/SelectionToolbar";
+import { sectionTarget, targetFromSelection, type RefineTarget } from "@/features/refine/target";
+import { useProofread, useRefine } from "@/features/refine/useRefine";
 import { SaveError, fetchDocument, postOps } from "./hooks";
 import { OutlineEditor } from "./OutlineEditor";
 import { PropertiesPanel } from "./PropertiesPanel";
@@ -35,11 +41,13 @@ export function EditorPage() {
   const [busy, setBusy] = useState<null | { label: string; progress: number }>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
-  const [panel, setPanel] = useState<"history" | "properties">("history");
+  const [panel, setPanel] = useState<"history" | "properties" | "refine">("history");
+  const [editor, setEditor] = useState<Editor | null>(null);
+  const [selTarget, setSelTarget] = useState<RefineTarget | null>(null);
+  const [compare, setCompare] = useState<{ from?: number } | null>(null);
   const [dataOpen, setDataOpen] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
-  const editorRef = useRef<Editor | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const jobId = useRef<string | null>(null);
   const serverRef = useRef<Document | null>(null);
@@ -149,6 +157,24 @@ export function EditorPage() {
     adopt(unwrap(await (await api()).POST("/api/v1/documents/{doc_id}/revert", { params: { path: { doc_id: docId } }, body: { version } })) as unknown as Document);
   };
 
+  // -- refine and proofread: AI proposals that are reviewed, then accepted as one undoable version -------------
+  const takeDocument = useCallback((d: Document) => { adopt(d); void qc.invalidateQueries({ queryKey: ["versions", docId] }); }, [adopt, qc, docId]);
+  const refine = useRefine({ docId, flush, onDocument: takeDocument });
+  const proof = useProofread({ docId, flush, onDocument: takeDocument });
+  const openRefine = useCallback(() => { useUi.getState().openRightPanel(); setPanel("refine"); }, []);
+  useEffect(() => {
+    if (!editor) return;
+    const update = () => {
+      const d = localRef.current;
+      if (!d) return;
+      const { from, to } = editor.state.selection;
+      setSelTarget(targetFromSelection(editor.state.doc, from, to, d.sections));
+    };
+    setSelTarget(null); // nothing is selected until the user selects (the editor's initial cursor is not a choice)
+    editor.on("selectionUpdate", update);
+    return () => { editor.off("selectionUpdate", update); };
+  }, [editor, resetKey]);
+
   const applySettings = async (patch: Partial<DocSettings>) => {
     if (!(await flush()) || !serverRef.current) return;
     const saved = await postOps(docId, [{ op: "set_meta", patch: { settings: patch } }], serverRef.current.version, false);
@@ -175,7 +201,10 @@ export function EditorPage() {
 
   const slides = local.kind === "slides";
   const planned = local.sections.length === 0 || local.sections.every((s) => s.status === "outline");
-  const locked = busy !== null || save === "conflict";
+  const locked = busy !== null || save === "conflict" || refine.running || proof.running;
+  const slideSection = slides ? local.sections[Math.min(slideIndex, local.sections.length - 1)] : undefined;
+  const target = slides ? (slideSection ? sectionTarget(slideSection) : null) : selTarget;
+  const wholeSection = target ? (() => { const sec = local.sections.find((x) => x.id === target.sectionId); return sec ? sectionTarget(sec) : null; })() : null;
   const written = local.sections.filter((s) => s.status === "done").length;
 
   return (
@@ -193,6 +222,8 @@ export function EditorPage() {
         <Button size="sm" variant="secondary" disabled={locked || planned} onClick={() => setDataOpen(true)}><BarChart3 className="size-4" aria-hidden />{t("editor.insertData")}</Button>
         <Button size="sm" variant="secondary" disabled={locked || planned} onClick={() => void flush().then((ok) => ok && setExportOpen(true))}><Download className="size-4" aria-hidden />{t("export.button")}</Button>
         {!planned && written < local.sections.length && <Button size="sm" disabled={locked} onClick={() => void startWrite()}>{t("outline.write")}</Button>}
+        <Button size="sm" variant="secondary" disabled={locked || planned} onClick={openRefine}><Sparkles className="size-4" aria-hidden />{t("refine.button")}</Button>
+        <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => setCompare({})}><GitCompare className="size-4" aria-hidden />{t("compare.button")}</Button>
         <Button size="sm" variant="ghost" onClick={() => { useUi.getState().openRightPanel(); setPanel(panel === "history" ? "properties" : "history"); }}>{panel === "history" ? t("editor.properties") : t("history.title")}</Button>
       </header>
 
@@ -218,20 +249,24 @@ export function EditorPage() {
             onAdd={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }} />
         ) : (
           <div className="mx-auto max-w-3xl px-6 py-4">
-            <DocumentEditor doc={local} editable={!locked} resetKey={resetKey} onChange={edit} onReady={(e) => { editorRef.current = e; }} />
+            <DocumentEditor doc={local} editable={!locked} resetKey={resetKey} onChange={edit} onReady={setEditor} />
+            <SelectionToolbar editor={editor} disabled={locked} onAsk={openRefine} onQuick={(a) => { if (selTarget) { openRefine(); void refine.run({ sectionId: selTarget.sectionId, blockIds: selTarget.blockIds, snippet: selTarget.snippet }, { action: a }); } }} />
           </div>
         )}
       </div>
 
       {dataOpen && <DataDialog error={dataError} onClose={() => { setDataOpen(false); setDataError(null); }} onInsert={(k, text, ct) => void insertData(k, text, ct)} />}
+      {compare && <CompareDialog docId={docId} current={server?.version ?? local.version} initialFrom={compare.from} onClose={() => setCompare(null)} />}
       {exportOpen && <ExportDialog doc={server ?? local} onClose={() => setExportOpen(false)} />}
       <RightPanel>
         <div className="flex border-b border-border text-sm" role="tablist">
-          {(["history", "properties"] as const).map((p) => (
-            <button key={p} type="button" role="tab" aria-selected={panel === p} onClick={() => setPanel(p)} className={`flex-1 px-3 py-2 ${panel === p ? "border-b-2 border-accent font-medium" : "text-muted"}`}>{p === "history" ? t("history.title") : t("editor.properties")}</button>
+          {(["history", "properties", "refine"] as const).map((p) => (
+            <button key={p} type="button" role="tab" aria-selected={panel === p} onClick={() => setPanel(p)} className={`flex-1 px-3 py-2 ${panel === p ? "border-b-2 border-accent font-medium" : "text-muted"}`}>{p === "history" ? t("history.title") : p === "properties" ? t("editor.properties") : t("refine.tab")}</button>
           ))}
         </div>
-        {panel === "history" ? <VersionsPanel docId={docId} current={server?.version ?? local.version} disabled={locked} onRestore={(v) => void restore(v)} /> : <PropertiesPanel doc={local} disabled={locked} onChange={(p) => void applySettings(p)} />}
+        {panel === "history" ? <VersionsPanel docId={docId} current={server?.version ?? local.version} disabled={locked} onRestore={(v) => void restore(v)} onCompare={(v) => setCompare({ from: v })} />
+          : panel === "properties" ? <PropertiesPanel doc={local} disabled={locked} onChange={(p) => void applySettings(p)} />
+          : <><RefinePanel target={target} sectionTarget={wholeSection} rf={refine} disabled={locked && !refine.running} /><div className="border-t border-border p-3"><ProofreadPanel pf={proof} disabled={locked && !proof.running} /></div></>}
       </RightPanel>
     </div>
   );

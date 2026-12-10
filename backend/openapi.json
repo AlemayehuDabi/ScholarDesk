@@ -1,6 +1,43 @@
 {
   "components": {
     "schemas": {
+      "Accepted": {
+        "properties": {
+          "blockId": {
+            "title": "Blockid",
+            "type": "string"
+          },
+          "index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Index"
+          },
+          "original": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Original",
+            "type": "string"
+          },
+          "suggestion": {
+            "maxLength": 2000,
+            "title": "Suggestion",
+            "type": "string"
+          }
+        },
+        "required": [
+          "blockId",
+          "original",
+          "suggestion"
+        ],
+        "title": "Accepted",
+        "type": "object"
+      },
       "AnnotationBody": {
         "properties": {
           "color": {
@@ -122,6 +159,44 @@
           }
         },
         "title": "AppSettings",
+        "type": "object"
+      },
+      "ApplyBody": {
+        "properties": {
+          "base_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Version"
+          },
+          "branch": {
+            "default": "main",
+            "title": "Branch",
+            "type": "string"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Changes",
+            "type": "array"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/Selection"
+          }
+        },
+        "required": [
+          "selection",
+          "changes"
+        ],
+        "title": "ApplyBody",
         "type": "object"
       },
       "AttemptBody": {
@@ -449,6 +524,30 @@
         "title": "CatalogView",
         "type": "object"
       },
+      "Change": {
+        "properties": {
+          "after": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "After",
+            "type": "array"
+          },
+          "blockId": {
+            "title": "Blockid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "blockId",
+          "after"
+        ],
+        "title": "Change",
+        "type": "object"
+      },
       "ChatCreate": {
         "properties": {
           "mode": {
@@ -570,6 +669,43 @@
           "url"
         ],
         "title": "ConnectBody",
+        "type": "object"
+      },
+      "Controls": {
+        "properties": {
+          "formality": {
+            "default": 0,
+            "maximum": 2.0,
+            "minimum": -2.0,
+            "title": "Formality",
+            "type": "integer"
+          },
+          "length": {
+            "default": 0,
+            "maximum": 2.0,
+            "minimum": -2.0,
+            "title": "Length",
+            "type": "integer"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "enum": [
+                  "school",
+                  "undergrad",
+                  "graduate",
+                  "expert"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          }
+        },
+        "title": "Controls",
         "type": "object"
       },
       "CopyBody": {
@@ -1856,6 +1992,65 @@
         "title": "ProjectBody",
         "type": "object"
       },
+      "ProofreadApplyBody": {
+        "properties": {
+          "accept": {
+            "items": {
+              "$ref": "#/components/schemas/Accepted"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Accept",
+            "type": "array"
+          },
+          "base_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Version"
+          },
+          "branch": {
+            "default": "main",
+            "title": "Branch",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accept"
+        ],
+        "title": "ProofreadApplyBody",
+        "type": "object"
+      },
+      "ProofreadBody": {
+        "properties": {
+          "branch": {
+            "default": "main",
+            "title": "Branch",
+            "type": "string"
+          },
+          "section_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Ids"
+          }
+        },
+        "title": "ProofreadBody",
+        "type": "object"
+      },
       "QuizBody": {
         "properties": {
           "collection_id": {
@@ -1937,6 +2132,56 @@
           }
         },
         "title": "QuizBody",
+        "type": "object"
+      },
+      "RefineBody": {
+        "properties": {
+          "action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "branch": {
+            "default": "main",
+            "title": "Branch",
+            "type": "string"
+          },
+          "controls": {
+            "$ref": "#/components/schemas/Controls"
+          },
+          "instruction": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instruction"
+          },
+          "params": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Params",
+            "type": "object"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/Selection"
+          }
+        },
+        "required": [
+          "selection"
+        ],
+        "title": "RefineBody",
         "type": "object"
       },
       "ReviewBody": {
@@ -2030,6 +2275,41 @@
           }
         },
         "title": "Section",
+        "type": "object"
+      },
+      "Selection": {
+        "properties": {
+          "blockIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Blockids",
+            "type": "array"
+          },
+          "sectionId": {
+            "title": "Sectionid",
+            "type": "string"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snippet"
+          }
+        },
+        "required": [
+          "sectionId",
+          "blockIds"
+        ],
+        "title": "Selection",
         "type": "object"
       },
       "SummarizeBody": {
@@ -4910,6 +5190,144 @@
         ]
       }
     },
+    "/api/v1/documents/{doc_id}/proofread": {
+      "post": {
+        "operationId": "proofread_start_api_v1_documents__doc_id__proofread_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "title": "Doc Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProofreadBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobRef"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Proofread Start",
+        "tags": [
+          "refine"
+        ]
+      }
+    },
+    "/api/v1/documents/{doc_id}/proofread/apply": {
+      "post": {
+        "operationId": "proofread_apply_api_v1_documents__doc_id__proofread_apply_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "title": "Doc Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProofreadApplyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Proofread Apply Api V1 Documents  Doc Id  Proofread Apply Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Proofread Apply",
+        "tags": [
+          "refine"
+        ]
+      }
+    },
     "/api/v1/documents/{doc_id}/redo": {
       "post": {
         "operationId": "redo_api_v1_documents__doc_id__redo_post",
@@ -4967,6 +5385,142 @@
         "summary": "Redo",
         "tags": [
           "documents"
+        ]
+      }
+    },
+    "/api/v1/documents/{doc_id}/refine": {
+      "post": {
+        "operationId": "refine_api_v1_documents__doc_id__refine_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "title": "Doc Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefineBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobRef"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Refine",
+        "tags": [
+          "refine"
+        ]
+      }
+    },
+    "/api/v1/documents/{doc_id}/refine/apply": {
+      "post": {
+        "operationId": "refine_apply_api_v1_documents__doc_id__refine_apply_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "title": "Doc Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Refine Apply",
+        "tags": [
+          "refine"
         ]
       }
     },
@@ -7382,6 +7936,60 @@
         "summary": "Get Quiz",
         "tags": [
           "quizzes"
+        ]
+      }
+    },
+    "/api/v1/refine/actions": {
+      "get": {
+        "operationId": "actions_api_v1_refine_actions_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Actions Api V1 Refine Actions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Actions",
+        "tags": [
+          "refine"
         ]
       }
     },

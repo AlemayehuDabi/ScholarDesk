@@ -1,0 +1,9 @@
+[
+  {"id": "shorten", "prompt": "refine_block", "block": {"type": "paragraph", "text": "Plants, which are living organisms found nearly everywhere on Earth, make sugar from light, water and carbon dioxide in a process that is called photosynthesis."}, "instruction": "Make it about half as long. Keep every key fact and the original meaning; cut filler and repetition.", "expect": {"max_words": 22, "must_contain": ["photosynthesis"]}},
+  {"id": "formalize", "prompt": "refine_block", "block": {"type": "paragraph", "text": "Plants kinda eat light, which is super cool, and that's how they get their food."}, "instruction": "Rewrite in a formal, academic tone: no contractions, no slang, precise vocabulary. Keep the meaning.", "expect": {"must_not_contain": ["kinda", "super cool", "that's"]}},
+  {"id": "keep_citation", "prompt": "refine_block", "block": {"type": "paragraph", "text": "Chlorophyll absorbs mostly red and blue light [@cite:r1]. Green light is reflected."}, "instruction": "Simplify.", "expect": {"must_contain": ["[@cite:r1]"], "no_new_citations": true}},
+  {"id": "translate_fr", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into French.", "expect": {"must_contain_any": ["feuille"]}},
+  {"id": "snippet_scope", "prompt": "refine_block", "block": {"type": "paragraph", "text": "Water enters the roots. Light drives the reactions. Sugar is stored as starch."}, "snippet": "Light drives the reactions.", "instruction": "Make it more formal.", "expect": {"snippet_only": true}},
+  {"id": "proofread_spelling", "prompt": "proofread", "text": "Plants maek sugar from light and wter.", "expect": {"originals_in_text": true, "min_suggestions": 1}},
+  {"id": "proofread_clean", "prompt": "proofread", "text": "Plants make sugar from light and water.", "expect": {"originals_in_text": true, "max_suggestions": 1}}
+]

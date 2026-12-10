@@ -172,7 +172,8 @@
       "user": "Vous",
       "ai_outline": "Plan par l'IA",
       "ai_write": "Rédaction par l'IA",
-      "ai_refine": "Modification par l'IA"
+      "ai_refine": "Modification par l'IA",
+      "ai_proofread": "Relecture IA"
     },
     "kind": {
       "create": "Créé",
@@ -261,6 +262,133 @@
       "dark-slides": "Diapositives sombres",
       "teacher": "Enseignant",
       "resume": "CV"
+    }
+  },
+  "refine": {
+    "button": "Retoucher",
+    "tab": "Retoucher",
+    "title": "Retoucher avec l’IA",
+    "noTarget": "Cliquez dans un paragraphe ou sélectionnez du texte pour le retoucher.",
+    "target": "{{count}} bloc(s) dans « {{section}} »",
+    "targetSnippet": "Les mots sélectionnés dans « {{section}} »",
+    "untitled": "Sans titre",
+    "scope": "Ce qu’il faut retoucher",
+    "scopeSelection": "Sélection",
+    "scopeSection": "Section entière",
+    "quick": "Actions rapides",
+    "language": "Langue",
+    "lang": {
+      "en": "Anglais",
+      "fr": "Français",
+      "ar": "Arabe"
+    },
+    "actions": {
+      "shorten": "Raccourcir",
+      "expand": "Développer",
+      "formalize": "Rendre formel",
+      "simplify": "Simplifier",
+      "translate": "Traduire",
+      "add_example": "Ajouter un exemple",
+      "fix_grammar": "Corriger la grammaire"
+    },
+    "instruction": "Ou dites ce qu’il faut changer",
+    "placeholder": "Par exemple : rendre ceci plus convaincant et ajouter un court exemple.",
+    "run": "Retoucher",
+    "working": "Réécriture…",
+    "review": "Vérifier les changements",
+    "nothingChanged": "L’IA n’a rien changé.",
+    "acceptChange": "Accepter le changement {{n}}",
+    "change": "Changement {{n}}",
+    "blockType": {
+      "paragraph": "Paragraphe",
+      "heading": "Titre",
+      "bullets": "Liste",
+      "quote": "Citation",
+      "table": "Tableau",
+      "chart": "Graphique",
+      "callout": "Encadré",
+      "equation": "Équation",
+      "diagram": "Diagramme",
+      "image": "Image"
+    },
+    "splitInto": "devient {{count}} blocs",
+    "droppedCitations": "Ce changement supprime {{count}} citation(s).",
+    "snippetFallback": "Votre sélection traverse une mise en forme : le paragraphe entier a été réécrit.",
+    "skipped": "Non modifié",
+    "skipReason": {
+      "not_text": "Un bloc qui n’est pas du texte a été laissé tel quel.",
+      "failed": "L’IA n’a pas pu réécrire un bloc : il a été laissé tel quel.",
+      "invalid": "L’IA a renvoyé un résultat inutilisable pour un bloc : il a été laissé tel quel.",
+      "unchanged": "Un bloc n’avait besoin d’aucun changement."
+    },
+    "conflict": "Le document a changé depuis cette proposition. Retouchez à nouveau pour continuer.",
+    "again": "Retoucher à nouveau",
+    "failed": "Retouche impossible : {{error}}",
+    "apply": "Appliquer la sélection ({{count}})",
+    "discard": "Annuler",
+    "close": "Fermer",
+    "removed": "Supprimé",
+    "added": "Ajouté",
+    "toolbar": "Outils IA pour le texte sélectionné",
+    "ask": "Demander à l’IA…",
+    "controls": "Ton, longueur et niveau",
+    "formality": "Ton",
+    "formalitySteps": {
+      "n2": "Très familier",
+      "n1": "Décontracté",
+      "zero": "Tel quel",
+      "p1": "Formel",
+      "p2": "Très formel"
+    },
+    "length": "Longueur",
+    "lengthSteps": {
+      "n2": "Bien plus court",
+      "n1": "Plus court",
+      "zero": "Telle quelle",
+      "p1": "Plus long",
+      "p2": "Bien plus long"
+    },
+    "level": "Niveau de lecture",
+    "levelKeep": "Tel quel",
+    "resetControls": "Réinitialiser",
+    "drift": "Cette réécriture s’éloigne peut-être du sens d’origine. Vérifiez-la attentivement."
+  },
+  "proofread": {
+    "title": "Relecture",
+    "hint": "Repère les fautes d’orthographe, de grammaire, de clarté et les répétitions. Vous acceptez ou refusez chaque suggestion.",
+    "run": "Vérifier le document",
+    "running": "Vérification du texte…",
+    "none": "Aucun problème trouvé.",
+    "found": "{{count}} suggestion(s)",
+    "truncated": "Seule la première partie du document a été vérifiée.",
+    "failedParts": "{{count}} partie(s) n’ont pas pu être vérifiées.",
+    "skipped": "{{count}} suggestion(s) ne correspondaient plus au texte et ont été ignorées.",
+    "accept": "Accepter le changement de « {{original}} »",
+    "apply": "Appliquer la sélection ({{count}})",
+    "kind": {
+      "spelling": "Orthographe",
+      "grammar": "Grammaire",
+      "clarity": "Clarté",
+      "repetition": "Répétition"
+    }
+  },
+  "compare": {
+    "button": "Comparer",
+    "title": "Comparer des versions",
+    "from": "De",
+    "to": "À",
+    "branch": "Branche : {{name}}",
+    "error": "Impossible de comparer ces versions.",
+    "same": "Ces deux versions sont identiques.",
+    "summary": "{{added}} ajouté(s), {{removed}} supprimé(s), {{changed}} modifié(s)",
+    "words": "{{before}} → {{after}} mots",
+    "moved": "Déplacé",
+    "withCurrent": "Comparer la version {{n}} à la version actuelle",
+    "status": {
+      "added": "Ajouté",
+      "removed": "Supprimé",
+      "changed": "Modifié",
+      "moved": "Déplacé"
     }
   }
 }

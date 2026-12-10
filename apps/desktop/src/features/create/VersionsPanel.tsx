@@ -5,7 +5,7 @@ import { api, unwrap } from "@/lib/api";
 import type { VersionInfo } from "./hooks";
 
 /** Every change is a version. Restoring one creates a new version, so nothing is ever lost. */
-export function VersionsPanel({ docId, current, onRestore, disabled }: { docId: string; current: number; onRestore: (v: number) => void; disabled: boolean }) {
+export function VersionsPanel({ docId, current, onRestore, onCompare, disabled }: { docId: string; current: number; onRestore: (v: number) => void; onCompare?: (v: number) => void; disabled: boolean }) {
   const { t, i18n } = useTranslation("create");
   const versions = useQuery({
     queryKey: ["versions", docId, current],
@@ -21,6 +21,7 @@ export function VersionsPanel({ docId, current, onRestore, disabled }: { docId: 
             <div className="font-medium">{t("history.versionLabel", { n: v.version })}{v.version === current && <Badge className="ms-2 border-accent text-accent">{t("history.current")}</Badge>}</div>
             <div className="truncate text-xs text-muted">{t(`history.author.${v.author.replace(":", "_")}`, { defaultValue: v.author })} · {t(`history.kind.${v.kind}`, { defaultValue: v.kind })} · {when(v.created_at)}</div>
           </div>
+          {v.version !== current && onCompare && <Button size="sm" variant="ghost" aria-label={t("compare.withCurrent", { n: v.version })} onClick={() => onCompare(v.version)}>{t("compare.button")}</Button>}
           {v.version !== current && <Button size="sm" variant="secondary" disabled={disabled} onClick={() => onRestore(v.version)}>{t("history.restore")}</Button>}
         </li>
       ))}
