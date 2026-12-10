@@ -27,5 +27,7 @@
   "sources": "Sources",
   "openSource": "Ouvrir {{label}} dans {{title}}",
   "noDocsYet": "Ajoutez des documents dans la bibliothèque pour poser des questions à leur sujet.",
-  "modeTutor": "Tuteur (socratique)"
+  "modeTutor": "Tuteur (socratique)",
+  "scopePacks": "Packs de connaissances seulement",
+  "alsoPacks": "Utiliser aussi les packs de connaissances"
 }

@@ -10,7 +10,7 @@ from lumora.jobs.manager import JobCancelled, JobContext
 from lumora.llm.client import Cancelled, fit_to_budget
 from lumora.llm.prompts import render
 from lumora.rag.cite import map_citations, numbered_context
-from lumora.rag.retrieve import Scope, hybrid_search
+from lumora.rag.retrieve import Scope, grounded_search
 
 NOT_COVERED = {
     "en": "I couldn't find this in the selected documents, so I won't guess. Try rephrasing, or select more documents.",
@@ -40,9 +40,10 @@ def qa_mode(
     llm = ctx.services["llm"]
     question = next((m["content"] for m in reversed(history) if m["role"] == "user"), "")
     job.progress(0.1, "Searching your documents")
-    result = hybrid_search(ctx, question, Scope.from_json(chat.get("scope")))
+    result = grounded_search(ctx, question, Scope.from_json(chat.get("scope")))
     if not result.hits:
-        return NO_DOCUMENTS.get(language, NO_DOCUMENTS["en"]), []
+        empty = NOT_COVERED if Scope.from_json(chat.get("scope")).pack_ids else NO_DOCUMENTS
+        return empty.get(language, empty["en"]), []
     if not result.grounded:
         return NOT_COVERED.get(language, NOT_COVERED["en"]), []
     job.progress(0.3, _pages_note(result.hits))

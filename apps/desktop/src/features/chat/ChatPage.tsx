@@ -7,7 +7,7 @@ import { Button, Card } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { useJob } from "@/lib/jobs";
-import { splitCitations, readerLink, type Citation } from "@/lib/citations";
+import { splitCitations, citationLink, type Citation } from "@/lib/citations";
 import { useInstalled } from "../models/hooks";
 import { useCollections, useDocs } from "../library/hooks";
 
@@ -26,6 +26,9 @@ export function ChatPage() {
   const [scopeKey, setScopeKey] = useState<string>(search.get("doc") ? `doc:${search.get("doc")}` : search.get("collection") ? `col:${search.get("collection")}` : "all");
   const collections = useCollections();
   const libraryDocs = useDocs(null);
+  const packs = useQuery({ queryKey: ["packs-installed"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/packs/installed")) as unknown as { id: string; broken: boolean }[] });
+  const hasPacks = (packs.data ?? []).some((p) => !p.broken);
+  const [withPacks, setWithPacks] = useState(false);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState<string | null>(null); // the user's message while the reply streams
   const bottom = useRef<HTMLDivElement>(null);
@@ -41,7 +44,8 @@ export function ChatPage() {
   useEffect(() => { bottom.current?.scrollIntoView?.({ block: "end" }); }, [chat.data?.messages.length, job.state.text]);
 
   const newChat = async () => {
-    const scope = scopeKey.startsWith("doc:") ? { doc_id: scopeKey.slice(4) } : scopeKey.startsWith("col:") ? { collection_id: scopeKey.slice(4) } : {};
+    const base: Record<string, unknown> = scopeKey.startsWith("doc:") ? { doc_id: scopeKey.slice(4) } : scopeKey.startsWith("col:") ? { collection_id: scopeKey.slice(4) } : {};
+    const scope = scopeKey === "packs" ? { pack_ids: ["*"], library: false } : withPacks ? { ...base, pack_ids: ["*"] } : base;
     const c = unwrap(await (await api()).POST("/api/v1/chats", { body: { mode, scope, title: null, project_id: null } })) as unknown as ChatData;
     await qc.invalidateQueries({ queryKey: ["chats"] });
     navigate(`/chat/${c.id}`);
@@ -110,10 +114,14 @@ export function ChatPage() {
                 <span className="text-muted">{t("scope")}</span>
                 <select value={scopeKey} onChange={(e) => setScopeKey(e.target.value)} className="rounded-md border border-border bg-surface px-2 py-1">
                   <option value="all">{t("scopeAll")}</option>
+                  {hasPacks && <option value="packs">{t("scopePacks")}</option>}
                   {collections.data?.map((c) => <option key={c.id} value={`col:${c.id}`}>{t("scopeCollection", { name: c.name })}</option>)}
                   {libraryDocs.data?.filter((d) => d.status === "ready").map((d) => <option key={d.id} value={`doc:${d.id}`}>{t("scopeDoc", { name: d.title })}</option>)}
                 </select>
               </label>
+            )}
+            {mode !== "free" && hasPacks && scopeKey !== "packs" && (
+              <label className="flex items-center gap-1.5"><input type="checkbox" checked={withPacks} onChange={(e) => setWithPacks(e.target.checked)} />{t("alsoPacks")}</label>
             )}
             {mode !== "free" && libraryDocs.isSuccess && libraryDocs.data.length === 0 && <span className="text-muted">{t("noDocsYet")}</span>}
           </div>
@@ -190,7 +198,7 @@ function CitationChip({ c, compact }: { c: Citation; compact?: boolean }) {
   const inferred = Boolean((c as Citation & { inferred?: boolean }).inferred);
   return (
     <Link
-      to={readerLink(c)} aria-label={t("openSource", { label: c.label, title: c.title })} title={`${c.title}${c.label ? ` · ${c.label}` : ""}`}
+      to={citationLink(c)} aria-label={t("openSource", { label: c.label, title: c.title })} title={`${c.title}${c.label ? ` · ${c.label}` : ""}`}
       className={cn("inline-flex items-center rounded-full border border-accent/50 bg-accent/10 px-2 text-xs font-medium text-accent no-underline hover:bg-accent/20", compact ? "mx-0.5 align-baseline" : "py-0.5", inferred && "border-dashed")}
     >
       {compact ? c.n : `${c.n} · ${c.title}${c.label ? ` · ${c.label}` : ""}`}

@@ -367,3 +367,37 @@ def test_refine_and_proofread_with_real_model(api: TestClient) -> None:
     pf = wait(api, api.post(f"/api/v1/documents/{doc['id']}/proofread", json={}).json()["jobId"])
     assert pf["status"] == "done", pf
     print("proofread:", pf["result"]["suggestions"][:2])
+
+
+def test_research_tools_with_real_model(api: TestClient, tmp_path: Path) -> None:
+    """Matrix rows, reference parsing and synthesis with the real 1.7B model on two small papers."""
+    from .test_research import REFS_APA, REFS_NUMBERED, make_paper
+
+    ids = []
+    for i, (title, refs) in enumerate(
+        (("Malaria vaccine trial", REFS_NUMBERED), ("Bed nets and malaria", REFS_APA))
+    ):
+        p = make_paper(tmp_path / f"p{i}.pdf", title, refs=refs)
+        with p.open("rb") as f:
+            up = api.post("/api/v1/library/upload", files={"file": (p.name, f)}).json()
+        assert wait(api, up["jobId"])["status"] == "done"
+        ids.append(up["docId"])
+    j = wait(api, api.post("/api/v1/research/matrix", json={"doc_ids": ids}).json()["jobId"])
+    assert j["status"] == "done" and j["result"]["failed"] == 0, j
+    m = api.get(f"/api/v1/research/matrices/{j['result']['matrixId']}").json()
+    for r in m["rows"]:
+        print("matrix row:", {k: (v["text"][:60], v["page"]) for k, v in r["cells"].items()})
+    text = json.dumps(m["rows"][0]["cells"]).lower()
+    assert "450" in text or "children" in text  # the sample / question come from the paper
+    rj = wait(
+        api,
+        api.post("/api/v1/research/references/extract", json={"doc_id": ids[0]}).json()["jobId"],
+    )
+    print("references result:", rj["result"])
+    assert rj["status"] == "done" and rj["result"]["added"] >= 2, rj
+    refs = api.get("/api/v1/research/references", params={"doc_id": ids[0]}).json()
+    print("references:", [(r["csl"].get("title"), r["csl"].get("DOI")) for r in refs])
+    assert any("Okafor" in json.dumps(r["csl"]) for r in refs)
+    sj = wait(api, api.post("/api/v1/research/synthesis", json={"doc_ids": ids}).json()["jobId"])
+    assert sj["status"] == "done" and sj["result"]["citations"], sj
+    print("synthesis:", sj["result"]["text"][:200])

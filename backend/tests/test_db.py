@@ -17,9 +17,9 @@ def db(tmp_path):  # type: ignore[no-untyped-def]
 
 def test_migrations_apply_once(tmp_path) -> None:  # type: ignore[no-untyped-def]
     d = Database(tmp_path / "m.db")
-    assert d.migrate() == ["0001_init.sql", "0002_library_warnings.sql"]
+    assert d.migrate() == ["0001_init.sql", "0002_library_warnings.sql", "0003_research_packs.sql"]
     assert d.migrate() == []
-    assert d.get_meta("schema_version") == "2"
+    assert d.get_meta("schema_version") == "3"
 
 
 def test_pragmas(db: Database) -> None:

@@ -3,10 +3,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, ProgressBar } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
-import { getBackendInfo, isTauri } from "@/lib/backend";
 import type { Document } from "@/lib/document";
 import { useJob } from "@/lib/jobs";
-import { pickSavePath } from "@/lib/platform";
+import { saveExport } from "@/lib/saveExport";
 
 export interface ThemeInfo {
   id: string; name: string; description: string; bestFor: string; kinds: string[];
@@ -73,23 +72,8 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
   const save = async (r: ExportResult) => {
     setSaveError(null);
     try {
-      const { baseUrl, token } = await getBackendInfo();
-      if (isTauri()) {
-        const dest = await pickSavePath(r.filename, r.format);
-        if (!dest) return; // cancelled
-        const res = await (await api()).POST("/api/v1/exports/{name}/copy", { params: { path: { name: r.file } }, body: { dest } });
-        unwrap(res);
-        setSaved(dest);
-        return;
-      }
-      const res = await fetch(`${baseUrl}/api/v1/exports/${encodeURIComponent(r.file)}`, { headers: { Authorization: `Bearer ${token}` } });
-      if (!res.ok) throw new Error(`${res.status}`);
-      const url = URL.createObjectURL(await res.blob());
-      const a = document_().createElement("a");
-      a.href = url; a.download = r.filename;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setSaved(r.filename);
+      const where = await saveExport(r.file, r.filename, r.format);
+      if (where) setSaved(where);
     } catch (e) {
       setSaveError(e instanceof Error ? e.message : String(e));
     }
@@ -160,4 +144,3 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
   );
 }
 
-const document_ = (): globalThis.Document => globalThis.document;

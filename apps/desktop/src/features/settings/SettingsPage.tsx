@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api, unwrap } from "@/lib/api";
 import { LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
 import { useUi, type ThemeMode } from "@/stores/ui";
+import { BackupsSection } from "./BackupsSection";
 
 const LANGUAGE_NAMES: Record<Language, string> = { en: "English", fr: "Français", ar: "العربية" };
 
@@ -72,7 +73,17 @@ export function SettingsPage() {
           <span className="text-sm font-medium">{t("settings.online")}</span>
         </label>
         <p className="mt-2 text-sm text-muted">{t("settings.onlineHelp")}</p>
+        <label className="mt-3 block text-sm">
+          <span className="mb-1 block font-medium">{t("settings.contactEmail")}</span>
+          <input
+            type="email" dir="ltr" key={settings.data?.contact_email ?? ""} defaultValue={settings.data?.contact_email ?? ""} disabled={!settings.data}
+            onBlur={(e) => { if (e.target.value !== (settings.data?.contact_email ?? "")) save.mutate({ contact_email: e.target.value }); }}
+            className="w-full rounded-md border border-border bg-bg p-2"
+          />
+          <span className="mt-1 block text-xs text-muted">{t("settings.contactEmailHelp")}</span>
+        </label>
       </div>
+      <BackupsSection />
     </div>
   );
 }

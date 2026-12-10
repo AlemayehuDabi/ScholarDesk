@@ -13,6 +13,8 @@ _MARKER = re.compile(r"\[(\d+(?:\s*[,;-]\s*\d+)*)\]")
 
 
 def locator_label(h: Hit) -> str:
+    if h.pack_id:
+        return " – ".join(x for x in (h.pack_title, h.heading_path) if x)
     if h.slide is not None:
         return f"slide {h.slide}"
     if h.page_start is not None:
@@ -75,6 +77,11 @@ def map_citations(answer: str, hits: list[Hit]) -> tuple[str, list[dict[str, Any
                 "heading": h.heading_path,
                 "boxes": h.boxes,
                 "quote": h.text[:240],
+                **(
+                    {"packId": h.pack_id, "packTitle": h.pack_title, "articlePath": h.article_path}
+                    if h.pack_id
+                    else {}
+                ),
             }
         )
     return clean, cites

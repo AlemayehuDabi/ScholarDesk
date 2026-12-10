@@ -44,6 +44,7 @@ def main() -> None:
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'storage' / 'migrations'}:lumora/storage/migrations",
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'prompts'}:lumora/prompts",
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'schemas'}:lumora/schemas",
+        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'catalog'}:lumora/catalog",
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'fonts'}:lumora/fonts",
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'csl'}:lumora/csl",
         "--add-data", f"{ROOT / 'backend' / 'lumora' / 'themes'}:lumora/themes",
@@ -54,7 +55,7 @@ def main() -> None:
         for mod in HEAVY:
             cmd[-1:-1] = ["--hidden-import", mod]
         # citeproc_styles ships ~10,000 CSL files (90 MB); we bundle only the styles we offer (lumora/csl).
-        for pkg in ("citeproc", "typst"):
+        for pkg in ("citeproc", "typst", "libzim"):
             cmd[-1:-1] = ["--collect-all", pkg]
     if args.with_ocr:
         cmd[-1:-1] = ["--collect-all", "rapidocr_onnxruntime"]

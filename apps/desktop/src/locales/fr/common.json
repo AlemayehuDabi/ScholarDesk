@@ -47,7 +47,9 @@
     "textSize": "Taille du texte",
     "dyslexiaFont": "Police adaptée à la dyslexie",
     "online": "Recherche en ligne",
-    "onlineHelp": "Désactivée par défaut. Seules les requêtes de recherche sortent ; vos documents ne quittent jamais cet appareil."
+    "onlineHelp": "Désactivée par défaut. Seules les requêtes de recherche sortent ; vos documents ne quittent jamais cet appareil.",
+    "contactEmail": "Adresse e-mail de contact (facultatif)",
+    "contactEmailHelp": "Certaines bases gratuites demandent une adresse de contact pour vous joindre si un programme se comporte mal. Elle n’est envoyée que si la recherche en ligne est activée."
   },
   "home": {
     "welcome": "Que souhaitez-vous faire ?",

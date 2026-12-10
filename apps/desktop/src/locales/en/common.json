@@ -47,7 +47,9 @@
     "textSize": "Text size",
     "dyslexiaFont": "Dyslexia-friendly font",
     "online": "Online research",
-    "onlineHelp": "Off by default. Only search queries go out; your documents never leave this device."
+    "onlineHelp": "Off by default. Only search queries go out; your documents never leave this device.",
+    "contactEmail": "Contact email (optional)",
+    "contactEmailHelp": "Some free databases ask for a contact address so they can reach you if a program misbehaves. It is only sent when online research is on."
   },
   "home": {
     "welcome": "What would you like to do?",

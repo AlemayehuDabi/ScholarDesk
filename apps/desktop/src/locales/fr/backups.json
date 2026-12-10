@@ -1,0 +1,23 @@
+{
+  "title": "Sauvegardes de projet",
+  "help": "Enregistrez un projet entier (articles, documents, discussions, cartes) dans un seul fichier à garder sur une clé USB et à restaurer sur un autre ordinateur.",
+  "noProjects": "Il n’y a pas encore de projet à sauvegarder.",
+  "project": "Projet",
+  "make": "Sauvegarder",
+  "working": "En cours…",
+  "made": "Sauvegarde enregistrée : {{name}}",
+  "list": "Sauvegardes sur cet ordinateur",
+  "restore": "Restaurer",
+  "restoreOne": "Restaurer {{project}}",
+  "saveCopy": "Enregistrer une copie…",
+  "saveCopyOne": "Enregistrer une copie de {{project}}",
+  "savedTo": "Enregistré : {{where}}",
+  "delete": "Supprimer",
+  "deleteOne": "Supprimer la sauvegarde de {{project}}",
+  "confirmDelete": "Supprimer {{name}} ?",
+  "restored": "Restauré sous « {{name}} ».",
+  "fromFile": "Restaurer depuis un fichier",
+  "chooseFile": "Choisir un fichier de sauvegarde…",
+  "pathLabel": "Chemin du fichier de sauvegarde",
+  "error": "Un problème est survenu : {{error}}"
+}

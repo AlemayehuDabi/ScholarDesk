@@ -74,6 +74,9 @@ class Scope:
     doc_ids: list[str] | None = None
     collection_id: str | None = None
     project_id: str | None = None
+    # Knowledge packs to ground in as well: ids, or ["*"] for every installed pack.
+    pack_ids: list[str] | None = None
+    library: bool = True  # False: answer from the packs only
 
     @classmethod
     def from_json(cls, data: dict[str, Any] | None) -> Scope:
@@ -82,6 +85,8 @@ class Scope:
             d.get("doc_ids") or ([d["doc_id"]] if d.get("doc_id") else None),
             d.get("collection_id"),
             d.get("project_id"),
+            d.get("pack_ids") or None,
+            d.get("library", True) is not False,
         )
 
 
@@ -99,6 +104,10 @@ class Hit:
     score: float = 0.0
     similarity: float = 0.0
     sources: list[str] = field(default_factory=list)
+    # Set for passages that come from an offline knowledge pack instead of the user's library.
+    pack_id: str | None = None
+    pack_title: str | None = None
+    article_path: str | None = None
 
 
 @dataclass
@@ -279,11 +288,71 @@ def hybrid_search(
     )
 
 
-def _is_grounded(ctx: AppContext, max_sim: float, overlap: float, n_query_tokens: int) -> bool:
+def _is_grounded(
+    ctx: AppContext,
+    max_sim: float,
+    overlap: float,
+    n_query_tokens: int,
+    *,
+    semantic_only: bool = False,
+) -> bool:
     """Grounding guard (IMPLEMENTATION §8.2): refuse to answer from documents that do not cover the
-    question. Passes on strong semantic similarity (calibrated per embedder) or real keyword overlap."""
+    question. Passes on strong semantic similarity (calibrated per embedder) or real keyword overlap.
+    `semantic_only` (knowledge packs, which are broad) trusts keyword overlap only when the embedder has no
+    semantic model to calibrate against (the hashing fallback)."""
     thr = float(getattr(ctx.services["embedder"], "min_similarity", 0.99))
     if max_sim >= thr:
         return True
+    if semantic_only and thr < 0.99:
+        return False
     need = 0.34 if n_query_tokens >= 3 else 0.5
     return overlap >= need
+
+
+def grounded_search(
+    ctx: AppContext, query: str, scope: Scope | None = None, top_k: int | None = None
+) -> Retrieval:
+    """Library and/or knowledge-pack passages for a question. With both in scope each contributes about half
+    of the passages, and a source that does not actually cover the question is left out."""
+    scope = scope or Scope()
+    if not scope.pack_ids:
+        return hybrid_search(ctx, query, scope, top_k)
+    from lumora.packs.retrieve import search_packs
+
+    k = top_k or TOP_BY_TIER.get(ctx.services.get("tier", "lite"), 6)
+    ids = None if scope.pack_ids == ["*"] else scope.pack_ids
+    pack_hits = search_packs(ctx, query, ids, top_k=k)
+    q_tokens = set(content_tokens(query))
+
+    def overlap(hits: list[Hit]) -> float:
+        if not q_tokens:
+            return 0.0
+        return max(
+            (len(q_tokens & set(content_tokens(h.text))) / len(q_tokens) for h in hits[:3]),
+            default=0.0,
+        )
+
+    p_sim = max((h.similarity for h in pack_hits), default=0.0)
+    p_ok = bool(pack_hits) and _is_grounded(
+        ctx, p_sim, overlap(pack_hits), len(q_tokens), semantic_only=True
+    )
+    if not scope.library:
+        return Retrieval(pack_hits[:k] if p_ok else pack_hits, p_ok, p_sim, overlap(pack_hits))
+    lib = hybrid_search(ctx, query, scope, top_k)
+    if not lib.grounded and not p_ok:
+        both = (lib.hits + pack_hits)[:k]
+        return Retrieval(
+            both,
+            False,
+            max(lib.max_similarity, p_sim),
+            max(lib.lexical_overlap, overlap(pack_hits)),
+        )
+    use_lib, use_pack = lib.hits if lib.grounded else [], pack_hits if p_ok else []
+    if use_lib and use_pack:
+        take_lib = (k + 1) // 2
+        hits = use_lib[:take_lib] + use_pack[: k - min(take_lib, len(use_lib))]
+    else:
+        hits = (use_lib or use_pack)[:k]
+    return Retrieval(
+        hits, True, max(lib.max_similarity, p_sim), max(lib.lexical_overlap, overlap(pack_hits))
+    )

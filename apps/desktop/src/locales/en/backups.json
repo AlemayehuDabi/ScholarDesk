@@ -1,0 +1,23 @@
+{
+  "title": "Project backups",
+  "help": "Save a whole project (papers, documents, chats, flashcards) in one file you can keep on a USB stick and restore on another computer.",
+  "noProjects": "There are no projects to back up yet.",
+  "project": "Project",
+  "make": "Back up",
+  "working": "Working…",
+  "made": "Backup saved: {{name}}",
+  "list": "Backups on this computer",
+  "restore": "Restore",
+  "restoreOne": "Restore {{project}}",
+  "saveCopy": "Save a copy…",
+  "saveCopyOne": "Save a copy of {{project}}",
+  "savedTo": "Saved: {{where}}",
+  "delete": "Delete",
+  "deleteOne": "Delete the backup of {{project}}",
+  "confirmDelete": "Delete {{name}}?",
+  "restored": "Restored as “{{name}}”.",
+  "fromFile": "Restore from a file",
+  "chooseFile": "Choose a backup file…",
+  "pathLabel": "Path of the backup file",
+  "error": "Something went wrong: {{error}}"
+}

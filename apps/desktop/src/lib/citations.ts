@@ -10,6 +10,10 @@ export interface Citation {
   heading: string;
   boxes: { page: number; box: number[] }[];
   quote: string;
+  /** Set for passages from an offline knowledge pack instead of the library. */
+  packId?: string;
+  packTitle?: string;
+  articlePath?: string;
 }
 
 export type Segment = { kind: "text"; text: string } | { kind: "cite"; n: number };
@@ -37,4 +41,10 @@ export function readerLink(c: Pick<Citation, "docId" | "page" | "slide" | "chunk
   if (page != null) q.set("page", String(page));
   q.set("hl", c.chunkId);
   return `/reader/${c.docId}?${q.toString()}`;
+}
+
+/** Where any citation opens: a library passage in the reader, or a knowledge-pack article in the pack browser. */
+export function citationLink(c: Pick<Citation, "docId" | "page" | "slide" | "chunkId" | "packId" | "articlePath">): string {
+  if (c.packId) return `/packs?pack=${encodeURIComponent(c.packId)}&article=${encodeURIComponent(c.articlePath ?? "")}`;
+  return readerLink(c);
 }

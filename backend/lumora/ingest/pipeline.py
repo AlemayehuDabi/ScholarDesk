@@ -146,7 +146,9 @@ def ingest(ctx: AppContext, job: JobContext, doc_id: str) -> dict[str, Any]:
             hint = f" {parsed.warnings[0]}." if parsed.warnings else ""
             raise IngestError("No readable text was found in this document." + hint)
         job.progress(0.5, "Indexing")
-        title = parsed.title or row["title"]
+        # Papers fetched online arrive with authoritative citation data from the provider: keep it.
+        known = row["csl_json"] if row["source"] == "online" and row["csl_json"] else None
+        title = row["title"] if known else (parsed.title or row["title"])
         drop_chunks(ctx, doc_id)  # re-ingest replaces old chunks and their vectors
         with ctx.db.tx() as c:
             ids = []
@@ -177,7 +179,7 @@ def ingest(ctx: AppContext, job: JobContext, doc_id: str) -> dict[str, Any]:
             (
                 title,
                 parsed.pages,
-                json.dumps(_csl(parsed, title)),
+                known or json.dumps(_csl(parsed, title)),
                 json.dumps(parsed.warnings) if parsed.warnings else None,
                 doc_id,
             ),
