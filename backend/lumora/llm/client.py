@@ -104,6 +104,11 @@ class LLMClient:
     def close(self) -> None:
         self._http.close()
 
+    def upstream(self) -> tuple[str, dict[str, str]]:
+        """Where this client talks to and how to authenticate (used by the Classroom host proxy)."""
+        auth = self._http.headers.get("authorization")
+        return self.base_url, ({"Authorization": auth} if auth else {})
+
     # -- chat --------------------------------------------------------------------------------
     def _payload(
         self, messages: Sequence[Message], stream: bool, opts: dict[str, Any]

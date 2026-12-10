@@ -401,3 +401,41 @@ def test_research_tools_with_real_model(api: TestClient, tmp_path: Path) -> None
     sj = wait(api, api.post("/api/v1/research/synthesis", json={"doc_ids": ids}).json()["jobId"])
     assert sj["status"] == "done" and sj["result"]["citations"], sj
     print("synthesis:", sj["result"]["text"][:200])
+
+
+def test_classroom_host_proxies_the_real_model_to_a_student(
+    api: TestClient, tmp_path: Path
+) -> None:
+    """The host's proxy in front of the real llama-server: a second device gets streamed and schema-constrained
+    answers through it, with no internet involved."""
+    host = api.post(
+        "/api/v1/classroom/host/start", json={"port": 0, "name": "Real test", "concurrency": 2}
+    )
+    assert host.status_code == 200, host.text
+    st = host.json()
+    try:
+        from .test_classroom import make_client
+
+        student = next(make_client(tmp_path, "student"))
+        j = student.post(
+            "/api/v1/classroom/join",
+            json={"host": "127.0.0.1", "port": st["port"], "code": st["code"], "name": "Alice"},
+        )
+        assert j.status_code == 200, j.text
+        llm = student.ctx.services["llm"]  # type: ignore[attr-defined]
+        text = llm.chat(
+            [{"role": "user", "content": "In one short sentence, what is photosynthesis?"}],
+            max_tokens=80,
+        )
+        print("student got:", text.strip()[:120])
+        assert len(text.strip()) > 15 and "<think>" not in text
+        out = llm.json(
+            [{"role": "user", "content": "Create an outline for a short essay on rivers."}],
+            OUTLINE,
+            max_tokens=500,
+        )
+        assert 3 <= len(out["sections"]) <= 6
+        s = api.get("/api/v1/classroom/status").json()["host"]
+        assert s["students"][0]["requests"] >= 2
+    finally:
+        api.post("/api/v1/classroom/host/stop")

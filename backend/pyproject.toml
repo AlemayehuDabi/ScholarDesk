@@ -37,6 +37,7 @@ dependencies = [
   "arabic-reshaper>=3.1.0",
   "python-bidi>=0.6.12",
   "libzim>=4.1.0",
+  "zeroconf>=0.154.0",
 ]
 
 [project.optional-dependencies]

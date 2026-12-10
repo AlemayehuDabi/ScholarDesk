@@ -78,6 +78,8 @@ def create_app(settings: Settings | None = None, ctx: AppContext | None = None) 
 
             ctx.jobs.submit("library.reindex", lambda jc: reindex_all(ctx, jc))
         yield
+        if (hosting := ctx.services.get("classroom_host")) is not None:
+            hosting.stop()  # close the class port when the app quits
         ctx.jobs.shutdown()
         models.shutdown()
         ctx.db.close()

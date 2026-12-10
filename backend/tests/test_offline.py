@@ -23,7 +23,13 @@ from .packs_fixture import make_zim
 A = "/api/v1"
 ROOT = Path(__file__).resolve().parents[1] / "lumora"
 # The only modules that may open a connection themselves: the gate, and the local/user-chosen LLM server clients.
-ALLOWED_CLIENTS = {"net.py", "llm/runner.py", "llm/backends.py", "llm/client.py"}
+ALLOWED_CLIENTS = {
+    "net.py",
+    "llm/runner.py",
+    "llm/backends.py",
+    "llm/client.py",
+    "classroom/host.py",
+}  # host.py: the Classroom proxy talks only to this computer's own model server
 
 
 def test_only_the_gate_and_the_llm_clients_create_http_connections() -> None:

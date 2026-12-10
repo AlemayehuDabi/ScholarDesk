@@ -1,10 +1,11 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Card, ProgressBar } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { useJob } from "@/lib/jobs";
 import { LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
+import { JoinPanel } from "@/features/classroom/JoinPanel";
 import { pickFile } from "@/lib/platform";
 import { useUi } from "@/stores/ui";
 import { startImport, startJob, useCatalog, useHardware } from "../models/hooks";
@@ -24,6 +25,9 @@ export function Onboarding({ onFinished }: { onFinished: () => void }) {
   const [projectName, setProjectName] = useState(t("projectDefault"));
   const [path, setPath] = useState("");
   const [modelReady, setModelReady] = useState(false);
+  const [joining, setJoining] = useState(false);
+  const settings = useQuery({ queryKey: ["settings"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/settings")) });
+  const classroomOn = settings.data?.feature_flags?.classroom !== false;
 
   const recommended = catalog.data?.find((m) => m.recommended);
   const running = job.state.status === "running";
@@ -116,6 +120,12 @@ export function Onboarding({ onFinished }: { onFinished: () => void }) {
                   <Button variant="secondary" onClick={() => void pickFile(["gguf"]).then((p) => p && setPath(p))}>…</Button>
                   <Button variant="secondary" disabled={!path.trim() || running} onClick={() => void importModel()}>{t("importFile")}</Button>
                 </div>
+                {classroomOn && (
+                  <div className="space-y-2 border-t border-border pt-3">
+                    <Button variant="secondary" className="w-full" aria-expanded={joining} disabled={running} onClick={() => setJoining(!joining)}>{t("connectHost")}</Button>
+                    {joining && <JoinPanel onJoined={() => setModelReady(true)} />}
+                  </div>
+                )}
               </div>
             )}
             {running && (

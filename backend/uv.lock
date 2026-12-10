@@ -1464,6 +1464,7 @@ dependencies = [
     { name = "tokenizers" },
     { name = "typst" },
     { name = "uvicorn" },
+    { name = "zeroconf" },
 ]
 
 [package.optional-dependencies]
@@ -1539,6 +1540,7 @@ requires-dist = [
     { name = "types-psutil", marker = "extra == 'dev'" },
     { name = "typst", specifier = ">=0.11" },
     { name = "uvicorn", specifier = ">=0.32" },
+    { name = "zeroconf", specifier = ">=0.154.0" },
     { name = "zeroconf", marker = "extra == 'classroom'", specifier = ">=0.136" },
 ]
 provides-extras = ["ocr", "packs", "classroom", "vault", "build", "dev"]

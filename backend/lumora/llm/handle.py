@@ -78,6 +78,11 @@ class LLMHandle:
     def ready(self) -> bool:
         return self._client is not None
 
+    def upstream(self) -> tuple[str, dict[str, str]] | None:
+        """(base URL, auth headers) of the model server behind this handle, when it is an HTTP one."""
+        up = getattr(self._client, "upstream", None)
+        return up() if callable(up) else None
+
     def _c(self) -> LLM:
         if self._client is None:
             raise LLMError("No model is active. Open Models and choose one first.")

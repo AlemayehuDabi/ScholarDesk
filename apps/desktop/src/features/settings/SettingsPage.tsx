@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api, unwrap } from "@/lib/api";
 import { LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
 import { useUi, type ThemeMode } from "@/stores/ui";
+import { ClassroomSection } from "@/features/classroom/ClassroomSection";
 import { BackupsSection } from "./BackupsSection";
 
 const LANGUAGE_NAMES: Record<Language, string> = { en: "English", fr: "Français", ar: "العربية" };
@@ -83,6 +84,7 @@ export function SettingsPage() {
           <span className="mt-1 block text-xs text-muted">{t("settings.contactEmailHelp")}</span>
         </label>
       </div>
+      <ClassroomSection />
       <BackupsSection />
     </div>
   );
