@@ -351,7 +351,10 @@
     "level": "Reading level",
     "levelKeep": "As it is",
     "resetControls": "Reset controls",
-    "drift": "This rewrite may have drifted from the original meaning. Check it carefully."
+    "drift": "This rewrite may have drifted from the original meaning. Check it carefully.",
+    "tryBranch": "Try on a branch",
+    "branchSaved": "Saved to the branch “{{name}}”. Compare it in History, then merge it or delete it.",
+    "smallModel": "Always read the changes. Small models can miss details; larger models (4B and up) rewrite more reliably."
   },
   "proofread": {
     "title": "Proofread",
@@ -390,5 +393,14 @@
       "changed": "Changed",
       "moved": "Moved"
     }
+  },
+  "branches": {
+    "title": "Branches",
+    "compare": "Compare with {{name}}",
+    "merge": "Merge {{name}} into the document",
+    "mergeShort": "Merge",
+    "drop": "Delete the branch {{name}}",
+    "dropShort": "Delete",
+    "help": "A branch is a trial copy. Your original stays as it is until you merge."
   }
 }

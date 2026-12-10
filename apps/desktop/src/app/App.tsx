@@ -1,10 +1,12 @@
-import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { HashRouter, useRoutes } from "react-router-dom";
 import { Onboarding } from "@/features/onboarding";
 import { loadFeatures } from "@/features/load";
 import { FEATURES } from "@/features/registry";
+import { LockScreen } from "@/features/vault/LockScreen";
+import { useIdleLock, useVaultStatus } from "@/features/vault/hooks";
 import { api } from "@/lib/api";
 import { setLanguage } from "@/lib/i18n";
 import { applyUiToDocument, useUi } from "@/stores/ui";
@@ -48,6 +50,13 @@ export function Gate() {
     queryKey: ["settings"], retry: false,
     queryFn: async () => (await (await api()).GET("/api/v1/settings")).data,
   });
+  const vault = useVaultStatus();
+  const qc = useQueryClient();
+  const v = vault.data;
+  useIdleLock(!!v?.enabled && !v.locked, v?.idleMinutes ?? 0, () => {
+    void (async () => { await (await api()).POST("/api/v1/vault/lock", { body: { force: true } }); await qc.invalidateQueries(); })();
+  });
+  if (v?.locked) return <LockScreen />;
   const needsOnboarding = settings.data?.onboarding_done === false && !dismissed;
   return (
     <>

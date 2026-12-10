@@ -19,7 +19,7 @@ export function DiffText({ parts }: { parts: InlinePart[] }) {
 export function ReviewChanges({ proposal, problem, onApply, onDiscard, onRetry }: {
   proposal: Proposal;
   problem: ApplyProblem | null;
-  onApply: (blockIds: string[]) => void;
+  onApply: (blockIds: string[], toBranch?: string) => void;
   onDiscard: () => void;
   onRetry: () => void;
 }) {
@@ -55,6 +55,7 @@ export function ReviewChanges({ proposal, problem, onApply, onDiscard, onRetry }
       {problem?.kind === "error" && <p role="alert" className="text-sm text-danger">{t("refine.failed", { error: problem.message })}</p>}
       <div className="flex gap-2">
         <Button disabled={picked.size === 0 || none || problem?.kind === "conflict"} onClick={() => onApply([...picked])}>{t("refine.apply", { count: picked.size })}</Button>
+        <Button variant="secondary" disabled={picked.size === 0 || none || problem?.kind === "conflict"} onClick={() => onApply([...picked], `try-${new Date().toISOString().slice(5, 16).replace(/[:T]/g, "-")}`)}>{t("refine.tryBranch")}</Button>
         <Button variant="ghost" onClick={onDiscard}>{none ? t("refine.close") : t("refine.discard")}</Button>
       </div>
     </section>

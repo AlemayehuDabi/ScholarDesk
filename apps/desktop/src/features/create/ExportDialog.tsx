@@ -1,3 +1,4 @@
+import { Dialog } from "@/components/Dialog";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -80,8 +81,7 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={t("export.title")} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-full w-full max-w-5xl flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface p-5 shadow-xl md:flex-row">
+    <Dialog label={t("export.title")} onClose={onClose} className="flex max-h-full w-full max-w-5xl flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface p-5 shadow-xl md:flex-row">
         <div className="w-full space-y-4 md:w-80 md:shrink-0">
           <h2 className="text-lg font-semibold">{t("export.title")}</h2>
 
@@ -139,8 +139,7 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
           {previewError ? <p role="alert" className="p-4 text-sm text-danger">{t("export.previewError")}</p>
             : <iframe title={t("export.preview")} sandbox="" srcDoc={preview ?? ""} className="h-full min-h-[60vh] w-full bg-white" />}
         </div>
-      </div>
-    </div>
+      </Dialog>
   );
 }
 

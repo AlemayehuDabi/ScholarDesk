@@ -36,3 +36,12 @@ def require_token(ctx: Ctx, authorization: Annotated[str | None, Header()] = Non
         supplied = authorization[7:].strip()
     if not supplied or not hmac.compare_digest(supplied, expected):
         raise HTTPException(status_code=401, detail="Missing or invalid token")
+
+
+def require_unlocked(ctx: Ctx) -> None:
+    """While the vault is locked nothing but the vault's own routes answers (423 Locked)."""
+    vault = ctx.services.get("vault")
+    if vault is not None and vault.locked:
+        raise HTTPException(
+            status_code=423, detail="The vault is locked. Enter your passphrase to continue."
+        )

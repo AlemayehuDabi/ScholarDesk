@@ -44,8 +44,30 @@ class Settings:
         return self.data_dir / "workspaces" / self.workspace_id
 
     @property
+    def vault_path(self) -> Path:
+        return self.data_dir / "vault.json"
+
+    @property
+    def vault_enabled(self) -> bool:
+        return self.vault_path.exists()
+
+    @property
+    def runtime_dir(self) -> Path:
+        """Where the decrypted working copy lives while the vault is unlocked (wiped on lock)."""
+        return self.data_dir / "runtime" / self.workspace_id
+
+    @property
+    def sealed_db_path(self) -> Path:
+        return self.workspace_dir / "lumora.db.sealed"
+
+    @property
     def db_path(self) -> Path:
-        return self.workspace_dir / "lumora.db"
+        """The live database: in the workspace normally, in the private runtime folder when a vault is on."""
+        return (
+            self.runtime_dir / "lumora.db"
+            if self.vault_enabled
+            else self.workspace_dir / "lumora.db"
+        )
 
     @property
     def models_dir(self) -> Path:

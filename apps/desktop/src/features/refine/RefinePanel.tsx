@@ -35,6 +35,7 @@ export function RefinePanel({ target, sectionTarget, rf, disabled }: {
     <div className="space-y-4 p-3">
       <section aria-label={t("refine.title")} className="space-y-3">
         <h3 className="text-sm font-semibold">{t("refine.title")}</h3>
+        <p role="note" className="text-xs text-muted">{t("refine.smallModel")}</p>
         <p role="status" className="rounded-md bg-surface-2 px-2 py-1.5 text-xs">
           {wide === null ? t("refine.noTarget")
             : wide.snippet ? t("refine.targetSnippet", { section: wide.sectionTitle || t("refine.untitled") })
@@ -72,8 +73,9 @@ export function RefinePanel({ target, sectionTarget, rf, disabled }: {
         </div>
       )}
       {!rf.proposal && rf.problem?.kind === "error" && <p role="alert" className="text-sm text-danger">{t("refine.failed", { error: rf.problem.message })}</p>}
+      {rf.branch && <p role="status" className="text-sm text-ok">{t("refine.branchSaved", { name: rf.branch })}</p>}
       {rf.proposal && (
-        <ReviewChanges proposal={rf.proposal} problem={rf.problem} onApply={(ids) => void rf.accept(ids)} onDiscard={rf.discard}
+        <ReviewChanges proposal={rf.proposal} problem={rf.problem} onApply={(ids, br) => void rf.accept(ids, br)} onDiscard={rf.discard}
           onRetry={() => { const p = rf.proposal; rf.discard(); if (p) void rf.run(p.selection, { instruction: p.instruction, controls }); }} />
       )}
     </div>

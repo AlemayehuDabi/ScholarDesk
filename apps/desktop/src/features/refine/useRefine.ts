@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { api, unwrap } from "@/lib/api";
 import type { Document } from "@/lib/document";
@@ -21,6 +21,7 @@ async function post(path: string, docId: string, body: unknown): Promise<{ ok: b
 
 /** Propose -> review -> accept for refine. A proposal changes nothing; accepting writes one undoable version. */
 export function useRefine({ docId, flush, onDocument }: Deps) {
+  const qc = useQueryClient();
   const job = useJob();
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [problem, setProblem] = useState<ApplyProblem | null>(null);
@@ -36,17 +37,25 @@ export function useRefine({ docId, flush, onDocument }: Deps) {
     else if (state.status === "error") setProblem({ kind: "error", message: state.error ?? "" });
   }, [docId, flush, job]);
 
-  const accept = useCallback(async (blockIds: string[]) => {
+  const [branch, setBranch] = useState<string | null>(null);
+  const accept = useCallback(async (blockIds: string[], toBranch?: string) => {
     if (!proposal) return;
     const changes = proposal.changes.filter((c) => blockIds.includes(c.blockId)).map((c) => ({ blockId: c.blockId, after: c.after }));
     if (changes.length === 0) { setProposal(null); return; }
-    const r = await post("/api/v1/documents/{doc_id}/refine/apply", docId, { selection: proposal.selection, changes, base_version: proposal.baseVersion, branch: "main" });
-    if (r.ok) { setProposal(null); onDocument(r.data as Document); }
+    if (toBranch) {
+      const made = await (await api()).POST("/api/v1/documents/{doc_id}/branches", { params: { path: { doc_id: docId } }, body: { name: toBranch, from_version: proposal.baseVersion } });
+      if (made.error !== undefined) { setProblem({ kind: "error", message: String((made.error as { detail?: unknown }).detail ?? "") }); return; }
+    }
+    const r = await post("/api/v1/documents/{doc_id}/refine/apply", docId, { selection: proposal.selection, changes, base_version: toBranch ? null : proposal.baseVersion, branch: toBranch ?? "main" });
+    if (r.ok) {
+      setProposal(null);
+      if (toBranch) { setBranch(toBranch); void qc.invalidateQueries({ queryKey: ["branches", docId] }); } else onDocument(r.data as Document);
+    }
     else setProblem(r.status === 409 ? { kind: "conflict" } : { kind: "error", message: r.detail });
-  }, [proposal, docId, onDocument]);
+  }, [proposal, docId, onDocument, qc]);
 
   const discard = useCallback(() => { setProposal(null); setProblem(null); job.reset(); }, [job]);
-  return { job: job.state, cancel: job.cancel, running: job.state.status === "running", proposal, problem, run, accept, discard };
+  return { job: job.state, cancel: job.cancel, running: job.state.status === "running", proposal, problem, branch, clearBranch: () => setBranch(null), run, accept, discard };
 }
 
 /** Same shape for the proofread pass. */

@@ -351,7 +351,10 @@
     "level": "Niveau de lecture",
     "levelKeep": "Tel quel",
     "resetControls": "Réinitialiser",
-    "drift": "Cette réécriture s’éloigne peut-être du sens d’origine. Vérifiez-la attentivement."
+    "drift": "Cette réécriture s’éloigne peut-être du sens d’origine. Vérifiez-la attentivement.",
+    "tryBranch": "Essayer sur une branche",
+    "branchSaved": "Enregistré dans la branche « {{name}} ». Comparez-la dans l’historique, puis fusionnez-la ou supprimez-la.",
+    "smallModel": "Relisez toujours les changements. Les petits modèles peuvent manquer des détails ; les plus grands (4B et plus) réécrivent plus fidèlement."
   },
   "proofread": {
     "title": "Relecture",
@@ -390,5 +393,14 @@
       "changed": "Modifié",
       "moved": "Déplacé"
     }
+  },
+  "branches": {
+    "title": "Branches",
+    "compare": "Comparer avec {{name}}",
+    "merge": "Fusionner {{name}} dans le document",
+    "mergeShort": "Fusionner",
+    "drop": "Supprimer la branche {{name}}",
+    "dropShort": "Supprimer",
+    "help": "Une branche est une copie d’essai. Votre original reste intact jusqu’à la fusion."
   }
 }

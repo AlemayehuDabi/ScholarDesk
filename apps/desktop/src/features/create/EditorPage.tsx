@@ -44,7 +44,7 @@ export function EditorPage() {
   const [panel, setPanel] = useState<"history" | "properties" | "refine">("history");
   const [editor, setEditor] = useState<Editor | null>(null);
   const [selTarget, setSelTarget] = useState<RefineTarget | null>(null);
-  const [compare, setCompare] = useState<{ from?: number } | null>(null);
+  const [compare, setCompare] = useState<{ from?: number; to?: string } | null>(null);
   const [dataOpen, setDataOpen] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
@@ -256,7 +256,7 @@ export function EditorPage() {
       </div>
 
       {dataOpen && <DataDialog error={dataError} onClose={() => { setDataOpen(false); setDataError(null); }} onInsert={(k, text, ct) => void insertData(k, text, ct)} />}
-      {compare && <CompareDialog docId={docId} current={server?.version ?? local.version} initialFrom={compare.from} onClose={() => setCompare(null)} />}
+      {compare && <CompareDialog docId={docId} current={server?.version ?? local.version} initialFrom={compare.from} initialTo={compare.to} onClose={() => setCompare(null)} />}
       {exportOpen && <ExportDialog doc={server ?? local} onClose={() => setExportOpen(false)} />}
       <RightPanel>
         <div className="flex border-b border-border text-sm" role="tablist">
@@ -264,7 +264,7 @@ export function EditorPage() {
             <button key={p} type="button" role="tab" aria-selected={panel === p} onClick={() => setPanel(p)} className={`flex-1 px-3 py-2 ${panel === p ? "border-b-2 border-accent font-medium" : "text-muted"}`}>{p === "history" ? t("history.title") : p === "properties" ? t("editor.properties") : t("refine.tab")}</button>
           ))}
         </div>
-        {panel === "history" ? <VersionsPanel docId={docId} current={server?.version ?? local.version} disabled={locked} onRestore={(v) => void restore(v)} onCompare={(v) => setCompare({ from: v })} />
+        {panel === "history" ? <VersionsPanel docId={docId} current={server?.version ?? local.version} disabled={locked} onRestore={(v) => void restore(v)} onCompare={(v) => setCompare({ from: v })} onCompareBranch={(b) => setCompare({ to: b })} onMerged={() => void fetchDocument(docId).then(adopt)} />
           : panel === "properties" ? <PropertiesPanel doc={local} disabled={locked} onChange={(p) => void applySettings(p)} />
           : <><RefinePanel target={target} sectionTarget={wholeSection} rf={refine} disabled={locked && !refine.running} /><div className="border-t border-border p-3"><ProofreadPanel pf={proof} disabled={locked && !proof.running} /></div></>}
       </RightPanel>

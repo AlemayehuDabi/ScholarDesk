@@ -14,6 +14,7 @@ from lumora.registry import Registry, registry
 class RouterSpec:
     router: APIRouter
     public: bool = False  # public routers skip bearer-token auth (health only)
+    locked_ok: bool = False  # reachable while the vault is locked (the vault's own routes)
 
 
 ROUTES: Registry[RouterSpec] = registry("routers")

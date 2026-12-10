@@ -1,3 +1,4 @@
+import { Dialog } from "@/components/Dialog";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui";
@@ -13,8 +14,7 @@ export function DataDialog({ onInsert, onClose, error }: {
   const [chartType, setChartType] = useState<"bar" | "line" | "pie" | "scatter">("bar");
   const [text, setText] = useState("");
   return (
-    <div role="dialog" aria-modal="true" aria-label={t("editor.dataTitle")} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-lg space-y-3 rounded-xl border border-border bg-surface p-5 shadow-xl">
+    <Dialog label={t("editor.dataTitle")} onClose={onClose} className="w-full max-w-lg space-y-3 rounded-xl border border-border bg-surface p-5 shadow-xl">
         <h2 className="text-lg font-semibold">{t("editor.dataTitle")}</h2>
         <p className="text-sm text-muted">{t("editor.dataHelp")}</p>
         <div role="radiogroup" aria-label={t("editor.dataTitle")} className="flex gap-2">
@@ -32,7 +32,6 @@ export function DataDialog({ onInsert, onClose, error }: {
           <Button variant="ghost" onClick={onClose}>{t("editor.dataCancel")}</Button>
           <Button disabled={!text.trim()} onClick={() => onInsert(kind, text, chartType)}>{t("editor.dataInsert")}</Button>
         </div>
-      </div>
-    </div>
+      </Dialog>
   );
 }

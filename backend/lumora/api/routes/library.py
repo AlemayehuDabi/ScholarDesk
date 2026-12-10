@@ -21,6 +21,7 @@ from lumora.ingest.parsers.pdf import render_page_png
 from lumora.ingest.registry import supported_extensions
 from lumora.jobs.manager import now_iso
 from lumora.rag.retrieve import Scope, hybrid_search
+from lumora.vault.files import plain_path
 
 router = APIRouter(tags=["library"])
 ROUTES.register("library", RouterSpec(router), priority=45)
@@ -161,7 +162,9 @@ def reingest(doc_id: str, ctx: Ctx) -> dict[str, str]:
 @router.get("/library/{doc_id}/file")
 def original(doc_id: str, ctx: Ctx) -> FileResponse:
     r = _row(ctx, doc_id)
-    return FileResponse(r["file_path"], media_type=r["mime"], filename=r["original_name"] or None)
+    return FileResponse(
+        plain_path(ctx, r["file_path"]), media_type=r["mime"], filename=r["original_name"] or None
+    )
 
 
 @router.get("/library/{doc_id}/pages/{n}")
@@ -171,7 +174,7 @@ def page_image(doc_id: str, n: int, ctx: Ctx, dpi: int = 110) -> FileResponse:
     if r["mime"] != "application/pdf":
         raise HTTPException(400, "Only PDF pages can be rendered as images")
     out = ctx.settings.workspace_dir / "files" / "derived" / doc_id / f"p{n}-{dpi}.png"
-    if not out.exists() and not render_page_png(Path(r["file_path"]), n, dpi, out):
+    if not out.exists() and not render_page_png(plain_path(ctx, r["file_path"]), n, dpi, out):
         raise HTTPException(404, "No such page")
     return FileResponse(out, media_type="image/png")
 

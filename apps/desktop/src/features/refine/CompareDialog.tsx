@@ -1,3 +1,4 @@
+import { Dialog } from "@/components/Dialog";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -26,14 +27,14 @@ export function blockText(b: Record<string, unknown> | undefined): string {
 }
 
 /** Side-by-side comparison of two versions (or branches) of a document: what was added, removed, changed. */
-export function CompareDialog({ docId, current, initialFrom, onClose }: { docId: string; current: number; initialFrom?: number; onClose: () => void }) {
+export function CompareDialog({ docId, current, initialFrom, initialTo, onClose }: { docId: string; current: number; initialFrom?: number; initialTo?: string; onClose: () => void }) {
   const { t, i18n } = useTranslation("create");
   const versions = useQuery({ queryKey: ["versions", docId, current], queryFn: async () => unwrap(await (await api()).GET("/api/v1/documents/{doc_id}/versions", { params: { path: { doc_id: docId } } })) as unknown as VersionInfo[] });
   const branches = useQuery({ queryKey: ["branches", docId, current], queryFn: async () => unwrap(await (await api()).GET("/api/v1/documents/{doc_id}/branches", { params: { path: { doc_id: docId } } })) as unknown as BranchInfo[] });
   const list = useMemo(() => versions.data ?? [], [versions.data]);
   const older = initialFrom ?? list.find((v) => v.version < current)?.version ?? current;
   const [a, setA] = useState(`v:${older}`);
-  const [b, setB] = useState(`v:${current}`);
+  const [b, setB] = useState(initialTo ? `b:${initialTo}` : `v:${current}`);
   useEffect(() => { if (initialFrom === undefined && list.length > 1) setA(`v:${list.find((v) => v.version < current)?.version ?? current}`); }, [list, current, initialFrom]);
   const parse = (x: string) => (x.startsWith("b:") ? { v: 0, branch: x.slice(2) } : { v: Number(x.slice(2)), branch: undefined });
   const diff = useQuery({
@@ -54,8 +55,7 @@ export function CompareDialog({ docId, current, initialFrom, onClose }: { docId:
   const changed = d?.sections.filter((s) => s.status !== "unchanged") ?? [];
   const badge = (s: string) => <Badge className={s === "added" ? "border-ok text-ok" : s === "removed" ? "border-danger text-danger" : "border-accent text-accent"}>{t(`compare.status.${s}`)}</Badge>;
   return (
-    <div role="dialog" aria-modal="true" aria-label={t("compare.title")} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-full w-full max-w-4xl flex-col gap-3 overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-xl">
+    <Dialog label={t("compare.title")} onClose={onClose} className="flex max-h-full w-full max-w-4xl flex-col gap-3 overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-xl">
         <div className="flex flex-wrap items-end gap-3">
           <h2 className="me-auto text-lg font-semibold">{t("compare.title")}</h2>
           <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.from")}</span><select value={a} onChange={(e) => setA(e.target.value)} className="rounded border border-border bg-bg px-2 py-1.5 text-sm">{options}</select></label>
@@ -91,7 +91,6 @@ export function CompareDialog({ docId, current, initialFrom, onClose }: { docId:
             ))}
           </div>
         )}
-      </div>
-    </div>
+      </Dialog>
   );
 }

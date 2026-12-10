@@ -4,6 +4,8 @@ import { api, unwrap } from "@/lib/api";
 import { LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
 import { useUi, type ThemeMode } from "@/stores/ui";
 import { ClassroomSection } from "@/features/classroom/ClassroomSection";
+import { VaultSection } from "@/features/vault/VaultSection";
+import { UpdatesSection } from "./UpdatesSection";
 import { BackupsSection } from "./BackupsSection";
 
 const LANGUAGE_NAMES: Record<Language, string> = { en: "English", fr: "Français", ar: "العربية" };
@@ -85,7 +87,9 @@ export function SettingsPage() {
         </label>
       </div>
       <ClassroomSection />
+      <VaultSection />
       <BackupsSection />
+      <UpdatesSection />
     </div>
   );
 }

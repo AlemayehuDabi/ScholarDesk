@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Protocol
 
+from lumora import errors
 from lumora.errors import UserError
 from lumora.storage.db import Database
 
@@ -127,7 +128,11 @@ class JobManager:
         except JobCancelled:
             self._finish(job, "cancelled")
         except Exception as exc:  # noqa: BLE001 - job boundary: report everything
-            job.error = str(exc) if isinstance(exc, UserError) else f"{type(exc).__name__}: {exc}"
+            job.error = (
+                errors.TRANSLATE(str(exc))
+                if isinstance(exc, UserError)
+                else f"{type(exc).__name__}: {exc}"
+            )
             job.message = traceback.format_exc(limit=3) if _debug() else job.error
             self._emit(job, "error", {"error": job.error})
             self._finish(job, "error")
@@ -162,6 +167,19 @@ class JobManager:
             return False
         job.cancel_flag.set()
         return True
+
+    def active(self) -> list[Job]:
+        """Jobs that have not finished (queued or running)."""
+        return [j for j in list(self._jobs.values()) if j.status not in TERMINAL]
+
+    def cancel_all(self, wait_s: float = 10.0) -> bool:
+        """Ask every unfinished job to stop and wait for them. True when nothing is left running."""
+        for j in self.active():
+            j.cancel_flag.set()
+        end = time.monotonic() + wait_s
+        while self.active() and time.monotonic() < end:
+            time.sleep(0.02)
+        return not self.active()
 
     def wait(self, job_id: str, timeout: float = 10.0) -> Job:
         """Test helper: block until terminal."""

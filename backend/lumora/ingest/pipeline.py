@@ -18,6 +18,7 @@ from lumora.ingest.ocr import get_ocr_engine
 from lumora.ingest.registry import MIME_BY_EXT, find_parser, supported_extensions
 from lumora.ingest.types import OcrUnavailable, ParseContext, ParsedDoc
 from lumora.jobs.manager import JobContext, ProgressSink, now_iso
+from lumora.vault.files import plain_path, remove_original, store_original
 
 _DOI = re.compile(r"\b(10\.\d{4,9}/[^\s\"<>]+)", re.I)
 EMBED_BATCH = 16
@@ -58,9 +59,7 @@ def register_file(
             )
         return str(existing["id"]), True
     dest = originals_dir(ctx) / f"{digest}{ext}"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if not dest.exists():
-        shutil.copyfile(src, dest)
+    store_original(ctx, src, dest)  # plain, or encrypted when the vault is on
     doc_id = uuid.uuid4().hex
     ctx.db.execute(
         "INSERT INTO library_docs(id,title,file_path,mime,sha256,status,source,original_name,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
@@ -120,7 +119,7 @@ def ingest(ctx: AppContext, job: JobContext, doc_id: str) -> dict[str, Any]:
     row = ctx.db.one("SELECT * FROM library_docs WHERE id=?", (doc_id,))
     if row is None:
         raise IngestError("That document no longer exists.")
-    path = Path(row["file_path"])
+    path = plain_path(ctx, row["file_path"])
     try:
         found = find_parser(Path(row["original_name"] or path.name))
         if found is None:
@@ -235,5 +234,5 @@ def delete_document(ctx: AppContext, doc_id: str) -> None:
         return
     drop_chunks(ctx, doc_id)
     ctx.db.execute("DELETE FROM library_docs WHERE id=?", (doc_id,))  # cascades annotations, links
-    Path(row["file_path"]).unlink(missing_ok=True)
+    remove_original(ctx, row["file_path"])
     shutil.rmtree(ctx.settings.workspace_dir / "files" / "derived" / doc_id, ignore_errors=True)

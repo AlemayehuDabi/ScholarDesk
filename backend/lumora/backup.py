@@ -21,6 +21,7 @@ from lumora.api.deps import AppContext
 from lumora.errors import UserError
 from lumora.ingest.pipeline import _embed_chunks, originals_dir
 from lumora.jobs.manager import JobContext, now_iso
+from lumora.vault.files import plain_path, protect_existing
 
 FORMAT = 1
 # (table, how its rows are found for a project). Order matters: parents before children on restore.
@@ -150,7 +151,7 @@ def backup(ctx: AppContext, job: JobContext, project_id: str) -> dict[str, Any]:
                 rows = [dict(r) for r in ctx.db.query(sql, {"p": project_id})]
                 counts[table] = len(rows)
                 if table == "library_docs":
-                    files = [Path(r["file_path"]) for r in rows if r.get("file_path")]
+                    files = [plain_path(ctx, r["file_path"]) for r in rows if r.get("file_path")]
                     for r in rows:
                         r["file_path"] = Path(r["file_path"]).name if r.get("file_path") else None
                 z.writestr(
@@ -319,10 +320,11 @@ def restore(ctx: AppContext, job: JobContext, source: Path) -> dict[str, Any]:
             if r["id"] in reused or not r.get("file_path"):
                 continue
             dest = originals / r["file_path"]
-            if not dest.exists():
+            if not dest.exists() and not dest.with_name(dest.name + ".enc").exists():
                 try:
                     with z.open(f"files/{r['file_path']}") as src, dest.open("wb") as out:
                         shutil.copyfileobj(src, out)
+                    protect_existing(ctx, dest)  # encrypted straight away when a vault is on
                 except KeyError:
                     r["status"], r["error"] = "error", "The original file was not in the backup."
             r["file_path"] = str(dest)

@@ -15,6 +15,7 @@ from lumora.api.routes.export import exports_dir
 from lumora.api.schemas import JobRef
 from lumora.research import matrix, references, synthesis, tables
 from lumora.settings_store import load_app_settings
+from lumora.vault.files import plain_path
 
 router = APIRouter(tags=["research"])
 ROUTES.register("research", RouterSpec(router), priority=34)
@@ -134,7 +135,7 @@ def _pdf(ctx: Ctx, doc_id: str) -> Path:
         raise HTTPException(404, "Unknown document")
     if r["mime"] != "application/pdf":
         raise HTTPException(422, "Table extraction works on PDF files.")
-    return Path(r["file_path"])
+    return plain_path(ctx, r["file_path"])
 
 
 @router.post("/library/{doc_id}/tables/extract", response_model=JobRef)

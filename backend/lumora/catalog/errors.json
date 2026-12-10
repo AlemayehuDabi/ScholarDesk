@@ -1,0 +1,538 @@
+{
+ "messages": {
+  "No model is active. Open Models and choose one first.": {
+   "fr": "Aucun modèle n’est actif. Ouvrez Modèles et choisissez-en un d’abord.",
+   "ar": "لا يوجد نموذج نشط. افتح «النماذج» واختر نموذجًا أولًا."
+  },
+  "Online research is switched off. Turn it on in Settings to use this.": {
+   "fr": "La recherche en ligne est désactivée. Activez-la dans les Paramètres pour l’utiliser.",
+   "ar": "البحث عبر الإنترنت متوقف. شغّله من الإعدادات لاستخدام هذه الميزة."
+  },
+  "The vault is locked.": {
+   "fr": "Le coffre est verrouillé.",
+   "ar": "الخزنة مقفلة."
+  },
+  "That passphrase is not right.": {
+   "fr": "Cette phrase secrète n’est pas la bonne.",
+   "ar": "عبارة المرور غير صحيحة."
+  },
+  "Too many wrong passphrases. Wait half a minute and try again.": {
+   "fr": "Trop de phrases secrètes erronées. Attendez 30 secondes et réessayez.",
+   "ar": "محاولات خاطئة كثيرة. انتظر نصف دقيقة وحاول مجددًا."
+  },
+  "The vault is already on.": {
+   "fr": "Le coffre est déjà activé.",
+   "ar": "الخزنة مشغّلة بالفعل."
+  },
+  "The vault is not on.": {
+   "fr": "Le coffre n’est pas activé.",
+   "ar": "الخزنة غير مشغّلة."
+  },
+  "That code is not right. Check it with your teacher.": {
+   "fr": "Ce code n’est pas le bon. Vérifiez-le avec votre enseignant.",
+   "ar": "الرمز غير صحيح. تحقق منه مع معلمك."
+  },
+  "Too many wrong codes. Wait a minute and try again.": {
+   "fr": "Trop de codes erronés. Attendez une minute et réessayez.",
+   "ar": "رموز خاطئة كثيرة. انتظر دقيقة وحاول مجددًا."
+  },
+  "Choose a model first: the host needs a model on this computer.": {
+   "fr": "Choisissez d’abord un modèle : l’hôte a besoin d’un modèle sur cet ordinateur.",
+   "ar": "اختر نموذجًا أولًا: يحتاج المضيف إلى نموذج على هذا الحاسوب."
+  },
+  "This computer is already hosting.": {
+   "fr": "Cet ordinateur héberge déjà une classe.",
+   "ar": "هذا الحاسوب يستضيف صفًا بالفعل."
+  },
+  "This computer is not hosting.": {
+   "fr": "Cet ordinateur n’héberge pas de classe.",
+   "ar": "هذا الحاسوب لا يستضيف صفًا."
+  },
+  "This computer is using a class host's model. Leave the class first.": {
+   "fr": "Cet ordinateur utilise le modèle d’un hôte de classe. Quittez d’abord la classe.",
+   "ar": "يستخدم هذا الحاسوب نموذج مضيف صف. غادر الصف أولًا."
+  },
+  "Could not reach that computer. Check the address and that you are on the same network.": {
+   "fr": "Impossible de joindre cet ordinateur. Vérifiez l’adresse et que vous êtes sur le même réseau.",
+   "ar": "تعذّر الوصول إلى ذلك الحاسوب. تحقق من العنوان ومن أنك على الشبكة نفسها."
+  },
+  "Use the address your teacher gave you (a computer on your own network).": {
+   "fr": "Utilisez l’adresse donnée par votre enseignant (un ordinateur de votre propre réseau).",
+   "ar": "استخدم العنوان الذي أعطاك إياه معلمك (حاسوب على شبكتك)."
+  },
+  "You are not connected to a class.": {
+   "fr": "Vous n’êtes pas connecté à une classe.",
+   "ar": "أنت غير متصل بصف."
+  },
+  "The class does not know this device any more. Join again with the code.": {
+   "fr": "La classe ne reconnaît plus cet appareil. Rejoignez-la avec le code.",
+   "ar": "لم يعد الصف يتعرف على هذا الجهاز. انضم مجددًا بالرمز."
+  },
+  "The class is not reachable right now. Check that you are on the same network.": {
+   "fr": "La classe est injoignable pour le moment. Vérifiez que vous êtes sur le même réseau.",
+   "ar": "لا يمكن الوصول إلى الصف الآن. تحقق من أنك على الشبكة نفسها."
+  },
+  "No free (open-access) copy of this paper was found.": {
+   "fr": "Aucune copie gratuite (accès libre) de cet article n’a été trouvée.",
+   "ar": "لم تُوجد نسخة مجانية (وصول مفتوح) من هذه الورقة."
+  },
+  "The link did not give a PDF file (it may need a login), so nothing was saved.": {
+   "fr": "Le lien n’a pas donné de fichier PDF (une connexion est peut-être requise) ; rien n’a été enregistré.",
+   "ar": "لم يعطِ الرابط ملف PDF (قد يتطلب تسجيل دخول)، فلم يُحفظ شيء."
+  },
+  "That file is too large to download here.": {
+   "fr": "Ce fichier est trop volumineux pour être téléchargé ici.",
+   "ar": "هذا الملف كبير جدًا للتنزيل هنا."
+  },
+  "No matching paper was found.": {
+   "fr": "Aucun article correspondant n’a été trouvé.",
+   "ar": "لم تُوجد ورقة مطابقة."
+  },
+  "Give a DOI or a title.": {
+   "fr": "Donnez un DOI ou un titre.",
+   "ar": "أدخل DOI أو عنوانًا."
+  },
+  "That paper is not ready yet. Wait for it to finish indexing.": {
+   "fr": "Cet article n’est pas encore prêt. Attendez la fin de l’indexation.",
+   "ar": "الورقة ليست جاهزة بعد. انتظر انتهاء الفهرسة."
+  },
+  "No readable text was found in this paper.": {
+   "fr": "Aucun texte lisible n’a été trouvé dans cet article.",
+   "ar": "لم يُعثر على نص مقروء في هذه الورقة."
+  },
+  "Two columns have the same name.": {
+   "fr": "Deux colonnes portent le même nom.",
+   "ar": "عمودان لهما الاسم نفسه."
+  },
+  "There is not enough text in these papers to compare them.": {
+   "fr": "Il n’y a pas assez de texte dans ces articles pour les comparer.",
+   "ar": "لا يوجد نص كافٍ في هذه الأوراق لمقارنتها."
+  },
+  "Table extraction works on PDF files.": {
+   "fr": "L’extraction de tableaux fonctionne sur les fichiers PDF.",
+   "ar": "استخراج الجداول يعمل مع ملفات PDF."
+  },
+  "There is no such table on that page.": {
+   "fr": "Il n’y a pas de tel tableau sur cette page.",
+   "ar": "لا يوجد جدول كهذا في تلك الصفحة."
+  },
+  "That matrix does not exist.": {
+   "fr": "Cette matrice n’existe pas.",
+   "ar": "هذه المصفوفة غير موجودة."
+  },
+  "That cell does not exist.": {
+   "fr": "Cette cellule n’existe pas.",
+   "ar": "هذه الخلية غير موجودة."
+  },
+  "Choose csv or xlsx.": {
+   "fr": "Choisissez csv ou xlsx.",
+   "ar": "اختر csv أو xlsx."
+  },
+  "Choose bibtex or csl.": {
+   "fr": "Choisissez bibtex ou csl.",
+   "ar": "اختر bibtex أو csl."
+  },
+  "Say what to change, or choose a quick action.": {
+   "fr": "Dites ce qu’il faut changer, ou choisissez une action rapide.",
+   "ar": "اكتب ما تريد تغييره أو اختر إجراءً سريعًا."
+  },
+  "The selected text changed. Select it again and retry.": {
+   "fr": "Le texte sélectionné a changé. Sélectionnez-le à nouveau et réessayez.",
+   "ar": "تغيّر النص المحدد. حدده مجددًا وأعد المحاولة."
+  },
+  "That part of the document no longer exists.": {
+   "fr": "Cette partie du document n’existe plus.",
+   "ar": "هذا الجزء من المستند لم يعد موجودًا."
+  },
+  "A change is outside the selected text, so it was not applied.": {
+   "fr": "Un changement est hors du texte sélectionné ; il n’a pas été appliqué.",
+   "ar": "تغيير خارج النص المحدد فلم يُطبَّق."
+  },
+  "The model changed text outside the selection, so it was discarded.": {
+   "fr": "Le modèle a modifié du texte hors de la sélection ; le résultat a été écarté.",
+   "ar": "غيّر النموذج نصًا خارج التحديد فاستُبعدت النتيجة."
+  },
+  "The model returned nothing for the selected text.": {
+   "fr": "Le modèle n’a rien renvoyé pour le texte sélectionné.",
+   "ar": "لم يُرجع النموذج شيئًا للنص المحدد."
+  },
+  "The model returned nothing usable for this section.": {
+   "fr": "Le modèle n’a rien renvoyé d’utilisable pour cette section.",
+   "ar": "لم يُرجع النموذج شيئًا صالحًا لهذا القسم."
+  },
+  "There is no text to check yet.": {
+   "fr": "Il n’y a pas encore de texte à vérifier.",
+   "ar": "لا يوجد نص للفحص بعد."
+  },
+  "Those suggestions no longer match the text, so nothing was changed.": {
+   "fr": "Ces suggestions ne correspondent plus au texte ; rien n’a été modifié.",
+   "ar": "لم تعد هذه الاقتراحات تطابق النص فلم يتغير شيء."
+  },
+  "There is nothing left to write. Add sections to the outline first.": {
+   "fr": "Il ne reste rien à rédiger. Ajoutez d’abord des sections au plan.",
+   "ar": "لم يتبقَّ شيء للكتابة. أضف أقسامًا إلى المخطط أولًا."
+  },
+  "That document no longer exists.": {
+   "fr": "Ce document n’existe plus.",
+   "ar": "هذا المستند لم يعد موجودًا."
+  },
+  "Unknown document": {
+   "fr": "Document inconnu",
+   "ar": "مستند غير معروف"
+  },
+  "Unknown project": {
+   "fr": "Projet inconnu",
+   "ar": "مشروع غير معروف"
+  },
+  "Unknown collection": {
+   "fr": "Collection inconnue",
+   "ar": "مجموعة غير معروفة"
+  },
+  "Unknown model": {
+   "fr": "Modèle inconnu",
+   "ar": "نموذج غير معروف"
+  },
+  "Unknown template": {
+   "fr": "Modèle de document inconnu",
+   "ar": "قالب غير معروف"
+  },
+  "Unknown annotation": {
+   "fr": "Annotation inconnue",
+   "ar": "تعليق غير معروف"
+  },
+  "Unknown attempt": {
+   "fr": "Tentative inconnue",
+   "ar": "محاولة غير معروفة"
+  },
+  "Unknown knowledge pack": {
+   "fr": "Pack de connaissances inconnu",
+   "ar": "حزمة معرفة غير معروفة"
+  },
+  "Unknown knowledge pack.": {
+   "fr": "Pack de connaissances inconnu.",
+   "ar": "حزمة معرفة غير معروفة."
+  },
+  "That project does not exist.": {
+   "fr": "Ce projet n’existe pas.",
+   "ar": "هذا المشروع غير موجود."
+  },
+  "That model is not installed.": {
+   "fr": "Ce modèle n’est pas installé.",
+   "ar": "هذا النموذج غير مثبّت."
+  },
+  "This model is in use. Choose another model first.": {
+   "fr": "Ce modèle est utilisé. Choisissez d’abord un autre modèle.",
+   "ar": "هذا النموذج قيد الاستخدام. اختر نموذجًا آخر أولًا."
+  },
+  "This is not a GGUF model file.": {
+   "fr": "Ce n’est pas un fichier de modèle GGUF.",
+   "ar": "هذا ليس ملف نموذج GGUF."
+  },
+  "The search model could not be loaded, so it was removed. Please download it again.": {
+   "fr": "Le modèle de recherche n’a pas pu être chargé et a été supprimé. Téléchargez-le à nouveau.",
+   "ar": "تعذّر تحميل نموذج البحث فحُذف. نزّله مجددًا."
+  },
+  "The model could not write flashcards from this material. Try a different selection or a larger model.": {
+   "fr": "Le modèle n’a pas pu écrire de cartes à partir de ce contenu. Essayez une autre sélection ou un modèle plus grand.",
+   "ar": "تعذّر على النموذج كتابة بطاقات من هذه المادة. جرّب تحديدًا آخر أو نموذجًا أكبر."
+  },
+  "The model could not write questions from this material. Try a different selection or a larger model.": {
+   "fr": "Le modèle n’a pas pu écrire de questions à partir de ce contenu. Essayez une autre sélection ou un modèle plus grand.",
+   "ar": "تعذّر على النموذج كتابة أسئلة من هذه المادة. جرّب تحديدًا آخر أو نموذجًا أكبر."
+  },
+  "There is no indexed text to study from in that selection. Add a document to the Library first.": {
+   "fr": "Il n’y a aucun texte indexé à étudier dans cette sélection. Ajoutez d’abord un document à la bibliothèque.",
+   "ar": "لا يوجد نص مفهرس للدراسة في هذا التحديد. أضف مستندًا إلى المكتبة أولًا."
+  },
+  "There is no text for that selection yet. Wait for the document to finish indexing.": {
+   "fr": "Il n’y a pas encore de texte pour cette sélection. Attendez la fin de l’indexation du document.",
+   "ar": "لا يوجد نص لهذا التحديد بعد. انتظر انتهاء فهرسة المستند."
+  },
+  "This file type is not supported.": {
+   "fr": "Ce type de fichier n’est pas pris en charge.",
+   "ar": "نوع الملف هذا غير مدعوم."
+  },
+  "Only PDF pages can be rendered as images": {
+   "fr": "Seules les pages PDF peuvent être affichées comme images",
+   "ar": "يمكن عرض صفحات PDF فقط كصور"
+  },
+  "That file does not exist.": {
+   "fr": "Ce fichier n’existe pas.",
+   "ar": "هذا الملف غير موجود."
+  },
+  "Need at least a header row and one data row.": {
+   "fr": "Il faut au moins une ligne d’en-tête et une ligne de données.",
+   "ar": "يلزم صف عناوين وصف بيانات واحد على الأقل."
+  },
+  "There is no data to read. Paste a table or CSV.": {
+   "fr": "Il n’y a aucune donnée à lire. Collez un tableau ou un CSV.",
+   "ar": "لا توجد بيانات للقراءة. الصق جدولًا أو CSV."
+  },
+  "No numeric columns were found to chart. The first column is used for labels; the others must be numbers.": {
+   "fr": "Aucune colonne numérique à représenter. La première colonne sert d’étiquettes ; les autres doivent être des nombres.",
+   "ar": "لم تُوجد أعمدة رقمية للرسم. العمود الأول للتسميات والبقية يجب أن تكون أرقامًا."
+  },
+  "Choose a document or select some text.": {
+   "fr": "Choisissez un document ou sélectionnez du texte.",
+   "ar": "اختر مستندًا أو حدّد نصًا."
+  },
+  "Branch names use letters, numbers, spaces, - and _ (and cannot be 'main').": {
+   "fr": "Les noms de branche utilisent lettres, chiffres, espaces, - et _ (et ne peuvent pas être « main »).",
+   "ar": "تستخدم أسماء الفروع حروفًا وأرقامًا ومسافات و- و_ (ولا يمكن أن تكون «main»)."
+  },
+  "The main branch cannot be deleted.": {
+   "fr": "La branche principale ne peut pas être supprimée.",
+   "ar": "لا يمكن حذف الفرع الرئيسي."
+  },
+  "A replacement does not match the block it should replace.": {
+   "fr": "Un remplacement ne correspond pas au bloc qu’il doit remplacer.",
+   "ar": "لا يطابق البديل الكتلة التي يجب أن يستبدلها."
+  },
+  "That knowledge pack is not installed.": {
+   "fr": "Ce pack de connaissances n’est pas installé.",
+   "ar": "حزمة المعرفة هذه غير مثبّتة."
+  },
+  "That article is not in this pack.": {
+   "fr": "Cet article n’est pas dans ce pack.",
+   "ar": "هذه المقالة ليست في هذه الحزمة."
+  },
+  "That entry is not an article.": {
+   "fr": "Cette entrée n’est pas un article.",
+   "ar": "هذا الإدخال ليس مقالة."
+  },
+  "This file is not a valid knowledge pack (ZIM) file.": {
+   "fr": "Ce fichier n’est pas un pack de connaissances (ZIM) valide.",
+   "ar": "هذا الملف ليس ملف حزمة معرفة (ZIM) صالحًا."
+  },
+  "Choose a .zim file.": {
+   "fr": "Choisissez un fichier .zim.",
+   "ar": "اختر ملف .zim."
+  },
+  "A pack with this file name is already installed.": {
+   "fr": "Un pack portant ce nom de fichier est déjà installé.",
+   "ar": "توجد حزمة بهذا الاسم مثبّتة بالفعل."
+  },
+  "Not enough free disk space for this file.": {
+   "fr": "Espace disque insuffisant pour ce fichier.",
+   "ar": "مساحة القرص غير كافية لهذا الملف."
+  },
+  "Give the full path of the .zim file.": {
+   "fr": "Indiquez le chemin complet du fichier .zim.",
+   "ar": "اكتب المسار الكامل لملف .zim."
+  },
+  "Give the full path of the backup file.": {
+   "fr": "Indiquez le chemin complet du fichier de sauvegarde.",
+   "ar": "اكتب المسار الكامل لملف النسخة الاحتياطية."
+  },
+  "Choose a backup to restore.": {
+   "fr": "Choisissez une sauvegarde à restaurer.",
+   "ar": "اختر نسخة احتياطية لاستعادتها."
+  },
+  "Choose a file name in an existing folder.": {
+   "fr": "Choisissez un nom de fichier dans un dossier existant.",
+   "ar": "اختر اسم ملف في مجلد موجود."
+  },
+  "That backup file was not found.": {
+   "fr": "Ce fichier de sauvegarde est introuvable.",
+   "ar": "لم يُعثر على ملف النسخة الاحتياطية."
+  },
+  "That backup no longer exists": {
+   "fr": "Cette sauvegarde n’existe plus",
+   "ar": "هذه النسخة الاحتياطية لم تعد موجودة"
+  },
+  "That export no longer exists": {
+   "fr": "Cet export n’existe plus",
+   "ar": "هذا التصدير لم يعد موجودًا"
+  },
+  "Invalid file name": {
+   "fr": "Nom de fichier invalide",
+   "ar": "اسم ملف غير صالح"
+  },
+  "This is not a Lumora backup file, or it is damaged.": {
+   "fr": "Ce n’est pas un fichier de sauvegarde Lumora, ou il est endommagé.",
+   "ar": "هذا ليس ملف نسخة احتياطية من Lumora أو أنه تالف."
+  },
+  "This backup is from a newer version of Lumora. Update the app first.": {
+   "fr": "Cette sauvegarde provient d’une version plus récente de Lumora. Mettez d’abord l’application à jour.",
+   "ar": "هذه النسخة الاحتياطية من إصدار أحدث من Lumora. حدّث التطبيق أولًا."
+  },
+  "This backup was made by a different version of Lumora and cannot be read.": {
+   "fr": "Cette sauvegarde a été faite par une autre version de Lumora et ne peut pas être lue.",
+   "ar": "أُنشئت هذه النسخة بإصدار مختلف من Lumora ولا يمكن قراءتها."
+  },
+  "Could not reach the update server. Check your connection.": {
+   "fr": "Impossible de joindre le serveur de mises à jour. Vérifiez votre connexion.",
+   "ar": "تعذّر الوصول إلى خادم التحديثات. تحقق من اتصالك."
+  },
+  "The update server did not answer as expected.": {
+   "fr": "Le serveur de mises à jour n’a pas répondu comme prévu.",
+   "ar": "لم يردّ خادم التحديثات كما هو متوقع."
+  },
+  "The update information was not understood.": {
+   "fr": "Les informations de mise à jour n’ont pas été comprises.",
+   "ar": "لم تُفهم معلومات التحديث."
+  },
+  "An encrypted file was changed or damaged.": {
+   "fr": "Un fichier chiffré a été modifié ou endommagé.",
+   "ar": "ملف مشفّر تم تغييره أو تلفه."
+  },
+  "Ollama is not running.": {
+   "fr": "Ollama n’est pas en cours d’exécution.",
+   "ar": "Ollama لا يعمل."
+  },
+  "No host address was given.": {
+   "fr": "Aucune adresse d’hôte n’a été donnée.",
+   "ar": "لم يُعطَ عنوان مضيف."
+  },
+  "The vault is not set up.": {
+   "fr": "Le coffre n’est pas configuré.",
+   "ar": "الخزنة غير مُعدّة."
+  },
+  "That queue item does not exist.": {
+   "fr": "Cet élément de la file n’existe pas.",
+   "ar": "عنصر القائمة هذا غير موجود."
+  },
+  "No search model is listed in the catalog.": {
+   "fr": "Aucun modèle de recherche n’est listé dans le catalogue.",
+   "ar": "لا يوجد نموذج بحث في الفهرس."
+  },
+  "This file is not an encrypted Lumora file, or it is damaged.": {
+   "fr": "Ce n’est pas un fichier chiffré Lumora, ou il est endommagé.",
+   "ar": "هذا ليس ملفًا مشفّرًا من Lumora أو أنه تالف."
+  },
+  "This encrypted file is empty or cut short.": {
+   "fr": "Ce fichier chiffré est vide ou tronqué.",
+   "ar": "هذا الملف المشفّر فارغ أو مقطوع."
+  },
+  "A task did not stop in time. Try again in a moment.": {
+   "fr": "Une tâche ne s’est pas arrêtée à temps. Réessayez dans un instant.",
+   "ar": "لم تتوقف مهمة في الوقت المناسب. حاول بعد لحظة."
+  },
+  "That document does not exist.": {
+   "fr": "Ce document n’existe pas.",
+   "ar": "هذا المستند غير موجود."
+  }
+ },
+ "patterns": [
+  {
+   "re": "^This document changed \\(now version (\\d+)\\)\\. Reload and try again\\.$",
+   "fr": "Ce document a changé (version {1} maintenant). Rechargez et réessayez.",
+   "ar": "تغيّر هذا المستند (الإصدار {1} الآن). أعد التحميل وحاول مجددًا."
+  },
+  {
+   "re": "^A branch called (.+) already exists\\.$",
+   "fr": "Une branche nommée {1} existe déjà.",
+   "ar": "يوجد فرع باسم {1} بالفعل."
+  },
+  {
+   "re": "^Unknown model: (.+)$",
+   "fr": "Modèle inconnu : {1}",
+   "ar": "نموذج غير معروف: {1}"
+  },
+  {
+   "re": "^Unknown provider (.+)\\.$",
+   "fr": "Fournisseur inconnu {1}.",
+   "ar": "مزوّد غير معروف {1}."
+  },
+  {
+   "re": "^Unknown quick action (.+)\\.$",
+   "fr": "Action rapide inconnue {1}.",
+   "ar": "إجراء سريع غير معروف {1}."
+  },
+  {
+   "re": "^Unknown theme (.+)\\. Available: (.+)\\.$",
+   "fr": "Thème inconnu {1}. Disponibles : {2}.",
+   "ar": "نمط غير معروف {1}. المتاح: {2}."
+  },
+  {
+   "re": "^Unknown export format (.+)\\. Available: (.+)\\.$",
+   "fr": "Format d’export inconnu {1}. Disponibles : {2}.",
+   "ar": "صيغة تصدير غير معروفة {1}. المتاح: {2}."
+  },
+  {
+   "re": "^Use a passphrase of at least (\\d+) characters\\.$",
+   "fr": "Utilisez une phrase secrète d’au moins {1} caractères.",
+   "ar": "استخدم عبارة مرور من {1} أحرف على الأقل."
+  },
+  {
+   "re": "^Not enough free disk space: this pack needs about (.+) GB\\.$",
+   "fr": "Espace disque insuffisant : ce pack demande environ {1} Go.",
+   "ar": "مساحة القرص غير كافية: تحتاج هذه الحزمة نحو {1} غيغابايت."
+  },
+  {
+   "re": "^The download failed \\(HTTP (\\d+)\\)\\.$",
+   "fr": "Le téléchargement a échoué (HTTP {1}).",
+   "ar": "فشل التنزيل (HTTP {1})."
+  },
+  {
+   "re": "^(\\d+) task\\(s\\) are still running\\. Wait for them to finish, or stop them and lock\\.$",
+   "fr": "{1} tâche(s) sont encore en cours. Attendez leur fin, ou arrêtez-les et verrouillez.",
+   "ar": "ما زالت {1} مهمة قيد التنفيذ. انتظر انتهاءها أو أوقفها ثم اقفل."
+  },
+  {
+   "re": "^Not enough free memory to load this model: (.+)\\. Close other programs or pick a smaller model\\.$",
+   "fr": "Mémoire insuffisante pour charger ce modèle : {1}. Fermez d’autres programmes ou choisissez un modèle plus petit.",
+   "ar": "لا توجد ذاكرة كافية لتحميل هذا النموذج: {1}. أغلق برامج أخرى أو اختر نموذجًا أصغر."
+  },
+  {
+   "re": "^The model could not be loaded: (.+)$",
+   "fr": "Le modèle n’a pas pu être chargé : {1}",
+   "ar": "تعذّر تحميل النموذج: {1}"
+  },
+  {
+   "re": "^Files of type '(.*)' are not supported\\. Supported: (.+)$",
+   "fr": "Les fichiers de type « {1} » ne sont pas pris en charge. Pris en charge : {2}",
+   "ar": "ملفات من نوع «{1}» غير مدعومة. المدعوم: {2}"
+  },
+  {
+   "re": "^This file could not be read \\((.+)\\)\\. It may be damaged or password protected\\.$",
+   "fr": "Ce fichier n’a pas pu être lu ({1}). Il est peut-être endommagé ou protégé par mot de passe.",
+   "ar": "تعذّرت قراءة هذا الملف ({1}). قد يكون تالفًا أو محميًا بكلمة مرور."
+  },
+  {
+   "re": "^The PDF could not be produced: (.+)$",
+   "fr": "Le PDF n’a pas pu être créé : {1}",
+   "ar": "تعذّر إنشاء ملف PDF: {1}"
+  },
+  {
+   "re": "^(.+) export is only available for (.+)\\.$",
+   "fr": "L’export {1} n’est disponible que pour {2}.",
+   "ar": "تصدير {1} متاح فقط لـ {2}."
+  },
+  {
+   "re": "^could not reach the model: (.+)$",
+   "fr": "impossible de joindre le modèle : {1}",
+   "ar": "تعذّر الوصول إلى النموذج: {1}"
+  },
+  {
+   "re": "^model server error (\\d+): (.+)$",
+   "fr": "erreur du serveur de modèle {1} : {2}",
+   "ar": "خطأ في خادم النموذج {1}: {2}"
+  },
+  {
+   "re": "^model did not return valid JSON: (.+)$",
+   "fr": "le modèle n’a pas renvoyé de JSON valide : {1}",
+   "ar": "لم يُرجع النموذج JSON صالحًا: {1}"
+  },
+  {
+   "re": "^That is too large: up to (\\d+) rows and (\\d+) columns are supported\\.$",
+   "fr": "C’est trop grand : jusqu’à {1} lignes et {2} colonnes sont prises en charge.",
+   "ar": "هذا كبير جدًا: يُدعم حتى {1} صفًا و{2} عمودًا."
+  },
+  {
+   "re": "^Change (\\d+) could not be applied: (.+)$",
+   "fr": "Le changement {1} n’a pas pu être appliqué : {2}",
+   "ar": "تعذّر تطبيق التغيير {1}: {2}"
+  },
+  {
+   "re": "^Version (\\d+) does not exist\\.$",
+   "fr": "La version {1} n’existe pas.",
+   "ar": "الإصدار {1} غير موجود."
+  },
+  {
+   "re": "^There is no branch called (.+)\\.$",
+   "fr": "Il n’y a pas de branche nommée {1}.",
+   "ar": "لا يوجد فرع باسم {1}."
+  }
+ ]
+}

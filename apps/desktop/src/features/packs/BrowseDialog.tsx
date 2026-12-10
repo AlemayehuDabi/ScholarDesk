@@ -1,3 +1,4 @@
+import { Dialog } from "@/components/Dialog";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,8 +23,7 @@ export function BrowseDialog({ pack, initialPath, onClose }: { pack: InstalledPa
     queryFn: async () => unwrap(await (await api()).GET("/api/v1/packs/{pack_id}/article", { params: { path: { pack_id: pack.id }, query: { path: path! } } })) as unknown as Article,
   });
   return (
-    <div role="dialog" aria-modal="true" aria-label={t("browseTitle", { name: pack.title })} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-full w-full max-w-3xl flex-col gap-3 overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-xl">
+    <Dialog label={t("browseTitle", { name: pack.title })} onClose={onClose} className="flex max-h-full w-full max-w-3xl flex-col gap-3 overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-xl">
         <div className="flex items-center gap-2"><h2 className="me-auto text-lg font-semibold">{pack.title}</h2><Button variant="ghost" onClick={onClose}>{t("close")}</Button></div>
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); setPath(null); setSubmitted(q.trim()); }}>
           <input aria-label={t("search")} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} className="flex-1 rounded-md border border-border bg-bg px-3 py-2" />
@@ -43,7 +43,6 @@ export function BrowseDialog({ pack, initialPath, onClose }: { pack: InstalledPa
             </article>
           )}
         </div>
-      </div>
-    </div>
+      </Dialog>
   );
 }

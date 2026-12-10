@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import re
 import sqlite3
 import struct
@@ -11,6 +12,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
+from lumora.errors import UserError
+
 MIGRATIONS_DIR = Path(__file__).parent / "migrations"
 _NAME = re.compile(r"^(\d{4})_[a-z0-9_]+\.sql$")
 
@@ -19,22 +22,47 @@ def pack_vector(vec: Sequence[float]) -> bytes:
     return struct.pack(f"{len(vec)}f", *vec)
 
 
+class DatabaseLocked(UserError):
+    """The database is closed because the vault is locked."""
+
+
 class Database:
     """One connection guarded by an RLock. SQLite is fast enough for a local single-user app and
     this keeps writes serialised without per-call connection churn."""
 
-    def __init__(self, path: Path | str) -> None:
+    def __init__(self, path: Path | str, *, connect: bool = True) -> None:
         self.path = str(path)
-        if self.path != ":memory:":
-            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
-        self.conn = sqlite3.connect(self.path, check_same_thread=False, isolation_level=None)
-        self.conn.row_factory = sqlite3.Row
-        self.vec_loaded = self._load_vec()
-        self.conn.execute("PRAGMA foreign_keys=ON")
-        self.conn.execute("PRAGMA journal_mode=WAL")
-        self.conn.execute("PRAGMA synchronous=NORMAL")
-        self.conn.execute("PRAGMA busy_timeout=5000")
+        self._conn: sqlite3.Connection | None = None
+        self.vec_loaded = False
+        if connect:
+            self.open()
+
+    @property
+    def conn(self) -> sqlite3.Connection:
+        c = self._conn
+        if c is None:
+            raise DatabaseLocked("The data is locked. Enter your passphrase to continue.")
+        return c
+
+    @property
+    def is_open(self) -> bool:
+        return self._conn is not None
+
+    def open(self) -> None:
+        """Connect (again). The path may have been changed in between (the vault moves the working copy)."""
+        with self._lock:
+            if self._conn is not None:
+                return
+            if self.path != ":memory:":
+                Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+            self._conn = sqlite3.connect(self.path, check_same_thread=False, isolation_level=None)
+            self._conn.row_factory = sqlite3.Row
+            self.vec_loaded = self._load_vec()
+            self._conn.execute("PRAGMA foreign_keys=ON")
+            self._conn.execute("PRAGMA journal_mode=WAL")
+            self._conn.execute("PRAGMA synchronous=NORMAL")
+            self._conn.execute("PRAGMA busy_timeout=5000")
 
     def _load_vec(self) -> bool:
         try:
@@ -74,8 +102,15 @@ class Database:
             return row
 
     def close(self) -> None:
+        """Close the connection after folding the write-ahead log into the main file (so the file alone is
+        the whole database). Safe to call twice."""
         with self._lock:
-            self.conn.close()
+            if self._conn is None:
+                return
+            with contextlib.suppress(sqlite3.Error):
+                self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            self._conn.close()
+            self._conn = None
 
     # -- meta & migrations --------------------------------------------------------------
     def get_meta(self, key: str, default: str | None = None) -> str | None:
