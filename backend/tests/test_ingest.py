@@ -5,11 +5,11 @@ from pathlib import Path
 import pytest
 from evals.citations.build import CORPUS, build_pdf, build_scanned_pdf
 
-from lumora.ingest.chunker import chunk_document
-from lumora.ingest.ocr import RapidOcrEngine, get_ocr_engine
-from lumora.ingest.registry import PARSERS, find_parser, supported_extensions
-from lumora.ingest.types import Block, ParseContext, ParsedDoc
-from lumora.registry import RegistryError
+from scholardesk.ingest.chunker import chunk_document
+from scholardesk.ingest.ocr import RapidOcrEngine, get_ocr_engine
+from scholardesk.ingest.registry import PARSERS, find_parser, supported_extensions
+from scholardesk.ingest.types import Block, ParseContext, ParsedDoc
+from scholardesk.registry import RegistryError
 
 from .docs import make_docx, make_epub, make_md, make_pptx
 
@@ -189,7 +189,7 @@ def test_scanned_pdf_becomes_searchable_with_ocr(tmp_path: Path) -> None:
 
 
 def test_ocr_engine_registry_reports_status() -> None:
-    from lumora.ingest.registry import OCR_ENGINES
+    from scholardesk.ingest.registry import OCR_ENGINES
 
     assert "rapidocr" in OCR_ENGINES
     with pytest.raises(RegistryError):

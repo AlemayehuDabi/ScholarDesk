@@ -3531,22 +3531,22 @@ export interface components {
             version: number;
         };
         /** CopyBody */
-        lumora__api__routes__backups__CopyBody: {
+        scholardesk__api__routes__backups__CopyBody: {
             /** Dest */
             dest: string;
         };
         /** CopyBody */
-        lumora__api__routes__export__CopyBody: {
+        scholardesk__api__routes__export__CopyBody: {
             /** Dest */
             dest: string;
         };
         /** ImportBody */
-        lumora__api__routes__packs__ImportBody: {
+        scholardesk__api__routes__packs__ImportBody: {
             /** Path */
             path: string;
         };
         /** ImportBody */
-        lumora__api__schemas__ImportBody: {
+        scholardesk__api__schemas__ImportBody: {
             /** Name */
             name?: string | null;
             /** Path */
@@ -3893,7 +3893,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["lumora__api__routes__backups__CopyBody"];
+                "application/json": components["schemas"]["scholardesk__api__routes__backups__CopyBody"];
             };
         };
         responses: {
@@ -5839,7 +5839,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["lumora__api__routes__export__CopyBody"];
+                "application/json": components["schemas"]["scholardesk__api__routes__export__CopyBody"];
             };
         };
         responses: {
@@ -6792,7 +6792,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["lumora__api__schemas__ImportBody"];
+                "application/json": components["schemas"]["scholardesk__api__schemas__ImportBody"];
             };
         };
         responses: {
@@ -7239,7 +7239,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["lumora__api__routes__packs__ImportBody"];
+                "application/json": components["schemas"]["scholardesk__api__routes__packs__ImportBody"];
             };
         };
         responses: {

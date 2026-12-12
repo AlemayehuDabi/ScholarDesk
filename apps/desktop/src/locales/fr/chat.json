@@ -11,7 +11,7 @@
   "example2": "Aide-moi à structurer une dissertation sur le changement climatique",
   "example3": "Interroge-moi sur la Révolution française",
   "you": "Vous",
-  "assistant": "Lumora",
+  "assistant": "ScholarDesk",
   "history": "Historique des discussions",
   "deleteChat": "Supprimer la discussion",
   "failed": "La réponse a échoué : {{error}}",

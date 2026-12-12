@@ -85,7 +85,7 @@ export function BackupsSection() {
       <div className="space-y-1 border-t border-border pt-3">
         <h3 className="text-sm font-medium">{t("fromFile")}</h3>
         {isTauri() ? <Button size="sm" variant="secondary" disabled={running} onClick={() => void chooseFile()}>{t("chooseFile")}</Button> : (
-          <div className="flex gap-2"><input aria-label={t("pathLabel")} value={path} onChange={(e) => setPath(e.target.value)} dir="ltr" placeholder="/media/usb/project.lumora.zip" className="flex-1 rounded border border-border bg-bg px-2 py-1.5 text-sm" />
+          <div className="flex gap-2"><input aria-label={t("pathLabel")} value={path} onChange={(e) => setPath(e.target.value)} dir="ltr" placeholder="/media/usb/project.scholardesk.zip" className="flex-1 rounded border border-border bg-bg px-2 py-1.5 text-sm" />
             <Button size="sm" variant="secondary" disabled={!path.trim() || running} onClick={() => void restore({ path: path.trim() })}>{t("restore")}</Button></div>
         )}
       </div>

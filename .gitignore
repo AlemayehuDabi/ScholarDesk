@@ -19,7 +19,7 @@ playwright-report/
 test-results/
 .DS_Store
 # local runtime data
-.lumora-dev/
+.scholardesk-dev/
 
 # build outputs
 apps/desktop/src-tauri/binaries/*

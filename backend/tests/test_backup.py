@@ -11,12 +11,12 @@ import pytest
 from evals.citations.build import build_pdf
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.docmodel.model import Document, Section, parse_block
-from lumora.docmodel.store import DocumentStore
-from lumora.embeddings import HashingEmbedder
-from lumora.rag.retrieve import Scope, hybrid_search
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.docmodel.model import Document, Section, parse_block
+from scholardesk.docmodel.store import DocumentStore
+from scholardesk.embeddings import HashingEmbedder
+from scholardesk.rag.retrieve import Scope, hybrid_search
 
 from .conftest import TOKEN
 
@@ -162,7 +162,7 @@ def test_a_backup_holds_only_that_projects_data_and_its_files(api: TestClient) -
     path = api.ctx.settings.workspace_dir / "backups" / res["name"]  # type: ignore[attr-defined]
     assert (
         res["name"].startswith("biology-course-")
-        and res["name"].endswith(".lumora.zip")
+        and res["name"].endswith(".scholardesk.zip")
         and res["bytes"] > 1000
     )
     with zipfile.ZipFile(path) as z:
@@ -337,7 +337,7 @@ def test_bad_backups_are_refused_with_a_clear_message_and_change_nothing(
     before = rows(api, "SELECT COUNT(*) AS n FROM projects")[0]["n"]
     junk = tmp_path / "junk.zip"
     junk.write_bytes(b"not a zip")
-    assert "not a Lumora backup" in do_restore(api, path=str(junk))["error"]
+    assert "not a ScholarDesk backup" in do_restore(api, path=str(junk))["error"]
     foreign = tmp_path / "foreign.zip"
     with zipfile.ZipFile(foreign, "w") as z:
         z.writestr("manifest.json", json.dumps({"app": "other", "format": 1}))
@@ -348,7 +348,7 @@ def test_bad_backups_are_refused_with_a_clear_message_and_change_nothing(
             "manifest.json",
             json.dumps(
                 {
-                    "app": "lumora",
+                    "app": "scholardesk",
                     "format": 1,
                     "schemaVersion": 99,
                     "project": {"id": "x", "name": "x", "createdAt": ""},
@@ -369,7 +369,7 @@ def test_a_failure_halfway_through_leaves_no_partial_project(
     ids = populate(api)
     zip_path = api.ctx.settings.workspace_dir / "backups" / do_backup(api, ids["pid"])["name"]  # type: ignore[attr-defined]
     # corrupt one row so that the insert fails after earlier tables were written
-    broken = other.tmp / "broken.lumora.zip"  # type: ignore[attr-defined]
+    broken = other.tmp / "broken.scholardesk.zip"  # type: ignore[attr-defined]
     with zipfile.ZipFile(zip_path) as zin, zipfile.ZipFile(broken, "w") as zout:
         for item in zin.infolist():
             data = zin.read(item.filename)
@@ -389,14 +389,14 @@ def test_backup_files_can_be_listed_downloaded_copied_and_deleted(api: TestClien
     name = do_backup(api, ids["pid"])["name"]
     r = api.get(f"{A}/backups/{name}")
     assert r.status_code == 200 and r.content[:2] == b"PK" and "zip" in r.headers["content-type"]
-    dest = api.tmp / "usb" / "copy.lumora.zip"  # type: ignore[attr-defined]
+    dest = api.tmp / "usb" / "copy.scholardesk.zip"  # type: ignore[attr-defined]
     dest.parent.mkdir()
     assert api.post(f"{A}/backups/{name}/copy", json={"dest": str(dest)}).json() == {
         "saved": str(dest)
     }
     assert zipfile.is_zipfile(dest)
     assert api.post(f"{A}/backups/{name}/copy", json={"dest": "rel.zip"}).status_code == 422
-    for bad in ("..%2Fx.lumora.zip", "notabackup.zip", "a/b.lumora.zip"):
+    for bad in ("..%2Fx.scholardesk.zip", "notabackup.zip", "a/b.scholardesk.zip"):
         assert api.get(f"{A}/backups/{bad}").status_code in (400, 404, 422), bad
     assert (
         api.delete(f"{A}/backups/{name}").json() == {"ok": True}

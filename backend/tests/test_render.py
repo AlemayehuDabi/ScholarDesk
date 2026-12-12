@@ -12,14 +12,20 @@ import pymupdf
 import pytest
 from pptx import Presentation
 
-from lumora.docmodel.model import CitationRef, Document, Section
-from lumora.render import RENDERERS, RenderError, available_formats, formats_for, render_document
-from lumora.render.charts import ChartRenderer, shape
-from lumora.render.citations import CitationProcessor, cited_ids
-from lumora.render.latex import LatexError, convert
-from lumora.render.richtext import parse_inline
-from lumora.render.structure import section_numbers
-from lumora.themes import (
+from scholardesk.docmodel.model import CitationRef, Document, Section
+from scholardesk.render import (
+    RENDERERS,
+    RenderError,
+    available_formats,
+    formats_for,
+    render_document,
+)
+from scholardesk.render.charts import ChartRenderer, shape
+from scholardesk.render.citations import CitationProcessor, cited_ids
+from scholardesk.render.latex import LatexError, convert
+from scholardesk.render.richtext import parse_inline
+from scholardesk.render.structure import section_numbers
+from scholardesk.themes import (
     THEMES,
     contrast_ratio,
     ensure_themes,
@@ -85,7 +91,9 @@ def test_theme_fonts_are_ones_we_bundle(theme_id: str) -> None:
 
 def test_user_themes_load_from_a_directory_and_override(tmp_path: Path) -> None:
     base = json.loads(
-        (Path(__file__).parents[1] / "lumora" / "themes" / "minimal" / "theme.json").read_text()
+        (
+            Path(__file__).parents[1] / "scholardesk" / "themes" / "minimal" / "theme.json"
+        ).read_text()
     )
     base.update(id="brand", name="Brand kit")
     base["colors"]["accent"] = "#aa0000"
@@ -102,7 +110,9 @@ def test_user_themes_load_from_a_directory_and_override(tmp_path: Path) -> None:
 
 def test_invalid_themes_are_rejected(tmp_path: Path) -> None:
     good = json.loads(
-        (Path(__file__).parents[1] / "lumora" / "themes" / "minimal" / "theme.json").read_text()
+        (
+            Path(__file__).parents[1] / "scholardesk" / "themes" / "minimal" / "theme.json"
+        ).read_text()
     )
     bad_colour = json.loads(json.dumps(good))
     bad_colour["colors"]["accent"] = "red"

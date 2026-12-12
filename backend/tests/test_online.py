@@ -11,12 +11,12 @@ import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.research import PROVIDERS, PaperMeta, autodiscover, norm_doi, to_csl
-from lumora.research.providers import arxiv, crossref, openalex, pubmed, semantic_scholar
-from lumora.research.service import merge
-from lumora.settings_store import load_app_settings, save_app_settings
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.research import PROVIDERS, PaperMeta, autodiscover, norm_doi, to_csl
+from scholardesk.research.providers import arxiv, crossref, openalex, pubmed, semantic_scholar
+from scholardesk.research.service import merge
+from scholardesk.settings_store import load_app_settings, save_app_settings
 
 from .conftest import TOKEN
 
@@ -239,8 +239,8 @@ def test_every_online_route_is_403_while_the_switch_is_off_and_nothing_goes_out(
 def test_the_gate_blocks_research_code_even_if_called_directly(
     api: TestClient, net: Internet
 ) -> None:
-    from lumora.net import OnlineDisabled
-    from lumora.research import service
+    from scholardesk.net import OnlineDisabled
+    from scholardesk.research import service
 
     with pytest.raises(OnlineDisabled):
         service.search(api.ctx, "malaria")  # type: ignore[attr-defined]
@@ -563,7 +563,7 @@ def test_switching_online_off_stops_a_queue_run_from_touching_the_network(
     set_online(api, True)
     api.post(f"{A}/online/queue", json={"kind": "search", "payload": {"query": "malaria"}})
     set_online(api, False)
-    from lumora.research import service
+    from scholardesk.research import service
 
     j = api.ctx.jobs.submit("t", lambda jc: service.run_queue(api.ctx, jc))  # type: ignore[attr-defined]
     done = wait(api, j.id)

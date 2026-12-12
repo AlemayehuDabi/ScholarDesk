@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from lumora.system.hardware import (
+from scholardesk.system.hardware import (
     Gpu,
     Hardware,
     choose_llama_flags,

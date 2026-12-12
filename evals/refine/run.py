@@ -11,10 +11,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from lumora.docmodel.blocks import CITE_MARKER
-from lumora.llm.prompts import render
-from lumora.refine.pipeline import SNIPPET_SCHEMA, refine_schema
-from lumora.refine.proofread import SCHEMA as PROOF_SCHEMA
+from scholardesk.docmodel.blocks import CITE_MARKER
+from scholardesk.llm.prompts import render
+from scholardesk.refine.pipeline import SNIPPET_SCHEMA, refine_schema
+from scholardesk.refine.proofread import SCHEMA as PROOF_SCHEMA
 
 CASES = Path(__file__).parent / "cases.json"
 
@@ -82,8 +82,8 @@ def run_case(llm: Any, case: dict[str, Any]) -> tuple[bool, str]:
 
 
 def main() -> int:
-    from lumora.api.app import build_context
-    from lumora.config import Settings
+    from scholardesk.api.app import build_context
+    from scholardesk.config import Settings
 
     ctx = build_context(Settings())
     llm = ctx.services["llm"]

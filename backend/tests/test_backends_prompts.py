@@ -2,26 +2,26 @@ from __future__ import annotations
 
 import pytest
 
-from lumora.config import Settings
-from lumora.llm.backends import (
+from scholardesk.config import Settings
+from scholardesk.llm.backends import (
     LLM_BACKENDS,
     BackendStatus,
     ModelSpec,
     OllamaBackend,
     StartResult,
 )
-from lumora.llm.prompts import all_prompt_names, load_prompt, render
-from lumora.llm.testing import ScriptedLLM
-from lumora.models.manager import ModelManager
-from lumora.net import OnlineGate
-from lumora.registry import RegistryError
+from scholardesk.llm.prompts import all_prompt_names, load_prompt, render
+from scholardesk.llm.testing import ScriptedLLM
+from scholardesk.models.manager import ModelManager
+from scholardesk.net import OnlineGate
+from scholardesk.registry import RegistryError
 
 from .helpers import hardware
 
 
 def test_a_new_backend_is_one_class_and_a_decorator(tmp_path) -> None:  # type: ignore[no-untyped-def]
     """Extensibility proof: register a vendor without touching ModelManager or any other core code."""
-    from lumora.llm.handle import LLMHandle
+    from scholardesk.llm.handle import LLMHandle
 
     with LLM_BACKENDS.temporary():
 

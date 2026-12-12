@@ -6,8 +6,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from lumora.api.app import create_app
-from lumora.config import Settings
+from scholardesk.api.app import create_app
+from scholardesk.config import Settings
 
 
 def build_spec() -> dict[str, object]:

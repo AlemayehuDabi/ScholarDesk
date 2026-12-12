@@ -12,16 +12,16 @@ import pytest
 from evals.citations.build import build_pdf
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.llm.client import Message
-from lumora.llm.testing import ScriptedLLM
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.llm.client import Message
+from scholardesk.llm.testing import ScriptedLLM
 
 from .conftest import TOKEN
 from .packs_fixture import make_zim
 
 A = "/api/v1"
-ROOT = Path(__file__).resolve().parents[1] / "lumora"
+ROOT = Path(__file__).resolve().parents[1] / "scholardesk"
 # The only modules that may open a connection themselves: the gate, and the local/user-chosen LLM server clients.
 ALLOWED_CLIENTS = {
     "net.py",

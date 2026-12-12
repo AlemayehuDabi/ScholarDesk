@@ -1,4 +1,4 @@
-/** Tiny typed registry (mirrors backend/lumora/registry.py). Features, commands and other
+/** Tiny typed registry (mirrors backend/scholardesk/registry.py). Features, commands and other
  *  extension points register themselves, so adding one never means editing core UI code. */
 export interface Registrable {
   id: string;

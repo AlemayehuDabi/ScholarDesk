@@ -26,7 +26,7 @@ describe("app lock", () => {
     });
     renderUi(<Gate />);
     const user = userEvent.setup();
-    expect(await screen.findByRole("heading", { name: "Lumora is locked" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "ScholarDesk is locked" })).toBeInTheDocument();
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument(); // nothing of the app is reachable behind it
     await user.type(screen.getByLabelText("Passphrase"), "wrong");
     await user.click(screen.getByRole("button", { name: "Unlock" }));
@@ -34,7 +34,7 @@ describe("app lock", () => {
     await user.clear(screen.getByLabelText("Passphrase"));
     await user.type(screen.getByLabelText("Passphrase"), "right pass");
     await user.click(screen.getByRole("button", { name: "Unlock" }));
-    await waitFor(() => expect(screen.queryByRole("heading", { name: "Lumora is locked" })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole("heading", { name: "ScholarDesk is locked" })).not.toBeInTheDocument());
     expect(mock.calls.filter((c) => c.path === "/api/v1/vault/unlock").length).toBe(2);
   });
 
@@ -46,7 +46,7 @@ describe("app lock", () => {
     await waitFor(() => expect(mock.calls.some((c) => c.path === "/api/v1/vault/status")).toBe(true));
     await vi.advanceTimersByTimeAsync(5 * 60_000 + 100);
     await waitFor(() => expect(mock.calls.some((c) => c.method === "POST" && c.path === "/api/v1/vault/lock")).toBe(true));
-    expect(await screen.findByRole("heading", { name: "Lumora is locked" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "ScholarDesk is locked" })).toBeInTheDocument();
     vi.useRealTimers();
   });
 });

@@ -13,10 +13,10 @@ import pytest
 from fastapi.testclient import TestClient
 from pptx import Presentation
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.docmodel.store import DocumentStore
-from lumora.llm.testing import ScriptedLLM
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.docmodel.store import DocumentStore
+from scholardesk.llm.testing import ScriptedLLM
 
 from .conftest import TOKEN
 from .render_fixtures import arabic, report, slides
@@ -73,13 +73,15 @@ def test_themes_endpoint_lists_the_eight_themes_with_swatches(api: TestClient) -
 
 def test_user_themes_in_the_data_dir_are_offered_and_usable(api: TestClient) -> None:
     base = json.loads(
-        (Path(__file__).parents[1] / "lumora" / "themes" / "minimal" / "theme.json").read_text()
+        (
+            Path(__file__).parents[1] / "scholardesk" / "themes" / "minimal" / "theme.json"
+        ).read_text()
     )
     base.update(id="brand-kit", name="Brand kit")
     d = api.ctx.settings.data_dir / "themes" / "brand-kit"  # type: ignore[attr-defined]
     d.mkdir(parents=True)
     (d / "theme.json").write_text(json.dumps(base))
-    from lumora.themes import THEMES
+    from scholardesk.themes import THEMES
 
     try:
         assert "brand-kit" in {t["id"] for t in api.get(f"{A}/themes").json()}

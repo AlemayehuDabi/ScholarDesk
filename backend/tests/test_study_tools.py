@@ -8,9 +8,9 @@ import pytest
 from evals.citations.build import build_pdf
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.llm.testing import ScriptedLLM
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.llm.testing import ScriptedLLM
 
 from .conftest import TOKEN
 

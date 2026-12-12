@@ -6,17 +6,17 @@ from pathlib import Path
 import httpx
 import pytest
 
-from lumora.embeddings import EMBEDDERS, HashingEmbedder
-from lumora.llm.client import (
+from scholardesk.embeddings import EMBEDDERS, HashingEmbedder
+from scholardesk.llm.client import (
     Cancelled,
     LLMClient,
     LLMError,
     estimate_tokens,
     fit_to_budget,
 )
-from lumora.llm.runner import LlamaRunner, RunnerError
-from lumora.llm.testing import ScriptedLLM
-from lumora.system.hardware import LlamaFlags, parse_list_devices
+from scholardesk.llm.runner import LlamaRunner, RunnerError
+from scholardesk.llm.testing import ScriptedLLM
+from scholardesk.system.hardware import LlamaFlags, parse_list_devices
 
 FAKE = str(Path(__file__).parent / "fakes" / "llama_fake.py")
 SCHEMA = {

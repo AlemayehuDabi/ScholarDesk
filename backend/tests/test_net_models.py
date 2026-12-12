@@ -6,12 +6,12 @@ from pathlib import Path
 import httpx
 import pytest
 
-from lumora.config import Settings
-from lumora.jobs.manager import JobManager
-from lumora.llm.handle import LLMHandle
-from lumora.models.download import ChecksumMismatch, DownloadError, download_file
-from lumora.models.manager import ModelError, ModelManager
-from lumora.net import OnlineDisabled, OnlineGate
+from scholardesk.config import Settings
+from scholardesk.jobs.manager import JobManager
+from scholardesk.llm.handle import LLMHandle
+from scholardesk.models.download import ChecksumMismatch, DownloadError, download_file
+from scholardesk.models.manager import ModelError, ModelManager
+from scholardesk.net import OnlineDisabled, OnlineGate
 
 from .helpers import gguf_bytes, hardware, serve_bytes, sha
 
@@ -222,7 +222,7 @@ def test_delete_unknown_or_missing_file(tmp_path: Path) -> None:
 def test_embedding_download_verifies_and_rejects_a_corrupt_model(tmp_path: Path) -> None:
     from fastapi.testclient import TestClient
 
-    from lumora.api.app import build_context, create_app
+    from scholardesk.api.app import build_context, create_app
 
     from .conftest import TOKEN
 

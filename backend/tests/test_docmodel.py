@@ -7,13 +7,13 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from lumora.docmodel.blocks import BLOCKS, cites_in, strip_markup
-from lumora.docmodel.diff import diff_documents, inline_diff
-from lumora.docmodel.model import Document, Section, parse_block
-from lumora.docmodel.ops import OpError, apply_ops, parse_ops
-from lumora.docmodel.store import ConflictError, DocumentStore, NotFound
-from lumora.errors import UserError
-from lumora.storage.db import Database
+from scholardesk.docmodel.blocks import BLOCKS, cites_in, strip_markup
+from scholardesk.docmodel.diff import diff_documents, inline_diff
+from scholardesk.docmodel.model import Document, Section, parse_block
+from scholardesk.docmodel.ops import OpError, apply_ops, parse_ops
+from scholardesk.docmodel.store import ConflictError, DocumentStore, NotFound
+from scholardesk.errors import UserError
+from scholardesk.storage.db import Database
 
 
 def para(id_: str, text: str) -> dict[str, Any]:
@@ -101,8 +101,8 @@ def test_documents_round_trip_through_json_and_reject_extras() -> None:
 def test_a_new_block_type_is_one_registered_class_and_documents_accept_it() -> None:
     from typing import Literal
 
-    from lumora.docmodel.blocks import _Block
-    from lumora.docmodel.model import refresh_models
+    from scholardesk.docmodel.blocks import _Block
+    from scholardesk.docmodel.model import refresh_models
 
     with BLOCKS.temporary():
 
@@ -511,12 +511,12 @@ def test_identical_documents_have_an_empty_diff() -> None:
 
 def test_committed_json_schema_matches_the_models() -> None:
     """The Document schema is a contract: changing a model or block means regenerating the file
-    (python -m lumora.docmodel.schema) and recording the decision in DECISIONS.md."""
-    from lumora.docmodel.schema import SCHEMA_PATH, document_json_schema, render
+    (python -m scholardesk.docmodel.schema) and recording the decision in DECISIONS.md."""
+    from scholardesk.docmodel.schema import SCHEMA_PATH, document_json_schema, render
 
-    assert SCHEMA_PATH.exists(), "run: python -m lumora.docmodel.schema"
+    assert SCHEMA_PATH.exists(), "run: python -m scholardesk.docmodel.schema"
     assert SCHEMA_PATH.read_text() == render(), (
-        "document.schema.json is stale: run python -m lumora.docmodel.schema"
+        "document.schema.json is stale: run python -m scholardesk.docmodel.schema"
     )
     schema = document_json_schema()
     kinds = {

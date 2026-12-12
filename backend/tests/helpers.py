@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from lumora.system.hardware import Hardware
+from scholardesk.system.hardware import Hardware
 
 FAKE_LLAMA = Path(__file__).parent / "fakes" / "llama_fake.py"
 

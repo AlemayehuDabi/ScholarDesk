@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 source scripts/dev-env.sh
-D="$LUMORA_TOOLS/models/embeddings/multilingual-e5-small"
+D="$SCHOLARDESK_TOOLS/models/embeddings/multilingual-e5-small"
 mkdir -p "$D"
 B=https://huggingface.co/intfloat/multilingual-e5-small/resolve/main
 VARIANT="${1:-model_qint8_avx512_vnni.onnx}"

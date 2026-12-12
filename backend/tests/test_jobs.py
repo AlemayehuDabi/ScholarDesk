@@ -5,8 +5,8 @@ import time
 
 from fastapi.testclient import TestClient
 
-from lumora.api.deps import AppContext
-from lumora.jobs.manager import JobContext, JobManager
+from scholardesk.api.deps import AppContext
+from scholardesk.jobs.manager import JobContext, JobManager
 
 
 def _parse(lines: list[str]) -> list[tuple[str, dict]]:  # type: ignore[type-arg]

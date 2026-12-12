@@ -1,4 +1,4 @@
-# Lumora
+# ScholarDesk
 
 A private, offline study and writing studio. A local LLM runs on your computer: create documents,
 refine them, and study your own files with page-cited answers. No account, no credits, no internet needed.
@@ -17,7 +17,7 @@ pnpm dev                        # UI in the browser at http://127.0.0.1:1420
 
 cd backend && pytest            # backend tests
 pnpm test && pnpm typecheck     # frontend tests
-python scripts/export_openapi.py && pnpm --filter @lumora/desktop api:gen   # regenerate the TS client
+python scripts/export_openapi.py && pnpm --filter @scholardesk/desktop api:gen   # regenerate the TS client
 ```
 
 Layout: `backend/` FastAPI sidecar · `apps/desktop/` Tauri + React · `themes/` document themes ·

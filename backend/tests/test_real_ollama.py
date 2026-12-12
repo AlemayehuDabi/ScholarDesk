@@ -1,4 +1,4 @@
-"""Opt-in integration test against a real local Ollama (LUMORA_TEST_OLLAMA=1 [LUMORA_TEST_MODEL=name]).
+"""Opt-in integration test against a real local Ollama (SCHOLARDESK_TEST_OLLAMA=1 [SCHOLARDESK_TEST_MODEL=name]).
 This is the Phase 0 "small-model structured output" spike, kept as a regression check."""
 
 from __future__ import annotations
@@ -8,15 +8,15 @@ import os
 import httpx
 import pytest
 
-from lumora.config import Settings
-from lumora.llm.backends import ModelSpec, OllamaBackend
-from lumora.llm.handle import LLMHandle
+from scholardesk.config import Settings
+from scholardesk.llm.backends import ModelSpec, OllamaBackend
+from scholardesk.llm.handle import LLMHandle
 
 pytestmark = pytest.mark.skipif(
-    os.environ.get("LUMORA_TEST_OLLAMA") != "1", reason="set LUMORA_TEST_OLLAMA=1"
+    os.environ.get("SCHOLARDESK_TEST_OLLAMA") != "1", reason="set SCHOLARDESK_TEST_OLLAMA=1"
 )
 
-URL = os.environ.get("LUMORA_OLLAMA_REAL_URL", "http://127.0.0.1:11434")
+URL = os.environ.get("SCHOLARDESK_OLLAMA_REAL_URL", "http://127.0.0.1:11434")
 OUTLINE = {
     "type": "object",
     "properties": {
@@ -40,7 +40,7 @@ def llm(tmp_path_factory) -> LLMHandle:  # type: ignore[no-untyped-def]
     backend = OllamaBackend(Settings(data_dir=tmp_path_factory.mktemp("d"), ollama_url=URL))
     if not backend.detect().available:
         pytest.skip("Ollama not reachable")
-    name = os.environ.get("LUMORA_TEST_MODEL") or backend.models()[0]
+    name = os.environ.get("SCHOLARDESK_TEST_MODEL") or backend.models()[0]
     res = backend.start(
         ModelSpec(id=f"ollama:{name}", name=name, options={"ollama_name": name}), None
     )  # type: ignore[arg-type]

@@ -1,6 +1,6 @@
 """Build the backend into a single --onedir PyInstaller bundle and name it for Tauri (D-004).
 
-Tauri expects externalBin files named  lumora-backend-<target-triple>[.exe].
+Tauri expects externalBin files named  scholardesk-backend-<target-triple>[.exe].
 Usage:  python scripts/build-sidecar.py [--triple x86_64-unknown-linux-gnu]
 """
 from __future__ import annotations
@@ -38,23 +38,23 @@ def main() -> None:
     dist = ROOT / "backend" / "dist"
     cmd = [
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onedir",
-        "--name", "lumora-backend", "--distpath", str(dist), "--workpath", str(ROOT / "backend" / "build"),
+        "--name", "scholardesk-backend", "--distpath", str(dist), "--workpath", str(ROOT / "backend" / "build"),
         "--specpath", str(ROOT / "backend" / "build"),
-        "--collect-all", "sqlite_vec", "--collect-submodules", "lumora",
-        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'storage' / 'migrations'}:lumora/storage/migrations",
-        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'prompts'}:lumora/prompts",
-        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'schemas'}:lumora/schemas",
-        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'catalog'}:lumora/catalog",
-        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'fonts'}:lumora/fonts",
-        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'csl'}:lumora/csl",
-        "--add-data", f"{ROOT / 'backend' / 'lumora' / 'themes'}:lumora/themes",
+        "--collect-all", "sqlite_vec", "--collect-submodules", "scholardesk",
+        "--add-data", f"{ROOT / 'backend' / 'scholardesk' / 'storage' / 'migrations'}:scholardesk/storage/migrations",
+        "--add-data", f"{ROOT / 'backend' / 'scholardesk' / 'prompts'}:scholardesk/prompts",
+        "--add-data", f"{ROOT / 'backend' / 'scholardesk' / 'schemas'}:scholardesk/schemas",
+        "--add-data", f"{ROOT / 'backend' / 'scholardesk' / 'catalog'}:scholardesk/catalog",
+        "--add-data", f"{ROOT / 'backend' / 'scholardesk' / 'fonts'}:scholardesk/fonts",
+        "--add-data", f"{ROOT / 'backend' / 'scholardesk' / 'csl'}:scholardesk/csl",
+        "--add-data", f"{ROOT / 'backend' / 'scholardesk' / 'themes'}:scholardesk/themes",
         "--exclude-module", "tkinter", "--exclude-module", "pytest",
-        str(ROOT / "backend" / "lumora" / "main.py"),
+        str(ROOT / "backend" / "scholardesk" / "main.py"),
     ]
     if args.full:
         for mod in HEAVY:
             cmd[-1:-1] = ["--hidden-import", mod]
-        # citeproc_styles ships ~10,000 CSL files (90 MB); we bundle only the styles we offer (lumora/csl).
+        # citeproc_styles ships ~10,000 CSL files (90 MB); we bundle only the styles we offer (scholardesk/csl).
         for pkg in ("citeproc", "typst", "libzim"):
             cmd[-1:-1] = ["--collect-all", pkg]
     if args.with_ocr:
@@ -63,13 +63,13 @@ def main() -> None:
         for mod in ("cv2", "rapidocr_onnxruntime", "citeproc_styles", "shapely", "pyclipper"):
             cmd[-1:-1] = ["--exclude-module", mod]
     subprocess.run(cmd, check=True, cwd=ROOT / "backend")
-    out = dist / "lumora-backend"
+    out = dist / "scholardesk-backend"
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file()) / 1e6
     print(f"bundle: {out} ({size:.0f} MB uncompressed)")
     bindir = ROOT / "apps" / "desktop" / "src-tauri" / "binaries"
     bindir.mkdir(parents=True, exist_ok=True)
-    exe = out / ("lumora-backend.exe" if platform.system() == "Windows" else "lumora-backend")
-    target = bindir / (f"lumora-backend-{args.triple}" + (".exe" if exe.suffix == ".exe" else ""))
+    exe = out / ("scholardesk-backend.exe" if platform.system() == "Windows" else "scholardesk-backend")
+    target = bindir / (f"scholardesk-backend-{args.triple}" + (".exe" if exe.suffix == ".exe" else ""))
     shutil.copy2(exe, target)
     print(f"copied launcher to {target}  (keep the _internal/ dir next to it when bundling resources)")
 

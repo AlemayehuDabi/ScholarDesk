@@ -17,9 +17,9 @@ struct Ready {
     port: u16,
 }
 
-const READY_PREFIX: &str = "LUMORA_READY ";
+const READY_PREFIX: &str = "SCHOLARDESK_READY ";
 
-/// Parse the single `LUMORA_READY {"host":..,"port":..}` line the backend prints once it listens.
+/// Parse the single `SCHOLARDESK_READY {"host":..,"port":..}` line the backend prints once it listens.
 pub fn parse_ready_line(line: &str, token: &str) -> Option<BackendInfo> {
     let json = line.trim().strip_prefix(READY_PREFIX)?;
     let ready: Ready = serde_json::from_str(json).ok()?;
@@ -67,7 +67,7 @@ mod tests {
 
     #[test]
     fn parses_ready_line() {
-        let info = parse_ready_line("LUMORA_READY {\"host\": \"127.0.0.1\", \"port\": 51234}\n", "tok").unwrap();
+        let info = parse_ready_line("SCHOLARDESK_READY {\"host\": \"127.0.0.1\", \"port\": 51234}\n", "tok").unwrap();
         assert_eq!(info.base_url, "http://127.0.0.1:51234");
         assert_eq!(info.token, "tok");
     }
@@ -75,7 +75,7 @@ mod tests {
     #[test]
     fn ignores_other_output() {
         assert!(parse_ready_line("INFO: started", "t").is_none());
-        assert!(parse_ready_line("LUMORA_READY not-json", "t").is_none());
+        assert!(parse_ready_line("SCHOLARDESK_READY not-json", "t").is_none());
         assert!(parse_ready_line("", "t").is_none());
     }
 

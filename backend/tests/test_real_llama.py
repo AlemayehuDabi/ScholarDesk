@@ -1,5 +1,5 @@
 """Opt-in end-to-end test with the real llama.cpp binary and a real model
-(LUMORA_TEST_LLAMA=1; paths from scripts/fetch-binaries.sh --model). Phase 0 structured-output spike."""
+(SCHOLARDESK_TEST_LLAMA=1; paths from scripts/fetch-binaries.sh --model). Phase 0 structured-output spike."""
 
 from __future__ import annotations
 
@@ -12,15 +12,15 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
 
 ROOT = Path(__file__).resolve().parents[2]
 BIN = next(iter((ROOT / ".tools" / "llama").glob("**/llama-server")), None)
 MODEL = ROOT / ".tools" / "models" / "Qwen3-1.7B-Q4_K_M.gguf"
 pytestmark = pytest.mark.skipif(
-    os.environ.get("LUMORA_TEST_LLAMA") != "1" or BIN is None or not MODEL.exists(),
-    reason="set LUMORA_TEST_LLAMA=1 and fetch binaries",
+    os.environ.get("SCHOLARDESK_TEST_LLAMA") != "1" or BIN is None or not MODEL.exists(),
+    reason="set SCHOLARDESK_TEST_LLAMA=1 and fetch binaries",
 )
 OUTLINE = {
     "type": "object",
@@ -129,7 +129,7 @@ def test_grounded_qa_citation_accuracy_with_real_model(
     """PRODUCT success metric: >= 95% of cited pages actually contain the supporting text."""
     from evals.citations.build import CORPUS, build_pdf
 
-    from lumora.embeddings.onnx_e5 import OnnxE5Embedder
+    from scholardesk.embeddings.onnx_e5 import OnnxE5Embedder
 
     ctx = api.app.state.ctx  # type: ignore[attr-defined]
     ctx.services["embedder"] = OnnxE5Embedder(EMBED_DIR)
@@ -174,7 +174,7 @@ def test_study_pal_with_real_model(api: TestClient, tmp_path: Path) -> None:
     valid source, and the tutor does not hand over the answer on its first turn."""
     from evals.citations.build import build_pdf
 
-    from lumora.embeddings.onnx_e5 import OnnxE5Embedder
+    from scholardesk.embeddings.onnx_e5 import OnnxE5Embedder
 
     ctx = api.app.state.ctx  # type: ignore[attr-defined]
     if ctx.services["embedder"].model_id == "hashing-v1":

@@ -11,11 +11,11 @@ import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.llm.client import LLMError, Message
-from lumora.llm.testing import ScriptedLLM
-from lumora.research import references, tables
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.llm.client import LLMError, Message
+from scholardesk.llm.testing import ScriptedLLM
+from scholardesk.research import references, tables
 
 from .conftest import TOKEN
 

@@ -9,14 +9,14 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.docmodel.model import DocSettings, Document, Section, parse_block
-from lumora.docmodel.store import DocumentStore
-from lumora.llm.client import Message
-from lumora.llm.testing import ScriptedLLM
-from lumora.refine.actions import QUICK_ACTIONS, available_actions, instruction_for
-from lumora.refine.controls import Controls
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.docmodel.model import DocSettings, Document, Section, parse_block
+from scholardesk.docmodel.store import DocumentStore
+from scholardesk.llm.client import Message
+from scholardesk.llm.testing import ScriptedLLM
+from scholardesk.refine.actions import QUICK_ACTIONS, available_actions, instruction_for
+from scholardesk.refine.controls import Controls
 
 from .conftest import TOKEN
 
@@ -662,7 +662,7 @@ def test_the_model_failing_on_one_block_does_not_fail_the_pass(api: TestClient) 
             raise_llm()
         return {"suggestions": []}
 
-    from lumora.llm.client import LLMError
+    from scholardesk.llm.client import LLMError
 
     def raise_llm() -> None:
         raise LLMError("boom")

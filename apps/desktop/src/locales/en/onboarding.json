@@ -1,5 +1,5 @@
 {
-  "welcome": "Welcome to Lumora",
+  "welcome": "Welcome to ScholarDesk",
   "intro": "Private study and writing, fully offline. No account, no credits.",
   "step": "Step {{n}} of {{total}}",
   "chooseLanguage": "Choose your language",
@@ -19,7 +19,7 @@
   "projectTitle": "Create your first project",
   "projectName": "Project name",
   "projectDefault": "My first project",
-  "finish": "Start using Lumora",
+  "finish": "Start using ScholarDesk",
   "continue": "Continue",
   "back": "Back",
   "modelReady": "Your model is ready.",

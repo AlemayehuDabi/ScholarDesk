@@ -1,7 +1,7 @@
 """Retrieval-level citation eval. Prints hit@1 / hit@3 for the active embedder.
 
     python -m evals.citations.run            # embedder chosen like the app does (e5 if installed)
-    LUMORA_EMBED_DIR=.tools/models/embeddings/multilingual-e5-small python -m evals.citations.run
+    SCHOLARDESK_EMBED_DIR=.tools/models/embeddings/multilingual-e5-small python -m evals.citations.run
 """
 
 from __future__ import annotations
@@ -10,11 +10,11 @@ import json
 import tempfile
 from pathlib import Path
 
-from lumora.api.app import build_context
-from lumora.config import Settings
-from lumora.ingest import pipeline
-from lumora.jobs.manager import JobContext, JobManager
-from lumora.rag.retrieve import hybrid_search
+from scholardesk.api.app import build_context
+from scholardesk.config import Settings
+from scholardesk.ingest import pipeline
+from scholardesk.jobs.manager import JobContext, JobManager
+from scholardesk.rag.retrieve import hybrid_search
 
 from .build import CORPUS, build_pdf, evaluate
 

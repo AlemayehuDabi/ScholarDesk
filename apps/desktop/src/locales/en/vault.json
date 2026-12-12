@@ -24,7 +24,7 @@
   "working": "Working…",
   "enabled": "The vault is on. Your data is now encrypted.",
   "disabled": "The vault is off.",
-  "lockedTitle": "Lumora is locked",
+  "lockedTitle": "ScholarDesk is locked",
   "lockedHelp": "Enter your passphrase to continue.",
   "unlock": "Unlock",
   "unlocking": "Unlocking…",

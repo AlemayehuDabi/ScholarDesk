@@ -9,13 +9,13 @@ import pytest
 from evals.citations.build import build_pdf
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.create import data
-from lumora.create.schemas import block_schema, outline_schema, writer_schema
-from lumora.create.templates import TEMPLATES, Slot, Template, describe, template_to_document
-from lumora.docmodel.blocks import cites_in
-from lumora.llm.testing import ScriptedLLM
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.create import data
+from scholardesk.create.schemas import block_schema, outline_schema, writer_schema
+from scholardesk.create.templates import TEMPLATES, Slot, Template, describe, template_to_document
+from scholardesk.docmodel.blocks import cites_in
+from scholardesk.llm.testing import ScriptedLLM
 
 from .conftest import TOKEN
 

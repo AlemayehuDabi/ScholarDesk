@@ -1,7 +1,7 @@
-//! Lumora desktop shell: spawns and supervises the Python backend sidecar, hands the UI its
+//! ScholarDesk desktop shell: spawns and supervises the Python backend sidecar, hands the UI its
 //! URL + per-launch token, and provides native dialogs. All heavy logic lives in the backend.
 
-use lumora_core::{generate_token, parse_ready_line, BackendInfo, RestartPolicy};
+use scholardesk_core::{generate_token, parse_ready_line, BackendInfo, RestartPolicy};
 use std::sync::{Arc, Mutex};
 use tauri::{Manager, State};
 use tauri_plugin_shell::{process::CommandEvent, ShellExt};
@@ -28,7 +28,7 @@ async fn backend_info(state: State<'_, Backend>) -> Result<BackendInfo, String> 
     };
     match tokio::time::timeout(std::time::Duration::from_secs(90), wait).await {
         Ok(Some(info)) => Ok(info),
-        _ => Err("The Lumora engine did not start".into()),
+        _ => Err("The ScholarDesk engine did not start".into()),
     }
 }
 
@@ -38,8 +38,8 @@ fn spawn_backend(app: tauri::AppHandle, token: String, tx: watch::Sender<Option<
         let mut attempt = 0u32;
         loop {
             let data_dir = app.path().app_data_dir().ok();
-            let mut cmd = match app.shell().sidecar("lumora-backend") {
-                Ok(c) => c.env("LUMORA_TOKEN", &token),
+            let mut cmd = match app.shell().sidecar("scholardesk-backend") {
+                Ok(c) => c.env("SCHOLARDESK_TOKEN", &token),
                 Err(_) => return,
             };
             if let Some(d) = data_dir {
@@ -81,8 +81,8 @@ pub fn run() {
             let (tx, rx) = watch::channel(None);
             let child = Arc::new(Mutex::new(None));
             // Dev escape hatch: point at an already-running backend (see scripts/dev-backend.sh).
-            if let Ok(url) = std::env::var("LUMORA_BACKEND_URL") {
-                let token = std::env::var("LUMORA_TOKEN").unwrap_or_default();
+            if let Ok(url) = std::env::var("SCHOLARDESK_BACKEND_URL") {
+                let token = std::env::var("SCHOLARDESK_TOKEN").unwrap_or_default();
                 let _ = tx.send(Some(BackendInfo { base_url: url, token }));
             } else {
                 spawn_backend(app.handle().clone(), generate_token(), tx, child.clone());
@@ -101,5 +101,5 @@ pub fn run() {
             }
         })
         .run(tauri::generate_context!())
-        .expect("error while running Lumora");
+        .expect("error while running ScholarDesk");
 }

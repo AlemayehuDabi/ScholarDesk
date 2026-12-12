@@ -1,9 +1,9 @@
-# Bien démarrer avec Lumora
+# Bien démarrer avec ScholarDesk
 
-Lumora est un atelier privé d’étude et d’écriture. Un modèle de langage tourne **sur votre ordinateur** : pas de compte, pas de crédits, pas besoin d’internet.
+ScholarDesk est un atelier privé d’étude et d’écriture. Un modèle de langage tourne **sur votre ordinateur** : pas de compte, pas de crédits, pas besoin d’internet.
 
 1. **Choisissez votre langue** (English, Français, العربية).
-2. **Votre ordinateur** : Lumora vérifie la mémoire et propose une taille de modèle adaptée.
+2. **Votre ordinateur** : ScholarDesk vérifie la mémoire et propose une taille de modèle adaptée.
 3. **Obtenez un modèle** : téléchargez le modèle recommandé, importez un fichier `.gguf` depuis une clé USB, ou connectez-vous à l’ordinateur d’un enseignant (mode Classe).
 4. Créez votre premier projet.
 

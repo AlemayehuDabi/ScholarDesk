@@ -19,13 +19,13 @@ beforeEach(async () => { vi.unstubAllGlobals(); await initI18n("en"); });
 afterEach(() => { vi.restoreAllMocks(); });
 
 const PROJECTS = [{ id: "p1", name: "Biology course", created_at: "x" }, { id: "p2", name: "Thesis", created_at: "x" }];
-const BACKUPS = [{ name: "biology-course-20261210T100000.lumora.zip", bytes: 12_000_000, project: "Biology course", createdAt: "2026-12-10T10:00:00Z", counts: {} }];
+const BACKUPS = [{ name: "biology-course-20261210T100000.scholardesk.zip", bytes: 12_000_000, project: "Biology course", createdAt: "2026-12-10T10:00:00Z", counts: {} }];
 const base = (extra: Record<string, unknown> = {}) => ({ "GET /api/v1/projects": PROJECTS, "GET /api/v1/backups": BACKUPS, ...extra });
 const posts = (m: Mock, path: string) => m.calls.filter((c) => c.method === "POST" && c.path === path);
 
 describe("project backups (settings)", () => {
   it("backs up the chosen project and lists existing backups", async () => {
-    const mock = mockApi(base({ "POST /api/v1/projects/p2/backup": { jobId: "bk" }, "GET /api/v1/jobs/bk/events": sseResponse([["progress", { progress: 0.5, message: "Saving chats" }], ["done", { result: { name: "thesis.lumora.zip", bytes: 1, counts: {} } }]]) }));
+    const mock = mockApi(base({ "POST /api/v1/projects/p2/backup": { jobId: "bk" }, "GET /api/v1/jobs/bk/events": sseResponse([["progress", { progress: 0.5, message: "Saving chats" }], ["done", { result: { name: "thesis.scholardesk.zip", bytes: 1, counts: {} } }]]) }));
     renderAt("/settings");
     const user = userEvent.setup();
     const sec = await screen.findByRole("region", { name: "Project backups" });
@@ -33,7 +33,7 @@ describe("project backups (settings)", () => {
     expect(within(list).getByText("Biology course")).toBeInTheDocument();
     await user.selectOptions(within(sec).getByLabelText("Project"), "p2");
     await user.click(within(sec).getByRole("button", { name: "Back up" }));
-    expect(await within(sec).findByText("Backup saved: thesis.lumora.zip")).toBeInTheDocument();
+    expect(await within(sec).findByText("Backup saved: thesis.scholardesk.zip")).toBeInTheDocument();
     expect(posts(mock, "/api/v1/projects/p2/backup").length).toBe(1);
   });
 
@@ -48,17 +48,17 @@ describe("project backups (settings)", () => {
     await user.click(await within(sec).findByRole("button", { name: "Restore Biology course" }));
     expect(await within(sec).findByText("Restored as “Biology course (restored)”.")).toBeInTheDocument();
     expect(posts(mock, "/api/v1/projects/restore")[0]!.body).toEqual({ name: BACKUPS[0]!.name });
-    await user.type(within(sec).getByLabelText("Path of the backup file"), "/media/usb/thesis.lumora.zip");
+    await user.type(within(sec).getByLabelText("Path of the backup file"), "/media/usb/thesis.scholardesk.zip");
     await user.click(within(sec).getAllByRole("button", { name: "Restore" })[0]!);
     await waitFor(() => expect(posts(mock, "/api/v1/projects/restore").length).toBe(2));
-    expect(posts(mock, "/api/v1/projects/restore")[1]!.body).toEqual({ path: "/media/usb/thesis.lumora.zip" });
+    expect(posts(mock, "/api/v1/projects/restore")[1]!.body).toEqual({ path: "/media/usb/thesis.scholardesk.zip" });
   });
 
   it("shows a readable error when a backup cannot be restored", async () => {
-    mockApi(base({ "POST /api/v1/projects/restore": { jobId: "rs" }, "GET /api/v1/jobs/rs/events": sseResponse([["error", { error: "This is not a Lumora backup file, or it is damaged." }]]) }));
+    mockApi(base({ "POST /api/v1/projects/restore": { jobId: "rs" }, "GET /api/v1/jobs/rs/events": sseResponse([["error", { error: "This is not a ScholarDesk backup file, or it is damaged." }]]) }));
     renderAt("/settings");
     await userEvent.setup().click(await screen.findByRole("button", { name: "Restore Biology course" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong: This is not a Lumora backup file");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong: This is not a ScholarDesk backup file");
   });
 
   it("downloads a copy in a browser and deletes only after confirmation", async () => {

@@ -3015,7 +3015,7 @@
         "title": "VersionBody",
         "type": "object"
       },
-      "lumora__api__routes__backups__CopyBody": {
+      "scholardesk__api__routes__backups__CopyBody": {
         "properties": {
           "dest": {
             "maxLength": 2000,
@@ -3030,7 +3030,7 @@
         "title": "CopyBody",
         "type": "object"
       },
-      "lumora__api__routes__export__CopyBody": {
+      "scholardesk__api__routes__export__CopyBody": {
         "properties": {
           "dest": {
             "title": "Dest",
@@ -3043,7 +3043,7 @@
         "title": "CopyBody",
         "type": "object"
       },
-      "lumora__api__routes__packs__ImportBody": {
+      "scholardesk__api__routes__packs__ImportBody": {
         "properties": {
           "path": {
             "maxLength": 2000,
@@ -3058,7 +3058,7 @@
         "title": "ImportBody",
         "type": "object"
       },
-      "lumora__api__schemas__ImportBody": {
+      "scholardesk__api__schemas__ImportBody": {
         "properties": {
           "name": {
             "anyOf": [
@@ -3085,7 +3085,7 @@
     }
   },
   "info": {
-    "title": "Lumora",
+    "title": "ScholarDesk",
     "version": "0.0.1"
   },
   "openapi": "3.1.0",
@@ -3677,7 +3677,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/lumora__api__routes__backups__CopyBody"
+                "$ref": "#/components/schemas/scholardesk__api__routes__backups__CopyBody"
               }
             }
           },
@@ -7243,7 +7243,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/lumora__api__routes__export__CopyBody"
+                "$ref": "#/components/schemas/scholardesk__api__routes__export__CopyBody"
               }
             }
           },
@@ -8945,7 +8945,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/lumora__api__schemas__ImportBody"
+                "$ref": "#/components/schemas/scholardesk__api__schemas__ImportBody"
               }
             }
           },
@@ -9688,7 +9688,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/lumora__api__routes__packs__ImportBody"
+                "$ref": "#/components/schemas/scholardesk__api__routes__packs__ImportBody"
               }
             }
           },

@@ -4,7 +4,7 @@ from typing import Protocol, runtime_checkable
 
 import pytest
 
-from lumora.registry import REGISTRIES, Registry, RegistryError, describe_registries, registry
+from scholardesk.registry import REGISTRIES, Registry, RegistryError, describe_registries, registry
 
 
 @runtime_checkable
@@ -79,10 +79,10 @@ def test_autodiscover_imports_every_module(tmp_path, monkeypatch) -> None:  # ty
     pkg.mkdir()
     (pkg / "__init__.py").write_text("")
     (pkg / "one.py").write_text(
-        "from lumora.registry import registry\nregistry('auto').register('one', 1)\n"
+        "from scholardesk.registry import registry\nregistry('auto').register('one', 1)\n"
     )
     (pkg / "two.py").write_text(
-        "from lumora.registry import registry\nregistry('auto').register('two', 2)\n"
+        "from scholardesk.registry import registry\nregistry('auto').register('two', 2)\n"
     )
     monkeypatch.syspath_prepend(str(tmp_path))
     reg = registry("auto")
@@ -100,7 +100,7 @@ def test_describe_registries_lists_public_metadata() -> None:
 
 
 def test_entry_point_plugins_are_loaded_once_and_bad_ones_skipped(monkeypatch) -> None:  # type: ignore[no-untyped-def]
-    import lumora.registry as mod
+    import scholardesk.registry as mod
 
     class EP:
         def __init__(self, name: str, value: object, fail: bool = False) -> None:
@@ -115,7 +115,7 @@ def test_entry_point_plugins_are_loaded_once_and_bad_ones_skipped(monkeypatch) -
 
     def fake_entry_points(group: str):  # type: ignore[no-untyped-def]
         calls["n"] += 1
-        assert group == "lumora.thirdparty"
+        assert group == "scholardesk.thirdparty"
         return [EP("good", "G"), EP("bad", None, fail=True)]
 
     monkeypatch.setattr(mod, "entry_points", fake_entry_points)

@@ -13,9 +13,9 @@ import httpx
 
 
 def test_sidecar_prints_ready_line_and_serves_health(tmp_path: Path) -> None:
-    env = {**os.environ, "LUMORA_TOKEN": "smoke-token"}
+    env = {**os.environ, "SCHOLARDESK_TOKEN": "smoke-token"}
     proc = subprocess.Popen(
-        [sys.executable, "-m", "lumora.main", "--data-dir", str(tmp_path)],
+        [sys.executable, "-m", "scholardesk.main", "--data-dir", str(tmp_path)],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -24,8 +24,8 @@ def test_sidecar_prints_ready_line_and_serves_health(tmp_path: Path) -> None:
     try:
         assert proc.stdout is not None
         line = proc.stdout.readline()
-        assert line.startswith("LUMORA_READY "), line
-        info = json.loads(line.removeprefix("LUMORA_READY "))
+        assert line.startswith("SCHOLARDESK_READY "), line
+        info = json.loads(line.removeprefix("SCHOLARDESK_READY "))
         assert info["host"] == "127.0.0.1" and info["port"] > 0
         base = f"http://{info['host']}:{info['port']}/api/v1"
         deadline = time.monotonic() + 15
@@ -44,7 +44,7 @@ def test_sidecar_prints_ready_line_and_serves_health(tmp_path: Path) -> None:
             ).status_code
             == 200
         )
-        assert (tmp_path / "workspaces" / "default" / "lumora.db").exists()
+        assert (tmp_path / "workspaces" / "default" / "scholardesk.db").exists()
     finally:
         proc.terminate()
         proc.wait(timeout=10)

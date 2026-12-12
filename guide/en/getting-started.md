@@ -1,10 +1,10 @@
-# Getting started with Lumora
+# Getting started with ScholarDesk
 
-Lumora is a private study and writing studio. A language model runs **on your computer**: no account, no credits, no internet needed.
+ScholarDesk is a private study and writing studio. A language model runs **on your computer**: no account, no credits, no internet needed.
 
 ## 1. First launch
 1. **Choose your language** (English, Français, العربية). The whole app, including right-to-left layout, follows it.
-2. **Your computer.** Lumora checks your memory and suggests a model size that will run well.
+2. **Your computer.** ScholarDesk checks your memory and suggests a model size that will run well.
 3. **Get a model.** Download the recommended one, import a `.gguf` file from a USB stick, or (in a school) connect to a teacher's computer: see [Classroom](classroom.md).
 4. Create your first project. You can change everything later in Settings.
 

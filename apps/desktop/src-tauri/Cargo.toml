@@ -2,21 +2,21 @@
 members = [".", "core"]
 
 [package]
-name = "lumora"
+name = "scholardesk"
 version = "0.0.1"
-description = "Lumora: private, offline study and writing studio"
+description = "ScholarDesk: private, offline study and writing studio"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 
 [lib]
-name = "lumora_lib"
+name = "scholardesk_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-lumora-core = { path = "core" }
+scholardesk-core = { path = "core" }
 tauri = { version = "2", features = [] }
 tauri-plugin-shell = "2"
 tauri-plugin-dialog = "2"

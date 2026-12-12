@@ -4,7 +4,7 @@ import sqlite3
 
 import pytest
 
-from lumora.storage.db import Database, pack_vector
+from scholardesk.storage.db import Database, pack_vector
 
 
 @pytest.fixture()
@@ -65,7 +65,7 @@ def test_vec_table_created_and_recreated_on_model_change(db: Database) -> None:
 
 
 def test_failed_migration_rolls_back(tmp_path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
-    import lumora.storage.db as mod
+    import scholardesk.storage.db as mod
 
     mdir = tmp_path / "mig"
     mdir.mkdir()

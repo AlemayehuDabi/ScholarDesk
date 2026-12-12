@@ -12,8 +12,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
 
 from .conftest import TOKEN
 from .helpers import gguf_bytes, hardware, make_fake_llama_binary
@@ -180,8 +180,8 @@ def test_remote_backend_connects_to_another_host(api: TestClient) -> None:
     """A Classroom client / any OpenAI-compatible host: no local model file involved."""
     from pathlib import Path as P
 
-    from lumora.llm.runner import LlamaRunner
-    from lumora.system.hardware import LlamaFlags
+    from scholardesk.llm.runner import LlamaRunner
+    from scholardesk.system.hardware import LlamaFlags
 
     from .helpers import FAKE_LLAMA
 

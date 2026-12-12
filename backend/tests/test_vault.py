@@ -11,10 +11,10 @@ import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.i18n_errors import translate
-from lumora.vault import crypto
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.i18n_errors import translate
+from scholardesk.vault import crypto
 
 from .conftest import TOKEN
 
@@ -42,7 +42,7 @@ def boot(tmp: Path) -> tuple[TestClient, Any]:
 
 @pytest.fixture()
 def app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    monkeypatch.setenv("LUMORA_VAULT_CHECKPOINT_S", "0")
+    monkeypatch.setenv("SCHOLARDESK_VAULT_CHECKPOINT_S", "0")
     c, ctx = boot(tmp_path)
     c.ctx, c.tmp = ctx, tmp_path  # type: ignore[attr-defined]
     yield c
@@ -276,7 +276,7 @@ def test_error_messages_are_translated_and_unknown_ones_pass_through() -> None:
 def test_every_user_facing_message_has_french_and_arabic() -> None:
     import ast
 
-    from lumora.i18n_errors import _load
+    from scholardesk.i18n_errors import _load
 
     exact, patterns = _load()
     internal = (
@@ -320,7 +320,7 @@ def test_every_user_facing_message_has_french_and_arabic() -> None:
         "The model could not be loaded",
     )
     missing = []
-    for f in Path("lumora").rglob("*.py"):
+    for f in Path("scholardesk").rglob("*.py"):
         for n in ast.walk(ast.parse(f.read_text())):
             if (
                 isinstance(n, ast.Raise)
@@ -346,7 +346,7 @@ def test_every_user_facing_message_has_french_and_arabic() -> None:
 
 
 def test_the_api_answers_in_the_users_language(app: TestClient) -> None:
-    from lumora.settings_store import load_app_settings, save_app_settings
+    from scholardesk.settings_store import load_app_settings, save_app_settings
 
     ctx = app.ctx  # type: ignore[attr-defined]
     save_app_settings(
@@ -362,7 +362,7 @@ def test_the_api_answers_in_the_users_language(app: TestClient) -> None:
 
 # -- update check ----------------------------------------------------------------------------------------------------------
 def test_update_check_compares_versions_and_is_user_initiated(app: TestClient) -> None:
-    from lumora import updates
+    from scholardesk import updates
 
     assert (
         updates.is_newer("1.2.0", "1.1.9")

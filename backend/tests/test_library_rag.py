@@ -9,13 +9,13 @@ import pytest
 from evals.citations.build import CORPUS, build_pdf, build_scanned_pdf, evaluate
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.ingest.ocr import RapidOcrEngine
-from lumora.llm.testing import ScriptedLLM
-from lumora.rag.cite import locator_label, map_citations
-from lumora.rag.qa import NO_DOCUMENTS, NOT_COVERED
-from lumora.rag.retrieve import Hit, Scope, hybrid_search
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.ingest.ocr import RapidOcrEngine
+from scholardesk.llm.testing import ScriptedLLM
+from scholardesk.rag.cite import locator_label, map_citations
+from scholardesk.rag.qa import NO_DOCUMENTS, NOT_COVERED
+from scholardesk.rag.retrieve import Hit, Scope, hybrid_search
 
 from .conftest import TOKEN
 from .docs import make_docx, make_epub, make_md, make_pptx
@@ -201,9 +201,9 @@ def test_reingest_replaces_chunks(api: TestClient, biology: str) -> None:
 
 
 def test_embedding_model_change_triggers_reindex(api: TestClient, biology: str) -> None:
-    from lumora.embeddings import HashingEmbedder
-    from lumora.ingest.pipeline import reindex_all
-    from lumora.jobs.manager import JobManager
+    from scholardesk.embeddings import HashingEmbedder
+    from scholardesk.ingest.pipeline import reindex_all
+    from scholardesk.jobs.manager import JobManager
 
     ctx = api.ctx  # type: ignore[attr-defined]
     ctx.services["embedder"] = HashingEmbedder(64)  # a different model/dim

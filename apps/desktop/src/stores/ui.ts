@@ -42,7 +42,7 @@ export const useUi = create<UiState>()(
       setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
     }),
     {
-      name: "lumora-ui",
+      name: "scholardesk-ui",
       partialize: (s) => ({
         language: s.language, theme: s.theme, textScale: s.textScale, dyslexiaFont: s.dyslexiaFont,
         sidebarOpen: s.sidebarOpen, rightPanelOpen: s.rightPanelOpen,

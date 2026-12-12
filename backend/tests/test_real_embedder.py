@@ -1,5 +1,5 @@
 """Opt-in checks of the real multilingual embedding model (needs scripts/fetch-embedding.sh).
-Run with LUMORA_EMBED_DIR=<dir> or after fetching into .tools/."""
+Run with SCHOLARDESK_EMBED_DIR=<dir> or after fetching into .tools/."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from lumora.embeddings.onnx_e5 import OnnxE5Embedder
+from scholardesk.embeddings.onnx_e5 import OnnxE5Embedder
 
 DEFAULT = (
     Path(__file__).resolve().parents[2]
@@ -19,7 +19,7 @@ DEFAULT = (
     / "embeddings"
     / "multilingual-e5-small"
 )
-DIR = Path(os.environ.get("LUMORA_EMBED_DIR") or DEFAULT)
+DIR = Path(os.environ.get("SCHOLARDESK_EMBED_DIR") or DEFAULT)
 pytestmark = pytest.mark.skipif(
     not (DIR / "model.onnx").is_file(), reason="embedding model not fetched"
 )

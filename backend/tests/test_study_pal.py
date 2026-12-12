@@ -12,12 +12,12 @@ import pytest
 from evals.citations.build import build_pdf
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.llm.testing import ScriptedLLM
-from lumora.study import quizzes, srs
-from lumora.study.qtypes import QTYPES, Grade
-from lumora.study.tutor import decide, is_answer_request
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.llm.testing import ScriptedLLM
+from scholardesk.study import quizzes, srs
+from scholardesk.study.qtypes import QTYPES, Grade
+from scholardesk.study.tutor import decide, is_answer_request
 
 from .conftest import TOKEN
 

@@ -1,4 +1,4 @@
-"""Rebuild backend/lumora/catalog/packs.json from the Kiwix download server (run by a maintainer, needs internet).
+"""Rebuild backend/scholardesk/catalog/packs.json from the Kiwix download server (run by a maintainer, needs internet).
 
     python scripts/build-pack-catalog.py
 
@@ -16,7 +16,7 @@ from pathlib import Path
 import httpx
 
 BASE = "https://download.kiwix.org/zim/wikipedia/"
-OUT = Path(__file__).resolve().parent.parent / "backend" / "lumora" / "catalog" / "packs.json"
+OUT = Path(__file__).resolve().parent.parent / "backend" / "scholardesk" / "catalog" / "packs.json"
 LANGS = {"en": "English", "fr": "Français", "ar": "العربية"}
 # (slug, English label, description). `mini` editions hold the introduction of each article: small, no images.
 WANTED = [

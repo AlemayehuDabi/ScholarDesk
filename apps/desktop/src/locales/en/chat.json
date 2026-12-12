@@ -11,7 +11,7 @@
   "example2": "Help me outline an essay on climate change",
   "example3": "Quiz me on the French Revolution",
   "you": "You",
-  "assistant": "Lumora",
+  "assistant": "ScholarDesk",
   "history": "Chat history",
   "deleteChat": "Delete chat",
   "failed": "The reply failed: {{error}}",

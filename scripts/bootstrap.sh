@@ -7,13 +7,13 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # shellcheck disable=SC1091
 source scripts/dev-env.sh
-mkdir -p "$LUMORA_TOOLS/bin" "$LUMORA_CACHE"
+mkdir -p "$SCHOLARDESK_TOOLS/bin" "$SCHOLARDESK_CACHE"
 
-if [ ! -x "$LUMORA_TOOLS/bin/uv" ]; then
+if [ ! -x "$SCHOLARDESK_TOOLS/bin/uv" ]; then
   echo "==> installing uv into .tools/"
-  python3 -m venv "$LUMORA_TOOLS/uv-venv"
-  "$LUMORA_TOOLS/uv-venv/bin/pip" install -q --no-cache-dir uv
-  ln -sf "$LUMORA_TOOLS/uv-venv/bin/uv" "$LUMORA_TOOLS/bin/uv"
+  python3 -m venv "$SCHOLARDESK_TOOLS/uv-venv"
+  "$SCHOLARDESK_TOOLS/uv-venv/bin/pip" install -q --no-cache-dir uv
+  ln -sf "$SCHOLARDESK_TOOLS/uv-venv/bin/uv" "$SCHOLARDESK_TOOLS/bin/uv"
 fi
 
 echo "==> python 3.12 + backend dependencies (backend/.venv)"

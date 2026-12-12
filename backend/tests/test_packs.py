@@ -12,12 +12,12 @@ import pytest
 from evals.citations.build import build_pdf
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.config import Settings
-from lumora.llm.testing import ScriptedLLM
-from lumora.packs import retrieve, store, zim
-from lumora.packs.html import clean_text, extract
-from lumora.rag.qa import NOT_COVERED
+from scholardesk.api.app import build_context, create_app
+from scholardesk.config import Settings
+from scholardesk.llm.testing import ScriptedLLM
+from scholardesk.packs import retrieve, store, zim
+from scholardesk.packs.html import clean_text, extract
+from scholardesk.rag.qa import NOT_COVERED
 
 from .conftest import TOKEN
 from .packs_fixture import make_zim

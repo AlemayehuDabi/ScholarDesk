@@ -8,10 +8,10 @@ from pathlib import Path
 import pymupdf
 import pytest
 
-from lumora.api.app import build_context
-from lumora.config import Settings
-from lumora.ingest import pipeline
-from lumora.jobs.manager import JobManager
+from scholardesk.api.app import build_context
+from scholardesk.config import Settings
+from scholardesk.ingest import pipeline
+from scholardesk.jobs.manager import JobManager
 
 WORDS = [
     "cell",
@@ -80,7 +80,7 @@ def test_300_page_pdf_with_the_real_embedder(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv(
-        "LUMORA_EMBED_DIR",
+        "SCHOLARDESK_EMBED_DIR",
         str(Path(__file__).resolve().parents[2] / ".tools/models/embeddings/multilingual-e5-small"),
     )
     test_300_page_pdf_ingests_quickly(tmp_path)

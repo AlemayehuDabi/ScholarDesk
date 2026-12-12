@@ -24,7 +24,7 @@
   "working": "En cours…",
   "enabled": "Le coffre est activé. Vos données sont maintenant chiffrées.",
   "disabled": "Le coffre est désactivé.",
-  "lockedTitle": "Lumora est verrouillé",
+  "lockedTitle": "ScholarDesk est verrouillé",
   "lockedHelp": "Saisissez votre phrase secrète pour continuer.",
   "unlock": "Déverrouiller",
   "unlocking": "Déverrouillage…",

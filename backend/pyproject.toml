@@ -1,7 +1,7 @@
 [project]
-name = "lumora"
+name = "scholardesk"
 version = "0.0.1"
-description = "Lumora backend: offline study and writing studio (FastAPI sidecar)"
+description = "ScholarDesk backend: offline study and writing studio (FastAPI sidecar)"
 requires-python = ">=3.12"
 license = { text = "AGPL-3.0-or-later" }
 dependencies = [
@@ -44,7 +44,6 @@ dependencies = [
 ocr = ["rapidocr-onnxruntime>=1.3", "opencv-python-headless>=4.8"]
 packs = ["libzim>=3.5"]
 classroom = ["zeroconf>=0.136"]
-vault = ["sqlcipher3-wheels>=0.5"]
 build = ["pyinstaller>=6.10"]
 dev = [
   "pytest>=8.3",
@@ -63,7 +62,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["lumora"]
+packages = ["scholardesk"]
 
 [tool.ruff]
 line-length = 100
@@ -92,6 +91,6 @@ override-dependencies = ["opencv-python; sys_platform == 'never'"]
 
 [[tool.mypy.overrides]]
 # PyMuPDF, python-pptx and python-docx ship no type information; calls into them are inherently untyped.
-module = ["lumora.ingest.parsers.pdf", "lumora.render.formats.pptx", "lumora.render.formats.docx"]
+module = ["scholardesk.ingest.parsers.pdf", "scholardesk.render.formats.pptx", "scholardesk.render.formats.docx"]
 disallow_untyped_calls = false
 disable_error_code = ["no-any-return"]

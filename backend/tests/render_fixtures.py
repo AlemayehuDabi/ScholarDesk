@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from lumora.docmodel.model import CitationRef, DocSettings, Document, Section, parse_block
+from scholardesk.docmodel.model import CitationRef, DocSettings, Document, Section, parse_block
 
 REFS = [
     CitationRef(

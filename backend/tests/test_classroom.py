@@ -20,12 +20,12 @@ import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from lumora.api.app import build_context, create_app
-from lumora.classroom import CODE_ALPHABET, CODE_LENGTH
-from lumora.classroom.discovery import ADVERTISERS, DISCOVERERS, discover_all
-from lumora.config import Settings
-from lumora.llm.client import LLMClient
-from lumora.net import OnlineDisabled, OnlineGate, is_private_host
+from scholardesk.api.app import build_context, create_app
+from scholardesk.classroom import CODE_ALPHABET, CODE_LENGTH
+from scholardesk.classroom.discovery import ADVERTISERS, DISCOVERERS, discover_all
+from scholardesk.config import Settings
+from scholardesk.llm.client import LLMClient
+from scholardesk.net import OnlineDisabled, OnlineGate, is_private_host
 
 from .conftest import TOKEN
 from .helpers import FAKE_LLAMA
@@ -36,7 +36,7 @@ A = "/api/v1"
 @pytest.fixture(autouse=True)
 def no_real_mdns(monkeypatch: pytest.MonkeyPatch) -> None:
     """Hosting advertises on the network only when a test asks for it (the mDNS round trip test does)."""
-    import lumora.classroom.host as hostmod
+    import scholardesk.classroom.host as hostmod
 
     monkeypatch.setattr(hostmod, "lan_addresses", lambda: [])
 
@@ -460,7 +460,7 @@ def test_the_teacher_can_remove_a_student(
     alice_id = next(s["id"] for s in students if s["name"] == "Alice")
     after = host.delete(f"{A}/classroom/host/students/{alice_id}").json()
     assert [s["name"] for s in after["students"]] == ["Bob"]
-    from lumora.llm.client import LLMError
+    from scholardesk.llm.client import LLMError
 
     with pytest.raises(LLMError, match="401"):
         say(alice, "am I still in?")
@@ -476,7 +476,7 @@ def test_stopping_the_class_closes_the_port(host: TestClient, alice: TestClient)
         socket.create_connection(("127.0.0.1", st["port"]), timeout=1),
     ):
         pass
-    from lumora.llm.client import LLMError
+    from scholardesk.llm.client import LLMError
 
     with pytest.raises(LLMError, match="could not reach"):
         say(alice, "anyone?")
@@ -726,7 +726,7 @@ def test_starting_a_class_advertises_it_with_the_model_name(
 
             return H()
 
-    import lumora.classroom.host as hostmod
+    import scholardesk.classroom.host as hostmod
 
     monkeypatch.setattr(hostmod, "lan_addresses", lambda: ["192.168.1.10"])
     with ADVERTISERS.temporary():

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Lumora",
+  "productName": "ScholarDesk",
   "version": "0.0.1",
-  "identifier": "org.lumora.app",
+  "identifier": "org.scholardesk.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://127.0.0.1:1420",
@@ -11,7 +11,7 @@
   },
   "app": {
     "windows": [
-      { "label": "main", "title": "Lumora", "width": 1280, "height": 800, "minWidth": 900, "minHeight": 600 }
+      { "label": "main", "title": "ScholarDesk", "width": 1280, "height": 800, "minWidth": 900, "minHeight": 600 }
     ],
     "security": {
       "csp": "default-src 'self'; connect-src 'self' http://127.0.0.1:* ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
@@ -22,7 +22,7 @@
     "targets": ["nsis", "deb", "appimage", "dmg"],
     "category": "Education",
     "licenseFile": "../../../LICENSE",
-    "externalBin": ["binaries/lumora-backend"],
+    "externalBin": ["binaries/scholardesk-backend"],
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "windows": {
       "nsis": { "installMode": "currentUser" },
