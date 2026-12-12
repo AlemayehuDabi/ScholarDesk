@@ -158,14 +158,12 @@ def _register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(OpError, reply(422))
     app.add_exception_handler(UserError, reply(422))
 
-    from fastapi import HTTPException
     from fastapi.exception_handlers import http_exception_handler
 
     async def http_error(request: Request, exc: Exception) -> Any:
-        assert isinstance(exc, HTTPException)
-        if isinstance(exc.detail, str):
+        if isinstance(exc, StarletteHTTPException) and isinstance(exc.detail, str):
             exc.detail = errors.TRANSLATE(exc.detail)
-        return await http_exception_handler(request, exc)
+        return await http_exception_handler(request, exc)  # type: ignore[arg-type]
 
     from starlette.exceptions import HTTPException as StarletteHTTPException
 
