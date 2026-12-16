@@ -34,5 +34,6 @@
   "updatesCheck": "Chercher des mises à jour",
   "updatesNew": "La version {{version}} est disponible (vous avez {{current}}).",
   "updatesOpen": "Ouvrir la page de téléchargement",
-  "updatesLatest": "Vous avez la dernière version ({{version}})."
+  "updatesLatest": "Vous avez la dernière version ({{version}}).",
+  "showPassphrase": "Afficher la phrase secrète"
 }

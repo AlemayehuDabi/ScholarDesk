@@ -53,13 +53,13 @@ export function CompareDialog({ docId, current, initialFrom, initialTo, onClose 
   );
   const d = diff.data;
   const changed = d?.sections.filter((s) => s.status !== "unchanged") ?? [];
-  const badge = (s: string) => <Badge className={s === "added" ? "border-ok text-ok" : s === "removed" ? "border-danger text-danger" : "border-accent text-accent"}>{t(`compare.status.${s}`)}</Badge>;
+  const badge = (s: string) => <Badge tone={s === "added" ? "ok" : s === "removed" ? "danger" : "brass"}>{t(`compare.status.${s}`)}</Badge>;
   return (
-    <Dialog label={t("compare.title")} onClose={onClose} className="flex max-h-full w-full max-w-4xl flex-col gap-3 overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-xl">
+    <Dialog label={t("compare.title")} onClose={onClose} className="sd-rise flex max-h-full w-full max-w-4xl flex-col gap-4 overflow-hidden rounded-2xl bg-surface p-7 shadow-float">
         <div className="flex flex-wrap items-end gap-3">
-          <h2 className="me-auto text-lg font-semibold">{t("compare.title")}</h2>
-          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.from")}</span><select value={a} onChange={(e) => setA(e.target.value)} className="rounded border border-border bg-bg px-2 py-1.5 text-sm">{options}</select></label>
-          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.to")}</span><select value={b} onChange={(e) => setB(e.target.value)} className="rounded border border-border bg-bg px-2 py-1.5 text-sm">{options}</select></label>
+          <h2 className="title-serif me-auto text-[1.5rem]">{t("compare.title")}</h2>
+          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.from")}</span><select value={a} onChange={(e) => setA(e.target.value)} className="h-8 rounded-lg border border-border-strong bg-surface px-2 text-sm">{options}</select></label>
+          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.to")}</span><select value={b} onChange={(e) => setB(e.target.value)} className="h-8 rounded-lg border border-border-strong bg-surface px-2 text-sm">{options}</select></label>
           <Button variant="ghost" onClick={onClose}>{t("export.close")}</Button>
         </div>
         {diff.isError && <p role="alert" className="text-sm text-danger">{t("compare.error")}</p>}
@@ -70,12 +70,12 @@ export function CompareDialog({ docId, current, initialFrom, initialTo, onClose 
               {" · "}{t("compare.words", { before: d.wordsBefore, after: d.wordsAfter })}
             </p>
             {changed.map((s) => (
-              <section key={s.sectionId} aria-label={s.title} className="rounded-md border border-border p-3">
+              <section key={s.sectionId} aria-label={s.title} className="rounded-xl border border-border bg-bg p-4">
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold">{s.titleDiff ? <DiffText parts={s.titleDiff} /> : s.title || t("refine.untitled")}{badge(s.status)}</h3>
                 {s.notesDiff && <div className="mb-2"><p className="text-xs text-muted">{t("editor.notes")}</p><DiffText parts={s.notesDiff} /></div>}
                 <ul className="space-y-2">
                   {s.blocks.filter((x) => x.status !== "unchanged").map((x) => (
-                    <li key={x.blockId} className={`grid gap-2 rounded border p-2 md:grid-cols-2 ${x.status === "added" ? "border-ok/50" : x.status === "removed" ? "border-danger/50" : "border-border"}`}>
+                    <li key={x.blockId} className={`grid gap-3 rounded-lg border bg-surface p-3 md:grid-cols-2 ${x.status === "added" ? "border-ok/50" : x.status === "removed" ? "border-danger/50" : "border-border"}`}>
                       {x.status === "changed" ? (
                         <>
                           <p className="whitespace-pre-wrap text-sm text-muted">{blockText(x.before)}</p>

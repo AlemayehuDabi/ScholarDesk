@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api, unwrap } from "@/lib/api";
+import { Panel } from "../settings/parts";
 import { HostPanel } from "./HostPanel";
 import { JoinPanel } from "./JoinPanel";
 import { useClassroom } from "./hooks";
@@ -14,14 +15,13 @@ export function ClassroomSection() {
   const joined = status.data?.client.connected ?? false;
   const hosting = status.data?.host.running ?? false;
   return (
-    <section aria-label={t("title")} className="space-y-5 rounded-lg border border-border bg-surface p-4">
-      <div><h2 className="font-semibold">{t("title")}</h2><p className="text-sm text-muted">{t("intro")}</p></div>
+    <Panel title={t("title")} help={t("intro")} className="[&>div:last-child]:space-y-5">
       {!joined && (
-        <div className="space-y-2"><h3 className="text-sm font-medium">{t("hostTitle")}</h3><HostPanel /></div>
+        <div className="space-y-3"><h3 className="text-sm font-medium">{t("hostTitle")}</h3><HostPanel /></div>
       )}
       {!hosting && (
-        <div className="space-y-2 border-t border-border pt-4"><h3 className="text-sm font-medium">{t("joinTitle")}</h3><JoinPanel /></div>
+        <div className="space-y-3 border-t border-border pt-5 first:border-t-0 first:pt-0"><h3 className="text-sm font-medium">{t("joinTitle")}</h3><JoinPanel /></div>
       )}
-    </section>
+    </Panel>
   );
 }

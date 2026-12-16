@@ -34,5 +34,6 @@
   "updatesCheck": "Check for updates",
   "updatesNew": "Version {{version}} is available (you have {{current}}).",
   "updatesOpen": "Open the download page",
-  "updatesLatest": "You have the latest version ({{version}})."
+  "updatesLatest": "You have the latest version ({{version}}).",
+  "showPassphrase": "Show passphrase"
 }

@@ -8,6 +8,7 @@ import type { Document } from "@/lib/document";
 import { contentToSections, docToContent } from "./convert";
 import { BLOCK_EXTENSIONS, SectionTitle } from "./extensions";
 import { SlashMenu } from "./SlashMenu";
+import "./editor.css";
 
 const baseExtensions = (placeholder: string) => [
   StarterKit.configure({ heading: { levels: [1, 2, 3] }, codeBlock: false }),

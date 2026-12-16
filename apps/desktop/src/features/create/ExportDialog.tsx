@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, ProgressBar } from "@/components/ui";
+import { cn } from "@/lib/cn";
 import { api, unwrap } from "@/lib/api";
 import type { Document } from "@/lib/document";
 import { useJob } from "@/lib/jobs";
@@ -81,12 +82,12 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
   };
 
   return (
-    <Dialog label={t("export.title")} onClose={onClose} className="flex max-h-full w-full max-w-5xl flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface p-5 shadow-xl md:flex-row">
+    <Dialog label={t("export.title")} onClose={onClose} className="sd-rise flex max-h-full w-full max-w-5xl flex-col gap-6 overflow-y-auto rounded-2xl bg-surface p-7 shadow-float md:flex-row">
         <div className="w-full space-y-4 md:w-80 md:shrink-0">
-          <h2 className="text-lg font-semibold">{t("export.title")}</h2>
+          <h2 className="title-serif text-[1.5rem]">{t("export.title")}</h2>
 
           <fieldset>
-            <legend className="mb-1 text-sm font-medium">{t("export.format")}</legend>
+            <legend className="mb-2 text-sm font-medium text-text-2">{t("export.format")}</legend>
             <div role="radiogroup" aria-label={t("export.format")} className="flex flex-wrap gap-2">
               {(formats.data ?? []).map((f) => (
                 <Button key={f.key} role="radio" aria-checked={chosen === f.key} size="sm" variant={chosen === f.key ? "primary" : "secondary"} disabled={running} onClick={() => setFormat(f.key)}>{t(`export.formats.${f.key}`, { defaultValue: f.label })}</Button>
@@ -95,15 +96,13 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
           </fieldset>
 
           <fieldset>
-            <legend className="mb-1 text-sm font-medium">{t("export.theme")}</legend>
-            <div role="radiogroup" aria-label={t("export.theme")} className="grid grid-cols-2 gap-2">
+            <legend className="mb-2 text-sm font-medium text-text-2">{t("export.theme")}</legend>
+            <div role="radiogroup" aria-label={t("export.theme")} className="grid grid-cols-2 gap-2.5">
               {themeList.map((x) => (
                 <button key={x.id} type="button" role="radio" aria-checked={themeId === x.id} disabled={running} onClick={() => setThemeId(x.id)}
-                  className={`rounded-md border p-2 text-start text-sm ${themeId === x.id ? "border-accent ring-2 ring-accent" : "border-border"}`}>
-                  <span className="mb-1 flex h-5 overflow-hidden rounded border border-border" aria-hidden>
-                    {[x.colors.bg, x.colors.accent, x.colors.heading, ...x.colors.chart.slice(0, 2)].map((c, i) => <span key={i} className="flex-1" style={{ background: c }} />)}
-                  </span>
-                  {t(`export.themes.${x.id}`, { defaultValue: x.name })}
+                  className={cn("rounded-xl border p-1.5 text-start text-[13px] transition-colors disabled:opacity-60", themeId === x.id ? "border-brass bg-brass-wash ring-1 ring-brass" : "border-border hover:border-border-strong")}>
+                  <ThemeThumb theme={x} slides={slides} />
+                  <span className="mt-1.5 block px-0.5 font-medium">{t(`export.themes.${x.id}`, { defaultValue: x.name })}</span>
                 </button>
               ))}
             </div>
@@ -111,7 +110,7 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
 
           {!slides && (
             <label className="block text-sm"><span className="mb-1 block font-medium">{t("export.citationStyle")}</span>
-              <select disabled={running} value={style} onChange={(e) => setStyle(e.target.value as Style | "")} className="w-full rounded-md border border-border bg-bg px-2 py-2 text-sm">
+              <select disabled={running} value={style} onChange={(e) => setStyle(e.target.value as Style | "")} className="h-9 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm">
                 <option value="">{t("export.styleDefault")}</option>
                 {STYLES.map((s) => <option key={s} value={s}>{t(`export.styles.${s}`)}</option>)}
               </select></label>
@@ -120,7 +119,7 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
           {running && <div role="status" aria-live="polite" className="space-y-1 text-sm"><p>{job.state.message || t("export.working")}</p><ProgressBar value={job.state.progress} label={t("export.working")} /></div>}
           {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{t("export.failed", { error: job.state.error ?? "" })}</p>}
           {result && (
-            <div role="status" className="space-y-2 rounded-md border border-border bg-surface-2 p-3 text-sm">
+            <div role="status" className="space-y-2 rounded-xl border border-border bg-surface-2 p-3.5 text-sm">
               <p className="font-medium">{t("export.ready", { name: result.filename })}</p>
               {result.warnings.map((w) => <p key={w} className="text-muted">⚠ {w}</p>)}
               <Button size="sm" onClick={() => void save(result)}>{t("export.save")}</Button>
@@ -135,7 +134,7 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
           </div>
         </div>
 
-        <div className="min-h-64 flex-1 overflow-hidden rounded-md border border-border bg-bg">
+        <div className="min-h-64 flex-1 overflow-hidden rounded-xl border border-border bg-surface-2">
           {previewError ? <p role="alert" className="p-4 text-sm text-danger">{t("export.previewError")}</p>
             : <iframe title={t("export.preview")} sandbox="" srcDoc={preview ?? ""} className="h-full min-h-[60vh] w-full bg-white" />}
         </div>
@@ -143,3 +142,27 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
   );
 }
 
+
+/** A small drawn page or slide in the theme's own colours, so a theme can be judged before exporting. */
+function ThemeThumb({ theme, slides }: { theme: ThemeInfo; slides: boolean }) {
+  const c = theme.colors, sl = theme.slides;
+  const bg = slides ? sl.bg : c.bg;
+  const text = slides ? sl.text : c.text;
+  const head = slides ? sl.title : c.heading;
+  const accent = slides ? sl.accent : c.accent;
+  return (
+    <span className="relative block aspect-[4/3] overflow-hidden rounded-lg border border-border/70 p-2" style={{ background: bg }} aria-hidden>
+      {slides && sl.titleBlock && <span className="absolute inset-x-0 top-0 block h-[38%]" style={{ background: accent }} />}
+      <span className="relative block h-1.5 w-2/3 rounded-sm" style={{ background: slides && sl.titleBlock ? sl.bg : head }} />
+      <span className="relative mt-[7px] block space-y-[3px]" style={{ opacity: slides && sl.titleBlock ? 0 : 0.5 }}>
+        <span className="block h-[3px] rounded-sm" style={{ background: text }} />
+        <span className="block h-[3px] w-5/6 rounded-sm" style={{ background: text }} />
+        <span className="block h-[3px] w-2/3 rounded-sm" style={{ background: text }} />
+      </span>
+      {!(slides && sl.titleBlock) && <span className="absolute bottom-2 start-2 block h-[3px] w-5 rounded-sm" style={{ background: accent }} />}
+      <span className="absolute bottom-2 end-2 flex gap-[3px]">
+        {c.chart.slice(0, 3).map((col, i) => <span key={i} className="block w-[5px] rounded-[1px]" style={{ background: col, height: 6 + ((i * 5) % 9) }} />)}
+      </span>
+    </span>
+  );
+}

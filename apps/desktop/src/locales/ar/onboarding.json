@@ -1,5 +1,5 @@
 {
-  "welcome": "مرحبًا بك في لومورا",
+  "welcome": "مرحبًا بك في ScholarDesk",
   "intro": "دراسة وكتابة خاصتان تعملان دون اتصال بالإنترنت. بلا حساب وبلا رصيد.",
   "step": "الخطوة {{n}} من {{total}}",
   "chooseLanguage": "اختر لغتك",
@@ -19,7 +19,7 @@
   "projectTitle": "أنشئ مشروعك الأول",
   "projectName": "اسم المشروع",
   "projectDefault": "مشروعي الأول",
-  "finish": "ابدأ استخدام لومورا",
+  "finish": "ابدأ استخدام ScholarDesk",
   "continue": "متابعة",
   "back": "رجوع",
   "modelReady": "نموذجك جاهز.",

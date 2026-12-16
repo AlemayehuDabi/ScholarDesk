@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import type { ChartSpec } from "@/lib/document";
 import { ChartPreview, chartToCsv, csvToChart } from "./charts";
 
-const field = "rounded border border-border bg-bg px-2 py-1 text-sm";
+const field = "rounded-md border border-border-strong bg-surface px-2 py-1 font-sans text-sm";
 
 export function TableView({ node, updateAttributes, editor }: NodeViewProps) {
   const { t } = useTranslation("create");
@@ -14,11 +14,11 @@ export function TableView({ node, updateAttributes, editor }: NodeViewProps) {
   const set = (h: string[], r: string[][]) => updateAttributes({ header: h, rows: r });
   const editable = editor.isEditable;
   return (
-    <NodeViewWrapper className="my-3 rounded-lg border border-border p-2" data-block="table">
+    <NodeViewWrapper className="my-4 rounded-lg border border-border bg-surface p-2 font-sans" data-block="table">
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead><tr>{header.map((h, j) => (
-            <th key={j} className="border border-border bg-surface-2 p-0">
+            <th key={j} className="border border-border bg-surface-2 p-0 text-start">
               <input aria-label={t("block.headerCell", { n: j + 1 })} disabled={!editable} value={h} onChange={(e) => set(header.map((x, k) => (k === j ? e.target.value : x)), rows)} className="w-full bg-transparent px-2 py-1 font-semibold" />
             </th>))}</tr></thead>
           <tbody>{rows.map((r, i) => (
@@ -48,7 +48,7 @@ export function ChartView({ node, updateAttributes, editor }: NodeViewProps) {
   useEffect(() => { if (lastChart.current !== chart && JSON.stringify(lastChart.current) !== JSON.stringify(chart)) setCsv(chartToCsv(chart)); lastChart.current = chart; }, [chart]);
   const editable = editor.isEditable;
   return (
-    <NodeViewWrapper className="my-3 rounded-lg border border-border p-3" data-block="chart">
+    <NodeViewWrapper className="my-4 rounded-lg border border-border bg-surface p-3 font-sans" data-block="chart">
       <div className="flex flex-wrap gap-4">
         <div className="text-text"><ChartPreview chart={chart} /></div>
         {editable && (
@@ -72,7 +72,7 @@ export function ChartView({ node, updateAttributes, editor }: NodeViewProps) {
 export function EquationView({ node, updateAttributes, editor }: NodeViewProps) {
   const { t } = useTranslation("create");
   return (
-    <NodeViewWrapper className="my-3 rounded-lg border border-border p-3" data-block="equation">
+    <NodeViewWrapper className="my-4 rounded-lg border border-border bg-surface p-3" data-block="equation">
       <pre className="mb-2 overflow-x-auto text-center font-serif text-lg" dir="ltr" aria-label={t("block.equation")}>{node.attrs.latex}</pre>
       {editor.isEditable && <input aria-label="LaTeX" dir="ltr" value={node.attrs.latex ?? ""} onChange={(e) => updateAttributes({ latex: e.target.value })} className={cn(field, "w-full font-mono")} />}
     </NodeViewWrapper>
@@ -98,7 +98,7 @@ export function DiagramView({ node, updateAttributes, editor }: NodeViewProps) {
     return () => { cancelled = true; clearTimeout(id); };
   }, [node.attrs.mermaid]);
   return (
-    <NodeViewWrapper className="my-3 rounded-lg border border-border p-3" data-block="diagram">
+    <NodeViewWrapper className="my-4 rounded-lg border border-border bg-surface p-3 font-sans" data-block="diagram">
       {svg && !error ? <div className="overflow-x-auto" dangerouslySetInnerHTML={{ __html: svg }} /> : <p className="text-xs text-muted">{error ? t("block.diagramError") : t("block.diagramRendering")}</p>}
       {editor.isEditable && <textarea aria-label={t("block.diagram")} rows={4} dir="ltr" value={node.attrs.mermaid ?? ""} onChange={(e) => updateAttributes({ mermaid: e.target.value })} className={cn(field, "mt-2 w-full font-mono text-xs")} />}
     </NodeViewWrapper>

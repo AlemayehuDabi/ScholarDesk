@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { NumberField } from "@/components/NumberField";
-import { Button, Card } from "@/components/ui";
+import { Button, PageHeader, SectionHead } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import type { DocSettings } from "@/lib/document";
@@ -13,7 +13,8 @@ import { useDocuments, useTemplates, type TemplateInfo } from "./hooks";
 
 const TONES = ["neutral", "formal", "friendly", "persuasive"] as const;
 const LEVELS = ["school", "undergrad", "graduate", "expert"] as const;
-const sel = "w-full rounded-md border border-border bg-surface px-2 py-2 text-sm";
+const sel = "h-9 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm";
+const field = "h-9 rounded-lg border border-border-strong bg-surface px-3";
 
 export function CreatePage() {
   const { t } = useTranslation("create");
@@ -61,62 +62,87 @@ export function CreatePage() {
   const desc = (x: TemplateInfo) => t(`templates.${x.id}.description`, { defaultValue: x.description });
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 p-8">
-      <header><h1 className="text-2xl font-semibold">{t("title")}</h1><p className="text-muted">{t("subtitle")}</p></header>
+    <div className="mx-auto max-w-[1120px] px-10 pb-20 pt-9">
+      <PageHeader title={t("title")} description={t("subtitle")} />
 
-      <section className="space-y-4" aria-label={t("gallery.templates")}>
-        <div role="radiogroup" aria-label={t("title")} className="flex gap-2">
-          <Button role="radio" aria-checked={!slides} variant={!slides ? "primary" : "secondary"} onClick={() => switchMode("document")}><FileText className="size-4" aria-hidden />{t("kinds.document")}</Button>
-          <Button role="radio" aria-checked={slides} variant={slides ? "primary" : "secondary"} onClick={() => switchMode("presentation")}><Presentation className="size-4" aria-hidden />{t("kinds.presentation")}</Button>
-        </div>
-        <h2 className="font-medium">{t("gallery.templates")}</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <TemplateCard selected={tpl === null} title={t("gallery.blank")} body={t("gallery.blankDesc")} onClick={() => pick(null)} />
-          {visible.map((x) => <TemplateCard key={x.id} selected={tpl?.id === x.id} title={label(x)} body={desc(x)} onClick={() => pick(x)} />)}
-        </div>
-      </section>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-raised focus-within:border-brass focus-within:shadow-[0_0_0_4px_var(--brass-wash)]">
+          <label className="block">
+            <span className="sr-only">{t("gallery.describe")}</span>
+            <textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={t("gallery.promptPlaceholder")} dir="auto"
+              className="read block min-h-[116px] w-full resize-none border-0 bg-transparent px-6 pb-4 pt-5 text-[1.2rem] leading-[1.5] shadow-none outline-none focus:shadow-none" />
+          </label>
 
-      <Card className="space-y-4">
-        <label className="block text-sm"><span className="mb-1 block font-medium">{t("gallery.describe")}</span>
-          <textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={t("gallery.promptPlaceholder")} className="w-full rounded-md border border-border bg-bg p-2" />
-        </label>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <label className="block text-sm"><span className="mb-1 block font-medium">{t("gallery.tone")}</span>
-            <select value={settings.tone ?? "neutral"} onChange={(e) => setSettings({ ...settings, tone: e.target.value as DocSettings["tone"] })} className={sel}>{TONES.map((x) => <option key={x} value={x}>{t(`tones.${x}`)}</option>)}</select></label>
-          <label className="block text-sm"><span className="mb-1 block font-medium">{t("gallery.level")}</span>
-            <select value={settings.readingLevel ?? "undergrad"} onChange={(e) => setSettings({ ...settings, readingLevel: e.target.value as DocSettings["readingLevel"] })} className={sel}>{LEVELS.map((x) => <option key={x} value={x}>{t(`levels.${x}`)}</option>)}</select></label>
-          {slides ? (
-            <label className="block text-sm"><span className="mb-1 block font-medium">{t("gallery.slideCount")}</span><NumberField label={t("gallery.slideCount")} value={settings.slideCount ?? 10} min={1} max={100} onChange={(n) => setSettings({ ...settings, slideCount: n })} /></label>
-          ) : (
-            <label className="block text-sm"><span className="mb-1 block font-medium">{t("gallery.targetWords")}</span><NumberField label={t("gallery.targetWords")} value={settings.targetWords ?? 1200} min={50} max={100000} onChange={(n) => setSettings({ ...settings, targetWords: n })} /></label>
-          )}
-        </div>
-        <fieldset><legend className="mb-1 text-sm font-medium">{t("gallery.sources")}</legend>
-          {ready.length === 0 ? <p className="text-sm text-muted">{t("gallery.noSources")}</p> : (
-            <div className="flex flex-wrap gap-3">
-              {ready.map((d) => (
-                <label key={d.id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={sources.includes(d.id)} onChange={() => setSources((s) => (s.includes(d.id) ? s.filter((x) => x !== d.id) : [...s, d.id]))} />{d.title}</label>
-              ))}
+          <div className="space-y-5 border-t border-border px-6 py-5">
+            <div role="radiogroup" aria-label={t("title")} className="inline-flex gap-1 rounded-lg border border-border bg-surface-2 p-[3px]">
+              <Button role="radio" aria-checked={!slides} size="sm" variant="ghost" className={cn("h-7 rounded-md", !slides && "bg-surface text-text shadow-raised")} onClick={() => switchMode("document")}><FileText aria-hidden />{t("kinds.document")}</Button>
+              <Button role="radio" aria-checked={slides} size="sm" variant="ghost" className={cn("h-7 rounded-md", slides && "bg-surface text-text shadow-raised")} onClick={() => switchMode("presentation")}><Presentation aria-hidden />{t("kinds.presentation")}</Button>
             </div>
-          )}
-        </fieldset>
-        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-        <Button onClick={() => void create()} disabled={creating}>{creating ? t("gallery.creating") : t("gallery.create")}</Button>
-      </Card>
 
-      <section aria-label={t("gallery.yourDocs")}>
-        <h2 className="mb-2 font-medium">{t("gallery.yourDocs")}</h2>
+            <fieldset>
+              <legend className="mb-0.5 text-sm font-medium">{t("gallery.sources")}</legend>
+              {ready.length === 0 ? <p className="text-sm text-muted">{t("gallery.noSources")}</p> : (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {ready.map((d) => {
+                    const on = sources.includes(d.id);
+                    return (
+                      <label key={d.id} className={cn("flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors", on ? "border-brass bg-brass-wash text-brass-ink" : "border-border-strong hover:bg-surface-2")}>
+                        <input type="checkbox" className="accent-accent" checked={on} onChange={() => setSources((x) => (x.includes(d.id) ? x.filter((y) => y !== d.id) : [...x, d.id]))} />{d.title}
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+            </fieldset>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.tone")}</span>
+                <select value={settings.tone ?? "neutral"} onChange={(e) => setSettings({ ...settings, tone: e.target.value as DocSettings["tone"] })} className={sel}>{TONES.map((x) => <option key={x} value={x}>{t(`tones.${x}`)}</option>)}</select></label>
+              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.level")}</span>
+                <select value={settings.readingLevel ?? "undergrad"} onChange={(e) => setSettings({ ...settings, readingLevel: e.target.value as DocSettings["readingLevel"] })} className={sel}>{LEVELS.map((x) => <option key={x} value={x}>{t(`levels.${x}`)}</option>)}</select></label>
+              {slides ? (
+                <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.slideCount")}</span><NumberField label={t("gallery.slideCount")} value={settings.slideCount ?? 10} min={1} max={100} className={field} onChange={(n) => setSettings({ ...settings, slideCount: n })} /></label>
+              ) : (
+                <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.targetWords")}</span><NumberField label={t("gallery.targetWords")} value={settings.targetWords ?? 1200} min={50} max={100000} className={field} onChange={(n) => setSettings({ ...settings, targetWords: n })} /></label>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 border-t border-border bg-bg/60 px-6 py-4">
+            {error ? <p role="alert" className="min-w-0 flex-1 text-sm text-danger">{error}</p> : <span className="flex-1" />}
+            <Button size="lg" onClick={() => void create()} disabled={creating}>{creating ? t("gallery.creating") : t("gallery.create")}</Button>
+          </div>
+        </div>
+
+        <section aria-label={t("gallery.templates")}>
+          <SectionHead title={t("gallery.templates")} />
+          <ul className="overflow-hidden rounded-xl border border-border bg-surface">
+            <li className="border-t border-border first:border-t-0"><TemplateCard selected={tpl === null} title={t("gallery.blank")} body={t("gallery.blankDesc")} onClick={() => pick(null)} /></li>
+            {visible.map((x) => <li key={x.id} className="border-t border-border first:border-t-0"><TemplateCard selected={tpl?.id === x.id} title={label(x)} body={desc(x)} onClick={() => pick(x)} /></li>)}
+          </ul>
+        </section>
+      </div>
+
+      <section aria-label={t("gallery.yourDocs")} className="mt-12">
+        <SectionHead title={t("gallery.yourDocs")} />
         {documents.data?.length === 0 && <p className="text-sm text-muted">{t("gallery.noDocs")}</p>}
-        <ul className="space-y-2">
-          {documents.data?.map((d) => (
-            <li key={d.id}>
-              <Card className="flex items-center gap-3 p-3">
-                <div className="min-w-0 flex-1"><Link to={`/create/${d.id}`} className="truncate font-medium hover:underline">{d.title}</Link><div className="text-xs text-muted">{t(`docKind.${d.kind}`)} · {d.updated_at.slice(0, 10)}</div></div>
+        {(documents.data?.length ?? 0) > 0 && (
+          <ul className="overflow-hidden rounded-xl border border-border bg-surface">
+            {documents.data?.map((d) => (
+              <li key={d.id} className="flex items-center gap-3.5 border-t border-border px-[18px] py-3 first:border-t-0 hover:bg-surface-2">
+                <span className="grid size-[34px] shrink-0 place-items-center rounded-lg bg-surface-2 text-text-2">
+                  {d.kind === "slides" ? <Presentation className="size-4" aria-hidden /> : <FileText className="size-4" aria-hidden />}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <Link to={`/create/${d.id}`} className="block truncate font-medium hover:underline">{d.title}</Link>
+                  <div className="text-[13px] text-muted">{t(`docKind.${d.kind}`)}</div>
+                </div>
+                <span className="text-[13px] text-muted">{d.updated_at.slice(0, 10)}</span>
                 <Button size="icon" variant="ghost" aria-label={`${t("gallery.delete")}: ${d.title}`} onClick={() => void remove(d.id, d.title)}><Trash2 className="size-4" /></Button>
-              </Card>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );
@@ -124,9 +150,9 @@ export function CreatePage() {
 
 function TemplateCard({ selected, title, body, onClick }: { selected: boolean; title: string; body: string; onClick: () => void }) {
   return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={cn("rounded-xl border p-4 text-start transition", selected ? "border-accent bg-accent/10" : "border-border bg-surface hover:border-accent/60")}>
-      <div className="font-medium">{title}</div>
-      <p className="mt-1 text-xs text-muted">{body}</p>
+    <button type="button" aria-pressed={selected} onClick={onClick} className={cn("block w-full px-4 py-3 text-start transition-colors", selected ? "bg-brass-wash" : "hover:bg-surface-2")}>
+      <span className={cn("block font-medium", selected && "text-brass-ink")}>{title}</span>
+      <span className="mt-0.5 block text-[13px] text-muted">{body}</span>
     </button>
   );
 }

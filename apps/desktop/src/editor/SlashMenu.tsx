@@ -80,7 +80,7 @@ export function SlashMenu({ editor, items = SLASH_ITEMS }: { editor: Editor | nu
 
   if (!state || filtered.length === 0) return null;
   return (
-    <div role="listbox" aria-label={t("slash.title")} className="fixed z-50 max-h-72 w-64 overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-lg" style={{ left: state.x, top: state.y + 6 }}>
+    <div role="listbox" aria-label={t("slash.title")} className="fixed z-50 max-h-72 w-64 overflow-y-auto rounded-xl bg-surface p-1 shadow-float" style={{ left: state.x, top: state.y + 6 }}>
       {filtered.map((item, i) => (
         <button key={item.id} type="button" role="option" aria-selected={i === index} onMouseDown={(e) => { e.preventDefault(); run(item); }} className={cn("block w-full rounded px-3 py-1.5 text-start text-sm", i === index ? "bg-surface-2" : "hover:bg-surface-2")}>
           {t(item.labelKey)}

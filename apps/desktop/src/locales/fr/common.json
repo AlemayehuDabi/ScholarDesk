@@ -12,7 +12,9 @@
     "models": "Modèles",
     "packs": "Packs de connaissances",
     "settings": "Paramètres",
-    "chat": "Discussion"
+    "chat": "Discussion",
+    "recent": "Récents",
+    "system": "Sur cet ordinateur"
   },
   "actions": {
     "commandPalette": "Rechercher une action…",
@@ -35,7 +37,8 @@
     "backendDown": "Moteur injoignable",
     "connecting": "Démarrage du moteur…",
     "offline": "Mode hors ligne",
-    "online": "Recherche en ligne activée"
+    "online": "Recherche en ligne activée",
+    "private": "Rien ne quitte cet ordinateur"
   },
   "settings": {
     "title": "Paramètres",
@@ -58,7 +61,16 @@
     "studyTitle": "Étudier un document",
     "studyBody": "Importez un PDF et posez des questions avec citations de pages.",
     "chatTitle": "Interroger le modèle",
-    "chatBody": "Discutez avec votre modèle local, entièrement hors ligne."
+    "chatBody": "Discutez avec votre modèle local, entièrement hors ligne.",
+    "recentTitle": "Reprendre là où vous en étiez",
+    "startTitle": "Commencer quelque chose",
+    "todayTitle": "Aujourd'hui",
+    "studyDashboard": "Tableau d'étude",
+    "cardsDue": "cartes à réviser",
+    "dueHint": "Une courte séance les garde en mémoire.",
+    "noneDue": "Rien à réviser aujourd'hui.",
+    "startReview": "Commencer la révision",
+    "streak": "{{count}} jours d'étude de suite"
   },
   "errors": {
     "generic": "Une erreur s'est produite.",

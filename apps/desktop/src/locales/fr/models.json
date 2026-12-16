@@ -38,5 +38,9 @@
   "retry": "Réessayer",
   "failed": "Une erreur s'est produite : {{error}}",
   "ollama": "Ollama (détecté)",
-  "empty": "Aucun modèle installé pour le moment."
+  "empty": "Aucun modèle installé pour le moment.",
+  "memory": "Mémoire",
+  "tierSummary": "Cet ordinateur correspond au niveau {{tier}}.",
+  "tierScale": "Niveaux de modèles",
+  "youAreHere": "Cet ordinateur"
 }

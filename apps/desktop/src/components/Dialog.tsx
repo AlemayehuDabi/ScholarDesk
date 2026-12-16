@@ -25,7 +25,7 @@ export function Dialog({ label, onClose, className = "", children }: { label: st
     return () => { document.removeEventListener("keydown", onKey, true); before?.focus?.(); };
   }, []);
   return (
-    <div role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e1a16]/45 p-4 backdrop-blur-[2px]">
       <div ref={ref} tabIndex={-1} className={className}>{children}</div>
     </div>
   );

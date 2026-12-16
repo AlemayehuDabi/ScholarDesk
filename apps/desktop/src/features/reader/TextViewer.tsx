@@ -23,14 +23,14 @@ export function TextViewer({ chunks, page, highlightId, paginated, onSelect }: {
     onSelect({ page, rects: [], text, x: r.left + r.width / 2, y: r.top });
   };
   return (
-    <article className="mx-auto max-w-2xl space-y-3 p-6" onMouseUp={handleMouseUp}>
+    <article className="mx-auto max-w-[680px] space-y-3 rounded-lg bg-surface px-10 py-9 shadow-raised" onMouseUp={handleMouseUp}>
       {visible.map((c, i) => {
         const showHeading = c.heading && c.heading !== visible[i - 1]?.heading;
         const hl = c.id === highlightId;
         return (
-          <div key={c.id} ref={hl ? target : undefined} data-highlighted={hl || undefined} className={cn("rounded-md p-2", hl && "bg-accent/15 ring-1 ring-accent")}>
-            {showHeading && <h3 className="mb-1 text-sm font-semibold text-muted">{c.heading}</h3>}
-            <p className="whitespace-pre-wrap text-sm leading-relaxed">{c.text}</p>
+          <div key={c.id} dir="auto" ref={hl ? target : undefined} data-highlighted={hl || undefined} className={cn("rounded-md p-2", hl && "bg-brass-wash ring-1 ring-brass-rule")}>
+            {showHeading && <h3 className="read mb-1 text-[1.25rem] font-semibold text-text">{c.heading}</h3>}
+            <p className="read whitespace-pre-wrap text-[1.1rem]">{c.text}</p>
           </div>
         );
       })}

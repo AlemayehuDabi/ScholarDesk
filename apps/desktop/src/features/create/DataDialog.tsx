@@ -14,19 +14,19 @@ export function DataDialog({ onInsert, onClose, error }: {
   const [chartType, setChartType] = useState<"bar" | "line" | "pie" | "scatter">("bar");
   const [text, setText] = useState("");
   return (
-    <Dialog label={t("editor.dataTitle")} onClose={onClose} className="w-full max-w-lg space-y-3 rounded-xl border border-border bg-surface p-5 shadow-xl">
-        <h2 className="text-lg font-semibold">{t("editor.dataTitle")}</h2>
+    <Dialog label={t("editor.dataTitle")} onClose={onClose} className="sd-rise w-full max-w-lg space-y-4 rounded-2xl bg-surface p-7 shadow-float">
+        <h2 className="title-serif text-[1.4rem]">{t("editor.dataTitle")}</h2>
         <p className="text-sm text-muted">{t("editor.dataHelp")}</p>
         <div role="radiogroup" aria-label={t("editor.dataTitle")} className="flex gap-2">
           <Button role="radio" aria-checked={kind === "table"} size="sm" variant={kind === "table" ? "primary" : "secondary"} onClick={() => setKind("table")}>{t("editor.dataAsTable")}</Button>
           <Button role="radio" aria-checked={kind === "chart"} size="sm" variant={kind === "chart" ? "primary" : "secondary"} onClick={() => setKind("chart")}>{t("editor.dataAsChart")}</Button>
           {kind === "chart" && (
-            <select aria-label={t("block.chartType")} value={chartType} onChange={(e) => setChartType(e.target.value as typeof chartType)} className="ms-auto rounded border border-border bg-bg px-2 py-1 text-sm">
+            <select aria-label={t("block.chartType")} value={chartType} onChange={(e) => setChartType(e.target.value as typeof chartType)} className="ms-auto h-7 rounded-lg border border-border-strong bg-surface px-2 text-sm">
               {(["bar", "line", "pie", "scatter"] as const).map((x) => <option key={x} value={x}>{t(`block.chart_${x}`)}</option>)}
             </select>
           )}
         </div>
-        <textarea aria-label={t("editor.dataLabel")} rows={8} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("editor.dataPlaceholder")} className="w-full rounded-md border border-border bg-bg p-2 font-mono text-sm" dir="ltr" />
+        <textarea aria-label={t("editor.dataLabel")} rows={8} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("editor.dataPlaceholder")} className="w-full rounded-lg border border-border-strong bg-surface p-3 font-mono text-sm" dir="ltr" />
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose}>{t("editor.dataCancel")}</Button>

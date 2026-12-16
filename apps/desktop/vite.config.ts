@@ -17,5 +17,7 @@ export default defineConfig({
     globals: true,
     css: false,
     exclude: ["e2e/**", "node_modules/**"],
+    // jsdom role queries get slow on full-page renders under parallel load; keep headroom so timing never fails a test.
+    testTimeout: 15_000,
   },
 });

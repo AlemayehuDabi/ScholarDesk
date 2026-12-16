@@ -11,6 +11,9 @@ import { ReaderPanel } from "./ReaderPanel";
 import { TextViewer } from "./TextViewer";
 import type { Annotation, Chunk, SelectionInfo } from "./types";
 
+/** Buttons on the dark floating selection toolbar. */
+const SEL_BTN = "text-[#e9efec] hover:bg-white/10 hover:text-white";
+
 const PdfViewer = lazy(() => import("./PdfViewer"));
 
 export function ReaderPage() {
@@ -62,14 +65,14 @@ export function ReaderPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface px-3 py-2">
-        <Link to="/library" className="text-sm text-accent underline">{t("back")}</Link>
-        <h1 className="min-w-0 flex-1 truncate text-sm font-medium">{doc.data.title}</h1>
-        {hl && hlChunk && <span className="text-xs text-muted">{t("fromCitation")}</span>}
+      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-bg px-5 py-2">
+        <Link to="/library" className="inline-flex items-center gap-1 text-sm text-muted hover:text-text"><ChevronLeft className="size-4 rtl:scale-x-[-1]" aria-hidden />{t("back")}</Link>
+        <h1 className="min-w-0 flex-1 truncate text-[15px] font-medium">{doc.data.title}</h1>
+        {hl && hlChunk && <span className="rounded border border-brass-rule bg-brass-wash px-1.5 py-0.5 text-xs font-medium text-brass-ink">{t("fromCitation")}</span>}
         {paginated && (
           <div className="flex items-center gap-1">
             <Button size="icon" variant="ghost" aria-label={t("prev")} disabled={page <= 1} onClick={() => goTo(page - 1)}><ChevronLeft className="size-4 rtl:scale-x-[-1]" /></Button>
-            <span className="text-sm" aria-live="polite">{t(isPdf ? "pageOf" : "slideOf", { n: page, total })}</span>
+            <span className="text-sm tabular-nums" aria-live="polite">{t(isPdf ? "pageOf" : "slideOf", { n: page, total })}</span>
             <Button size="icon" variant="ghost" aria-label={t("next")} disabled={page >= total} onClick={() => goTo(page + 1)}><ChevronRight className="size-4 rtl:scale-x-[-1]" /></Button>
           </div>
         )}
@@ -82,7 +85,7 @@ export function ReaderPage() {
         <Button size="sm" variant="secondary" onClick={() => navigate(`/chat?mode=qa&doc=${docId}`)}><MessageSquare className="size-4" aria-hidden />{t("ask")}</Button>
       </div>
 
-      <div className="relative min-h-0 flex-1 overflow-auto bg-surface-2 p-4">
+      <div className="relative min-h-0 flex-1 overflow-auto bg-surface-2 p-6">
         {error ? <p role="alert" className="text-danger">{error}</p> : isPdf ? (
           <Suspense fallback={<p role="status">{t("loading")}</p>}>
             <PdfViewer docId={docId} page={page} scale={scale} citationBoxes={citationBoxes} annotations={annotations.data ?? []} onPageCount={setPdfPages} onSelect={setSelection} onError={setError} />
@@ -90,14 +93,14 @@ export function ReaderPage() {
         ) : (
           <TextViewer chunks={chunks.data ?? []} page={page} highlightId={hl} paginated={paginated} onSelect={setSelection} />
         )}
-        {!selection && <p className="mt-3 text-center text-xs text-muted">{t("selectText")}</p>}
+        {!selection && <p className="mt-4 text-center text-[13px] text-muted">{t("selectText")}</p>}
       </div>
 
       {selection && (
-        <div role="toolbar" aria-label={t("highlight")} className="fixed z-40 flex -translate-x-1/2 -translate-y-full gap-1 rounded-lg border border-border bg-surface p-1 shadow-lg" style={{ left: selection.x, top: Math.max(selection.y - 8, 8) }}>
-          {isPdf && <Button size="sm" variant="ghost" onClick={() => void saveHighlight()}>{t("highlight")}</Button>}
-          <Button size="sm" variant="ghost" onClick={() => { useUi.getState().openRightPanel(); setExplainText(selection.text); setSummarizeText(null); setSelection(null); }}>{t("explain")}</Button>
-          <Button size="sm" variant="ghost" onClick={() => { useUi.getState().openRightPanel(); setSummarizeText(selection.text); setExplainText(null); setSelection(null); }}>{t("summarizeSelection")}</Button>
+        <div role="toolbar" aria-label={t("highlight")} className="fixed z-40 flex -translate-x-1/2 -translate-y-full gap-0.5 rounded-xl bg-[#18211e] p-1 shadow-float" style={{ left: selection.x, top: Math.max(selection.y - 8, 8) }}>
+          {isPdf && <Button size="sm" variant="ghost" className={SEL_BTN} onClick={() => void saveHighlight()}>{t("highlight")}</Button>}
+          <Button size="sm" variant="ghost" className={SEL_BTN} onClick={() => { useUi.getState().openRightPanel(); setExplainText(selection.text); setSummarizeText(null); setSelection(null); }}>{t("explain")}</Button>
+          <Button size="sm" variant="ghost" className={SEL_BTN} onClick={() => { useUi.getState().openRightPanel(); setSummarizeText(selection.text); setExplainText(null); setSelection(null); }}>{t("summarizeSelection")}</Button>
         </div>
       )}
 

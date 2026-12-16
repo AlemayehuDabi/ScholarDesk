@@ -92,9 +92,9 @@ export default function PdfViewer({ docId, page, scale, citationBoxes, annotatio
   };
 
   return (
-    <div ref={pageEl} className="relative mx-auto bg-white shadow" style={{ width: size.width || undefined, height: size.height || undefined }} onMouseUp={handleMouseUp} data-testid="pdf-page">
+    <div ref={pageEl} className="relative mx-auto bg-white shadow-float" style={{ width: size.width || undefined, height: size.height || undefined }} onMouseUp={handleMouseUp} data-testid="pdf-page">
       <canvas ref={canvas} />
-      {citationBoxes.map((r, i) => box(r, `c${i}`, "rgba(59,91,219,0.28)"))}
+      {citationBoxes.map((r, i) => box(r, `c${i}`, "rgba(180,138,58,0.34)"))}
       {annotations.filter((a) => a.page === page).flatMap((a) => a.rects.map((r, i) => box(r, `${a.id}-${i}`, HIGHLIGHT_COLORS[a.color] ?? HIGHLIGHT_COLORS.yellow!)))}
       <div ref={textLayer} className="textLayer" />
     </div>

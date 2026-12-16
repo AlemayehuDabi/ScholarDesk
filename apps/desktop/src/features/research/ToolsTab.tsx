@@ -22,7 +22,7 @@ export function ToolsTab() {
   return (
     <div className="space-y-8">
       <label className="block text-sm"><span className="mb-1 block font-medium">{t("tools.pickDoc")}</span>
-        <select value={docId} onChange={(e) => setDocId(e.target.value)} className="w-full max-w-lg rounded-md border border-border bg-surface px-2 py-2">
+        <select value={docId} onChange={(e) => setDocId(e.target.value)} className="h-9 w-full max-w-lg rounded-lg border border-border-strong bg-surface px-2.5">
           <option value="">{t("tools.choose")}</option>
           {ready.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
         </select></label>
@@ -60,7 +60,7 @@ function TablesSection({ doc }: { doc: DocRow }) {
       {tables && (tables.length === 0 ? <p role="status" className="text-sm text-muted">{t("tools.tablesNone")}</p> : (
         <ul className="space-y-3">
           {tables.map((tb) => (
-            <li key={`${tb.page}-${tb.index}`} className="space-y-1 rounded-lg border border-border p-3">
+            <li key={`${tb.page}-${tb.index}`} className="space-y-1 rounded-xl border border-border bg-surface p-3.5">
               <div className="flex items-center gap-2"><Badge>{t("matrix.page", { n: tb.page })}</Badge><span className="text-sm text-muted">{t("tools.tableSize", { rows: tb.rows.length, cols: tb.header.length })}</span>
                 <Button size="sm" variant="secondary" className="ms-auto" onClick={() => void save(tb)}>{t("tools.saveCsv")}</Button></div>
               <div className="overflow-x-auto"><table className="text-sm"><thead><tr>{tb.header.map((h, i) => <th key={i} scope="col" className="border border-border px-2 py-1 text-start">{h}</th>)}</tr></thead>
@@ -112,12 +112,12 @@ function ReferencesSection({ doc }: { doc: DocRow }) {
       {refs.data && refs.data.length > 0 && (
         <ol aria-label={t("tools.references")} className="space-y-2">
           {refs.data.map((r) => (
-            <li key={r.id} className="rounded-lg border border-border p-3 text-sm">
-              <p className="font-medium">{r.csl.title}</p>
+            <li key={r.id} className="rounded-xl border border-border bg-surface p-3.5 text-sm">
+              <p className="read text-[1.05rem] font-medium">{r.csl.title}</p>
               <p className="text-muted">{[authorsOf(r), r.csl.issued?.["date-parts"]?.[0]?.[0], r.csl["container-title"]].filter(Boolean).join(" · ")}</p>
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 {r.csl.DOI && <Badge>{r.csl.DOI}</Badge>}
-                {r.libraryDocId ? <Badge className="border-ok text-ok">{t("tools.inLibrary")}</Badge>
+                {r.libraryDocId ? <Badge tone="ok">{t("tools.inLibrary")}</Badge>
                   : status.data?.enabled && <Button size="sm" variant="ghost" onClick={() => void findOnline(r)}>{t("tools.findOnline")}</Button>}
               </div>
             </li>
@@ -142,14 +142,14 @@ function SynthesisSection({ docs }: { docs: DocRow[] }) {
       <ul aria-label={t("tools.synthPick")} className="max-h-40 space-y-1 overflow-y-auto rounded border border-border p-2">
         {docs.map((d) => <li key={d.id}><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={picked.has(d.id)} onChange={() => toggle(d.id)} />{d.title}</label></li>)}
       </ul>
-      <input aria-label={t("tools.synthQuestion")} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("tools.synthQuestion")} className="w-full rounded-md border border-border bg-bg px-3 py-2 text-sm" />
+      <input aria-label={t("tools.synthQuestion")} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("tools.synthQuestion")} className="h-9 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm" />
       <Button size="sm" disabled={picked.size < 2 || job.state.status === "running"} onClick={() => void job.run(async () => unwrap(await (await api()).POST("/api/v1/research/synthesis", { body: { doc_ids: [...picked], question: question.trim() || null } })).jobId)}>{t("tools.synthRun")}</Button>
       {picked.size === 1 && <p className="text-xs text-muted">{t("tools.synthMin")}</p>}
       {job.state.status === "running" && <div role="status" aria-live="polite" className="space-y-1"><ProgressBar value={job.state.progress} label={t("tools.synthesising")} /><p className="whitespace-pre-wrap text-sm">{job.state.text}</p></div>}
       {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{t("matrix.error", { error: job.state.error ?? "" })}</p>}
       {result && (
-        <div className="space-y-2 rounded-lg border border-border bg-surface p-3">
-          <p className="whitespace-pre-wrap text-sm">{result.text}</p>
+        <div className="space-y-2 rounded-xl border border-border bg-surface p-4">
+          <p className="read whitespace-pre-wrap text-[1.1rem]">{result.text}</p>
           <ol aria-label={t("tools.sources")} className="space-y-0.5 text-xs text-muted">{result.citations.map((c) => <li key={c.n}>[{c.n}] {c.title}{c.label ? ` — ${c.label}` : ""}</li>)}</ol>
         </div>
       )}

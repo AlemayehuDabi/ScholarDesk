@@ -34,5 +34,6 @@
   "updatesCheck": "التحقق من التحديثات",
   "updatesNew": "الإصدار {{version}} متاح (لديك {{current}}).",
   "updatesOpen": "فتح صفحة التنزيل",
-  "updatesLatest": "لديك أحدث إصدار ({{version}})."
+  "updatesLatest": "لديك أحدث إصدار ({{version}}).",
+  "showPassphrase": "إظهار عبارة المرور"
 }

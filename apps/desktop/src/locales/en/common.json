@@ -12,7 +12,9 @@
     "models": "Models",
     "packs": "Knowledge packs",
     "settings": "Settings",
-    "chat": "Chat"
+    "chat": "Chat",
+    "recent": "Recent",
+    "system": "On this computer"
   },
   "actions": {
     "commandPalette": "Search actions…",
@@ -35,7 +37,8 @@
     "backendDown": "Engine not reachable",
     "connecting": "Starting engine…",
     "offline": "Offline mode",
-    "online": "Online research on"
+    "online": "Online research on",
+    "private": "Nothing leaves this computer"
   },
   "settings": {
     "title": "Settings",
@@ -58,7 +61,16 @@
     "studyTitle": "Study a document",
     "studyBody": "Upload a PDF and ask questions with page citations.",
     "chatTitle": "Ask the model",
-    "chatBody": "Chat with your local model, fully offline."
+    "chatBody": "Chat with your local model, fully offline.",
+    "recentTitle": "Pick up where you left off",
+    "startTitle": "Start something new",
+    "todayTitle": "Today",
+    "studyDashboard": "Study dashboard",
+    "cardsDue": "flashcards due",
+    "dueHint": "A short session keeps them fresh.",
+    "noneDue": "Nothing due today.",
+    "startReview": "Start review",
+    "streak": "{{count}}-day study streak"
   },
   "errors": {
     "generic": "Something went wrong.",

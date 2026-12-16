@@ -33,5 +33,6 @@
   "noResults": "No articles found.",
   "back": "Results",
   "articleError": "This article could not be opened.",
-  "attribution": "From Wikipedia contributors, CC BY-SA 4.0."
+  "attribution": "From Wikipedia contributors, CC BY-SA 4.0.",
+  "diskUsed": "{{size}} used by packs"
 }

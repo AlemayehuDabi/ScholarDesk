@@ -6,6 +6,7 @@ import { api, unwrap } from "@/lib/api";
 import { getBackendInfo, isTauri } from "@/lib/backend";
 import { useJob } from "@/lib/jobs";
 import { pickFile, pickSavePath } from "@/lib/platform";
+import { Panel, fieldClass } from "./parts";
 
 interface BackupInfo { name: string; bytes: number; project: string; createdAt: string }
 
@@ -57,13 +58,11 @@ export function BackupsSection() {
   const running = job.state.status === "running";
 
   return (
-    <section aria-label={t("title")} className="space-y-3 rounded-lg border border-border bg-surface p-4">
-      <h2 className="font-semibold">{t("title")}</h2>
-      <p className="text-sm text-muted">{t("help")}</p>
+    <Panel title={t("title")} help={t("help")} className="[&>div:last-child]:space-y-4">
       {projects.data?.length === 0 ? <p className="text-sm text-muted">{t("noProjects")}</p> : (
         <div className="flex flex-wrap items-end gap-2">
-          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("project")}</span>
-            <select value={chosen} onChange={(e) => setProject(e.target.value)} className="rounded border border-border bg-bg px-2 py-1.5">{projects.data?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+          <label className="text-sm"><span className="mb-1 block text-[13px] text-muted">{t("project")}</span>
+            <select value={chosen} onChange={(e) => setProject(e.target.value)} className={fieldClass}>{projects.data?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
           <Button size="sm" disabled={!chosen || running} onClick={() => void make()}>{t("make")}</Button>
         </div>
       )}
@@ -71,10 +70,10 @@ export function BackupsSection() {
       {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{t("error", { error: job.state.error ?? "" })}</p>}
       {msg && <p role="status" className="text-sm text-muted">{msg}</p>}
       {(backups.data?.length ?? 0) > 0 && (
-        <ul aria-label={t("list")} className="space-y-2">
+        <ul aria-label={t("list")} className="overflow-hidden rounded-lg border border-border">
           {backups.data!.map((b) => (
-            <li key={b.name} className="flex flex-wrap items-center gap-2 rounded border border-border p-2 text-sm">
-              <div className="min-w-0 flex-1"><div className="truncate font-medium">{b.project}</div><div className="text-xs text-muted">{when(b.createdAt)} · {Math.max(1, Math.round(b.bytes / 1e6))} MB</div></div>
+            <li key={b.name} className="flex flex-wrap items-center gap-2 border-t border-border px-3.5 py-2.5 text-sm first:border-t-0">
+              <div className="min-w-0 flex-1"><div className="truncate font-medium">{b.project}</div><div className="flex gap-x-3 text-[13px] text-muted"><span>{when(b.createdAt)}</span><span className="tabular-nums" dir="auto">{Math.max(1, Math.round(b.bytes / 1e6))} MB</span></div></div>
               <Button size="sm" variant="secondary" disabled={running} onClick={() => void restore({ name: b.name })} aria-label={t("restoreOne", { project: b.project })}>{t("restore")}</Button>
               <Button size="sm" variant="ghost" onClick={() => void saveCopy(b)} aria-label={t("saveCopyOne", { project: b.project })}>{t("saveCopy")}</Button>
               <Button size="sm" variant="ghost" onClick={() => void remove(b)} aria-label={t("deleteOne", { project: b.project })}>{t("delete")}</Button>
@@ -82,13 +81,13 @@ export function BackupsSection() {
           ))}
         </ul>
       )}
-      <div className="space-y-1 border-t border-border pt-3">
+      <div className="space-y-2 border-t border-border pt-4">
         <h3 className="text-sm font-medium">{t("fromFile")}</h3>
         {isTauri() ? <Button size="sm" variant="secondary" disabled={running} onClick={() => void chooseFile()}>{t("chooseFile")}</Button> : (
-          <div className="flex gap-2"><input aria-label={t("pathLabel")} value={path} onChange={(e) => setPath(e.target.value)} dir="ltr" placeholder="/media/usb/project.scholardesk.zip" className="flex-1 rounded border border-border bg-bg px-2 py-1.5 text-sm" />
+          <div className="flex gap-2"><input aria-label={t("pathLabel")} value={path} onChange={(e) => setPath(e.target.value)} dir="ltr" placeholder="/media/usb/project.scholardesk.zip" className={`${fieldClass} flex-1`} />
             <Button size="sm" variant="secondary" disabled={!path.trim() || running} onClick={() => void restore({ path: path.trim() })}>{t("restore")}</Button></div>
         )}
       </div>
-    </section>
+    </Panel>
   );
 }

@@ -23,22 +23,22 @@ export function BrowseDialog({ pack, initialPath, onClose }: { pack: InstalledPa
     queryFn: async () => unwrap(await (await api()).GET("/api/v1/packs/{pack_id}/article", { params: { path: { pack_id: pack.id }, query: { path: path! } } })) as unknown as Article,
   });
   return (
-    <Dialog label={t("browseTitle", { name: pack.title })} onClose={onClose} className="flex max-h-full w-full max-w-3xl flex-col gap-3 overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-xl">
-        <div className="flex items-center gap-2"><h2 className="me-auto text-lg font-semibold">{pack.title}</h2><Button variant="ghost" onClick={onClose}>{t("close")}</Button></div>
+    <Dialog label={t("browseTitle", { name: pack.title })} onClose={onClose} className="flex max-h-full w-full max-w-3xl flex-col gap-3 overflow-hidden rounded-2xl bg-surface p-6 shadow-float">
+        <div className="flex items-center gap-2"><h2 className="title-serif me-auto text-xl">{pack.title}</h2><Button variant="ghost" onClick={onClose}>{t("close")}</Button></div>
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); setPath(null); setSubmitted(q.trim()); }}>
-          <input aria-label={t("search")} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} className="flex-1 rounded-md border border-border bg-bg px-3 py-2" />
+          <input aria-label={t("search")} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} className="h-9 flex-1 rounded-lg border border-border-strong bg-surface px-3" />
           <Button type="submit" disabled={q.trim().length < 2}>{t("searchRun")}</Button>
         </form>
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto">
           {!path && results.data && (results.data.length === 0 ? <p role="status" className="text-sm text-muted">{t("noResults")}</p> : (
-            <ul className="space-y-1">{results.data.map((r) => <li key={r.path}><button type="button" className="w-full rounded px-2 py-1.5 text-start text-accent hover:bg-surface-2" onClick={() => setPath(r.path)}>{r.title}</button></li>)}</ul>
+            <ul className="space-y-1">{results.data.map((r) => <li key={r.path}><button type="button" className="w-full rounded-lg px-2.5 py-2 text-start hover:bg-surface-2" onClick={() => setPath(r.path)}>{r.title}</button></li>)}</ul>
           ))}
           {path && article.isError && <p role="alert" className="text-sm text-danger">{t("articleError")}</p>}
           {path && article.data && (
             <article className="space-y-3">
               <Button size="sm" variant="ghost" onClick={() => setPath(null)}>← {t("back")}</Button>
-              <h3 className="text-xl font-semibold">{article.data.title}</h3>
-              {article.data.sections.map((s, i) => <section key={i}>{s.heading && <h4 className="mb-1 font-semibold">{s.heading}</h4>}<p className="whitespace-pre-wrap text-sm leading-relaxed">{s.text}</p></section>)}
+              <h3 className="title-serif text-2xl">{article.data.title}</h3>
+              {article.data.sections.map((s, i) => <section key={i}>{s.heading && <h4 className="mb-1 font-semibold">{s.heading}</h4>}<p className="read whitespace-pre-wrap text-[17px]">{s.text}</p></section>)}
               <p className="text-xs text-muted">{t("attribution")}</p>
             </article>
           )}

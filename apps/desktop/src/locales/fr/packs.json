@@ -33,5 +33,6 @@
   "noResults": "Aucun article trouvé.",
   "back": "Résultats",
   "articleError": "Cet article n’a pas pu être ouvert.",
-  "attribution": "Source : contributeurs de Wikipédia, CC BY-SA 4.0."
+  "attribution": "Source : contributeurs de Wikipédia, CC BY-SA 4.0.",
+  "diskUsed": "{{size}} utilisés par les packs"
 }

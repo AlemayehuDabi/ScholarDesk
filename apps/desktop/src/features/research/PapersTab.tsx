@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { WifiOff } from "lucide-react";
 import { Button } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { useOnlineStatus } from "./hooks";
@@ -36,20 +37,23 @@ export function PapersTab() {
   if (!status.data) return <p role="status" className="text-sm text-muted">…</p>;
   if (!status.data.enabled) {
     return (
-      <section aria-label={t("papers.offTitle")} className="space-y-2 rounded-lg border border-border bg-surface p-5">
-        <h2 className="font-semibold">{t("papers.offTitle")}</h2>
-        <p className="text-sm text-muted">{t("papers.offBody")}</p>
-        <Link to="/settings" className="text-sm text-accent underline">{t("papers.goSettings")}</Link>
+      <section aria-label={t("papers.offTitle")} className="flex items-start gap-3.5 rounded-xl border border-border bg-surface p-5">
+        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-text-2"><WifiOff className="size-4" aria-hidden /></span>
+        <div className="space-y-1">
+          <h2 className="font-semibold">{t("papers.offTitle")}</h2>
+          <p className="text-sm text-muted">{t("papers.offBody")}</p>
+          <Link to="/settings" className="inline-block pt-1 text-sm font-medium text-accent underline">{t("papers.goSettings")}</Link>
+        </div>
       </section>
     );
   }
   const toggle = (k: string) => setOff((p) => { const n = new Set(p); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   return (
     <div className="space-y-5">
-      <p className="rounded-md bg-surface-2 px-3 py-2 text-sm">{t("papers.privacy")}</p>
+      <p className="rounded-lg border border-brass-rule bg-brass-wash px-3.5 py-2.5 text-sm text-brass-ink">{t("papers.privacy")}</p>
       <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); setQueued(false); if (query.trim().length >= 2) search.mutate(); }}>
         <div className="flex gap-2">
-          <input aria-label={t("papers.search")} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("papers.placeholder")} className="flex-1 rounded-md border border-border bg-bg px-3 py-2" />
+          <input aria-label={t("papers.search")} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("papers.placeholder")} className="h-9 flex-1 rounded-lg border border-border-strong bg-surface px-3" />
           <Button type="submit" disabled={query.trim().length < 2 || search.isPending}>{search.isPending ? t("papers.searching") : t("papers.run")}</Button>
         </div>
         <div role="group" aria-label={t("papers.providers")} className="flex flex-wrap gap-3 text-sm">
@@ -67,10 +71,10 @@ export function PapersTab() {
             : <ul className="space-y-3">{search.data.papers.map((p) => <PaperCard key={p.id} paper={p} />)}</ul>}
         </section>
       )}
-      <section aria-label={t("papers.lookup")} className="space-y-2 border-t border-border pt-4">
+      <section aria-label={t("papers.lookup")} className="space-y-2 border-t border-border pt-5">
         <h2 className="text-sm font-semibold">{t("papers.lookup")}</h2>
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (doi.trim()) lookup.mutate(); }}>
-          <input aria-label={t("papers.doi")} value={doi} onChange={(e) => setDoi(e.target.value)} placeholder="10.1000/xyz123" className="flex-1 rounded-md border border-border bg-bg px-3 py-2" dir="ltr" />
+          <input aria-label={t("papers.doi")} value={doi} onChange={(e) => setDoi(e.target.value)} placeholder="10.1000/xyz123" className="h-9 flex-1 rounded-lg border border-border-strong bg-surface px-3" dir="ltr" />
           <Button type="submit" variant="secondary" disabled={!doi.trim() || lookup.isPending}>{t("papers.lookupRun")}</Button>
         </form>
         {lookup.isError && <p role="alert" className="text-sm text-danger">{(lookup.error as Error).message}</p>}

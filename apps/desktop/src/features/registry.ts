@@ -8,7 +8,7 @@ import type { Command } from "@/lib/commands";
 export interface FeatureModule {
   id: string;
   order?: number;
-  nav?: { to: string; labelKey: string; icon: LucideIcon; end?: boolean };
+  nav?: { to: string; labelKey: string; icon: LucideIcon; end?: boolean; /** Sidebar section; defaults to "work". */ group?: "work" | "system" };
   routes: RouteObject[];
   commands?: Command[];
 }

@@ -41,11 +41,11 @@ export function PaperCard({ paper }: { paper: Paper }) {
   };
 
   return (
-    <li className="space-y-1.5 rounded-lg border border-border bg-surface p-3">
-      <h3 className="font-medium">{paper.url ? <a href={paper.url} target="_blank" rel="noreferrer" className="text-accent underline">{paper.title}</a> : paper.title}</h3>
+    <li className="space-y-1.5 rounded-xl border border-border bg-surface p-4">
+      <h3 className="read text-[1.15rem] font-medium leading-snug">{paper.url ? <a href={paper.url} target="_blank" rel="noreferrer" className="text-accent underline">{paper.title}</a> : paper.title}</h3>
       <p className="text-sm text-muted">{[who, paper.year, paper.venue].filter(Boolean).join(" · ")}</p>
       <div className="flex flex-wrap gap-1">
-        {paper.pdf_url && <Badge className="border-ok text-ok">{t("papers.openAccess")}</Badge>}
+        {paper.pdf_url && <Badge tone="ok">{t("papers.openAccess")}</Badge>}
         {paper.sources.map((s) => <Badge key={s}>{s}</Badge>)}
         {paper.doi && <Badge>{paper.doi}</Badge>}
       </div>

@@ -73,11 +73,11 @@ export function MatrixTab() {
 
   return (
     <div className="space-y-6">
-      <section aria-label={t("matrix.new")} className="space-y-3 rounded-lg border border-border bg-surface p-4">
+      <section aria-label={t("matrix.new")} className="space-y-3 rounded-xl border border-border bg-surface p-5">
         <h2 className="font-semibold">{t("matrix.new")}</h2>
         <p className="text-sm text-muted">{t("matrix.intro")}</p>
         {ready.length === 0 ? <p className="text-sm text-muted">{t("matrix.noPapers")}</p> : (
-          <ul aria-label={t("matrix.pick")} className="max-h-48 space-y-1 overflow-y-auto rounded border border-border p-2">
+          <ul aria-label={t("matrix.pick")} className="max-h-48 space-y-1 overflow-y-auto rounded-lg border border-border p-2.5">
             {ready.map((d) => (
               <li key={d.id}><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={picked.has(d.id)} onChange={() => toggle(d.id)} />{d.title}</label></li>
             ))}
@@ -89,11 +89,11 @@ export function MatrixTab() {
               <button type="button" aria-label={t("matrix.removeColumn", { name: c.label })} disabled={cols.length <= 1} onClick={() => setColumns(cols.filter((x) => x.key !== c.key))} className="text-muted hover:text-danger">×</button>
             </Badge>
           ))}
-          <input aria-label={t("matrix.columnLabel")} value={newCol} onChange={(e) => setNewCol(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") addColumn(); }} placeholder={t("matrix.columnPlaceholder")} className="rounded border border-border bg-bg px-2 py-1 text-sm" />
+          <input aria-label={t("matrix.columnLabel")} value={newCol} onChange={(e) => setNewCol(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") addColumn(); }} placeholder={t("matrix.columnPlaceholder")} className="h-7 rounded-lg border border-border-strong bg-surface px-2 text-sm" />
           <Button size="sm" variant="secondary" disabled={!newCol.trim() || cols.length >= 10} onClick={addColumn}>{t("matrix.addColumn")}</Button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <input aria-label={t("matrix.name")} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("matrix.defaultName")} className="min-w-48 flex-1 rounded border border-border bg-bg px-2 py-1.5 text-sm" />
+          <input aria-label={t("matrix.name")} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("matrix.defaultName")} className="h-9 min-w-48 flex-1 rounded-lg border border-border-strong bg-surface px-3 text-sm" />
           <Button disabled={picked.size === 0 || job.state.status === "running"} onClick={() => void build()}>{t("matrix.build", { count: picked.size })}</Button>
         </div>
         {job.state.status === "running" && (
@@ -107,7 +107,7 @@ export function MatrixTab() {
         <section aria-label={t("matrix.saved")} className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <label className="text-sm font-medium" htmlFor="matrix-pick">{t("matrix.saved")}</label>
-            <select id="matrix-pick" value={openId ?? ""} onChange={(e) => setOpenId(e.target.value)} className="rounded border border-border bg-surface px-2 py-1 text-sm">
+            <select id="matrix-pick" value={openId ?? ""} onChange={(e) => setOpenId(e.target.value)} className="h-8 rounded-lg border border-border-strong bg-surface px-2 text-sm">
               {saved.data!.map((m) => <option key={m.id} value={m.id}>{m.name} ({m.rows})</option>)}
             </select>
             <Button size="sm" variant="secondary" onClick={() => void exportAs("csv")}><Download className="size-4" aria-hidden />{t("matrix.exportCsv")}</Button>
@@ -143,40 +143,40 @@ function MatrixTable({ m }: { m: Matrix }) {
     } finally { setBusy(null); await refresh(); }
   };
   return (
-    <div className="overflow-x-auto rounded-lg border border-border">
-      <table className="min-w-full text-sm">
+    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+      <table className="min-w-full border-separate border-spacing-0 text-sm">
         <caption className="sr-only">{m.name}</caption>
-        <thead className="bg-surface-2"><tr>
-          <th scope="col" className="p-2 text-start">{t("matrix.paper")}</th>
-          {m.columns.map((c) => <th key={c.key} scope="col" className="p-2 text-start">{c.label}</th>)}
-          <th scope="col" className="p-2"><span className="sr-only">{t("matrix.redo")}</span></th>
+        <thead><tr>
+          <th scope="col" className="sticky start-0 z-10 border-b border-border bg-surface px-3.5 py-2.5 text-start text-[13px] font-medium text-muted">{t("matrix.paper")}</th>
+          {m.columns.map((c) => <th key={c.key} scope="col" className="border-b border-border bg-surface px-3.5 py-2.5 text-start text-[13px] font-medium text-muted">{c.label}</th>)}
+          <th scope="col" className="border-b border-border bg-surface p-2"><span className="sr-only">{t("matrix.redo")}</span></th>
         </tr></thead>
         <tbody>
           {m.rows.map((r) => (
-            <tr key={r.docId} className="border-t border-border align-top">
-              <th scope="row" className="p-2 text-start font-medium">{r.title}<div className="text-xs font-normal text-muted">{[r.authors, r.year].filter(Boolean).join(" · ")}</div></th>
-              {r.error ? <td colSpan={m.columns.length} className="p-2 text-danger" role="alert">{t("matrix.failedRow", { error: r.error })}</td>
+            <tr key={r.docId} className="align-top">
+              <th scope="row" className="read sticky start-0 z-10 min-w-56 border-b border-border bg-surface px-3.5 py-3 text-start text-[1.05rem] font-medium leading-snug">{r.title}<div className="font-sans text-[13px] font-normal text-muted">{[r.authors, r.year].filter(Boolean).join(" · ")}</div></th>
+              {r.error ? <td colSpan={m.columns.length} className="border-b border-border px-3.5 py-3 text-danger" role="alert">{t("matrix.failedRow", { error: r.error })}</td>
                 : m.columns.map((c) => {
                   const cell = r.cells[c.key];
                   const open = editing?.docId === r.docId && editing.key === c.key;
                   return (
-                    <td key={c.key} className="min-w-40 p-2">
+                    <td key={c.key} className="min-w-44 border-b border-border px-3.5 py-3">
                       {open ? (
                         <div className="space-y-1">
-                          <textarea aria-label={t("matrix.editCell", { column: c.label })} rows={3} value={editing.text} onChange={(e) => setEditing({ ...editing, text: e.target.value })} className="w-full rounded border border-border bg-bg p-1" />
+                          <textarea aria-label={t("matrix.editCell", { column: c.label })} rows={3} value={editing.text} onChange={(e) => setEditing({ ...editing, text: e.target.value })} className="w-full rounded-lg border-2 border-brass bg-surface p-2" />
                           <div className="flex gap-1"><Button size="sm" onClick={() => void saveCell()}>{t("matrix.save")}</Button><Button size="sm" variant="ghost" onClick={() => setEditing(null)}>{t("matrix.cancel")}</Button></div>
                         </div>
                       ) : (
-                        <button type="button" onClick={() => setEditing({ docId: r.docId, key: c.key, text: cell?.text ?? "" })} aria-label={t("matrix.editCell", { column: c.label })} className="w-full text-start hover:bg-surface-2">
+                        <button type="button" onClick={() => setEditing({ docId: r.docId, key: c.key, text: cell?.text ?? "" })} aria-label={t("matrix.editCell", { column: c.label })} className="w-full rounded text-start hover:bg-surface-2">
                           <span className={cell?.text === "Not reported" ? "text-muted" : ""}>{cell?.text ?? ""}</span>
-                          {cell?.page ? <Badge className="ms-1">{t("matrix.page", { n: cell.page })}</Badge> : null}
-                          {cell?.edited ? <Badge className="ms-1 border-accent text-accent">{t("matrix.edited")}</Badge> : null}
+                          {cell?.page ? <Badge tone="brass" className="ms-1 h-[18px] rounded px-1.5">{t("matrix.page", { n: cell.page })}</Badge> : null}
+                          {cell?.edited ? <Badge tone="outline" className="ms-1 h-[18px]">{t("matrix.edited")}</Badge> : null}
                         </button>
                       )}
                     </td>
                   );
                 })}
-              <td className="p-2"><Button size="icon" variant="ghost" aria-label={t("matrix.redoRow", { title: r.title })} disabled={busy === r.docId} onClick={() => void redo(r)}><RefreshCw className="size-4" /></Button></td>
+              <td className="border-b border-border px-2 py-3"><Button size="icon" variant="ghost" aria-label={t("matrix.redoRow", { title: r.title })} disabled={busy === r.docId} onClick={() => void redo(r)}><RefreshCw className="size-4" /></Button></td>
             </tr>
           ))}
         </tbody>

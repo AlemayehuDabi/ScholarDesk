@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { NumberField } from "@/components/NumberField";
-import { Badge, Button, Card, ProgressBar } from "@/components/ui";
+import { Badge, Button, Card, ProgressBar, SectionHead } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { useJob } from "@/lib/jobs";
@@ -52,34 +52,34 @@ export function Quizzes() {
   };
 
   return (
-    <div className="space-y-6">
-      <Card className="space-y-4">
-        <h2 className="font-medium">{t("quiz.newTitle")}</h2>
+    <div className="space-y-9">
+      <Card className="space-y-5 p-6">
+        <h2 className="title-serif text-[1.3rem]">{t("quiz.newTitle")}</h2>
         {scope.loaded && !scope.hasDocs ? <p className="text-sm text-muted">{t("scope.none")}</p> : (
           <>
-            <div role="radiogroup" aria-label={t("quiz.newTitle")} className="flex gap-2">
-              <Button role="radio" aria-checked={kind === "quiz"} size="sm" variant={kind === "quiz" ? "primary" : "secondary"} onClick={() => setKind("quiz")}>{t("quiz.kindQuiz")}</Button>
-              <Button role="radio" aria-checked={kind === "exam"} size="sm" variant={kind === "exam" ? "primary" : "secondary"} onClick={() => { setKind("exam"); setCount((c) => Math.max(c, 10)); }}>{t("quiz.kindExam")}</Button>
+            <div role="radiogroup" aria-label={t("quiz.newTitle")} className="inline-flex gap-1 rounded-lg border border-border bg-surface-2 p-[3px]">
+              <Button role="radio" aria-checked={kind === "quiz"} size="sm" variant="ghost" className={cn("h-7 rounded-md", kind === "quiz" && "bg-surface text-text shadow-raised")} onClick={() => setKind("quiz")}>{t("quiz.kindQuiz")}</Button>
+              <Button role="radio" aria-checked={kind === "exam"} size="sm" variant="ghost" className={cn("h-7 rounded-md", kind === "exam" && "bg-surface text-text shadow-raised")} onClick={() => { setKind("exam"); setCount((c) => Math.max(c, 10)); }}>{t("quiz.kindExam")}</Button>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <ScopePicker value={scopeKey} onChange={(v) => { setScopeKey(v); setTopics([]); }} options={scope} />
-              <label className="block text-sm"><span className="mb-1 block font-medium">{t("quiz.questions")}</span><NumberField label={t("quiz.questions")} value={count} onChange={setCount} min={kind === "exam" ? 3 : 1} max={80} /></label>
+              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("quiz.questions")}</span><NumberField label={t("quiz.questions")} value={count} onChange={setCount} min={kind === "exam" ? 3 : 1} max={80} className="h-9 rounded-lg border-border-strong px-3 py-0" /></label>
               {kind === "exam" && (
-                <label className="block text-sm"><span className="mb-1 block font-medium">{t("quiz.minutes")}</span><NumberField label={t("quiz.minutes")} value={minutes} onChange={setMinutes} min={1} max={300} /></label>
+                <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("quiz.minutes")}</span><NumberField label={t("quiz.minutes")} value={minutes} onChange={setMinutes} min={1} max={300} className="h-9 rounded-lg border-border-strong px-3 py-0" /></label>
               )}
             </div>
-            <fieldset><legend className="mb-1 text-sm font-medium">{t("quiz.types")}</legend>
+            <fieldset><legend className="mb-2 text-sm font-medium text-text-2">{t("quiz.types")}</legend>
               <div className="flex flex-wrap gap-3">
                 {qtypes.data?.map((q) => (
-                  <label key={q.key} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={types.includes(q.key)} onChange={() => setTypes((x) => (x.length === 1 && x.includes(q.key) ? x : toggle(x, q.key)))} />{t(`quiz.${q.key}`, { defaultValue: q.label })}</label>
+                  <label key={q.key} className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-accent" checked={types.includes(q.key)} onChange={() => setTypes((x) => (x.length === 1 && x.includes(q.key) ? x : toggle(x, q.key)))} />{t(`quiz.${q.key}`, { defaultValue: q.label })}</label>
                 ))}
               </div>
             </fieldset>
             {(available.data?.length ?? 0) > 1 && (
-              <fieldset><legend className="mb-1 text-sm font-medium">{t("quiz.topics")} <span className="font-normal text-muted">({topics.length ? topics.length : t("quiz.allTopics")})</span></legend>
+              <fieldset><legend className="mb-2 text-sm font-medium text-text-2">{t("quiz.topics")} <span className="font-normal text-muted">({topics.length ? topics.length : t("quiz.allTopics")})</span></legend>
                 <div className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto">
                   {available.data!.map((x) => (
-                    <button key={x.topic} type="button" aria-pressed={topics.includes(x.topic)} onClick={() => setTopics((c) => toggle(c, x.topic))} className={cn("rounded-full border px-2.5 py-0.5 text-xs", topics.includes(x.topic) ? "border-accent bg-accent/15 text-accent" : "border-border hover:bg-surface-2")}>{x.topic}</button>
+                    <button key={x.topic} type="button" aria-pressed={topics.includes(x.topic)} onClick={() => setTopics((c) => toggle(c, x.topic))} className={cn("rounded-full border px-3 py-1 text-[13px] transition-colors", topics.includes(x.topic) ? "border-brass bg-brass-wash text-brass-ink" : "border-border-strong hover:bg-surface-2")}>{x.topic}</button>
                   ))}
                 </div>
               </fieldset>
@@ -87,26 +87,26 @@ export function Quizzes() {
             <Button onClick={() => void generate()} disabled={working || !scope.hasDocs}>{working ? t("quiz.generating") : t("quiz.make")}</Button>
           </>
         )}
-        {working && <div role="status" aria-live="polite"><div className="mb-1 text-xs text-muted">{job.state.message || t("quiz.generating")}</div><ProgressBar value={job.state.progress} label={t("quiz.generating")} /></div>}
+        {working && <div role="status" aria-live="polite"><div className="mb-1.5 text-[13px] text-muted">{job.state.message || t("quiz.generating")}</div><ProgressBar value={job.state.progress} label={t("quiz.generating")} /></div>}
         {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{job.state.error}</p>}
       </Card>
 
       <section aria-label={t("quiz.yourQuizzes")}>
-        <h2 className="mb-2 font-medium">{t("quiz.yourQuizzes")}</h2>
+        <SectionHead title={t("quiz.yourQuizzes")} />
         {quizzes.data?.length === 0 && <p className="text-sm text-muted">{t("quiz.none")}</p>}
-        <ul className="space-y-2">
+        <ul className={cn("overflow-hidden rounded-xl border border-border bg-surface", !quizzes.data?.length && "hidden")}>
           {quizzes.data?.map((q) => (
-            <li key={q.id}>
-              <Card className="flex items-center gap-3 p-3">
+            <li key={q.id} className="border-t border-border first:border-t-0">
+              <div className="flex items-center gap-3.5 px-[18px] py-3">
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2"><span className="truncate font-medium">{q.title}</span><Badge>{q.kind === "exam" ? t("quiz.exam") : t("quiz.quiz")}</Badge></div>
-                  <div className="text-xs text-muted">
+                  <div className="flex items-center gap-2"><span className="truncate font-medium">{q.title}</span><Badge tone="outline">{q.kind === "exam" ? t("quiz.exam") : t("quiz.quiz")}</Badge></div>
+                  <div className="text-[13px] text-muted">
                     {t("quiz.questionsCount", { count: q.questions })}{q.time_limit_s ? " · " : ""}{q.time_limit_s ? t("quiz.timeLimit", { minutes: Math.round(q.time_limit_s / 60) }) : ""} {q.attempts ? `· ${t("quiz.attempts", { count: q.attempts })}` : ""} {q.best_score != null ? `· ${t("quiz.best", { pct: pct(q.best_score) })}` : ""}
                   </div>
                 </div>
                 <Link to={`/study/quiz/${q.id}`}><Button size="sm">{t("quiz.start")}</Button></Link>
                 <Button size="icon" variant="ghost" aria-label={`${t("quiz.delete")}: ${q.title}`} onClick={() => void remove(q.id)}><Trash2 className="size-4" /></Button>
-              </Card>
+              </div>
             </li>
           ))}
         </ul>

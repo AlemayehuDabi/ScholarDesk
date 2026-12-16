@@ -35,8 +35,8 @@ export function SelectionToolbar({ editor, disabled, onQuick, onAsk }: {
   if (!pos || disabled) return null;
   return (
     <div role="toolbar" aria-label={t("refine.toolbar")} style={{ position: "fixed", top: pos.top, left: pos.left }} onMouseDown={(e) => e.preventDefault()}
-      className="z-40 flex items-center gap-1 rounded-lg border border-border bg-surface p-1 shadow-lg">
-      <Button size="sm" variant="ghost" onClick={onAsk}><Sparkles className="size-3.5" aria-hidden />{t("refine.ask")}</Button>
+      className="sd-rise z-40 flex items-center gap-0.5 rounded-xl bg-surface p-1 shadow-float">
+      <Button size="sm" variant="ghost" className="bg-brass-wash text-brass-ink hover:bg-brass-wash hover:text-brass-ink" onClick={onAsk}><Sparkles className="size-3.5" aria-hidden />{t("refine.ask")}</Button>
       {QUICK.map((k) => <Button key={k} size="sm" variant="ghost" onClick={() => onQuick(k)}>{t(`refine.actions.${k}`)}</Button>)}
     </div>
   );

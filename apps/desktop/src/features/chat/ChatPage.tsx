@@ -77,15 +77,15 @@ export function ChatPage() {
   return (
     <div className="flex h-full">
       <aside aria-label={t("history")} className="hidden w-60 shrink-0 flex-col border-e border-border md:flex">
-        <div className="p-2">
+        <div className="p-3">
           <Button variant="secondary" className="w-full" onClick={() => navigate("/chat")}>
             <MessageSquarePlus className="size-4" aria-hidden /> {t("newChat")}
           </Button>
         </div>
-        <ul className="flex-1 space-y-0.5 overflow-y-auto p-2">
+        <ul className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
           {chats.data?.map((c) => (
             <li key={c.id} className="group flex items-center">
-              <Link to={`/chat/${c.id}`} className={cn("min-w-0 flex-1 truncate rounded-md px-2 py-1.5 text-sm hover:bg-surface-2", c.id === chatId && "bg-surface-2 font-medium")}>
+              <Link to={`/chat/${c.id}`} className={cn("min-w-0 flex-1 truncate rounded-lg px-2.5 py-2 text-sm text-text-2 hover:bg-surface-2", c.id === chatId && "border border-border bg-surface font-medium text-text")}>
                 {c.title}
               </Link>
               <button type="button" aria-label={`${t("deleteChat")}: ${c.title}`} className="p-1 text-muted opacity-0 hover:text-danger focus:opacity-100 group-hover:opacity-100" onClick={() => void remove(c.id)}>
@@ -98,21 +98,26 @@ export function ChatPage() {
 
       <section className="flex min-w-0 flex-1 flex-col">
         {!hasModel && installed.isSuccess && (
-          <div role="alert" className="flex items-center gap-3 border-b border-border bg-surface-2 px-4 py-2 text-sm">
-            {t("noModel")} <Link to="/models" className="font-medium text-accent underline">{t("chooseModel")}</Link>
+          <div role="alert" className="flex items-center gap-3 border-b border-brass-rule bg-brass-wash px-5 py-2 text-sm">
+            {t("noModel")} <Link to="/models" className="font-medium text-brass-ink underline">{t("chooseModel")}</Link>
           </div>
         )}
         {!chatId && (
-          <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 text-sm">
-            <div role="radiogroup" aria-label={t("title")} className="flex gap-1">
-              <Button size="sm" role="radio" aria-checked={mode === "free"} variant={mode === "free" ? "primary" : "secondary"} onClick={() => setMode("free")}>{t("modeFree")}</Button>
-              <Button size="sm" role="radio" aria-checked={mode === "qa"} variant={mode === "qa" ? "primary" : "secondary"} onClick={() => setMode("qa")}>{t("modeDocs")}</Button>
-              <Button size="sm" role="radio" aria-checked={mode === "tutor"} variant={mode === "tutor" ? "primary" : "secondary"} onClick={() => setMode("tutor")}>{t("modeTutor")}</Button>
+          <div className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-2.5 text-sm">
+            <div role="radiogroup" aria-label={t("title")} className="inline-flex gap-0.5 rounded-lg border border-border bg-surface-2 p-[3px]">
+              {([["free", "modeFree"], ["qa", "modeDocs"], ["tutor", "modeTutor"]] as const).map(([m, key]) => (
+                <button
+                  key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}
+                  className={cn("h-7 rounded-md px-3 text-[13px] transition-colors", mode === m ? "bg-surface font-medium text-text shadow-raised" : "text-muted hover:text-text")}
+                >
+                  {t(key)}
+                </button>
+              ))}
             </div>
             {mode !== "free" && (
               <label className="flex items-center gap-2">
                 <span className="text-muted">{t("scope")}</span>
-                <select value={scopeKey} onChange={(e) => setScopeKey(e.target.value)} className="rounded-md border border-border bg-surface px-2 py-1">
+                <select value={scopeKey} onChange={(e) => setScopeKey(e.target.value)} className="h-8 rounded-lg border border-border-strong bg-surface px-2">
                   <option value="all">{t("scopeAll")}</option>
                   {hasPacks && <option value="packs">{t("scopePacks")}</option>}
                   {collections.data?.map((c) => <option key={c.id} value={`col:${c.id}`}>{t("scopeCollection", { name: c.name })}</option>)}
@@ -126,11 +131,11 @@ export function ChatPage() {
             {mode !== "free" && libraryDocs.isSuccess && libraryDocs.data.length === 0 && <span className="text-muted">{t("noDocsYet")}</span>}
           </div>
         )}
-        <div className="flex-1 overflow-y-auto px-6 py-4">
-          <div className="mx-auto max-w-3xl space-y-4" aria-live="polite">
+        <div className="flex-1 overflow-y-auto px-6 py-6">
+          <div className="mx-auto max-w-[720px] space-y-6" aria-live="polite">
             {messages.length === 0 && !pending && (
               <div className="py-16 text-center">
-                <p className="mb-6 text-muted">{t("empty")}</p>
+                <p className="title-serif mb-6 text-[1.4rem] text-text-2">{t("empty")}</p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {examples.map((ex) => (
                     <Button key={ex} variant="secondary" size="sm" disabled={!hasModel} onClick={() => void send(ex)}>{ex}</Button>
@@ -141,20 +146,20 @@ export function ChatPage() {
             {messages.map((m) => <Bubble key={m.id} role={m.role} text={m.content} citations={m.citations} />)}
             {pending && <Bubble role="user" text={pending} />}
             {streaming && <Bubble role="assistant" text={job.state.text || t("thinking")} muted={!job.state.text} />}
-            {job.state.status === "error" && <Card role="alert" className="border-danger text-danger">{t("failed", { error: job.state.error })}</Card>}
+            {job.state.status === "error" && <Card role="alert" className="border-danger bg-danger-wash text-danger">{t("failed", { error: job.state.error })}</Card>}
             <div ref={bottom} />
           </div>
         </div>
         <form
-          className="border-t border-border p-3"
+          className="px-6 pb-5 pt-2"
           onSubmit={(e) => { e.preventDefault(); void send(input); }}
         >
-          <div className="mx-auto flex max-w-3xl items-end gap-2">
+          <div className="mx-auto flex max-w-[720px] items-end gap-2 rounded-2xl border border-border-strong bg-surface p-2 shadow-raised focus-within:border-brass focus-within:shadow-[0_0_0_3px_var(--brass-wash)]">
             <textarea
               aria-label={t("messageLabel")} placeholder={t("placeholder")} rows={2} value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }}
-              className="min-h-12 flex-1 resize-none rounded-md border border-border bg-surface px-3 py-2 text-sm"
+              className="min-h-12 flex-1 resize-none border-0 bg-transparent px-2.5 py-2 text-[15px] shadow-none outline-none focus:shadow-none focus:outline-none"
             />
             {streaming ? (
               <Button variant="secondary" onClick={() => void job.cancel()}><Square className="size-4" aria-hidden />{t("stop")}</Button>
@@ -174,21 +179,38 @@ function Bubble({ role, text, muted, citations }: { role: string; text: string; 
   const cites = citations ?? [];
   const byN = new Map(cites.map((c) => [c.n, c]));
   const segments = cites.length ? splitCitations(text, new Set(byN.keys())) : null;
+  if (mine) {
+    return (
+      <div className="flex justify-end">
+        <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl bg-surface-2 px-4 py-2.5 text-[15px] leading-relaxed">
+          <span className="sr-only">{t("you")}: </span>{text}
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className={cn("flex", mine ? "justify-end" : "justify-start")}>
-      <div className={cn("max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed", mine ? "bg-accent text-accent-contrast" : "border border-border bg-surface", muted && "text-muted")}>
-        <div className="mb-0.5 text-xs font-medium opacity-70">{mine ? t("you") : t("assistant")}</div>
+    <div className="flex items-start gap-3">
+      <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-md bg-binding text-brass" aria-hidden><BookMark /></span>
+      <div className={cn("read min-w-0 flex-1 whitespace-pre-wrap text-[1.15rem]", muted && "text-muted")}>
+        <div className="mb-1 font-sans text-[13px] font-medium text-muted">{t("assistant")}</div>
         {segments
           ? segments.map((seg, i) => seg.kind === "text" ? <span key={i}>{seg.text}</span> : <CitationChip key={i} c={byN.get(seg.n)!} compact />)
           : text}
         {cites.length > 0 && (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-border pt-2" aria-label={t("sources")}>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-border pt-3 font-sans" aria-label={t("sources")}>
             <span className="text-xs text-muted">{t("sources")}:</span>
             {cites.map((c) => <CitationChip key={c.n} c={c} />)}
           </div>
         )}
       </div>
     </div>
+  );
+}
+
+/** The small bookmark glyph that marks the assistant. */
+function BookMark() {
+  return (
+    <svg viewBox="0 0 12 14" className="h-3.5 w-3" fill="currentColor"><path d="M1 0h10v14l-5-3.5L1 14z" /></svg>
   );
 }
 
@@ -199,7 +221,7 @@ function CitationChip({ c, compact }: { c: Citation; compact?: boolean }) {
   return (
     <Link
       to={citationLink(c)} aria-label={t("openSource", { label: c.label, title: c.title })} title={`${c.title}${c.label ? ` · ${c.label}` : ""}`}
-      className={cn("inline-flex items-center rounded-full border border-accent/50 bg-accent/10 px-2 text-xs font-medium text-accent no-underline hover:bg-accent/20", compact ? "mx-0.5 align-baseline" : "py-0.5", inferred && "border-dashed")}
+      className={cn("inline-flex items-center rounded border border-brass-rule bg-brass-wash px-1.5 font-sans text-xs font-medium text-brass-ink no-underline hover:border-brass", compact ? "mx-0.5 align-baseline" : "py-0.5", inferred && "border-dashed")}
     >
       {compact ? c.n : `${c.n} · ${c.title}${c.label ? ` · ${c.label}` : ""}`}
     </Link>

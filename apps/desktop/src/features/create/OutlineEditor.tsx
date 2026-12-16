@@ -4,7 +4,7 @@ import { Button } from "@/components/ui";
 import { newId, type Section, type SlideLayout } from "@/lib/document";
 
 const LAYOUTS: SlideLayout[] = ["title", "title_bullets", "two_column", "image_text", "chart", "quote", "section_header", "table"];
-const field = "rounded border border-border bg-bg px-2 py-1.5 text-sm";
+const field = "rounded-lg border border-border-strong bg-surface px-2.5 py-1.5 text-sm disabled:opacity-60";
 
 /** The plan before writing: rename, reorder, add or remove parts. Edits flow through the normal autosave path. */
 export function OutlineEditor({ sections, slides, editable, onChange }: {
@@ -25,14 +25,14 @@ export function OutlineEditor({ sections, slides, editable, onChange }: {
   const add = () => onChange([...sections, { id: newId(), title: "", level: 1, layout: slides ? "title_bullets" : null, blocks: [], notes: null, status: "outline", intent: "" }]);
   return (
     <div className="space-y-3">
-      {sections.length === 0 && <p className="text-sm text-muted">{t("outline.empty")}</p>}
-      <ol className="space-y-2">
+      {sections.length === 0 && <p className="rounded-xl border border-dashed border-border-strong px-4 py-6 text-center text-sm text-muted">{t("outline.empty")}</p>}
+      <ol className="space-y-2.5">
         {sections.map((s, i) => (
-          <li key={s.id} className="rounded-lg border border-border bg-surface p-3">
+          <li key={s.id} className="rounded-xl border border-border bg-surface p-3.5 shadow-raised">
             <div className="flex flex-wrap items-start gap-2">
-              <span className="mt-1.5 w-6 text-sm text-muted">{i + 1}.</span>
+              <span className="mt-1.5 w-6 text-sm tabular-nums text-muted">{i + 1}.</span>
               <div className="min-w-48 flex-1 space-y-2">
-                <input aria-label={t("outline.sectionTitle")} placeholder={t("outline.sectionTitle")} disabled={!editable} value={s.title} onChange={(e) => patch(s.id, { title: e.target.value })} className={`${field} w-full font-medium`} />
+                <input aria-label={t("outline.sectionTitle")} placeholder={t("outline.sectionTitle")} disabled={!editable} value={s.title} onChange={(e) => patch(s.id, { title: e.target.value })} className={`${field} title-serif w-full text-[1.05rem]`} />
                 <input aria-label={t("outline.intent")} placeholder={t("outline.intent")} disabled={!editable} value={s.intent} onChange={(e) => patch(s.id, { intent: e.target.value })} className={`${field} w-full text-muted`} />
               </div>
               {slides ? (

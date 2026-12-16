@@ -1,36 +1,104 @@
 @import "tailwindcss";
 
+/* Fonts ship inside the app (offline-first): Newsreader for reading, IBM Plex for the interface. */
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource-variable/noto-naskh-arabic";
+
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Calm, content-first palette: neutrals plus one accent (PRODUCT.md §7). */
+/* "Bookcloth & brass": a binding-green sidebar, cool paper workspace, brass only where it means
+   something (current page, citations, highlights, progress). See docs/PRODUCT.md §7. */
 :root {
-  --bg: #fafaf9;
+  --binding: #1f3d35;
+  --binding-raised: #284a41;
+  --binding-active: #2f5349;
+  --binding-text: #e4ece8;
+  --binding-muted: #9fb5ad;
+  --binding-rule: #31524a;
+
+  --bg: #f4f5f2;
   --surface: #ffffff;
-  --surface-2: #f4f4f2;
-  --border: #e6e5e1;
-  --text: #1c1b19;
-  --muted: #6b6a65;
-  --accent: #3b5bdb;
+  --surface-2: #eceeea;
+  --border: #dde1db;
+  --border-strong: #c6cdc6;
+
+  --text: #18211e;
+  --text-2: #3a4541;
+  --muted: #66716c;
+
+  --brass: #b48a3a;
+  --brass-ink: #7a5c1d;
+  --brass-wash: #f5eedd;
+  --brass-rule: #e5d4ad;
+
+  /* The primary action colour: binding green in light mode, brass in dark mode. */
+  --accent: #1f3d35;
+  --accent-hover: #2a4c43;
   --accent-contrast: #ffffff;
-  --danger: #c92a2a;
-  --ok: #2b8a3e;
+
+  --danger: #a8322a;
+  --danger-wash: #f9e8e5;
+  --ok: #2c7650;
+  --ok-wash: #e3f0e8;
+
+  --elev-raised: 0 1px 0 rgba(24, 33, 30, 0.04), 0 1px 3px rgba(24, 33, 30, 0.06);
+  --elev-float: 0 0 0 1px rgba(24, 33, 30, 0.06), 0 18px 48px -16px rgba(20, 44, 37, 0.35);
+
   --font-scale: 1;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --font-reading: "Newsreader Variable", "Noto Naskh Arabic Variable", Georgia, "Times New Roman", serif;
+  color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #121211;
-  --surface: #1a1a18;
-  --surface-2: #232321;
-  --border: #33322f;
-  --text: #ecebe7;
-  --muted: #a3a29b;
-  --accent: #748ffc;
-  --accent-contrast: #0e0e0d;
-  --danger: #ff8787;
-  --ok: #69db7c;
+  --binding: #0d1916;
+  --binding-raised: #15251f;
+  --binding-active: #1b2f29;
+  --binding-text: #dbe5e1;
+  --binding-muted: #86a097;
+  --binding-rule: #1c2e28;
+
+  --bg: #121a17;
+  --surface: #18221e;
+  --surface-2: #0f1613;
+  --border: #27342f;
+  --border-strong: #35453f;
+
+  --text: #e5ebe8;
+  --text-2: #c2ccc8;
+  --muted: #8f9d98;
+
+  --brass: #cfa757;
+  --brass-ink: #dcb86a;
+  --brass-wash: #29261a;
+  --brass-rule: #4a4129;
+
+  --accent: #cfa757;
+  --accent-hover: #dbb76c;
+  --accent-contrast: #17130a;
+
+  --danger: #e2827a;
+  --danger-wash: #2f1b19;
+  --ok: #72c39b;
+  --ok-wash: #15281f;
+
+  --elev-raised: 0 1px 0 rgba(0, 0, 0, 0.25);
+  --elev-float: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
 }
 [data-font="dyslexia"] {
   --font-body: "Atkinson Hyperlegible", "OpenDyslexic", "Comic Sans MS", system-ui, sans-serif;
+  --font-reading: "Atkinson Hyperlegible", "OpenDyslexic", "Comic Sans MS", system-ui, sans-serif;
+}
+:lang(ar) {
+  --font-body: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-reading: "Noto Naskh Arabic Variable", "Newsreader Variable", serif;
 }
 
 @theme inline {
@@ -38,12 +106,31 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-text: var(--text);
+  --color-text-2: var(--text-2);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-contrast: var(--accent-contrast);
+  --color-brass: var(--brass);
+  --color-brass-ink: var(--brass-ink);
+  --color-brass-wash: var(--brass-wash);
+  --color-brass-rule: var(--brass-rule);
+  --color-binding: var(--binding);
+  --color-binding-raised: var(--binding-raised);
+  --color-binding-active: var(--binding-active);
+  --color-binding-text: var(--binding-text);
+  --color-binding-muted: var(--binding-muted);
+  --color-binding-rule: var(--binding-rule);
   --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
   --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-reading);
+  --shadow-raised: var(--elev-raised);
+  --shadow-float: var(--elev-float);
 }
 
 html {
@@ -57,12 +144,94 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--brass);
   outline-offset: 2px;
+  border-radius: 4px;
 }
+::selection {
+  background: var(--brass-wash);
+  color: var(--text);
+}
+
+/* Anything the user reads (answers, documents, cards) is set in the serif. */
+.read {
+  font-family: var(--font-reading);
+  line-height: 1.65;
+}
+/* Titles: the serif at display weights, slightly tightened. */
+.title-serif {
+  font-family: var(--font-reading);
+  font-weight: 500;
+  letter-spacing: -0.008em;
+}
+
+/* Signature: the brass ribbon bookmark that hangs from the current sidebar entry. */
+.ribbon::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -12px;
+  top: -3px;
+  width: 6px;
+  height: calc(100% + 10px);
+  background: var(--brass);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+}
+
+/* The bound spine edge on the sidebar. */
+.spine::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.07) 20%, rgba(255, 255, 255, 0.07) 80%, transparent);
+  pointer-events: none;
+}
+
+@keyframes sd-rise {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+}
+.sd-rise {
+  animation: sd-rise 0.16s ease-out;
+}
+@keyframes sd-spin {
+  to { transform: rotate(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Form controls share one focus treatment: a brass border and a soft brass halo. */
+@layer base {
+  kbd {
+    font-family: var(--font-body);
+  }
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+  select,
+  textarea {
+    border-color: var(--border-strong);
+    background-color: var(--surface);
+    color: var(--text);
+  }
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px var(--brass-wash);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
+  }
+  input[type="range"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent);
   }
 }

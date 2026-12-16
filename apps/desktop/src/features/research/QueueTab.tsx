@@ -39,7 +39,7 @@ export function QueueTab() {
   }, [enabled]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!status.data) return <p role="status" className="text-sm text-muted">…</p>;
-  if (!enabled) return <p className="rounded-lg border border-border bg-surface p-5 text-sm text-muted">{t("papers.offBody")} <Link to="/settings" className="text-accent underline">{t("papers.goSettings")}</Link></p>;
+  if (!enabled) return <p className="rounded-xl border border-border bg-surface p-5 text-sm text-muted">{t("papers.offBody")} <Link to="/settings" className="text-accent underline">{t("papers.goSettings")}</Link></p>;
   const items = queue.data ?? [];
   const result = job.state.result as { offline?: boolean; remaining?: number } | null;
   return (
@@ -64,10 +64,10 @@ function QueueRow({ item, onRemove }: { item: QueueItem; onRemove: () => void })
   const p = item.payload as { query?: string; paper?: { title?: string } };
   const label = item.kind === "search" ? t("queue.search", { query: p.query ?? "" }) : t("queue.download", { title: p.paper?.title ?? "" });
   return (
-    <li className="space-y-2 rounded-lg border border-border bg-surface p-3">
+    <li className="space-y-2 rounded-xl border border-border bg-surface p-3.5">
       <div className="flex items-center gap-2">
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        <Badge className={item.status === "done" ? "border-ok text-ok" : item.status === "error" ? "border-danger text-danger" : ""}>{t(`queue.status.${item.status}`)}</Badge>
+        <Badge tone={item.status === "done" ? "ok" : item.status === "error" ? "danger" : "neutral"}>{t(`queue.status.${item.status}`)}</Badge>
         <Button size="icon" variant="ghost" aria-label={t("queue.remove")} onClick={onRemove}><Trash2 className="size-4" /></Button>
       </div>
       {item.error && <p role="alert" className="text-sm text-danger">{item.error}</p>}

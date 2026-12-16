@@ -16,13 +16,13 @@ export function VersionsPanel({ docId, current, onRestore, onCompare, onCompareB
   const merge = async (name: string) => { await (await api()).POST("/api/v1/documents/{doc_id}/branches/{name}/merge", { params: { path: { doc_id: docId, name } } }); void qc.invalidateQueries({ queryKey: ["branches", docId] }); onMerged?.(); };
   const drop = async (name: string) => { await (await api()).DELETE("/api/v1/documents/{doc_id}/branches/{name}", { params: { path: { doc_id: docId, name } } }); void qc.invalidateQueries({ queryKey: ["branches", docId] }); };
   const when = (iso: string) => new Intl.DateTimeFormat(i18n.language, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
-  if (!versions.data?.length) return <p className="p-3 text-sm text-muted">{t("history.empty")}</p>;
+  if (!versions.data?.length) return <p className="p-[18px] text-sm text-muted">{t("history.empty")}</p>;
   const bl = (branches.data ?? []).filter((b) => b.name !== "main");
   return (
     <>
     {bl.length > 0 && (
-      <section aria-label={t("branches.title")} className="space-y-1 border-b border-border p-3">
-        <h3 className="text-sm font-medium">{t("branches.title")}</h3>
+      <section aria-label={t("branches.title")} className="space-y-2 border-b border-border p-[18px]">
+        <h3 className="text-sm font-semibold">{t("branches.title")}</h3>
         <ul className="space-y-1">{bl.map((b) => (
           <li key={b.name} className="flex flex-wrap items-center gap-1 text-sm"><span className="me-auto truncate">{b.name}</span>
             <Button size="sm" variant="ghost" onClick={() => onCompareBranch?.(b.name)} aria-label={t("branches.compare", { name: b.name })}>{t("compare.button")}</Button>
@@ -31,11 +31,11 @@ export function VersionsPanel({ docId, current, onRestore, onCompare, onCompareB
         <p className="text-xs text-muted">{t("branches.help")}</p>
       </section>
     )}
-    <ol aria-label={t("history.title")} className="divide-y divide-border">
+    <ol aria-label={t("history.title")} className="relative p-[18px] ps-[30px]">
       {versions.data.map((v) => (
-        <li key={v.version} className="flex items-center gap-2 p-3 text-sm">
+        <li key={v.version} className="relative flex items-center gap-2 pb-4 text-sm last:pb-0 before:absolute before:-start-[18px] before:top-[7px] before:size-2 before:rounded-full before:border-2 before:border-brass-rule before:bg-surface after:absolute after:-start-[14.5px] after:top-4 after:bottom-0 after:w-px after:bg-border last:after:hidden data-[current=true]:before:border-brass data-[current=true]:before:bg-brass" data-current={v.version === current}>
           <div className="min-w-0 flex-1">
-            <div className="font-medium">{t("history.versionLabel", { n: v.version })}{v.version === current && <Badge className="ms-2 border-accent text-accent">{t("history.current")}</Badge>}</div>
+            <div className="font-medium">{t("history.versionLabel", { n: v.version })}{v.version === current && <Badge tone="brass" className="ms-2">{t("history.current")}</Badge>}</div>
             <div className="truncate text-xs text-muted">{t(`history.author.${v.author.replace(":", "_")}`, { defaultValue: v.author })} · {t(`history.kind.${v.kind}`, { defaultValue: v.kind })} · {when(v.created_at)}</div>
           </div>
           {v.version !== current && onCompare && <Button size="sm" variant="ghost" aria-label={t("compare.withCurrent", { n: v.version })} onClick={() => onCompare(v.version)}>{t("compare.button")}</Button>}

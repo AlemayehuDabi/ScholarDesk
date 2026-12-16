@@ -83,7 +83,8 @@ describe("create gallery", () => {
     const mock = mockApi(base(document(), { "GET /api/v1/documents": [{ id: "doc1", project_id: null, kind: "report", title: "My report", head_version: 2, updated_at: "2026-12-09T10:00:00Z" }], "DELETE /api/v1/documents/doc1": { ok: true } }));
     vi.spyOn(window, "confirm").mockReturnValue(true);
     renderAt("/create");
-    expect(await screen.findByRole("link", { name: "My report" })).toHaveAttribute("href", "/create/doc1");
+    // The sidebar also lists recent documents, so look inside the page itself.
+    expect(await within(await screen.findByRole("main")).findByRole("link", { name: "My report" })).toHaveAttribute("href", "/create/doc1");
     await userEvent.setup().click(screen.getByRole("button", { name: "Delete: My report" }));
     await waitFor(() => expect(mock.calls.some((c) => c.method === "DELETE")).toBe(true));
   });

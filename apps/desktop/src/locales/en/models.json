@@ -38,5 +38,9 @@
   "retry": "Try again",
   "failed": "Something went wrong: {{error}}",
   "ollama": "Ollama (detected)",
-  "empty": "No models installed yet."
+  "empty": "No models installed yet.",
+  "memory": "Memory",
+  "tierSummary": "This computer fits the {{tier}} tier.",
+  "tierScale": "Model tiers",
+  "youAreHere": "This computer"
 }

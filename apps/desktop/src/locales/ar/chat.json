@@ -11,7 +11,7 @@
   "example2": "ساعدني في وضع مخطط لمقال عن تغيّر المناخ",
   "example3": "اختبرني في الثورة الفرنسية",
   "you": "أنت",
-  "assistant": "لومورا",
+  "assistant": "ScholarDesk",
   "history": "سجل المحادثات",
   "deleteChat": "حذف المحادثة",
   "failed": "فشل الرد: {{error}}",

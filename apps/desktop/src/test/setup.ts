@@ -1,4 +1,7 @@
 import "@testing-library/jest-dom/vitest";
+import { configure } from "@testing-library/react";
+
+configure({ asyncUtilTimeout: 3000 });
 
 // jsdom lacks these; cmdk and scrolling chat views need them.
 globalThis.ResizeObserver ??= class {

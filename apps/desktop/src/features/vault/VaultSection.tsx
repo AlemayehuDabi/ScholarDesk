@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button, ProgressBar } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { useJob } from "@/lib/jobs";
+import { Panel, fieldClass } from "../settings/parts";
 import { useVaultStatus } from "./hooks";
 
 /** Settings → Privacy: turn the encrypted vault on or off, lock now, change the passphrase, set the idle time. */
@@ -38,43 +39,41 @@ export function VaultSection() {
   };
   const running = job.state.status === "running";
   return (
-    <section aria-label={t("title")} className="space-y-3 rounded-lg border border-border bg-surface p-4">
-      <h2 className="font-semibold">{t("title")}</h2>
-      <p className="text-sm text-muted">{t("help")}</p>
+    <Panel title={t("title")} help={t("help")} className="[&>div:last-child]:space-y-4">
       {!v.enabled ? (
-        <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); if (pass === confirm && pass.length >= v.minLength) void enable(); }}>
-          <label className="block text-sm"><span className="mb-1 block font-medium">{t("passphrase")}</span><input type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} className="w-full rounded-md border border-border bg-bg px-2 py-2" /></label>
-          <label className="block text-sm"><span className="mb-1 block font-medium">{t("confirm")}</span><input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="w-full rounded-md border border-border bg-bg px-2 py-2" /></label>
-          <p className="text-xs text-danger">{t("noRecovery")}</p>
+        <form className="max-w-md space-y-3" onSubmit={(e) => { e.preventDefault(); if (pass === confirm && pass.length >= v.minLength) void enable(); }}>
+          <label className="block text-sm"><span className="mb-1 block font-medium">{t("passphrase")}</span><input type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} className={`${fieldClass} w-full`} /></label>
+          <label className="block text-sm"><span className="mb-1 block font-medium">{t("confirm")}</span><input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={`${fieldClass} w-full`} /></label>
+          <p className="rounded-lg bg-danger-wash px-3 py-2 text-[13px] text-danger">{t("noRecovery")}</p>
           {pass.length > 0 && pass.length < v.minLength && <p role="note" className="text-xs text-muted">{t("tooShort", { n: v.minLength })}</p>}
           {confirm.length > 0 && pass !== confirm && <p role="note" className="text-xs text-muted">{t("mismatch")}</p>}
           <Button type="submit" disabled={running || pass.length < v.minLength || pass !== confirm}>{t("enable")}</Button>
         </form>
       ) : (
         <div className="space-y-3">
-          <p role="status" className="text-sm text-ok">{t("on")}</p>
+          <p role="status" className="inline-flex items-center gap-2 text-sm font-medium text-ok"><span className="size-2 rounded-full bg-ok" aria-hidden />{t("on")}</p>
           <div className="flex flex-wrap items-end gap-2">
             <Button size="sm" onClick={() => void call(async () => (await api()).POST("/api/v1/vault/lock", { body: { force: true } }), "").then(() => qc.invalidateQueries())}>{t("lockNow")}</Button>
-            <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("idle")}</span>
-              <select value={v.idleMinutes} onChange={(e) => void call(async () => (await api()).POST("/api/v1/vault/idle", { body: { minutes: Number(e.target.value) } }), t("saved"))} className="rounded border border-border bg-surface px-2 py-1.5">
+            <label className="text-sm"><span className="mb-1 block text-[13px] text-muted">{t("idle")}</span>
+              <select value={v.idleMinutes} onChange={(e) => void call(async () => (await api()).POST("/api/v1/vault/idle", { body: { minutes: Number(e.target.value) } }), t("saved"))} className={fieldClass}>
                 {[0, 5, 10, 30, 60].map((m) => <option key={m} value={m}>{m === 0 ? t("never") : t("minutes", { count: m })}</option>)}</select></label>
           </div>
-          <div className="space-y-2 border-t border-border pt-3">
+          <div className="space-y-2.5 border-t border-border pt-4">
             <h3 className="text-sm font-medium">{t("changeTitle")}</h3>
             <div className="flex flex-wrap gap-2">
-              <input aria-label={t("current")} type="password" value={old} onChange={(e) => setOld(e.target.value)} placeholder={t("current")} className="rounded border border-border bg-bg px-2 py-1.5 text-sm" />
-              <input aria-label={t("newPass")} type="password" value={fresh} onChange={(e) => setFresh(e.target.value)} placeholder={t("newPass")} className="rounded border border-border bg-bg px-2 py-1.5 text-sm" />
+              <input aria-label={t("current")} type="password" value={old} onChange={(e) => setOld(e.target.value)} placeholder={t("current")} className={fieldClass} />
+              <input aria-label={t("newPass")} type="password" value={fresh} onChange={(e) => setFresh(e.target.value)} placeholder={t("newPass")} className={fieldClass} />
               <Button size="sm" variant="secondary" disabled={!old || fresh.length < v.minLength} onClick={() => void call(async () => (await api()).POST("/api/v1/vault/change-passphrase", { body: { old, new: fresh } }), t("changed")).then((ok) => { if (ok) { setOld(""); setFresh(""); } })}>{t("change")}</Button>
               <Button size="sm" variant="ghost" disabled={!old || running} onClick={() => void disable()}>{t("disable")}</Button>
             </div>
-            <p className="text-xs text-muted">{t("disableHelp")}</p>
+            <p className="text-[13px] text-muted">{t("disableHelp")}</p>
           </div>
         </div>
       )}
-      <p className="text-xs text-muted">{t("limits")}</p>
+      <p className="text-[13px] text-muted">{t("limits")}</p>
       {running && <div role="status" aria-live="polite" className="space-y-1 text-sm"><p>{job.state.message || t("working")}</p><ProgressBar value={job.state.progress} label={t("working")} /></div>}
       {msg && <p role="status" className="text-sm text-muted">{msg}</p>}
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-    </section>
+    </Panel>
   );
 }

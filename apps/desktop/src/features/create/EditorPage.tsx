@@ -1,6 +1,6 @@
 import type { Editor } from "@tiptap/core";
 import { useQueryClient } from "@tanstack/react-query";
-import { BarChart3, Download, GitCompare, Redo2, Sparkles, Undo2 } from "lucide-react";
+import { ArrowLeft, BarChart3, Check, Download, GitCompare, Redo2, Sparkles, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -48,6 +48,7 @@ export function EditorPage() {
   const [dataOpen, setDataOpen] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const scroller = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const jobId = useRef<string | null>(null);
   const serverRef = useRef<Document | null>(null);
@@ -197,7 +198,7 @@ export function EditorPage() {
   };
 
   if (failed && !local) return <div className="p-8" role="alert">{failed}</div>;
-  if (!local) return <div className="p-8" role="status">…</div>;
+  if (!local) return <div className="p-8 text-muted" role="status">…</div>;
 
   const slides = local.kind === "slides";
   const planned = local.sections.length === 0 || local.sections.every((s) => s.status === "outline");
@@ -207,49 +208,79 @@ export function EditorPage() {
   const wholeSection = target ? (() => { const sec = local.sections.find((x) => x.id === target.sectionId); return sec ? sectionTarget(sec) : null; })() : null;
   const written = local.sections.filter((s) => s.status === "done").length;
 
+  const target_words = local.settings.targetWords ?? null;
+  const total_words = wordCount(local);
   return (
     <div className="flex h-full flex-col">
-      <header className="flex flex-wrap items-center gap-2 border-b border-border bg-surface px-3 py-2">
-        <Link to="/create" className="text-sm text-accent underline">{t("editor.back")}</Link>
-        <input aria-label={t("editor.title")} disabled={locked} value={local.title} onChange={(e) => edit({ ...local, title: e.target.value })} className="min-w-40 flex-1 bg-transparent text-lg font-semibold outline-none" />
-        <span role="status" aria-live="polite" className="text-xs text-muted">
-          {save === "saving" ? t("editor.saving") : save === "saved" ? t("editor.saved") : save === "error" ? `${t("editor.saveError")} ${saveMsg}` : t("editor.conflict")}
-        </span>
-        {save === "conflict" && <Button size="sm" onClick={() => void fetchDocument(docId).then(adopt)}>{t("editor.reload")}</Button>}
-        <span className="text-xs text-muted">{t("editor.words", { count: wordCount(local) })}</span>
-        <Button size="icon" variant="ghost" aria-label={t("editor.undo")} disabled={locked} onClick={() => void historyCall("undo")}><Undo2 className="size-4" /></Button>
-        <Button size="icon" variant="ghost" aria-label={t("editor.redo")} disabled={locked} onClick={() => void historyCall("redo")}><Redo2 className="size-4" /></Button>
-        <Button size="sm" variant="secondary" disabled={locked || planned} onClick={() => setDataOpen(true)}><BarChart3 className="size-4" aria-hidden />{t("editor.insertData")}</Button>
-        <Button size="sm" variant="secondary" disabled={locked || planned} onClick={() => void flush().then((ok) => ok && setExportOpen(true))}><Download className="size-4" aria-hidden />{t("export.button")}</Button>
-        {!planned && written < local.sections.length && <Button size="sm" disabled={locked} onClick={() => void startWrite()}>{t("outline.write")}</Button>}
-        <Button size="sm" variant="secondary" disabled={locked || planned} onClick={openRefine}><Sparkles className="size-4" aria-hidden />{t("refine.button")}</Button>
-        <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => setCompare({})}><GitCompare className="size-4" aria-hidden />{t("compare.button")}</Button>
-        <Button size="sm" variant="ghost" onClick={() => { useUi.getState().openRightPanel(); setPanel(panel === "history" ? "properties" : "history"); }}>{panel === "history" ? t("editor.properties") : t("history.title")}</Button>
+      <header className="space-y-2 border-b border-border bg-bg px-5 pb-2.5 pt-3">
+        <div className="flex items-center gap-3">
+          <Link to="/create" className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm text-muted hover:bg-surface-2 hover:text-text"><ArrowLeft className="size-4 rtl:scale-x-[-1]" aria-hidden />{t("editor.back")}</Link>
+          <input aria-label={t("editor.title")} disabled={locked} value={local.title} onChange={(e) => edit({ ...local, title: e.target.value })} dir="auto" className="title-serif min-w-0 flex-1 rounded-md border-transparent bg-transparent px-2 py-1 text-[1.3rem] outline-none hover:bg-surface-2 focus:bg-surface" />
+          <span role="status" aria-live="polite" className={`inline-flex shrink-0 items-center gap-1.5 text-[13px] ${save === "error" || save === "conflict" ? "text-danger" : "text-muted"}`}>
+            {save === "saved" && <Check className="size-3.5 text-ok" aria-hidden />}
+            {save === "saving" ? t("editor.saving") : save === "saved" ? t("editor.saved") : save === "error" ? `${t("editor.saveError")} ${saveMsg}` : t("editor.conflict")}
+          </span>
+          {save === "conflict" && <Button size="sm" onClick={() => void fetchDocument(docId).then(adopt)}>{t("editor.reload")}</Button>}
+          <span className="inline-flex shrink-0 items-center gap-2 text-[13px] tabular-nums text-muted">
+            {t("editor.words", { count: total_words })}
+            {target_words ? <span aria-hidden className="h-1 w-14 overflow-hidden rounded-full bg-surface-2"><span className="block h-full rounded-full bg-brass" style={{ width: `${Math.min(100, Math.round((total_words / target_words) * 100))}%` }} /></span> : null}
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.undo")} disabled={locked} onClick={() => void historyCall("undo")}><Undo2 /></Button>
+          <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.redo")} disabled={locked} onClick={() => void historyCall("redo")}><Redo2 /></Button>
+          <span className="mx-1 h-5 w-px bg-border" aria-hidden />
+          <Button size="sm" variant="secondary" disabled={locked || planned} onClick={() => setDataOpen(true)}><BarChart3 aria-hidden />{t("editor.insertData")}</Button>
+          <Button size="sm" variant="secondary" disabled={locked || planned} onClick={openRefine}><Sparkles aria-hidden />{t("refine.button")}</Button>
+          <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => setCompare({})}><GitCompare aria-hidden />{t("compare.button")}</Button>
+          <Button size="sm" variant="ghost" onClick={() => { useUi.getState().openRightPanel(); setPanel(panel === "history" ? "properties" : "history"); }}>{panel === "history" ? t("editor.properties") : t("history.title")}</Button>
+          <span className="ms-auto flex items-center gap-1.5">
+            {!planned && written < local.sections.length && <Button size="sm" variant="secondary" disabled={locked} onClick={() => void startWrite()}>{t("outline.write")}</Button>}
+            <Button size="sm" disabled={locked || planned} onClick={() => void flush().then((ok) => ok && setExportOpen(true))}><Download aria-hidden />{t("export.button")}</Button>
+          </span>
+        </div>
       </header>
 
       {busy && (
-        <div role="status" aria-live="polite" className="flex items-center gap-3 border-b border-border bg-surface-2 px-4 py-2 text-sm">
+        <div role="status" aria-live="polite" className="flex items-center gap-3 border-b border-brass-rule bg-brass-wash px-5 py-2 text-sm">
+          <span className="size-3.5 shrink-0 animate-[sd-spin_0.9s_linear_infinite] rounded-full border-2 border-brass-rule border-t-brass" aria-hidden />
           <span className="min-w-0 flex-1 truncate">{busy.label}</span>
           <div className="w-48"><ProgressBar value={busy.progress} label={busy.label} /></div>
           <Button size="sm" variant="secondary" onClick={() => void stop()}>{t("outline.stop")}</Button>
         </div>
       )}
-      {failed && <div role="alert" className="border-b border-danger bg-danger/10 px-4 py-2 text-sm text-danger">{failed}</div>}
-      {busy && <p className="px-4 pt-2 text-xs text-muted">{t("editor.readOnlyWhileWriting")}</p>}
+      {failed && <div role="alert" className="border-b border-danger/30 bg-danger-wash px-5 py-2 text-sm text-danger">{failed}</div>}
+      {busy && <p className="px-5 pt-2 text-xs text-muted">{t("editor.readOnlyWhileWriting")}</p>}
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
         {planned ? (
-          <div className="mx-auto max-w-3xl space-y-4 p-6">
-            <div><h2 className="text-lg font-semibold">{t("outline.title")}</h2><p className="text-sm text-muted">{t("outline.hint")}</p></div>
+          <div className="mx-auto max-w-3xl space-y-5 px-6 py-8">
+            <div><h2 className="title-serif text-[1.5rem]">{t("outline.title")}</h2><p className="mt-1 text-[15px] text-muted">{t("outline.hint")}</p></div>
             <OutlineEditor sections={local.sections} slides={slides} editable={!locked} onChange={(sections) => edit({ ...local, sections })} />
-            <Button disabled={locked || local.sections.length === 0 || local.sections.some((s) => !s.title.trim())} onClick={() => void startWrite()}>{busy ? t("outline.writing") : t("outline.write")}</Button>
+            <Button size="lg" disabled={locked || local.sections.length === 0 || local.sections.some((s) => !s.title.trim())} onClick={() => void startWrite()}>{busy ? t("outline.writing") : t("outline.write")}</Button>
           </div>
         ) : slides ? (
           <SlideView sections={local.sections} index={slideIndex} editable={!locked} onSelect={setSlideIndex} onChange={patchSection}
             onAdd={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }} />
         ) : (
-          <div className="mx-auto max-w-3xl px-6 py-4">
-            <DocumentEditor doc={local} editable={!locked} resetKey={resetKey} onChange={edit} onReady={setEditor} />
+          <div className="mx-auto flex max-w-[1060px] items-start gap-8 px-6 py-8">
+            <nav aria-label={t("outline.title")} className="sticky top-8 hidden w-48 shrink-0 lg:block">
+              <h2 className="mb-2 px-2 text-xs font-medium text-muted">{t("outline.title")}</h2>
+              <ol className="space-y-0.5">
+                {local.sections.map((s, i) => (
+                  <li key={s.id}>
+                    <button type="button" onClick={() => scroller.current?.querySelector(`[data-section-title="${s.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                      className="flex w-full items-baseline gap-2 rounded-md px-2 py-1.5 text-start text-sm text-text-2 hover:bg-surface-2 hover:text-text">
+                      <span className="w-4 shrink-0 text-xs tabular-nums text-muted" aria-hidden>{i + 1}</span>
+                      <span className="min-w-0 flex-1 truncate" dir="auto">{s.title || t("refine.untitled")}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <div className="min-w-0 max-w-[820px] flex-1 rounded-md border border-border bg-surface px-14 pb-16 pt-10 shadow-raised">
+              <DocumentEditor doc={local} editable={!locked} resetKey={resetKey} onChange={edit} onReady={setEditor} />
+            </div>
             <SelectionToolbar editor={editor} disabled={locked} onAsk={openRefine} onQuick={(a) => { if (selTarget) { openRefine(); void refine.run({ sectionId: selTarget.sectionId, blockIds: selTarget.blockIds, snippet: selTarget.snippet }, { action: a }); } }} />
           </div>
         )}
@@ -259,14 +290,14 @@ export function EditorPage() {
       {compare && <CompareDialog docId={docId} current={server?.version ?? local.version} initialFrom={compare.from} initialTo={compare.to} onClose={() => setCompare(null)} />}
       {exportOpen && <ExportDialog doc={server ?? local} onClose={() => setExportOpen(false)} />}
       <RightPanel>
-        <div className="flex border-b border-border text-sm" role="tablist">
+        <div className="flex gap-5 border-b border-border px-[18px]" role="tablist">
           {(["history", "properties", "refine"] as const).map((p) => (
-            <button key={p} type="button" role="tab" aria-selected={panel === p} onClick={() => setPanel(p)} className={`flex-1 px-3 py-2 ${panel === p ? "border-b-2 border-accent font-medium" : "text-muted"}`}>{p === "history" ? t("history.title") : p === "properties" ? t("editor.properties") : t("refine.tab")}</button>
+            <button key={p} type="button" role="tab" aria-selected={panel === p} onClick={() => setPanel(p)} className={`relative py-3 text-[15px] ${panel === p ? "font-medium text-text after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-brass" : "text-muted hover:text-text"}`}>{p === "history" ? t("history.title") : p === "properties" ? t("editor.properties") : t("refine.tab")}</button>
           ))}
         </div>
         {panel === "history" ? <VersionsPanel docId={docId} current={server?.version ?? local.version} disabled={locked} onRestore={(v) => void restore(v)} onCompare={(v) => setCompare({ from: v })} onCompareBranch={(b) => setCompare({ to: b })} onMerged={() => void fetchDocument(docId).then(adopt)} />
           : panel === "properties" ? <PropertiesPanel doc={local} disabled={locked} onChange={(p) => void applySettings(p)} />
-          : <><RefinePanel target={target} sectionTarget={wholeSection} rf={refine} disabled={locked && !refine.running} /><div className="border-t border-border p-3"><ProofreadPanel pf={proof} disabled={locked && !proof.running} /></div></>}
+          : <><RefinePanel target={target} sectionTarget={wholeSection} rf={refine} disabled={locked && !refine.running} /><div className="border-t border-border p-[18px]"><ProofreadPanel pf={proof} disabled={locked && !proof.running} /></div></>}
       </RightPanel>
     </div>
   );
