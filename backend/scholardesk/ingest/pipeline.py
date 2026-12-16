@@ -147,7 +147,10 @@ def ingest(ctx: AppContext, job: JobContext, doc_id: str) -> dict[str, Any]:
         job.progress(0.5, "Indexing")
         # Papers fetched online arrive with authoritative citation data from the provider: keep it.
         known = row["csl_json"] if row["source"] == "online" and row["csl_json"] else None
-        title = row["title"] if known else (parsed.title or row["title"])
+        # Parsers fall back to the file's stem when a file has no embedded title, but the stored copy is
+        # named by its hash: use the name the user gave the file instead.
+        parsed_title = "" if parsed.title == path.stem else parsed.title
+        title = row["title"] if known else (parsed_title or row["title"])
         drop_chunks(ctx, doc_id)  # re-ingest replaces old chunks and their vectors
         with ctx.db.tx() as c:
             ids = []

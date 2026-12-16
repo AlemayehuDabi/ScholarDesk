@@ -473,3 +473,12 @@ def test_qa_without_markers_attaches_the_best_passage_flagged_as_inferred(
     assert len(cites) == 1 and cites[0]["inferred"] is True
     assert cites[0]["chunkId"] == top.chunk_id and cites[0]["page"] == top.page_start
     assert "[" not in j["result"]["content"]  # the text itself makes no false claim of quoting
+
+
+def test_file_without_an_embedded_title_is_named_after_the_uploaded_file(api: TestClient) -> None:
+    """Parsers fall back to the stored copy's stem, which is a content hash: the user's file name wins."""
+    src = api.tmp / "my-field-notes.md"  # type: ignore[attr-defined]
+    src.write_text("Stomata open at night in CAM plants.\n\nThey store carbon as malic acid.\n")
+    doc_id = ingest(api, src)
+    row = next(d for d in api.get(f"{A}/library").json() if d["id"] == doc_id)
+    assert row["title"] == "my-field-notes"
