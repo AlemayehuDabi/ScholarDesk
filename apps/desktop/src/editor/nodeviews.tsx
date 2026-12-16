@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -54,9 +55,10 @@ export function ChartView({ node, updateAttributes, editor }: NodeViewProps) {
         {editable && (
           <div className="min-w-48 flex-1 space-y-2">
             <label className="block text-xs"><span className="mb-0.5 block text-muted">{t("block.chartType")}</span>
-              <select value={chart.type} onChange={(e) => updateAttributes({ chart: { ...chart, type: e.target.value } })} className={cn(field, "w-full")}>
-                {(["bar", "line", "pie", "scatter"] as const).map((x) => <option key={x} value={x}>{t(`block.chart_${x}`)}</option>)}
-              </select>
+              <Select
+                size="sm" className="w-full" value={chart.type as string} onChange={(type) => updateAttributes({ chart: { ...chart, type } })}
+                options={(["bar", "line", "pie", "scatter"] as const).map((x) => ({ value: x as string, label: t(`block.chart_${x}`) }))}
+              />
             </label>
             <input aria-label={t("block.chartTitle")} placeholder={t("block.chartTitle")} value={chart.title ?? ""} onChange={(e) => updateAttributes({ chart: { ...chart, title: e.target.value || null } })} className={cn(field, "w-full")} />
             <label className="block text-xs"><span className="mb-0.5 block text-muted">{t("block.chartData")}</span>

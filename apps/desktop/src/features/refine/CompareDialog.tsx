@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { Dialog } from "@/components/Dialog";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -45,12 +46,10 @@ export function CompareDialog({ docId, current, initialFrom, initialTo, onClose 
     },
   });
   const when = (iso: string) => new Intl.DateTimeFormat(i18n.language, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
-  const options = (
-    <>
-      {list.map((v) => <option key={v.version} value={`v:${v.version}`}>{t("history.versionLabel", { n: v.version })} · {when(v.created_at)}</option>)}
-      {(branches.data ?? []).map((br) => <option key={br.name} value={`b:${br.name}`}>{t("compare.branch", { name: br.name })}</option>)}
-    </>
-  );
+  const options = [
+    ...list.map((v) => ({ value: `v:${v.version}`, label: `${t("history.versionLabel", { n: v.version })} · ${when(v.created_at)}` })),
+    ...(branches.data ?? []).map((br) => ({ value: `b:${br.name}`, label: t("compare.branch", { name: br.name }) })),
+  ];
   const d = diff.data;
   const changed = d?.sections.filter((s) => s.status !== "unchanged") ?? [];
   const badge = (s: string) => <Badge tone={s === "added" ? "ok" : s === "removed" ? "danger" : "brass"}>{t(`compare.status.${s}`)}</Badge>;
@@ -58,8 +57,8 @@ export function CompareDialog({ docId, current, initialFrom, initialTo, onClose 
     <Dialog label={t("compare.title")} onClose={onClose} className="sd-rise flex max-h-full w-full max-w-4xl flex-col gap-4 overflow-hidden rounded-2xl bg-surface p-7 shadow-float">
         <div className="flex flex-wrap items-end gap-3">
           <h2 className="title-serif me-auto text-[1.5rem]">{t("compare.title")}</h2>
-          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.from")}</span><select value={a} onChange={(e) => setA(e.target.value)} className="h-8 rounded-lg border border-border-strong bg-surface px-2 text-sm">{options}</select></label>
-          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.to")}</span><select value={b} onChange={(e) => setB(e.target.value)} className="h-8 rounded-lg border border-border-strong bg-surface px-2 text-sm">{options}</select></label>
+          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.from")}</span><Select size="sm" className="h-8 text-sm" value={a} onChange={setA} options={options} /></label>
+          <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.to")}</span><Select size="sm" className="h-8 text-sm" value={b} onChange={setB} options={options} /></label>
           <Button variant="ghost" onClick={onClose}>{t("export.close")}</Button>
         </div>
         {diff.isError && <p role="alert" className="text-sm text-danger">{t("compare.error")}</p>}

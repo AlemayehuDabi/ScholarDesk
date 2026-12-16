@@ -1,10 +1,10 @@
+import { Select } from "@/components/Select";
 import { useTranslation } from "react-i18next";
 import { NumberField } from "@/components/NumberField";
 import type { DocSettings, Document } from "@/lib/document";
 
 const TONES = ["neutral", "formal", "friendly", "persuasive"] as const;
 const LEVELS = ["school", "undergrad", "graduate", "expert"] as const;
-const sel = "h-9 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm";
 
 /** Document settings that guide generation: tone, reading level and length. */
 export function PropertiesPanel({ doc, disabled, onChange }: { doc: Document; disabled: boolean; onChange: (patch: Partial<DocSettings>) => void }) {
@@ -14,9 +14,15 @@ export function PropertiesPanel({ doc, disabled, onChange }: { doc: Document; di
   return (
     <div className="space-y-4 p-[18px]">
       <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.tone")}</span>
-        <select disabled={disabled} value={s.tone ?? "neutral"} onChange={(e) => onChange({ tone: e.target.value as DocSettings["tone"] })} className={sel}>{TONES.map((x) => <option key={x} value={x}>{t(`tones.${x}`)}</option>)}</select></label>
+        <Select
+          className="w-full" disabled={disabled} value={s.tone ?? "neutral"} onChange={(tone) => onChange({ tone: tone as DocSettings["tone"] })}
+          options={TONES.map((x) => ({ value: x as string, label: t(`tones.${x}`) }))}
+        /></label>
       <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.level")}</span>
-        <select disabled={disabled} value={s.readingLevel ?? "undergrad"} onChange={(e) => onChange({ readingLevel: e.target.value as DocSettings["readingLevel"] })} className={sel}>{LEVELS.map((x) => <option key={x} value={x}>{t(`levels.${x}`)}</option>)}</select></label>
+        <Select
+          className="w-full" disabled={disabled} value={s.readingLevel ?? "undergrad"} onChange={(readingLevel) => onChange({ readingLevel: readingLevel as DocSettings["readingLevel"] })}
+          options={LEVELS.map((x) => ({ value: x as string, label: t(`levels.${x}`) }))}
+        /></label>
       {slides ? (
         <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.slideCount")}</span><NumberField label={t("gallery.slideCount")} value={s.slideCount ?? 10} min={1} max={100} onChange={(n) => onChange({ slideCount: n })} /></label>
       ) : (

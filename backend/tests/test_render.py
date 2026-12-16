@@ -46,11 +46,13 @@ ALL_THEMES = [
     "dark-slides",
     "teacher",
     "resume",
+    "editorial",
+    "obsidian",
 ]
 
 
 # -- themes ---------------------------------------------------------------------------------------------
-def test_the_eight_product_themes_exist() -> None:
+def test_the_ten_product_themes_exist() -> None:
     ensure_themes()
     assert set(ALL_THEMES) <= set(THEMES.keys())
     assert all(THEMES.get(t).name and THEMES.get(t).bestFor for t in ALL_THEMES)

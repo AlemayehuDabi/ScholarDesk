@@ -1,0 +1,89 @@
+{
+  "colors": {
+    "bg": "#14171a",
+    "text": "#e8e6e1",
+    "muted": "#a19e96",
+    "accent": "#cba85a",
+    "accent2": "#7fb2a5",
+    "heading": "#f4efe4",
+    "rule": "#2c3034",
+    "tableHeader": "#cba85a",
+    "tableHeaderText": "#14171a",
+    "tableStripe": "#1a1e22",
+    "codeBg": "#1d2226",
+    "callout": {
+      "info": "#1c2a33",
+      "warning": "#3a2420",
+      "tip": "#1f3228"
+    },
+    "chart": [
+      "#cba85a",
+      "#7fb2a5",
+      "#c97b63",
+      "#8e86c9",
+      "#d9d3c4",
+      "#5f9ac2"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 28,
+    "h2": 18,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.5,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      25,
+      22,
+      25,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#14171a",
+    "text": "#e8e6e1",
+    "title": "#f4efe4",
+    "accent": "#cba85a",
+    "accentBar": "left",
+    "titleSize": 36,
+    "bodySize": 26,
+    "titleAlign": "left",
+    "titleBlock": false
+  },
+  "id": "obsidian",
+  "name": "Obsidian",
+  "description": "Charcoal pages with brass accents. Elegant on screen.",
+  "bestFor": "Briefings, portfolios, dark-mode reading",
+  "kinds": [
+    "report",
+    "essay",
+    "slides",
+    "notes",
+    "proposal",
+    "lesson_plan",
+    "minutes",
+    "letter",
+    "custom"
+  ]
+}

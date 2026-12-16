@@ -1,0 +1,89 @@
+{
+  "colors": {
+    "bg": "#fbf7ef",
+    "text": "#26211c",
+    "muted": "#6b6155",
+    "accent": "#b8341a",
+    "accent2": "#1d3b34",
+    "heading": "#1a1612",
+    "rule": "#d9ceb8",
+    "tableHeader": "#1a1612",
+    "tableHeaderText": "#fbf7ef",
+    "tableStripe": "#f3ecdd",
+    "codeBg": "#f1e9d8",
+    "callout": {
+      "info": "#e9eef0",
+      "warning": "#f8e4dc",
+      "tip": "#e4eee3"
+    },
+    "chart": [
+      "#b8341a",
+      "#1d3b34",
+      "#c99a2e",
+      "#6b4e8f",
+      "#2f7f9a",
+      "#7a8f3a"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Serif",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Naskh Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11.5,
+    "h1": 30,
+    "h2": 19,
+    "h3": 14,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.5,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      25,
+      22,
+      25,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "rule",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#fbf7ef",
+    "text": "#26211c",
+    "title": "#1a1612",
+    "accent": "#b8341a",
+    "accentBar": "top",
+    "titleSize": 36,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false
+  },
+  "id": "editorial",
+  "name": "Editorial",
+  "description": "Magazine feel: large italic titles, vermilion accents, warm paper.",
+  "bestFor": "Articles, essays, long reads",
+  "kinds": [
+    "report",
+    "essay",
+    "slides",
+    "notes",
+    "proposal",
+    "lesson_plan",
+    "minutes",
+    "letter",
+    "custom"
+  ]
+}

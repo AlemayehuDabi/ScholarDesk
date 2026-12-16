@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui";
@@ -36,13 +37,17 @@ export function OutlineEditor({ sections, slides, editable, onChange }: {
                 <input aria-label={t("outline.intent")} placeholder={t("outline.intent")} disabled={!editable} value={s.intent} onChange={(e) => patch(s.id, { intent: e.target.value })} className={`${field} w-full text-muted`} />
               </div>
               {slides ? (
-                <select aria-label={t("editor.layout")} disabled={!editable} value={s.layout ?? "title_bullets"} onChange={(e) => patch(s.id, { layout: e.target.value as SlideLayout })} className={field}>
-                  {LAYOUTS.map((l) => <option key={l} value={l}>{t(`layouts.${l}`)}</option>)}
-                </select>
+                <Select
+                  aria-label={t("editor.layout")} disabled={!editable} value={s.layout ?? "title_bullets"}
+                  onChange={(layout) => patch(s.id, { layout: layout as SlideLayout })}
+                  options={LAYOUTS.map((l) => ({ value: l as string, label: t(`layouts.${l}`) }))}
+                />
               ) : (
-                <select aria-label={t("outline.level")} disabled={!editable} value={s.level} onChange={(e) => patch(s.id, { level: Number(e.target.value) as 1 | 2 | 3 })} className={field}>
-                  {[1, 2, 3].map((l) => <option key={l} value={l}>{`H${l}`}</option>)}
-                </select>
+                <Select
+                  aria-label={t("outline.level")} disabled={!editable} value={String(s.level)}
+                  onChange={(l) => patch(s.id, { level: Number(l) as 1 | 2 | 3 })}
+                  options={[1, 2, 3].map((l) => ({ value: String(l), label: `H${l}` }))}
+                />
               )}
               <div className="flex">
                 <Button size="icon" variant="ghost" aria-label={`${t("outline.moveUp")}: ${s.title || i + 1}`} disabled={!editable || i === 0} onClick={() => move(i, -1)}><ArrowUp className="size-4" /></Button>

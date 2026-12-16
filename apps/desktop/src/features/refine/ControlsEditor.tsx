@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui";
 import { NO_CONTROLS, controlsActive, type Controls } from "./types";
@@ -21,10 +22,11 @@ export function ControlsEditor({ value, onChange, disabled }: { value: Controls;
       {slider("formality")}
       {slider("length")}
       <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("refine.level")}</span>
-        <select disabled={disabled} value={value.level ?? ""} onChange={(e) => onChange({ ...value, level: (e.target.value || null) as Controls["level"] })} className="h-9 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm">
-          <option value="">{t("refine.levelKeep")}</option>
-          {LEVELS.map((l) => <option key={l} value={l}>{t(`levels.${l}`)}</option>)}
-        </select></label>
+        <Select
+          disabled={disabled} value={value.level ?? ""} className="w-full"
+          onChange={(v) => onChange({ ...value, level: (v || null) as Controls["level"] })}
+          options={[{ value: "", label: t("refine.levelKeep") }, ...LEVELS.map((l) => ({ value: l as string, label: t(`levels.${l}`) }))]}
+        /></label>
       {controlsActive(value) && <Button size="sm" variant="ghost" disabled={disabled} onClick={() => onChange(NO_CONTROLS)}>{t("refine.resetControls")}</Button>}
     </fieldset>
   );

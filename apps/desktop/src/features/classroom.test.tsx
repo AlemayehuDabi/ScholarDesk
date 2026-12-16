@@ -1,3 +1,4 @@
+import { pickOption } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -35,7 +36,7 @@ describe("Classroom: teacher (host)", () => {
     const user = userEvent.setup();
     const sec = await screen.findByRole("region", { name: "Classroom" });
     await user.type(await within(sec).findByLabelText("Class name"), "Room 12");
-    await user.selectOptions(within(sec).getByLabelText("Answer at the same time"), "3");
+    await pickOption(user, within(sec).getByLabelText("Answer at the same time"), "3");
     await user.click(within(sec).getByRole("button", { name: "Start the class" }));
     expect(posts(mock, "/api/v1/classroom/host/start")[0]!.body).toEqual({ name: "Room 12", port: 8766, concurrency: 3 });
     expect(await within(sec).findByText("K7M2QX")).toBeInTheDocument();

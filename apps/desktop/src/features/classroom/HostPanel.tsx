@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -35,7 +36,10 @@ export function HostPanel() {
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-sm"><span className="mb-1 block font-medium">{t("className")}</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("classNamePlaceholder")} className={fieldClass} /></label>
           <label className="text-sm"><span className="mb-1 block font-medium">{t("concurrency")}</span>
-            <select value={concurrency} onChange={(e) => setConcurrency(Number(e.target.value))} className={fieldClass}>{[1, 2, 3, 4, 6, 8].map((n) => <option key={n} value={n}>{t("atOnce", { count: n })}</option>)}</select></label>
+            <Select
+              value={String(concurrency)} onChange={(n) => setConcurrency(Number(n))}
+              options={[1, 2, 3, 4, 6, 8].map((n) => ({ value: String(n), label: t("atOnce", { count: n }) }))}
+            /></label>
           <Button onClick={() => void start()}>{t("hostStart")}</Button>
         </div>
         <p className="text-[13px] text-muted">{t("concurrencyHelp")}</p>

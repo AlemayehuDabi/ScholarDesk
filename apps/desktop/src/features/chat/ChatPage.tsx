@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUp, BookOpenText, Check, Copy, Lightbulb, MessageCircle, MessageSquarePlus, Search, Square, Trash2, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -191,7 +192,7 @@ export function ChatPage() {
               aria-label={t("messageLabel")} placeholder={t("placeholder")} rows={2} value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }}
-              className="block min-h-12 w-full resize-none border-0 bg-transparent px-3 pb-1 pt-2.5 text-[16px] shadow-none outline-none focus:shadow-none focus:outline-none"
+              className="sd-bare block min-h-12 w-full resize-none border-0 bg-transparent px-3 pb-1 pt-2.5 text-[16px] shadow-none focus:shadow-none"
             />
             <div className="flex flex-wrap items-center gap-2 px-1.5 pb-0.5 pt-1">
               <div role="radiogroup" aria-label={t("title")} className="inline-flex gap-0.5 rounded-lg border border-border bg-surface-2 p-[3px]">
@@ -207,12 +208,15 @@ export function ChatPage() {
               {!chatId && mode !== "free" && (
                 <label className="flex items-center gap-1.5 text-[13px] text-muted">
                   <span>{t("scope")}</span>
-                  <select value={scopeKey} onChange={(e) => setScopeKey(e.target.value)} className="h-[30px] max-w-[220px] rounded-[5px] border border-border bg-bg px-2 text-[13px] text-text-2">
-                    <option value="all">{t("scopeAll")}</option>
-                    {hasPacks && <option value="packs">{t("scopePacks")}</option>}
-                    {collections.data?.map((c) => <option key={c.id} value={`col:${c.id}`}>{t("scopeCollection", { name: c.name })}</option>)}
-                    {libraryDocs.data?.filter((d) => d.status === "ready").map((d) => <option key={d.id} value={`doc:${d.id}`}>{t("scopeDoc", { name: d.title })}</option>)}
-                  </select>
+                  <Select
+                    size="sm" value={scopeKey} onChange={setScopeKey} className="h-[30px] max-w-[220px] bg-bg text-text-2"
+                    options={[
+                      { value: "all", label: t("scopeAll") },
+                      ...(hasPacks ? [{ value: "packs", label: t("scopePacks") }] : []),
+                      ...(collections.data ?? []).map((c) => ({ value: `col:${c.id}`, label: t("scopeCollection", { name: c.name }) })),
+                      ...(libraryDocs.data ?? []).filter((d) => d.status === "ready").map((d) => ({ value: `doc:${d.id}`, label: t("scopeDoc", { name: d.title }) })),
+                    ]}
+                  />
                 </label>
               )}
               {!chatId && mode !== "free" && hasPacks && scopeKey !== "packs" && (

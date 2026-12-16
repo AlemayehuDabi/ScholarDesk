@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import type { JSONContent } from "@tiptap/core";
 import { Plus } from "lucide-react";
 import { useMemo } from "react";
@@ -55,9 +56,11 @@ export function SlideView({ sections, index, editable, onSelect, onChange, onAdd
         <div className="mx-auto max-w-3xl space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <label className="sr-only" htmlFor="slide-layout">{t("editor.layout")}</label>
-            <select id="slide-layout" disabled={!editable} value={s.layout ?? "title_bullets"} onChange={(e) => onChange(s.id, { layout: e.target.value as SlideLayout })} className="h-8 rounded-lg border border-border-strong bg-surface px-2.5 text-sm">
-              {LAYOUTS.map((l) => <option key={l} value={l}>{t(`layouts.${l}`)}</option>)}
-            </select>
+            <Select
+              id="slide-layout" size="sm" className="h-8 text-sm" disabled={!editable} value={s.layout ?? "title_bullets"}
+              onChange={(layout) => onChange(s.id, { layout: layout as SlideLayout })}
+              options={LAYOUTS.map((l) => ({ value: l as string, label: t(`layouts.${l}`) }))}
+            />
             <span className="text-sm tabular-nums text-muted">{t("editor.slide", { n: index + 1 })}</span>
           </div>
           <div className="slide-sheet aspect-video overflow-auto rounded-xl bg-white p-8 text-neutral-900 shadow-float">

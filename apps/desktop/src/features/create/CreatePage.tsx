@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookText, Briefcase, Contact, Cpu, FileText, FlaskConical, Lightbulb, ListTree, Mail, NotebookPen, Pilcrow, Presentation, StickyNote, Trash2, Users, type LucideIcon } from "lucide-react";
 import { useState } from "react";
@@ -21,7 +22,6 @@ const TEMPLATE_ICONS: Record<string, LucideIcon> = {
   cv: Contact, cover_letter: Mail, business_plan: Briefcase, meeting_minutes: Users, study_notes: StickyNote, lecture_slides: Presentation,
 };
 const STEPS = ["describe", "outline", "write", "export"] as const;
-const sel = "h-9 w-full rounded-lg border border-border-strong bg-surface px-3 text-sm";
 const field = "h-9 rounded-lg border border-border-strong bg-surface px-3";
 
 export function CreatePage() {
@@ -94,7 +94,7 @@ export function CreatePage() {
           <label className="block">
             <span className="sr-only">{t("gallery.describe")}</span>
             <textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={t("gallery.promptPlaceholder")} dir="auto"
-              className="read block min-h-[116px] w-full resize-none border-0 bg-transparent px-6 pb-4 pt-5 text-[1.2rem] leading-[1.5] shadow-none outline-none focus:shadow-none" />
+              className="sd-bare read block min-h-[116px] w-full resize-none border-0 bg-transparent px-6 pb-4 pt-5 text-[1.2rem] leading-[1.5] shadow-none outline-none focus:shadow-none" />
           </label>
 
           <div className="space-y-5 border-t border-border px-6 py-5">
@@ -125,9 +125,15 @@ export function CreatePage() {
 
             <div className="grid gap-4 sm:grid-cols-3">
               <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.tone")}</span>
-                <select value={settings.tone ?? "neutral"} onChange={(e) => setSettings({ ...settings, tone: e.target.value as DocSettings["tone"] })} className={sel}>{TONES.map((x) => <option key={x} value={x}>{t(`tones.${x}`)}</option>)}</select></label>
+                <Select
+                  className="w-full" value={settings.tone ?? "neutral"} onChange={(tone) => setSettings({ ...settings, tone: tone as DocSettings["tone"] })}
+                  options={TONES.map((x) => ({ value: x as string, label: t(`tones.${x}`) }))}
+                /></label>
               <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.level")}</span>
-                <select value={settings.readingLevel ?? "undergrad"} onChange={(e) => setSettings({ ...settings, readingLevel: e.target.value as DocSettings["readingLevel"] })} className={sel}>{LEVELS.map((x) => <option key={x} value={x}>{t(`levels.${x}`)}</option>)}</select></label>
+                <Select
+                  className="w-full" value={settings.readingLevel ?? "undergrad"} onChange={(readingLevel) => setSettings({ ...settings, readingLevel: readingLevel as DocSettings["readingLevel"] })}
+                  options={LEVELS.map((x) => ({ value: x as string, label: t(`levels.${x}`) }))}
+                /></label>
               {slides ? (
                 <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.slideCount")}</span><NumberField label={t("gallery.slideCount")} value={settings.slideCount ?? 10} min={1} max={100} className={field} onChange={(n) => setSettings({ ...settings, slideCount: n })} /></label>
               ) : (

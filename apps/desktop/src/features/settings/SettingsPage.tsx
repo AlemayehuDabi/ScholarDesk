@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -98,9 +99,7 @@ export function SettingsPage() {
           <div id="settings-language" className="scroll-mt-6">
             <Panel title={t("settings.language")}>
               <SettingRow label={t("settings.language")} controlId="language">
-                <select id="language" className={cn(fieldClass, "w-48")} value={ui.language} onChange={(e) => changeLanguage(e.target.value as Language)}>
-                  {LANGUAGES.map((l) => <option key={l} value={l}>{LANGUAGE_NAMES[l]}</option>)}
-                </select>
+                <Select id="language" className="w-48" value={ui.language} onChange={changeLanguage} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l] }))} />
               </SettingRow>
             </Panel>
           </div>

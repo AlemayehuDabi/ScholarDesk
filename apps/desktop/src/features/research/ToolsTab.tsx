@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,10 +23,10 @@ export function ToolsTab() {
   return (
     <div className="space-y-8">
       <label className="block text-sm"><span className="mb-1 block font-medium">{t("tools.pickDoc")}</span>
-        <select value={docId} onChange={(e) => setDocId(e.target.value)} className="h-9 w-full max-w-lg rounded-lg border border-border-strong bg-surface px-2.5">
-          <option value="">{t("tools.choose")}</option>
-          {ready.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
-        </select></label>
+        <Select
+          value={docId} onChange={setDocId} className="w-full max-w-lg"
+          options={[{ value: "", label: t("tools.choose") }, ...ready.map((d) => ({ value: d.id, label: d.title }))]}
+        /></label>
       {doc && <TablesSection doc={doc} />}
       {doc && <ReferencesSection doc={doc} />}
       <SynthesisSection docs={ready} />

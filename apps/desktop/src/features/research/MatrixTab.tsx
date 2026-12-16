@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useQueryClient } from "@tanstack/react-query";
 import { Download, RefreshCw, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -107,9 +108,10 @@ export function MatrixTab() {
         <section aria-label={t("matrix.saved")} className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <label className="text-sm font-medium" htmlFor="matrix-pick">{t("matrix.saved")}</label>
-            <select id="matrix-pick" value={openId ?? ""} onChange={(e) => setOpenId(e.target.value)} className="h-8 rounded-lg border border-border-strong bg-surface px-2 text-sm">
-              {saved.data!.map((m) => <option key={m.id} value={m.id}>{m.name} ({m.rows})</option>)}
-            </select>
+            <Select
+              id="matrix-pick" size="sm" className="h-8 text-sm" value={openId ?? ""} onChange={setOpenId}
+              options={saved.data!.map((m) => ({ value: m.id, label: `${m.name} (${m.rows})` }))}
+            />
             <Button size="sm" variant="secondary" onClick={() => void exportAs("csv")}><Download className="size-4" aria-hidden />{t("matrix.exportCsv")}</Button>
             <Button size="sm" variant="secondary" onClick={() => void exportAs("xlsx")}><Download className="size-4" aria-hidden />{t("matrix.exportXlsx")}</Button>
             <Button size="icon" variant="ghost" aria-label={t("matrix.delete")} onClick={() => void remove()}><Trash2 className="size-4" /></Button>

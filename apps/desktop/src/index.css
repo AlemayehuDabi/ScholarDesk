@@ -194,6 +194,37 @@ body {
 .sd-rise {
   animation: sd-rise 0.16s ease-out;
 }
+/* A field whose surrounding box shows the focus (focus-within): it must not also draw its own ring. The global
+   :focus-visible rule is unlayered, so Tailwind's outline-none cannot override it. */
+.sd-bare:focus-visible {
+  outline: none;
+}
+
+/* Custom dropdown (components/Select.tsx). The global :focus-visible rule is unlayered and would square the
+   trigger's corners and add an outline, so the trigger gets its own focus treatment (brass border + halo). */
+.sd-select-trigger:focus-visible {
+  outline: none;
+  border-radius: var(--radius-lg);
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px var(--brass-wash);
+}
+/* The highlighted option is already marked by its background; no extra focus ring on top of it. */
+.sd-select-content :focus-visible {
+  outline: none;
+}
+@keyframes sd-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+@keyframes sd-pop-up {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+}
+.sd-select-content {
+  transform-origin: var(--radix-select-content-transform-origin);
+  animation: sd-pop 0.14s ease-out;
+}
+.sd-select-content[data-side="top"] {
+  animation-name: sd-pop-up;
+}
 @keyframes sd-spin {
   to { transform: rotate(360deg); }
 }
@@ -211,14 +242,12 @@ body {
     font-family: var(--font-body);
   }
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
-  select,
   textarea {
     border-color: var(--border-strong);
     background-color: var(--surface);
     color: var(--text);
   }
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus,
-  select:focus,
   textarea:focus {
     outline: none;
     border-color: var(--brass);

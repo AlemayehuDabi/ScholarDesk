@@ -40,7 +40,7 @@ export function CommandPalette() {
     >
       <div className="flex items-center gap-3 border-b border-border ps-[18px] pe-4">
         <Search className="size-4 shrink-0 text-muted" aria-hidden />
-        <Command.Input placeholder={t("palette.placeholder")} className="h-[54px] w-full bg-transparent text-[17px] outline-none placeholder:text-muted" />
+        <Command.Input placeholder={t("palette.placeholder")} className="sd-bare h-[54px] w-full bg-transparent text-[17px] shadow-none placeholder:text-muted focus:shadow-none" />
         <kbd className="rounded border border-b-2 border-border px-1.5 py-[3px] text-[11px] leading-none text-muted">Esc</kbd>
       </div>
       <Command.List className="max-h-[380px] overflow-y-auto p-2">

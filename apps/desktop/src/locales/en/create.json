@@ -275,8 +275,40 @@
       "bold-pitch": "Bold pitch",
       "dark-slides": "Dark slides",
       "teacher": "Teacher",
-      "resume": "Résumé"
-    }
+      "resume": "Résumé",
+      "editorial": "Editorial",
+      "obsidian": "Obsidian"
+    },
+    "formatHints": {
+      "pdf": "Fixed layout with fonts embedded. Best for print.",
+      "docx": "Fully editable. Best for sharing and review.",
+      "pptx": "Editable slides for presenting.",
+      "md": "Plain text with structure. Best for notes.",
+      "html": "One self-contained file that opens anywhere."
+    },
+    "themeHints": {
+      "academic": "Serif · Navy",
+      "minimal": "Sans · Monochrome",
+      "modern": "Sans · Cobalt",
+      "classic-report": "Serif · Burgundy",
+      "bold-pitch": "Impact · Orange",
+      "dark-slides": "Night · Sky blue",
+      "teacher": "Friendly · Green",
+      "resume": "Compact · Indigo",
+      "editorial": "Magazine · Vermilion",
+      "obsidian": "Charcoal · Brass"
+    },
+    "styleHints": {
+      "default": "Your choice in Settings",
+      "apa": "Author–date · sciences",
+      "mla": "Author–page · humanities",
+      "ieee": "Numbered · engineering",
+      "harvard": "Author–date · general"
+    },
+    "new": "New",
+    "themesCount": "{{count}} themes",
+    "themeNote": "Switching theme is instant and never rewrites your text.",
+    "privacy": "Created on this computer. Nothing is uploaded."
   },
   "refine": {
     "button": "Refine",

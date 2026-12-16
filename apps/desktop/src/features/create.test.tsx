@@ -1,3 +1,4 @@
+import { pickOption } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -286,7 +287,7 @@ describe("editing a written document", () => {
     renderAt("/create/doc1");
     const user = userEvent.setup();
     await user.click(await screen.findByRole("tab", { name: "Settings" }));
-    await user.selectOptions(screen.getByLabelText("Tone"), "friendly");
+    await pickOption(user, screen.getByLabelText("Tone"), "friendly");
     await waitFor(() => expect(opsCalls(mock).at(-1)?.body).toMatchObject({ ops: [{ op: "set_meta", patch: { settings: { tone: "friendly" } } }], base_version: 3, coalesce: false }));
   });
 
@@ -325,7 +326,7 @@ describe("slides", () => {
     await userEvent.setup().click(screen.getByRole("button", { name: "Slide 2: The Calvin cycle" }));
     expect(screen.getByLabelText("Speaker notes")).toHaveValue("Explain the cycle.");
     expect((await screen.findAllByText(/Fixes carbon/)).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByLabelText("Layout")).toHaveValue("title_bullets");
+    expect(screen.getByLabelText("Layout")).toHaveTextContent("Title and bullets");
   });
 
   it("saves layout, notes and title edits for the selected slide", async () => {
@@ -333,7 +334,7 @@ describe("slides", () => {
     renderAt("/create/doc1");
     const user = userEvent.setup();
     await screen.findByRole("button", { name: "Slide 1: Photosynthesis" });
-    await user.selectOptions(screen.getByLabelText("Layout"), "quote");
+    await pickOption(user, screen.getByLabelText("Layout"), "quote");
     await waitFor(() => expect(opsCalls(mock).length).toBe(1), { timeout: 4000 });
     expect(opsCalls(mock)[0]!.body).toMatchObject({ ops: [{ op: "replace_section", section: { id: "p1", layout: "quote" } }] });
   });
@@ -369,11 +370,18 @@ describe("export", () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Export" }));
     const dialog = await screen.findByRole("dialog", { name: "Export" });
-    expect(await within(dialog).findByRole("radio", { name: "PDF" })).toBeInTheDocument();
-    expect(within(dialog).getByRole("radio", { name: "Word (.docx)" })).toBeInTheDocument();
-    expect(within(dialog).getByRole("radio", { name: "Academic" })).toHaveAttribute("aria-checked", "true"); // the document's own theme
-    expect(within(dialog).queryByRole("radio", { name: "Résumé" })).not.toBeInTheDocument(); // a cv theme does not fit a report
-    expect(within(dialog).getByLabelText("Citation style")).toBeInTheDocument();
+    expect(await within(dialog).findByRole("combobox", { name: "Format: Markdown" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("combobox", { name: "Theme: Academic" })).toBeInTheDocument(); // the document's own theme
+    expect(within(dialog).getByRole("combobox", { name: /^Citation style/ })).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("combobox", { name: /^Format/ }));
+    expect(await screen.findByRole("option", { name: /PDF/ })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /Word \(\.docx\)/ })).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await user.click(within(dialog).getByRole("combobox", { name: /^Theme/ }));
+    expect(await screen.findByRole("option", { name: /Dark slides/ })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /Résumé/ })).not.toBeInTheDocument(); // a cv theme does not fit a report
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("dialog", { name: "Export" })).toBeInTheDocument(); // Escape closed only the list
     await waitFor(() => expect(within(dialog).getByTitle("Preview")).toHaveAttribute("srcdoc", expect.stringContaining("theme=academic")));
     expect(within(dialog).getByTitle("Preview")).toHaveAttribute("sandbox", ""); // exported content can never run scripts
   });
@@ -384,7 +392,7 @@ describe("export", () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Export" }));
     const dialog = await screen.findByRole("dialog", { name: "Export" });
-    await user.click(await within(dialog).findByRole("radio", { name: "Dark slides" }));
+    await pickOption(user, await within(dialog).findByRole("combobox", { name: /^Theme/ }), "dark-slides");
     await waitFor(() => expect(within(dialog).getByTitle("Preview")).toHaveAttribute("srcdoc", expect.stringContaining("theme=dark-slides")));
     expect(previews(mock).length).toBe(2);
     expect(opsCalls(mock).length).toBe(0);
@@ -404,9 +412,9 @@ describe("export", () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Export" }));
     const dialog = await screen.findByRole("dialog", { name: "Export" });
-    await user.click(await within(dialog).findByRole("radio", { name: "PDF" }));
-    await user.click(within(dialog).getByRole("radio", { name: "Dark slides" }));
-    await user.selectOptions(within(dialog).getByLabelText("Citation style"), "ieee");
+    await pickOption(user, await within(dialog).findByRole("combobox", { name: /^Format/ }), "pdf");
+    await pickOption(user, within(dialog).getByRole("combobox", { name: /^Theme/ }), "dark-slides");
+    await pickOption(user, within(dialog).getByRole("combobox", { name: /^Citation style/ }), "ieee");
     await user.click(within(dialog).getByRole("button", { name: "Create file" }));
     expect(await within(dialog).findByText("My-report.pdf is ready.")).toBeInTheDocument();
     expect(within(dialog).getByText(/Arabic text in this PDF/)).toBeInTheDocument();
@@ -429,7 +437,9 @@ describe("export", () => {
     const dialog = await screen.findByRole("dialog", { name: "Export" });
     await user.click(await within(dialog).findByRole("button", { name: "Create file" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("Export failed: Typst could not build the PDF.");
-    await user.click(within(dialog).getByRole("button", { name: "Close" }));
+    const closers = within(dialog).getAllByRole("button", { name: "Close" }); // the corner X and the footer button
+    expect(closers).toHaveLength(2);
+    await user.click(closers[1]!);
     expect(screen.queryByRole("dialog", { name: "Export" })).not.toBeInTheDocument();
   });
 

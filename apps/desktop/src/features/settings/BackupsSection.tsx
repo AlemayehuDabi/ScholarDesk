@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -62,7 +63,7 @@ export function BackupsSection() {
       {projects.data?.length === 0 ? <p className="text-sm text-muted">{t("noProjects")}</p> : (
         <div className="flex flex-wrap items-end gap-2">
           <label className="text-sm"><span className="mb-1 block text-[13px] text-muted">{t("project")}</span>
-            <select value={chosen} onChange={(e) => setProject(e.target.value)} className={fieldClass}>{projects.data?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+            <Select value={chosen} onChange={setProject} options={(projects.data ?? []).map((p) => ({ value: p.id, label: p.name }))} /></label>
           <Button size="sm" disabled={!chosen || running} onClick={() => void make()}>{t("make")}</Button>
         </div>
       )}

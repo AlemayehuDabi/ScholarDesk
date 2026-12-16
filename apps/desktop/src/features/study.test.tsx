@@ -1,3 +1,4 @@
+import { pickOption } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -56,8 +57,7 @@ describe("flashcards", () => {
     });
     renderAt("/study/flashcards");
     const user = userEvent.setup();
-    await screen.findByRole("option", { name: "Document: Biology" });
-    await user.selectOptions(screen.getByLabelText("Study material"), "doc:d1");
+    await pickOption(user, screen.getByLabelText("Study material"), "doc:d1");
     await user.clear(screen.getByLabelText("How many cards"));
     await user.type(screen.getByLabelText("How many cards"), "12");
     await user.click(screen.getByRole("button", { name: "Generate" }));
@@ -261,8 +261,7 @@ describe("tutor", () => {
     mockApi({ "GET /api/v1/library": [DOC()], "GET /api/v1/chats": [], "GET /api/v1/models/installed": [] });
     renderAt("/study/tutor");
     const user = userEvent.setup();
-    await screen.findByRole("option", { name: "Document: Biology" });
-    await user.selectOptions(screen.getByLabelText("Study material"), "doc:d1");
+    await pickOption(user, screen.getByLabelText("Study material"), "doc:d1");
     await user.click(screen.getByRole("button", { name: "Start a tutor session" }));
     expect(screen.getByTestId("where")).toHaveTextContent("/chat?mode=tutor&doc=d1");
     expect(await screen.findByRole("radio", { name: "Tutor (Socratic)", checked: true })).toBeInTheDocument();

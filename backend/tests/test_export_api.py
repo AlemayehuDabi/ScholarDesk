@@ -50,7 +50,7 @@ def export(api: TestClient, doc_id: str, **body: Any) -> dict[str, Any]:
     return wait(api, api.post(f"{A}/documents/{doc_id}/export", json=body).json()["jobId"])
 
 
-def test_themes_endpoint_lists_the_eight_themes_with_swatches(api: TestClient) -> None:
+def test_themes_endpoint_lists_the_ten_themes_with_swatches(api: TestClient) -> None:
     themes = {t["id"]: t for t in api.get(f"{A}/themes").json()}
     assert {
         "academic",
@@ -61,6 +61,8 @@ def test_themes_endpoint_lists_the_eight_themes_with_swatches(api: TestClient) -
         "dark-slides",
         "teacher",
         "resume",
+        "editorial",
+        "obsidian",
     } <= set(themes)
     t = themes["dark-slides"]
     assert (

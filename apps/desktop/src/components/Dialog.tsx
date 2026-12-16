@@ -10,10 +10,14 @@ export function Dialog({ label, onClose, className = "", children }: { label: st
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
     const node = ref.current;
-    const first = node?.querySelector<HTMLElement>("[autofocus],input,textarea,select") ?? node?.querySelector<HTMLElement>(FOCUSABLE);
+    const first = node?.querySelector<HTMLElement>("[autofocus],input,textarea,select,[role=combobox]") ?? node?.querySelector<HTMLElement>(FOCUSABLE);
     (first ?? node)?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.stopPropagation(); closeRef.current(); return; }
+      if (e.key === "Escape") {
+        // An open dropdown (Select) handles Escape itself: it closes the list, not the dialog behind it.
+        if (document.querySelector('[role="combobox"][aria-expanded="true"]')) return;
+        e.stopPropagation(); closeRef.current(); return;
+      }
       if (e.key !== "Tab" || !node) return;
       const items = [...node.querySelectorAll<HTMLElement>(FOCUSABLE)];
       if (items.length === 0) { e.preventDefault(); return; }

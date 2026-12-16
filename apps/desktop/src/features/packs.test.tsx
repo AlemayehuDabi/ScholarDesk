@@ -1,3 +1,4 @@
+import { pickOption } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -133,8 +134,7 @@ describe("chat with knowledge packs", () => {
     }));
     renderAt("/chat?mode=qa");
     const user = userEvent.setup();
-    await screen.findByRole("option", { name: "Knowledge packs only" });
-    await user.selectOptions(screen.getByLabelText("Search in"), "packs");
+    await pickOption(user, screen.getByLabelText("Search in"), "packs");
     expect(screen.queryByRole("checkbox", { name: "Also use knowledge packs" })).not.toBeInTheDocument(); // packs are already the whole scope
     await user.type(screen.getByLabelText("Your message"), "What is malaria?{Enter}");
     await waitFor(() => expect(calls(mock, "POST", "/api/v1/chats")[0]!.body).toMatchObject({ mode: "qa", scope: { pack_ids: ["*"], library: false } }));
@@ -156,7 +156,8 @@ describe("chat with knowledge packs", () => {
   it("offers no pack option when none is installed", async () => {
     mockApi({ "GET /api/v1/models/installed": active, "GET /api/v1/packs/installed": [] });
     renderAt("/chat?mode=qa");
-    await screen.findByLabelText("Search in");
+    await userEvent.setup().click(await screen.findByLabelText("Search in"));
+    expect((await screen.findAllByRole("option")).length).toBeGreaterThan(0); // the list is open and filled
     expect(screen.queryByRole("option", { name: "Knowledge packs only" })).not.toBeInTheDocument();
     expect(screen.queryByRole("checkbox", { name: "Also use knowledge packs" })).not.toBeInTheDocument();
   });

@@ -67,7 +67,7 @@ export function HomePage() {
           aria-label={t("home.askLabel")} placeholder={t("home.askPlaceholder")} rows={2} value={question}
           onChange={(e) => setQuestion(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(question); } }}
-          className="title-serif block min-h-[84px] w-full resize-none border-0 bg-transparent px-4 pb-1.5 pt-3.5 text-[1.36rem] font-normal leading-[1.45] shadow-none outline-none placeholder:text-muted focus:shadow-none focus:outline-none"
+          className="sd-bare title-serif block min-h-[84px] w-full resize-none border-0 bg-transparent px-4 pb-1.5 pt-3.5 text-[1.36rem] font-normal leading-[1.45] shadow-none outline-none placeholder:text-muted focus:shadow-none"
         />
         <div className="flex items-center gap-2 px-2.5 pb-1 pt-1.5">
           <span className="text-[13px] text-muted">{t("home.askHint")}</span>

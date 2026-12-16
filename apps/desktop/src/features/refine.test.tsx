@@ -1,3 +1,4 @@
+import { pickOption } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Editor } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
@@ -163,7 +164,7 @@ describe("refine panel", () => {
     fireEvent.change(tone, { target: { value: "2" } });
     expect(tone).toHaveValue("2");
     expect(tone).toHaveAttribute("aria-valuetext", "Very formal");
-    await user.selectOptions(within(panel).getByLabelText("Reading level"), "school");
+    await pickOption(user, within(panel).getByLabelText("Reading level"), "school");
     await user.click(run);
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine").length).toBe(1));
     expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ instruction: "Make it punchier", action: null, controls: { formality: 2, length: 0, level: "school" } });
@@ -174,7 +175,7 @@ describe("refine panel", () => {
     renderAt("/create/doc1");
     const user = userEvent.setup();
     const panel = await openRefine(user);
-    await user.selectOptions(within(panel).getByLabelText("Language"), "ar");
+    await pickOption(user, within(panel).getByLabelText("Language"), "ar");
     await user.click(within(panel).getByRole("button", { name: "Translate" }));
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine").length).toBe(1));
     expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ action: "translate", params: { language: "ar" } });

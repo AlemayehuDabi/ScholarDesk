@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { Dialog } from "@/components/Dialog";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,9 +22,10 @@ export function DataDialog({ onInsert, onClose, error }: {
           <Button role="radio" aria-checked={kind === "table"} size="sm" variant={kind === "table" ? "primary" : "secondary"} onClick={() => setKind("table")}>{t("editor.dataAsTable")}</Button>
           <Button role="radio" aria-checked={kind === "chart"} size="sm" variant={kind === "chart" ? "primary" : "secondary"} onClick={() => setKind("chart")}>{t("editor.dataAsChart")}</Button>
           {kind === "chart" && (
-            <select aria-label={t("block.chartType")} value={chartType} onChange={(e) => setChartType(e.target.value as typeof chartType)} className="ms-auto h-7 rounded-lg border border-border-strong bg-surface px-2 text-sm">
-              {(["bar", "line", "pie", "scatter"] as const).map((x) => <option key={x} value={x}>{t(`block.chart_${x}`)}</option>)}
-            </select>
+            <Select
+              aria-label={t("block.chartType")} size="sm" className="ms-auto" value={chartType} onChange={setChartType}
+              options={(["bar", "line", "pie", "scatter"] as const).map((x) => ({ value: x, label: t(`block.chart_${x}`) }))}
+            />
           )}
         </div>
         <textarea aria-label={t("editor.dataLabel")} rows={8} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("editor.dataPlaceholder")} className="w-full rounded-lg border border-border-strong bg-surface p-3 font-mono text-sm" dir="ltr" />

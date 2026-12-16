@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -52,9 +53,10 @@ export function RefinePanel({ target, sectionTarget, rf, disabled }: {
           {(actions.data ?? []).map((a) => (
             <span key={a.key} className={a.needs.includes("language") ? "col-span-2 flex items-center gap-2" : "contents"}>
               {a.needs.includes("language") && (
-                <select aria-label={t("refine.language")} value={language} disabled={busy} onChange={(e) => setLanguage(e.target.value)} className="h-7 rounded-lg border border-border-strong bg-surface px-2 text-[13px]">
-                  {LANGS.map((l) => <option key={l} value={l}>{t(`refine.lang.${l}`)}</option>)}
-                </select>
+                <Select
+                  aria-label={t("refine.language")} size="sm" value={language} disabled={busy} onChange={setLanguage}
+                  options={LANGS.map((l) => ({ value: l as string, label: t(`refine.lang.${l}`) }))}
+                />
               )}
               <Button size="sm" variant="secondary" className={a.needs.includes("language") ? "flex-1 justify-start" : "justify-start"} disabled={!can} onClick={() => go({ action: a.key, params: a.needs.includes("language") ? { language } : {}, instruction: instruction || undefined })}>{t(`refine.actions.${a.key}`, { defaultValue: a.label })}</Button>
             </span>

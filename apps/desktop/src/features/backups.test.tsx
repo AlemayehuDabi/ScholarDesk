@@ -1,3 +1,4 @@
+import { pickOption } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -31,7 +32,7 @@ describe("project backups (settings)", () => {
     const sec = await screen.findByRole("region", { name: "Project backups" });
     const list = await within(sec).findByRole("list", { name: "Backups on this computer" });
     expect(within(list).getByText("Biology course")).toBeInTheDocument();
-    await user.selectOptions(within(sec).getByLabelText("Project"), "p2");
+    await pickOption(user, within(sec).getByLabelText("Project"), "p2");
     await user.click(within(sec).getByRole("button", { name: "Back up" }));
     expect(await within(sec).findByText("Backup saved: thesis.scholardesk.zip")).toBeInTheDocument();
     expect(posts(mock, "/api/v1/projects/p2/backup").length).toBe(1);

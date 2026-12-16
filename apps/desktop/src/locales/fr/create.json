@@ -275,8 +275,40 @@
       "bold-pitch": "Présentation percutante",
       "dark-slides": "Diapositives sombres",
       "teacher": "Enseignant",
-      "resume": "CV"
-    }
+      "resume": "CV",
+      "editorial": "Éditorial",
+      "obsidian": "Obsidienne"
+    },
+    "formatHints": {
+      "pdf": "Mise en page fixe, polices intégrées. Idéal pour imprimer.",
+      "docx": "Entièrement modifiable. Idéal pour partager et relire.",
+      "pptx": "Diapositives modifiables pour présenter.",
+      "md": "Texte brut structuré. Idéal pour les notes.",
+      "html": "Un seul fichier autonome, lisible partout."
+    },
+    "themeHints": {
+      "academic": "Serif · Marine",
+      "minimal": "Sans serif · Monochrome",
+      "modern": "Sans serif · Cobalt",
+      "classic-report": "Serif · Bordeaux",
+      "bold-pitch": "Percutant · Orange",
+      "dark-slides": "Nuit · Bleu ciel",
+      "teacher": "Convivial · Vert",
+      "resume": "Compact · Indigo",
+      "editorial": "Magazine · Vermillon",
+      "obsidian": "Charbon · Laiton"
+    },
+    "styleHints": {
+      "default": "Votre choix dans les réglages",
+      "apa": "Auteur–date · sciences",
+      "mla": "Auteur–page · lettres",
+      "ieee": "Numéroté · ingénierie",
+      "harvard": "Auteur–date · général"
+    },
+    "new": "Nouveau",
+    "themesCount": "{{count}} thèmes",
+    "themeNote": "Changer de thème est instantané et ne réécrit jamais votre texte.",
+    "privacy": "Créé sur cet ordinateur. Rien n’est envoyé."
   },
   "refine": {
     "button": "Retoucher",

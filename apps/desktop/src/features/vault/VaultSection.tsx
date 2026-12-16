@@ -1,3 +1,4 @@
+import { Select } from "@/components/Select";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -55,8 +56,11 @@ export function VaultSection() {
           <div className="flex flex-wrap items-end gap-2">
             <Button size="sm" onClick={() => void call(async () => (await api()).POST("/api/v1/vault/lock", { body: { force: true } }), "").then(() => qc.invalidateQueries())}>{t("lockNow")}</Button>
             <label className="text-sm"><span className="mb-1 block text-[13px] text-muted">{t("idle")}</span>
-              <select value={v.idleMinutes} onChange={(e) => void call(async () => (await api()).POST("/api/v1/vault/idle", { body: { minutes: Number(e.target.value) } }), t("saved"))} className={fieldClass}>
-                {[0, 5, 10, 30, 60].map((m) => <option key={m} value={m}>{m === 0 ? t("never") : t("minutes", { count: m })}</option>)}</select></label>
+              <Select
+                value={String(v.idleMinutes)}
+                onChange={(m) => void call(async () => (await api()).POST("/api/v1/vault/idle", { body: { minutes: Number(m) } }), t("saved"))}
+                options={[0, 5, 10, 30, 60].map((m) => ({ value: String(m), label: m === 0 ? t("never") : t("minutes", { count: m }) }))}
+              /></label>
           </div>
           <div className="space-y-2.5 border-t border-border pt-4">
             <h3 className="text-sm font-medium">{t("changeTitle")}</h3>
