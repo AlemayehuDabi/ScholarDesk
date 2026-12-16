@@ -1,6 +1,6 @@
 {
-  "title": "Create",
-  "subtitle": "Write documents and slide decks with your local AI, then export them.",
+  "title": "Create a document",
+  "subtitle": "Describe what you need. You'll review the outline before anything is written.",
   "kinds": {
     "document": "Document",
     "presentation": "Presentation"
@@ -29,13 +29,27 @@
     "targetWords": "Length (words)",
     "tone": "Tone",
     "level": "Reading level",
-    "create": "Create",
+    "create": "Draft the outline",
     "creating": "Creating…",
     "yourDocs": "Your documents",
     "noDocs": "Nothing yet. Pick a template to begin.",
     "open": "Open",
     "confirmDelete": "Delete “{{title}}”? This cannot be undone.",
-    "delete": "Delete"
+    "delete": "Delete",
+    "stepsLabel": "Progress",
+    "steps": {
+      "describe": "Describe",
+      "outline": "Review outline",
+      "write": "Write sections",
+      "export": "Theme and export"
+    },
+    "type": "Document type",
+    "sourcesHelp": "Facts and citations come only from these files.",
+    "pages": "{{count}} pp.",
+    "writtenWith": "Written on this computer with {{model}}.",
+    "noModelYet": "No model is active yet. Choose one in Models.",
+    "theme": "Theme",
+    "themeNote": "Switching theme later is instant and never rewrites your text."
   },
   "tones": {
     "neutral": "Neutral",

@@ -29,5 +29,18 @@
   "noDocsYet": "Ajoutez des documents dans la bibliothèque pour poser des questions à leur sujet.",
   "modeTutor": "Tuteur (socratique)",
   "scopePacks": "Packs de connaissances seulement",
-  "alsoPacks": "Utiliser aussi les packs de connaissances"
+  "alsoPacks": "Utiliser aussi les packs de connaissances",
+  "searchChats": "Rechercher dans les discussions",
+  "group": {
+    "today": "Aujourd'hui",
+    "week": "Cette semaine",
+    "earlier": "Plus ancien"
+  },
+  "fromDocs": "ScholarDesk, d'après {{count}} documents",
+  "copy": "Copier",
+  "copied": "Copié",
+  "passages": "Passages sources",
+  "passagesHelp": "Les passages sur lesquels repose la réponse. Sélectionnez-en un pour l'ouvrir dans le lecteur.",
+  "openAt": "Ouvrir à {{label}}",
+  "honesty": "Les réponses tirées de vos documents citent leurs sources. Les connaissances générales du modèle local s'arrêtent à sa date d'entraînement et peuvent être fausses."
 }

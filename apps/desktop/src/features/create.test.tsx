@@ -62,7 +62,7 @@ describe("create gallery", () => {
     expect(screen.getByLabelText("Length (words)")).toHaveValue(1500); // template default
     await user.type(screen.getByLabelText("Describe what you want"), "Osmosis in potato cells");
     await user.click(await screen.findByRole("checkbox", { name: "Biology" }));
-    await user.click(screen.getByRole("button", { name: "Create" }));
+    await user.click(screen.getByRole("button", { name: "Draft the outline" }));
     await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/new1?request=Osmosis+in+potato+cells&src=d1"));
     expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/documents")?.body).toMatchObject({ template_id: "lab_report", kind: "report", settings: { targetWords: 1500, tone: "formal" } });
   });
@@ -74,7 +74,7 @@ describe("create gallery", () => {
     await user.click(await screen.findByRole("radio", { name: /Presentation/ }));
     const n = screen.getByLabelText("Number of slides");
     await user.clear(n); await user.type(n, "12");
-    await user.click(screen.getByRole("button", { name: "Create" }));
+    await user.click(screen.getByRole("button", { name: "Draft the outline" }));
     await waitFor(() => expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/documents")?.body).toMatchObject({ kind: "slides", template_id: null, settings: { slideCount: 12 } }));
     await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/s9"));
   });

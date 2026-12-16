@@ -8,13 +8,8 @@ import { api, unwrap } from "@/lib/api";
 import type { Document } from "@/lib/document";
 import { useJob } from "@/lib/jobs";
 import { saveExport } from "@/lib/saveExport";
+import { ThemeThumb, type ThemeInfo } from "./ThemeThumb";
 
-export interface ThemeInfo {
-  id: string; name: string; description: string; bestFor: string; kinds: string[];
-  colors: { bg: string; text: string; accent: string; heading: string; chart: string[] };
-  slides: { bg: string; text: string; title: string; accent: string; titleBlock: boolean };
-  fonts: { body: string; heading: string };
-}
 interface FormatInfo { key: string; label: string; ext: string }
 interface ExportResult { file: string; filename: string; bytes: number; format: string; warnings: string[] }
 const STYLES = ["apa", "mla", "ieee", "harvard"] as const;
@@ -139,30 +134,5 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
             : <iframe title={t("export.preview")} sandbox="" srcDoc={preview ?? ""} className="h-full min-h-[60vh] w-full bg-white" />}
         </div>
       </Dialog>
-  );
-}
-
-
-/** A small drawn page or slide in the theme's own colours, so a theme can be judged before exporting. */
-function ThemeThumb({ theme, slides }: { theme: ThemeInfo; slides: boolean }) {
-  const c = theme.colors, sl = theme.slides;
-  const bg = slides ? sl.bg : c.bg;
-  const text = slides ? sl.text : c.text;
-  const head = slides ? sl.title : c.heading;
-  const accent = slides ? sl.accent : c.accent;
-  return (
-    <span className="relative block aspect-[4/3] overflow-hidden rounded-lg border border-border/70 p-2" style={{ background: bg }} aria-hidden>
-      {slides && sl.titleBlock && <span className="absolute inset-x-0 top-0 block h-[38%]" style={{ background: accent }} />}
-      <span className="relative block h-1.5 w-2/3 rounded-sm" style={{ background: slides && sl.titleBlock ? sl.bg : head }} />
-      <span className="relative mt-[7px] block space-y-[3px]" style={{ opacity: slides && sl.titleBlock ? 0 : 0.5 }}>
-        <span className="block h-[3px] rounded-sm" style={{ background: text }} />
-        <span className="block h-[3px] w-5/6 rounded-sm" style={{ background: text }} />
-        <span className="block h-[3px] w-2/3 rounded-sm" style={{ background: text }} />
-      </span>
-      {!(slides && sl.titleBlock) && <span className="absolute bottom-2 start-2 block h-[3px] w-5 rounded-sm" style={{ background: accent }} />}
-      <span className="absolute bottom-2 end-2 flex gap-[3px]">
-        {c.chart.slice(0, 3).map((col, i) => <span key={i} className="block w-[5px] rounded-[1px]" style={{ background: col, height: 6 + ((i * 5) % 9) }} />)}
-      </span>
-    </span>
   );
 }

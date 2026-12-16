@@ -55,13 +55,7 @@
     "contactEmailHelp": "Some free databases ask for a contact address so they can reach you if a program misbehaves. It is only sent when online research is on."
   },
   "home": {
-    "welcome": "What would you like to do?",
-    "createTitle": "Create a document",
-    "createBody": "Turn a prompt or your files into a report, essay or slides.",
-    "studyTitle": "Study a document",
-    "studyBody": "Upload a PDF and ask questions with page citations.",
-    "chatTitle": "Ask the model",
-    "chatBody": "Chat with your local model, fully offline.",
+    "welcome": "What are you working on today?",
     "recentTitle": "Pick up where you left off",
     "startTitle": "Start something new",
     "todayTitle": "Today",
@@ -70,7 +64,28 @@
     "dueHint": "A short session keeps them fresh.",
     "noneDue": "Nothing due today.",
     "startReview": "Start review",
-    "streak": "{{count}}-day study streak"
+    "streak": "{{count}}-day study streak",
+    "greeting": {
+      "morning": "Good morning.",
+      "afternoon": "Good afternoon.",
+      "evening": "Good evening."
+    },
+    "askLabel": "Ask your library",
+    "askPlaceholder": "Ask anything about your documents…",
+    "askHint": "Answers cite the page they came from.",
+    "ask": "Ask",
+    "suggestions": "Suggested questions",
+    "chatRow": "Chat",
+    "tileDocTitle": "Write a document",
+    "tileDocBody": "Report, essay or thesis chapter from a prompt",
+    "tileSlidesTitle": "Slides from a PDF",
+    "tileSlidesBody": "Turn a chapter into a deck with speaker notes",
+    "tileCardsTitle": "Make flashcards",
+    "tileCardsBody": "From a document, a chapter or your highlights",
+    "tileMatrixTitle": "Compare papers",
+    "tileMatrixBody": "Build a literature matrix across several papers",
+    "weakest": "Weakest topic: {{topic}}",
+    "lastWeek": "Last 7 days"
   },
   "errors": {
     "generic": "Something went wrong.",

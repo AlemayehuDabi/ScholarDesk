@@ -1,9 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { MessageSquarePlus, Send, Square, Trash2 } from "lucide-react";
+import { ArrowUp, BookOpenText, Check, Copy, Lightbulb, MessageCircle, MessageSquarePlus, Search, Square, Trash2, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Button, Card } from "@/components/ui";
+import { RightPanel } from "@/components/RightPanel";
+import { Badge, Button, Card } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { useJob } from "@/lib/jobs";
@@ -13,6 +14,16 @@ import { useCollections, useDocs } from "../library/hooks";
 
 interface Message { id: string; role: string; content: string; citations?: Citation[] }
 interface ChatData { id: string; title: string; mode?: string; messages: Message[] }
+interface ChatSummary { id: string; title: string; mode?: string; created_at?: string }
+
+const MODES = [["free", "modeFree", MessageCircle], ["qa", "modeDocs", BookOpenText], ["tutor", "modeTutor", Lightbulb]] as const satisfies readonly (readonly ["free" | "qa" | "tutor", string, LucideIcon])[];
+
+/** Which part of the history a conversation belongs to, by its creation date. */
+function bucket(iso: string | undefined, now: Date): "today" | "week" | "earlier" {
+  if (!iso) return "earlier";
+  const age = (now.getTime() - new Date(iso).getTime()) / 86_400_000;
+  return age < 1 ? "today" : age < 7 ? "week" : "earlier";
+}
 
 export function ChatPage() {
   const { t } = useTranslation("chat");
@@ -33,7 +44,7 @@ export function ChatPage() {
   const [pending, setPending] = useState<string | null>(null); // the user's message while the reply streams
   const bottom = useRef<HTMLDivElement>(null);
 
-  const chats = useQuery({ queryKey: ["chats"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/chats", { params: { query: {} } })) as { id: string; title: string }[] });
+  const chats = useQuery({ queryKey: ["chats"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/chats", { params: { query: {} } })) as unknown as ChatSummary[] });
   const chat = useQuery({
     queryKey: ["chat", chatId], enabled: !!chatId,
     queryFn: async () => unwrap(await (await api()).GET("/api/v1/chats/{chat_id}", { params: { path: { chat_id: chatId! } } })) as unknown as ChatData,
@@ -41,7 +52,12 @@ export function ChatPage() {
   const hasModel = installed.data?.some((m) => m.active) ?? false;
   const streaming = job.state.status === "running";
 
-  useEffect(() => { bottom.current?.scrollIntoView?.({ block: "end" }); }, [chat.data?.messages.length, job.state.text]);
+  useEffect(() => {
+    const toEnd = () => bottom.current?.scrollIntoView?.({ block: "end" });
+    toEnd();
+    // Web fonts change line heights after first paint; scroll again once they have loaded.
+    void document.fonts?.ready.then(toEnd);
+  }, [chat.data?.id, chat.data?.messages.length, job.state.text]);
 
   const newChat = async () => {
     const base: Record<string, unknown> = scopeKey.startsWith("doc:") ? { doc_id: scopeKey.slice(4) } : scopeKey.startsWith("col:") ? { collection_id: scopeKey.slice(4) } : {};
@@ -66,6 +82,17 @@ export function ChatPage() {
     await qc.invalidateQueries({ queryKey: ["chats"] });
   };
 
+  // A question typed on Home arrives as ?q=: send it straight away when a model is ready, otherwise leave it in the box.
+  const handedOver = useRef(false);
+  const handedQuestion = search.get("q");
+  useEffect(() => {
+    if (handedOver.current || !handedQuestion || chatId || !installed.isSuccess) return;
+    handedOver.current = true;
+    if (hasModel) void send(handedQuestion);
+    else setInput(handedQuestion);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [handedQuestion, chatId, installed.isSuccess, hasModel]);
+
   const remove = async (id: string) => {
     await (await api()).DELETE("/api/v1/chats/{chat_id}", { params: { path: { chat_id: id } } });
     await qc.invalidateQueries({ queryKey: ["chats"] });
@@ -74,26 +101,57 @@ export function ChatPage() {
 
   const messages = chat.data?.messages ?? [];
   const examples = [t("example1"), t("example2"), t("example3")];
+  const activeMode = chatId && chat.data?.mode ? (chat.data.mode as "free" | "qa" | "tutor") : mode;
+  const modeLabel = (m: string | undefined) => t(MODES.find(([id]) => id === m)?.[1] ?? "modeFree");
+  const [filter, setFilter] = useState("");
+  const now = new Date();
+  const groups = (["today", "week", "earlier"] as const)
+    .map((key) => ({ key, items: (chats.data ?? []).filter((c) => bucket(c.created_at, now) === key && c.title.toLowerCase().includes(filter.trim().toLowerCase())) }))
+    .filter((g) => g.items.length > 0);
+  const lastWithSources = [...messages].reverse().find((m) => m.role === "assistant" && (m.citations?.length ?? 0) > 0);
   return (
     <div className="flex h-full">
-      <aside aria-label={t("history")} className="hidden w-60 shrink-0 flex-col border-e border-border md:flex">
-        <div className="p-3">
-          <Button variant="secondary" className="w-full" onClick={() => navigate("/chat")}>
-            <MessageSquarePlus className="size-4" aria-hidden /> {t("newChat")}
+      <aside aria-label={t("history")} className="hidden w-[272px] shrink-0 flex-col border-e border-border md:flex">
+        <div className="grid gap-2.5 px-3.5 pb-2.5 pt-4">
+          <Button variant="secondary" className="w-full justify-start" onClick={() => navigate("/chat")}>
+            <MessageSquarePlus aria-hidden /> {t("newChat")}
+            <kbd className="ms-auto rounded border border-b-2 border-border px-1.5 py-[3px] text-[11px] leading-none text-muted">Ctrl Shift N</kbd>
           </Button>
+          <div className="relative">
+            <Search className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-3.5 text-muted" aria-hidden />
+            <input
+              type="search" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={t("searchChats")} placeholder={t("searchChats")}
+              className="h-8 w-full rounded-lg border border-border-strong bg-surface ps-8 pe-2 text-[13px]"
+            />
+          </div>
         </div>
-        <ul className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
-          {chats.data?.map((c) => (
-            <li key={c.id} className="group flex items-center">
-              <Link to={`/chat/${c.id}`} className={cn("min-w-0 flex-1 truncate rounded-lg px-2.5 py-2 text-sm text-text-2 hover:bg-surface-2", c.id === chatId && "border border-border bg-surface font-medium text-text")}>
-                {c.title}
-              </Link>
-              <button type="button" aria-label={`${t("deleteChat")}: ${c.title}`} className="p-1 text-muted opacity-0 hover:text-danger focus:opacity-100 group-hover:opacity-100" onClick={() => void remove(c.id)}>
-                <Trash2 className="size-3.5" />
-              </button>
-            </li>
+        <div className="flex-1 overflow-y-auto px-2 pb-4">
+          {groups.map((g) => (
+            <section key={g.key} aria-label={t(`group.${g.key}`)}>
+              <h3 className="px-2 pb-1.5 pt-3.5 text-xs font-medium text-muted">{t(`group.${g.key}`)}</h3>
+              <ul className="space-y-0.5">
+                {g.items.map((c) => (
+                  <li key={c.id} className="group relative">
+                    <Link
+                      to={`/chat/${c.id}`} aria-current={c.id === chatId ? "true" : undefined}
+                      className={cn("block rounded-[5px] px-2.5 py-2 pe-8 hover:bg-surface-2", c.id === chatId && "bg-surface shadow-[inset_0_0_0_1px_var(--border)]")}
+                    >
+                      <span className="block truncate text-[14px] font-medium" dir="auto">{c.title}</span>
+                      <span className="block text-xs text-muted">{modeLabel(c.mode)}</span>
+                    </Link>
+                    <button
+                      type="button" aria-label={`${t("deleteChat")}: ${c.title}`}
+                      className="absolute end-1.5 top-2 rounded p-1 text-muted opacity-0 hover:text-danger focus:opacity-100 group-hover:opacity-100"
+                      onClick={() => void remove(c.id)}
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </aside>
 
       <section className="flex min-w-0 flex-1 flex-col">
@@ -102,37 +160,14 @@ export function ChatPage() {
             {t("noModel")} <Link to="/models" className="font-medium text-brass-ink underline">{t("chooseModel")}</Link>
           </div>
         )}
-        {!chatId && (
-          <div className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-2.5 text-sm">
-            <div role="radiogroup" aria-label={t("title")} className="inline-flex gap-0.5 rounded-lg border border-border bg-surface-2 p-[3px]">
-              {([["free", "modeFree"], ["qa", "modeDocs"], ["tutor", "modeTutor"]] as const).map(([m, key]) => (
-                <button
-                  key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}
-                  className={cn("h-7 rounded-md px-3 text-[13px] transition-colors", mode === m ? "bg-surface font-medium text-text shadow-raised" : "text-muted hover:text-text")}
-                >
-                  {t(key)}
-                </button>
-              ))}
-            </div>
-            {mode !== "free" && (
-              <label className="flex items-center gap-2">
-                <span className="text-muted">{t("scope")}</span>
-                <select value={scopeKey} onChange={(e) => setScopeKey(e.target.value)} className="h-8 rounded-lg border border-border-strong bg-surface px-2">
-                  <option value="all">{t("scopeAll")}</option>
-                  {hasPacks && <option value="packs">{t("scopePacks")}</option>}
-                  {collections.data?.map((c) => <option key={c.id} value={`col:${c.id}`}>{t("scopeCollection", { name: c.name })}</option>)}
-                  {libraryDocs.data?.filter((d) => d.status === "ready").map((d) => <option key={d.id} value={`doc:${d.id}`}>{t("scopeDoc", { name: d.title })}</option>)}
-                </select>
-              </label>
-            )}
-            {mode !== "free" && hasPacks && scopeKey !== "packs" && (
-              <label className="flex items-center gap-1.5"><input type="checkbox" checked={withPacks} onChange={(e) => setWithPacks(e.target.checked)} />{t("alsoPacks")}</label>
-            )}
-            {mode !== "free" && libraryDocs.isSuccess && libraryDocs.data.length === 0 && <span className="text-muted">{t("noDocsYet")}</span>}
-          </div>
+        {chatId && chat.data && (
+          <header className="border-b border-border px-8 py-3.5">
+            <h1 className="title-serif text-[1.36rem] leading-tight" dir="auto">{chat.data.title}</h1>
+            <p className="text-[13px] text-muted">{modeLabel(chat.data.mode)}</p>
+          </header>
         )}
         <div className="flex-1 overflow-y-auto px-6 py-6">
-          <div className="mx-auto max-w-[720px] space-y-6" aria-live="polite">
+          <div className="mx-auto max-w-[720px] space-y-7" aria-live="polite">
             {messages.length === 0 && !pending && (
               <div className="py-16 text-center">
                 <p className="title-serif mb-6 text-[1.4rem] text-text-2">{t("empty")}</p>
@@ -145,36 +180,92 @@ export function ChatPage() {
             )}
             {messages.map((m) => <Bubble key={m.id} role={m.role} text={m.content} citations={m.citations} />)}
             {pending && <Bubble role="user" text={pending} />}
-            {streaming && <Bubble role="assistant" text={job.state.text || t("thinking")} muted={!job.state.text} />}
+            {streaming && <Bubble role="assistant" text={job.state.text} activity={job.state.message || t("thinking")} onStop={() => void job.cancel()} />}
             {job.state.status === "error" && <Card role="alert" className="border-danger bg-danger-wash text-danger">{t("failed", { error: job.state.error })}</Card>}
             <div ref={bottom} />
           </div>
         </div>
-        <form
-          className="px-6 pb-5 pt-2"
-          onSubmit={(e) => { e.preventDefault(); void send(input); }}
-        >
-          <div className="mx-auto flex max-w-[720px] items-end gap-2 rounded-2xl border border-border-strong bg-surface p-2 shadow-raised focus-within:border-brass focus-within:shadow-[0_0_0_3px_var(--brass-wash)]">
+        <form className="px-6 pb-4 pt-2" onSubmit={(e) => { e.preventDefault(); void send(input); }}>
+          <div className="mx-auto max-w-[760px] rounded-2xl border border-border-strong bg-surface p-1.5 shadow-raised focus-within:border-brass focus-within:shadow-[0_0_0_4px_var(--brass-wash)]">
             <textarea
               aria-label={t("messageLabel")} placeholder={t("placeholder")} rows={2} value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(input); } }}
-              className="min-h-12 flex-1 resize-none border-0 bg-transparent px-2.5 py-2 text-[15px] shadow-none outline-none focus:shadow-none focus:outline-none"
+              className="block min-h-12 w-full resize-none border-0 bg-transparent px-3 pb-1 pt-2.5 text-[16px] shadow-none outline-none focus:shadow-none focus:outline-none"
             />
-            {streaming ? (
-              <Button variant="secondary" onClick={() => void job.cancel()}><Square className="size-4" aria-hidden />{t("stop")}</Button>
-            ) : (
-              <Button type="submit" disabled={!input.trim() || !hasModel}><Send className="size-4 rtl:scale-x-[-1]" aria-hidden />{t("send")}</Button>
-            )}
+            <div className="flex flex-wrap items-center gap-2 px-1.5 pb-0.5 pt-1">
+              <div role="radiogroup" aria-label={t("title")} className="inline-flex gap-0.5 rounded-lg border border-border bg-surface-2 p-[3px]">
+                {MODES.map(([m, key, Icon]) => (
+                  <button
+                    key={m} type="button" role="radio" aria-checked={activeMode === m} disabled={!!chatId} onClick={() => setMode(m)}
+                    className={cn("inline-flex h-[26px] items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[13px] transition-colors disabled:cursor-default [&_svg]:size-3.5", activeMode === m ? "bg-surface font-medium text-text shadow-raised" : "text-muted enabled:hover:text-text")}
+                  >
+                    <Icon aria-hidden />{t(key)}
+                  </button>
+                ))}
+              </div>
+              {!chatId && mode !== "free" && (
+                <label className="flex items-center gap-1.5 text-[13px] text-muted">
+                  <span>{t("scope")}</span>
+                  <select value={scopeKey} onChange={(e) => setScopeKey(e.target.value)} className="h-[30px] max-w-[220px] rounded-[5px] border border-border bg-bg px-2 text-[13px] text-text-2">
+                    <option value="all">{t("scopeAll")}</option>
+                    {hasPacks && <option value="packs">{t("scopePacks")}</option>}
+                    {collections.data?.map((c) => <option key={c.id} value={`col:${c.id}`}>{t("scopeCollection", { name: c.name })}</option>)}
+                    {libraryDocs.data?.filter((d) => d.status === "ready").map((d) => <option key={d.id} value={`doc:${d.id}`}>{t("scopeDoc", { name: d.title })}</option>)}
+                  </select>
+                </label>
+              )}
+              {!chatId && mode !== "free" && hasPacks && scopeKey !== "packs" && (
+                <label className="flex items-center gap-1.5 text-[13px] text-muted"><input type="checkbox" checked={withPacks} onChange={(e) => setWithPacks(e.target.checked)} />{t("alsoPacks")}</label>
+              )}
+              {!chatId && mode !== "free" && libraryDocs.isSuccess && libraryDocs.data.length === 0 && <span className="text-[13px] text-muted">{t("noDocsYet")}</span>}
+              <div className="ms-auto">
+                <Button type="submit" size="icon" aria-label={t("send")} disabled={!input.trim() || !hasModel || streaming}><ArrowUp aria-hidden /></Button>
+              </div>
+            </div>
           </div>
+          <p className="mx-auto mt-2 max-w-[760px] text-center text-xs text-muted">{t("honesty")}</p>
         </form>
       </section>
+
+      {lastWithSources && <SourcesPanel citations={lastWithSources.citations ?? []} />}
     </div>
   );
 }
 
-function Bubble({ role, text, muted, citations }: { role: string; text: string; muted?: boolean; citations?: Citation[] }) {
+/** The cited passages of the latest answer, shown in the layout's right-hand panel. */
+function SourcesPanel({ citations }: { citations: Citation[] }) {
   const { t } = useTranslation("chat");
+  return (
+    <RightPanel>
+      <section aria-label={t("passages")}>
+        <div className="flex h-[52px] items-center gap-2 border-b border-border px-[18px]">
+          <h2 className="text-[15px] font-semibold">{t("sources")}</h2>
+          <Badge>{citations.length}</Badge>
+        </div>
+        <div className="p-[18px]">
+          <p className="mb-4 text-[13px] text-muted">{t("passagesHelp")}</p>
+          <ul>
+            {citations.map((c) => (
+              <li key={c.n} className="border-t border-border py-3.5 first:border-t-0 first:pt-0">
+                <div className="mb-2 text-[14px] font-medium leading-snug" dir="auto">{c.title}</div>
+                <div className="mb-2 text-[13px] text-muted">{c.label}</div>
+                {c.quote && <blockquote className="read border-s-2 border-brass ps-3 text-[1rem] leading-[1.55] text-text-2" dir="auto">“{c.quote}”</blockquote>}
+                <Link to={citationLink(c)} className="mt-2.5 inline-flex h-7 items-center gap-1.5 rounded-[5px] border border-border-strong bg-surface px-2.5 text-[13px] font-medium hover:bg-surface-2">
+                  <BookOpenText className="size-3.5" aria-hidden />{t("openAt", { label: c.label || String(c.n) })}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </RightPanel>
+  );
+}
+
+function Bubble({ role, text, citations, activity, onStop }: { role: string; text: string; citations?: Citation[]; activity?: string; onStop?: () => void }) {
+  const { t } = useTranslation("chat");
+  const [copied, setCopied] = useState(false);
   const mine = role === "user";
   const cites = citations ?? [];
   const byN = new Map(cites.map((c) => [c.n, c]));
@@ -182,17 +273,28 @@ function Bubble({ role, text, muted, citations }: { role: string; text: string; 
   if (mine) {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl bg-surface-2 px-4 py-2.5 text-[15px] leading-relaxed">
+        <div className="max-w-[78%] whitespace-pre-wrap rounded-2xl rounded-ee-[4px] bg-surface-2 px-4 py-2.5 text-[15px] leading-relaxed" dir="auto">
           <span className="sr-only">{t("you")}: </span>{text}
         </div>
       </div>
     );
   }
+  const docs = new Set(cites.map((c) => c.docId)).size;
+  const copy = () => { void navigator.clipboard?.writeText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1500); }); };
   return (
-    <div className="flex items-start gap-3">
-      <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-md bg-binding text-brass" aria-hidden><BookMark /></span>
-      <div className={cn("read min-w-0 flex-1 whitespace-pre-wrap text-[1.15rem]", muted && "text-muted")}>
-        <div className="mb-1 font-sans text-[13px] font-medium text-muted">{t("assistant")}</div>
+    <div className="grid gap-2.5">
+      <div className="flex items-center gap-2 text-[13px] text-muted">
+        <span className="grid size-[22px] place-items-center rounded-md bg-binding text-brass" aria-hidden><BookMark /></span>
+        {activity ? (
+          <span className="inline-flex items-center gap-2.5 text-text-2">
+            <span className="size-3.5 animate-[sd-spin_0.9s_linear_infinite] rounded-full border-2 border-brass-rule border-t-brass" aria-hidden />
+            {activity}
+          </span>
+        ) : (
+          <span>{docs > 0 ? t("fromDocs", { count: docs }) : t("assistant")}</span>
+        )}
+      </div>
+      <div className="read min-w-0 whitespace-pre-wrap text-[1.18rem]" dir="auto">
         {segments
           ? segments.map((seg, i) => seg.kind === "text" ? <span key={i}>{seg.text}</span> : <CitationChip key={i} c={byN.get(seg.n)!} compact />)
           : text}
@@ -201,6 +303,13 @@ function Bubble({ role, text, muted, citations }: { role: string; text: string; 
             <span className="text-xs text-muted">{t("sources")}:</span>
             {cites.map((c) => <CitationChip key={c.n} c={c} />)}
           </div>
+        )}
+      </div>
+      <div className="-ms-2 flex gap-0.5">
+        {onStop ? (
+          <Button variant="ghost" size="sm" className="text-muted" onClick={onStop}><Square aria-hidden />{t("stop")}</Button>
+        ) : (
+          <Button variant="ghost" size="sm" className="text-muted" onClick={copy}>{copied ? <Check aria-hidden /> : <Copy aria-hidden />}{copied ? t("copied") : t("copy")}</Button>
         )}
       </div>
     </div>

@@ -31,7 +31,7 @@ describe("app shell", () => {
     mockApi();
     renderAt("/");
     expect(await screen.findByRole("navigation", { name: "Main" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "What would you like to do?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /What are you working on today\?/ })).toBeInTheDocument();
     for (const [label, href] of [["Library", "/library"], ["Models", "/models"], ["Chat", "/chat"], ["Settings", "/settings"]]) {
       expect(screen.getByRole("link", { name: label! })).toHaveAttribute("href", href);
     }

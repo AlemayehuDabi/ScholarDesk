@@ -1,6 +1,6 @@
 {
-  "title": "Créer",
-  "subtitle": "Rédigez des documents et des diaporamas avec votre IA locale, puis exportez-les.",
+  "title": "Créer un document",
+  "subtitle": "Décrivez ce qu'il vous faut. Vous relirez le plan avant toute rédaction.",
   "kinds": {
     "document": "Document",
     "presentation": "Présentation"
@@ -29,13 +29,27 @@
     "targetWords": "Longueur (mots)",
     "tone": "Ton",
     "level": "Niveau de lecture",
-    "create": "Créer",
+    "create": "Préparer le plan",
     "creating": "Création…",
     "yourDocs": "Vos documents",
     "noDocs": "Rien pour l'instant. Choisissez un modèle pour commencer.",
     "open": "Ouvrir",
     "confirmDelete": "Supprimer « {{title}} » ? Cette action est irréversible.",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "stepsLabel": "Progression",
+    "steps": {
+      "describe": "Décrire",
+      "outline": "Relire le plan",
+      "write": "Rédiger les sections",
+      "export": "Thème et export"
+    },
+    "type": "Type de document",
+    "sourcesHelp": "Les faits et les citations viennent uniquement de ces fichiers.",
+    "pages": "{{count}} p.",
+    "writtenWith": "Rédigé sur cet ordinateur avec {{model}}.",
+    "noModelYet": "Aucun modèle n'est actif. Choisissez-en un dans Modèles.",
+    "theme": "Thème",
+    "themeNote": "Changer de thème plus tard est instantané et ne réécrit jamais votre texte."
   },
   "tones": {
     "neutral": "Neutre",

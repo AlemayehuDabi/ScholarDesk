@@ -55,13 +55,7 @@
     "contactEmailHelp": "Certaines bases gratuites demandent une adresse de contact pour vous joindre si un programme se comporte mal. Elle n’est envoyée que si la recherche en ligne est activée."
   },
   "home": {
-    "welcome": "Que souhaitez-vous faire ?",
-    "createTitle": "Créer un document",
-    "createBody": "Transformez une consigne ou vos fichiers en rapport, dissertation ou diaporama.",
-    "studyTitle": "Étudier un document",
-    "studyBody": "Importez un PDF et posez des questions avec citations de pages.",
-    "chatTitle": "Interroger le modèle",
-    "chatBody": "Discutez avec votre modèle local, entièrement hors ligne.",
+    "welcome": "Sur quoi travaillez-vous aujourd'hui ?",
     "recentTitle": "Reprendre là où vous en étiez",
     "startTitle": "Commencer quelque chose",
     "todayTitle": "Aujourd'hui",
@@ -70,7 +64,28 @@
     "dueHint": "Une courte séance les garde en mémoire.",
     "noneDue": "Rien à réviser aujourd'hui.",
     "startReview": "Commencer la révision",
-    "streak": "{{count}} jours d'étude de suite"
+    "streak": "{{count}} jours d'étude de suite",
+    "greeting": {
+      "morning": "Bonjour.",
+      "afternoon": "Bon après-midi.",
+      "evening": "Bonsoir."
+    },
+    "askLabel": "Interroger votre bibliothèque",
+    "askPlaceholder": "Posez une question sur vos documents…",
+    "askHint": "Les réponses citent la page d'où elles viennent.",
+    "ask": "Demander",
+    "suggestions": "Questions suggérées",
+    "chatRow": "Discussion",
+    "tileDocTitle": "Rédiger un document",
+    "tileDocBody": "Rapport, dissertation ou chapitre de thèse à partir d'une consigne",
+    "tileSlidesTitle": "Diaporama depuis un PDF",
+    "tileSlidesBody": "Transformez un chapitre en diaporama avec notes de l'orateur",
+    "tileCardsTitle": "Créer des cartes",
+    "tileCardsBody": "À partir d'un document, d'un chapitre ou de vos surlignages",
+    "tileMatrixTitle": "Comparer des articles",
+    "tileMatrixBody": "Construisez une matrice de littérature sur plusieurs articles",
+    "weakest": "Sujet le plus faible : {{topic}}",
+    "lastWeek": "7 derniers jours"
   },
   "errors": {
     "generic": "Une erreur s'est produite.",

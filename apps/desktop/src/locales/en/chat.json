@@ -29,5 +29,18 @@
   "noDocsYet": "Add documents in the Library to ask questions about them.",
   "modeTutor": "Tutor (Socratic)",
   "scopePacks": "Knowledge packs only",
-  "alsoPacks": "Also use knowledge packs"
+  "alsoPacks": "Also use knowledge packs",
+  "searchChats": "Search chats",
+  "group": {
+    "today": "Today",
+    "week": "This week",
+    "earlier": "Earlier"
+  },
+  "fromDocs": "ScholarDesk, from {{count}} documents",
+  "copy": "Copy",
+  "copied": "Copied",
+  "passages": "Source passages",
+  "passagesHelp": "Passages the answer is built on. Select one to open it in the reader.",
+  "openAt": "Open at {{label}}",
+  "honesty": "Answers from your documents carry citations. The local model's general knowledge stops at its training date and can be wrong."
 }
