@@ -20,5 +20,30 @@ pnpm test && pnpm typecheck     # frontend tests
 python scripts/export_openapi.py && pnpm --filter @scholardesk/desktop api:gen   # regenerate the TS client
 ```
 
+### Review every page with and without data
+
+```bash
+scripts/seed-data.sh             # fill the dev data folder with sample data ("Biology 101")
+scripts/clear-data.sh            # delete all user content again: every page shows its empty state
+```
+
+Both act on `.scholardesk-dev` (the folder `scripts/dev-backend.sh` uses); set `SCHOLARDESK_DATA_DIR` or pass
+`--data-dir` to use another one. They print the folder first and refuse anything that is not an unlocked
+ScholarDesk data folder (no database, or the encrypted vault is on).
+
+- `seed-data.sh` adds 12 library files (PDF, PowerPoint, Word, EPUB, Markdown, a photo and one damaged file) that go
+  through the real ingestion pipeline, highlights, 4 written documents with version history, 8 chats with page
+  citations, 78 flashcards with a real FSRS schedule (about 12 due today, an 11-day streak), 4 quizzes with graded
+  attempts, a literature matrix and references. The material is fictional; no language model is needed. Running it
+  twice does nothing the second time; `--reset` clears first and seeds again. It also marks onboarding as done.
+- `clear-data.sh` deletes library documents (rows, passages, vectors and files), collections, highlights, written
+  documents and versions, chats, decks, cards, reviews, quizzes, attempts, matrices, references, the fetch queue,
+  projects, exported files and job history. It keeps settings, models, the engine, knowledge packs, the embedding
+  model and project backups. It lists what it will delete and asks you to type `clear` (or pass `--yes`).
+  `--include-settings` also resets settings, so the first-launch onboarding shows again.
+
+Reload the app after either command. Running them while the backend is up is safe for the database (SQLite WAL
+with a 5 s write timeout); stopping the backend first gives the cleanest result.
+
 Layout: `backend/` FastAPI sidecar · `apps/desktop/` Tauri + React · `themes/` document themes ·
 `catalog/` model and pack catalogs · `evals/` quality test sets · `scripts/` tooling.

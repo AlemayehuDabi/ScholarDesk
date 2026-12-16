@@ -91,6 +91,12 @@ override-dependencies = ["opencv-python; sys_platform == 'never'"]
 
 [[tool.mypy.overrides]]
 # PyMuPDF, python-pptx and python-docx ship no type information; calls into them are inherently untyped.
-module = ["scholardesk.ingest.parsers.pdf", "scholardesk.render.formats.pptx", "scholardesk.render.formats.docx"]
+module = [
+  "scholardesk.ingest.parsers.pdf",
+  "scholardesk.render.formats.pptx",
+  "scholardesk.render.formats.docx",
+  "scholardesk.devdata.samplefiles",
+  "scholardesk.devdata.seed",
+]
 disallow_untyped_calls = false
 disable_error_code = ["no-any-return"]

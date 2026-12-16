@@ -321,6 +321,8 @@ def test_every_user_facing_message_has_french_and_arabic() -> None:
     )
     missing = []
     for f in Path("scholardesk").rglob("*.py"):
+        if "devdata" in f.parts:
+            continue  # developer command-line tools: their messages go to a terminal, never into the app
         for n in ast.walk(ast.parse(f.read_text())):
             if (
                 isinstance(n, ast.Raise)
