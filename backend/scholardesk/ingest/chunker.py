@@ -20,7 +20,8 @@ TARGET = 500
 MAX_TOKENS = 600
 OVERLAP = 0.15
 UNIT = TARGET // 4  # sentence groups of ~125 tokens: windows hold several, so overlap works
-_SENTENCE = re.compile(r"(?<=[.!?؟。])\s+|\n+")
+# Chinese and Japanese write no space after a full stop, so split right after the fullwidth marks too.
+_SENTENCE = re.compile(r"(?<=[。！？])|(?<=[.!?؟।])\s+|\n+")
 
 
 def _units(block: Block) -> list[Block]:

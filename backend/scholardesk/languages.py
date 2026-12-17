@@ -40,3 +40,15 @@ def is_supported(code: str) -> bool:
 def english_name(code: str) -> str:
     """The language's English name for prompts; an unknown code is returned unchanged."""
     return next((lang.english_name for lang in languages() if lang.code == code), code)
+
+
+def resolve(code: str) -> str | None:
+    """Map a document language tag ("pt", "zh-CN", "fr-CA") to a shipped code ("pt-BR", "zh-Hans", "fr")."""
+    wanted = code.replace("_", "-").lower()
+    base = wanted.split("-")[0]
+    for lang in languages():
+        if lang.code.lower() == wanted:
+            return lang.code
+    return next(
+        (lang.code for lang in languages() if lang.code.lower().split("-")[0] == base), None
+    )

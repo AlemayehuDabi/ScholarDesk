@@ -43,7 +43,7 @@ class LLM(Protocol):
 
 
 # -- tokens & context budget ---------------------------------------------------------------
-_NON_LATIN = re.compile(r"[؀-ۿऀ-ॿ一-鿿]")
+_NON_LATIN = re.compile(r"[Ѐ-ӿ؀-ۿऀ-ॿ぀-ヿ㐀-鿿가-힯]")
 
 
 def estimate_tokens(text: str) -> int:

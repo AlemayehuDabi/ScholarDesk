@@ -5,5 +5,15 @@
   {"id": "translate_fr", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into French.", "expect": {"must_contain_any": ["feuille"]}},
   {"id": "snippet_scope", "prompt": "refine_block", "block": {"type": "paragraph", "text": "Water enters the roots. Light drives the reactions. Sugar is stored as starch."}, "snippet": "Light drives the reactions.", "instruction": "Make it more formal.", "expect": {"snippet_only": true}},
   {"id": "proofread_spelling", "prompt": "proofread", "text": "Plants maek sugar from light and wter.", "expect": {"originals_in_text": true, "min_suggestions": 1}},
-  {"id": "proofread_clean", "prompt": "proofread", "text": "Plants make sugar from light and water.", "expect": {"originals_in_text": true, "max_suggestions": 1}}
+  {"id": "proofread_clean", "prompt": "proofread", "text": "Plants make sugar from light and water.", "expect": {"originals_in_text": true, "max_suggestions": 1}},
+  {"id": "translate_es", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Spanish.", "expect": {"must_contain_any": ["hoja"]}},
+  {"id": "translate_pt-BR", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Brazilian Portuguese.", "expect": {"must_contain_any": ["folha"]}},
+  {"id": "translate_de", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into German.", "expect": {"must_contain_any": ["blatt"]}},
+  {"id": "translate_tr", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Turkish.", "expect": {"must_contain_any": ["yaprak"]}},
+  {"id": "translate_ru", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Russian.", "expect": {"must_contain_any": ["лист"]}},
+  {"id": "translate_hi", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Hindi.", "expect": {"must_contain_any": ["पत्ती", "पत्ता"]}},
+  {"id": "translate_ko", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Korean.", "expect": {"must_contain_any": ["잎"]}},
+  {"id": "translate_zh-Hans", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Simplified Chinese.", "expect": {"must_contain_any": ["叶"]}},
+  {"id": "translate_ja", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Japanese.", "expect": {"must_contain_any": ["葉"]}},
+  {"id": "translate_ar", "prompt": "refine_block", "block": {"type": "paragraph", "text": "The leaf is green."}, "instruction": "Translate into Arabic.", "expect": {"must_contain_any": ["ورقة", "الورقة"]}}
 ]

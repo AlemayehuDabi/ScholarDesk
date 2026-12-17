@@ -22,6 +22,12 @@ from scholardesk.render.richtext import parse_inline
 from scholardesk.render.structure import is_slides, section_numbers
 from scholardesk.themes import Theme
 
+# HTML is opened on the reader's computer, so name common system fonts for scripts the theme fonts lack.
+SCRIPT_STACK = (
+    "'Noto Sans Devanagari', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK JP', "
+    "'Yu Gothic', 'Noto Sans CJK KR', 'Malgun Gothic'"
+)
+
 
 def e(s: str) -> str:
     return H.escape(s, quote=True)
@@ -58,9 +64,9 @@ def css(theme: Theme, rtl: bool) -> str:
     return f"""
 :root {{ color-scheme: light dark; }}
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; background: {c.bg}; color: {c.text}; font-family: {body_font}, Georgia, serif; font-size: {s.body}pt; line-height: {s.lineHeight}; }}
+body {{ margin: 0; background: {c.bg}; color: {c.text}; font-family: {body_font}, {SCRIPT_STACK}, Georgia, serif; font-size: {s.body}pt; line-height: {s.lineHeight}; }}
 main {{ max-width: 46rem; margin: 0 auto; padding: {theme.page.margins[0]}mm {theme.page.margins[1]}mm; }}
-h1, h2, h3 {{ font-family: {head_font}, Georgia, serif; color: {c.heading}; line-height: 1.2; }}
+h1, h2, h3 {{ font-family: {head_font}, {SCRIPT_STACK}, Georgia, serif; color: {c.heading}; line-height: 1.2; }}
 header.cover {{ text-align: {d.titleAlign}; margin-bottom: 2.5em; }}
 header.cover h1 {{ font-size: {s.h1 * 1.5}pt; margin: .2em 0; border: 0; padding: 0; }}
 header.cover .subtitle {{ color: {c.muted}; font-size: {s.h2}pt; }}

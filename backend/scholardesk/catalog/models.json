@@ -24,11 +24,20 @@
       },
       "languages": [
         "en",
+        "es",
+        "zh-Hans",
+        "hi",
+        "ar",
+        "pt-BR",
         "fr",
-        "ar"
+        "ru",
+        "ja",
+        "de",
+        "ko",
+        "tr"
       ],
       "verified": false,
-      "notes": "For machines with under 6 GB free RAM. Arabic quality is limited at this size."
+      "notes": "For machines with under 6 GB free RAM. Quality is limited at this size, most of all in Arabic, Hindi, Korean and Turkish."
     },
     {
       "id": "qwen3-4b-q4km",
@@ -52,8 +61,17 @@
       },
       "languages": [
         "en",
+        "es",
+        "zh-Hans",
+        "hi",
+        "ar",
+        "pt-BR",
         "fr",
-        "ar"
+        "ru",
+        "ja",
+        "de",
+        "ko",
+        "tr"
       ],
       "verified": false,
       "notes": "Recommended for 8 GB laptops without a GPU."
@@ -80,8 +98,17 @@
       },
       "languages": [
         "en",
+        "es",
+        "zh-Hans",
+        "hi",
+        "ar",
+        "pt-BR",
         "fr",
-        "ar"
+        "ru",
+        "ja",
+        "de",
+        "ko",
+        "tr"
       ],
       "verified": false,
       "notes": "Good across all features on 16 GB machines."
@@ -108,8 +135,17 @@
       },
       "languages": [
         "en",
+        "es",
+        "zh-Hans",
+        "hi",
+        "ar",
+        "pt-BR",
         "fr",
-        "ar"
+        "ru",
+        "ja",
+        "de",
+        "ko",
+        "tr"
       ],
       "verified": false,
       "notes": "Best writing quality; needs 32 GB RAM or an 8 GB+ VRAM GPU."
@@ -133,8 +169,17 @@
       "license_url": "https://huggingface.co/intfloat/multilingual-e5-small/blob/main/LICENSE",
       "languages": [
         "en",
+        "es",
+        "zh-Hans",
+        "hi",
+        "ar",
+        "pt-BR",
         "fr",
-        "ar"
+        "ru",
+        "ja",
+        "de",
+        "ko",
+        "tr"
       ],
       "verified": true,
       "extra_files": [

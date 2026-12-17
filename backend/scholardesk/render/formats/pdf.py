@@ -24,6 +24,7 @@ from scholardesk.docmodel.blocks import (
 )
 from scholardesk.docmodel.model import Document, Section
 from scholardesk.errors import UserError
+from scholardesk.render.fonts import script_fonts
 from scholardesk.render.latex import LatexError, convert
 from scholardesk.render.registry import RENDERERS, RenderContext
 from scholardesk.render.richtext import parse_inline
@@ -167,11 +168,16 @@ class TypstWriter:
         t, c, f, s = self.theme, self.theme.colors, self.theme.fonts, self.theme.sizes
         lang = self.doc.language.split("-")[0]
         rtl = self.ctx.rtl
-        body = f'("{f.arabicBody}", "{f.body}")' if rtl else f'("{f.body}", "{f.arabicBody}")'
-        head = (
-            f'("{f.arabicHeading}", "{f.heading}")'
+        extra = "".join(f', "{name}"' for name in script_fonts(self.doc.language))
+        body = (
+            f'("{f.arabicBody}", "{f.body}"{extra})'
             if rtl
-            else f'("{f.heading}", "{f.arabicHeading}")'
+            else f'("{f.body}", "{f.arabicBody}"{extra})'
+        )
+        head = (
+            f'("{f.arabicHeading}", "{f.heading}"{extra})'
+            if rtl
+            else f'("{f.heading}", "{f.arabicHeading}"{extra})'
         )
         m = t.page.margins
         direction = "rtl" if rtl else "ltr"
