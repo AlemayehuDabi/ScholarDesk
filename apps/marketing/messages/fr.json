@@ -1,0 +1,701 @@
+{
+  "meta": {
+    "home": {
+      "title": "ScholarDesk : étudier et écrire avec une IA qui tourne sur votre ordinateur",
+      "description": "Une application de bureau gratuite et hors ligne. Interrogez vos propres documents et voyez la page d’où vient chaque réponse. Rédigez rapports et diaporamas. Sans compte, sans internet."
+    },
+    "features": {
+      "title": "Fonctionnalités : tout ce que fait ScholarDesk",
+      "description": "Créer, retoucher, étudier, chercher et enseigner, dans une seule application hors ligne."
+    },
+    "create": {
+      "title": "Créez rapports, dissertations et diaporamas hors ligne avec ScholarDesk",
+      "description": "Décrivez un document, validez le plan et obtenez un PDF, un fichier Word ou un diaporama terminé."
+    },
+    "refine": {
+      "title": "Retouchez vos textes, un paragraphe à la fois",
+      "description": "Sélectionnez un texte, dites quoi changer, puis acceptez ou refusez. Chaque changement peut être annulé."
+    },
+    "study": {
+      "title": "Étudiez vos fichiers avec des réponses sourcées, des cartes et des examens",
+      "description": "Posez des questions, créez des cartes et des quiz, passez des examens chronométrés et apprenez avec un tuteur, à partir de vos documents et hors ligne."
+    },
+    "research": {
+      "title": "Des outils de recherche qui montrent la page derrière chaque affirmation",
+      "description": "Comparez des articles, extrayez tableaux et références, cherchez dans des bases ouvertes quand vous le décidez, et gardez Wikipédia hors ligne."
+    },
+    "themes": {
+      "title": "Dix thèmes pour vos rapports, dissertations et diaporamas",
+      "description": "Découvrez chaque thème de ScholarDesk à travers de vrais exports du même rapport et du même diaporama."
+    },
+    "classroom": {
+      "title": "Classe : un ordinateur fait tourner l’IA pour toute la salle",
+      "description": "Partagez un modèle avec tous les élèves sur le Wi-Fi de la salle. Sans internet."
+    },
+    "download": {
+      "title": "Télécharger ScholarDesk pour Windows, macOS et Linux",
+      "description": "Des installateurs gratuits pour Windows, macOS et Linux, avec de l’aide pour les avertissements de sécurité et le choix d’un modèle."
+    },
+    "privacy": {
+      "title": "Confidentialité : ce qui reste sur votre ordinateur et ce qui en sort",
+      "description": "ScholarDesk n’a ni compte ni suivi. Voyez exactement ce qui peut aller en ligne, et quand."
+    },
+    "docs": {
+      "title": "Documentation de ScholarDesk",
+      "description": "De courts guides pour installer et utiliser ScholarDesk."
+    },
+    "firstSteps": {
+      "title": "Premiers pas avec ScholarDesk",
+      "description": "Installez ScholarDesk, obtenez un modèle et posez votre première question."
+    },
+    "changelog": {
+      "title": "Nouveautés",
+      "description": "Ce qui change dans chaque version de ScholarDesk."
+    },
+    "about": {
+      "title": "À propos de ScholarDesk et comment aider",
+      "description": "Pourquoi ScholarDesk existe, ce qu’il sera toujours, et comment contribuer."
+    },
+    "compare": {
+      "title": "ScholarDesk est-il fait pour vous ?",
+      "description": "Une comparaison honnête avec les sites d’IA et les applications de notes, y compris quand choisir autre chose."
+    },
+    "blog": {
+      "title": "Blog : notes sur la fabrication de ScholarDesk",
+      "description": "Comment ScholarDesk est fait, et ce que nous avons appris en chemin."
+    },
+    "pageNumbers": {
+      "title": "Pourquoi chaque réponse porte un numéro de page",
+      "description": "Une citation invérifiable n’est qu’un décor. Comment ScholarDesk fait arriver ses citations sur la page exacte."
+    },
+    "legal": {
+      "title": "Licence et mentions",
+      "description": "ScholarDesk est distribué sous licence AGPL. Voici les projets libres sur lesquels il repose."
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "description": "Cette page n’est pas dans le livre."
+    }
+  },
+  "header": {
+    "skip": "Aller au contenu",
+    "mainNav": "Principale",
+    "mobileNav": "Mobile",
+    "language": "Langue",
+    "menu": "Menu"
+  },
+  "nav": {
+    "features": "Fonctionnalités",
+    "themes": "Thèmes",
+    "classroom": "Classe",
+    "privacy": "Confidentialité",
+    "docs": "Guides",
+    "create": "Créer",
+    "refine": "Retoucher",
+    "study": "Étudier",
+    "research": "Recherche",
+    "download": "Télécharger",
+    "firstSteps": "Premiers pas",
+    "changelog": "Nouveautés",
+    "about": "À propos et contribuer",
+    "blog": "Blog",
+    "compare": "Comparer",
+    "legal": "Licence et mentions"
+  },
+  "footer": {
+    "about": "Un atelier privé et hors ligne pour étudier et écrire. Gratuit et libre.",
+    "columns": {
+      "product": "Produit",
+      "start": "Commencer",
+      "project": "Projet",
+      "trust": "Confiance"
+    },
+    "license": "Sous licence AGPL, version 3 ou ultérieure",
+    "tracking": "Ce site n’utilise ni cookie ni traceur",
+    "docs": "Documentation"
+  },
+  "backCover": {
+    "title": ["Téléchargez-le une fois.", "Il est à vous pour toujours."],
+    "lead": "Gratuit pour Windows, macOS et Linux. Une fois installé, il fonctionne sans internet, aussi longtemps que vous voulez.",
+    "windows": "Télécharger pour Windows"
+  },
+  "themes": {
+    "academic": {
+      "name": "Académique",
+      "best": "rapports, thèses et articles",
+      "about": "Texte à empattements, titres numérotés et titre courant. Ce qu’un jury s’attend à voir."
+    },
+    "editorial": {
+      "name": "Éditorial",
+      "best": "dissertations et textes longs",
+      "about": "Papier chaud, grands titres à empattements et filet rouge. Pensé pour être lu du début à la fin."
+    },
+    "classic-report": {
+      "name": "Rapport classique",
+      "best": "rapports officiels avec couverture et sommaire",
+      "about": "S’ouvre sur une page de couverture et une table des matières, puis compose tout dans un caractère formel."
+    },
+    "modern": {
+      "name": "Moderne",
+      "best": "propositions et plans d’affaires",
+      "about": "Barres bleues à côté de titres gras. Clair au premier coup d’œil en réunion."
+    },
+    "minimal": {
+      "name": "Épuré",
+      "best": "notes et textes courts",
+      "about": "Un caractère simple sans empattements et de larges marges. Rien sur la page qui ne soit de vous."
+    },
+    "bold-pitch": {
+      "name": "Présentation percutante",
+      "best": "présentations qui doivent convaincre",
+      "about": "Caractères épais et grands blocs de couleur, lisibles depuis le dernier rang."
+    },
+    "obsidian": {
+      "name": "Obsidienne",
+      "best": "documents et exposés sombres",
+      "about": "Pages anthracite, or et vert doux. Titres à empattements, texte sans empattements."
+    },
+    "dark-slides": {
+      "name": "Diapositives sombres",
+      "best": "cours dans une salle peu éclairée",
+      "about": "Bleu nuit et accents bleu vif, pour les cours lumières éteintes."
+    },
+    "teacher": {
+      "name": "Enseignant",
+      "best": "plans de cours et polycopiés",
+      "about": "Texte plus grand, espacement généreux et titres verts accueillants pour les polycopiés."
+    },
+    "resume": {
+      "name": "CV",
+      "best": "CV et lettres de motivation",
+      "about": "Deux colonnes compactes qui font tenir une carrière sur une page."
+    }
+  },
+  "demos": {
+    "studio": {
+      "label": "Thèmes de document",
+      "bestFor": "Idéal pour :",
+      "altBehind": "Thème {theme}, première page",
+      "altFront": "Thème {theme}, page de résultats",
+      "altTitle": "Thème {theme}, diapositive de titre",
+      "altSlide": "Thème {theme}, diapositive"
+    },
+    "refine": {
+      "label": "Actions rapides",
+      "foreignLang": "en",
+      "actions": {
+        "simplify": "Simplifier",
+        "shorten": "Raccourcir",
+        "formalize": "Rendre formel",
+        "translate": "Traduire",
+        "expand": "Développer"
+      },
+      "accept": "Accepter le changement",
+      "reject": "Refuser",
+      "pending": "Rien ne change tant que vous n’acceptez pas.",
+      "accepted": "Accepté et enregistré comme version 6. Vous pouvez annuler.",
+      "rejected": "Refusé. Votre paragraphe n’a pas changé.",
+      "lab": {
+        "simplify": "La RuBisCO<del>, l’enzyme qui fixe le carbone dans le cycle de Calvin, se lie aussi à l’oxygène.</del><ins> est l’enzyme qui capte le carbone pour la plante, mais elle attrape parfois de l’oxygène par erreur.</ins> <del>Par temps chaud et sec, cette oxygénation gaspille du carbone déjà fixé dans un processus appelé</del> <ins>Quand il fait chaud et sec, cela arrive plus souvent, et la plante perd du carbone qu’elle avait déjà capté. C’est ce qu’on appelle la</ins> photorespiration <chip>Okafor, 2023</chip>",
+        "shorten": "La RuBisCO<del>, l’enzyme qui fixe le carbone dans le cycle de Calvin,</del> se lie aussi à l’oxygène. Par temps chaud et sec, <del>cette oxygénation</del><ins>cela</ins> gaspille du carbone déjà fixé<del> dans un processus appelé</del><ins> : c’est la</ins> photorespiration <chip>Okafor, 2023</chip>",
+        "formalize": "La RuBisCO, l’enzyme <del>qui fixe le</del><ins>responsable de la fixation du</ins> carbone dans le cycle de Calvin, <del>se lie aussi à l’oxygène. Par temps chaud et sec, cette oxygénation gaspille</del><ins>présente également une affinité pour l’oxygène. En conditions chaudes et arides, l’oxygénation qui en résulte dissipe</ins> du carbone déjà fixé dans un processus <del>appelé</del><ins>désigné sous le nom de</ins> photorespiration <chip>Okafor, 2023</chip>",
+        "translate": "<del>La RuBisCO, l’enzyme qui fixe le carbone dans le cycle de Calvin, se lie aussi à l’oxygène. Par temps chaud et sec, cette oxygénation gaspille du carbone déjà fixé dans un processus appelé photorespiration</del> <foreign>RuBisCO, the enzyme that fixes carbon in the Calvin cycle, also binds oxygen. In hot, dry conditions this oxygenation wastes fixed carbon in a process called photorespiration</foreign> <chip>Okafor, 2023</chip>"
+      },
+      "discussion": {
+        "formalize": "Nos valeurs pour le maïs <del>ont légèrement baissé</del><ins>présentent un léger déclin</ins> à 35 °C, ce qui <del>peut refléter</del><ins>pourrait être attribuable à</ins> la fermeture des stomates plutôt qu’à la photorespiration. <del>Refaire l’essai en contrôlant l’humidité séparerait les deux effets</del><ins>Une réplication à humidité contrôlée serait nécessaire pour distinguer les deux effets</ins>.",
+        "simplify": "Nos valeurs pour le maïs ont <del>légèrement</del><ins>un peu</ins> baissé à 35 °C<del>, ce qui peut refléter la fermeture des stomates plutôt que la photorespiration</del>. <ins>Les feuilles ont peut-être fermé leurs pores pour garder l’eau.</ins> <del>Refaire l’essai en contrôlant l’humidité séparerait les deux effets</del><ins>Recommencer avec une humidité stable permettrait d’en être sûr</ins>.",
+        "expand": "Nos valeurs pour le maïs ont légèrement baissé à 35 °C, ce qui peut refléter la fermeture des stomates plutôt que la photorespiration. <ins>Quand les stomates se ferment, moins de dioxyde de carbone entre dans la feuille : l’absorption baisse même si la voie C4 fonctionne normalement.</ins> Refaire l’essai en contrôlant l’humidité séparerait les deux effets.",
+        "shorten": "Nos valeurs pour le maïs ont légèrement baissé à 35 °C, <del>ce qui peut refléter</del><ins>peut-être à cause de</ins> la fermeture des stomates<del> plutôt que la photorespiration</del>. Refaire l’essai en contrôlant l’humidité <del>séparerait les deux effets</del><ins>le confirmerait</ins>."
+      }
+    },
+    "flashcard": {
+      "flip": "Sélectionnez la carte pour la retourner",
+      "flipBack": "Sélectionnez-la encore pour revoir la question",
+      "answerLabel": "Réponse",
+      "rateLabel": "Le saviez-vous bien ?",
+      "ratings": [
+        {
+          "label": "À revoir",
+          "interval": "1 minute"
+        },
+        {
+          "label": "Difficile",
+          "interval": "2 jours"
+        },
+        {
+          "label": "Bien",
+          "interval": "6 jours"
+        },
+        {
+          "label": "Facile",
+          "interval": "2 semaines"
+        }
+      ],
+      "cards": {
+        "calvin": {
+          "deck": "Cycle de Calvin",
+          "due": "4 cartes à réviser aujourd’hui",
+          "question": "Quelles sont les deux molécules formées quand le RuBP reçoit un dioxyde de carbone ?",
+          "answer": "Deux molécules de 3-phosphoglycérate (3-PGA). Le produit à six carbones est instable : il se scinde aussitôt.",
+          "source": "Biologie végétale, chapitre 3",
+          "page": "page 3"
+        },
+        "photosynthesis": {
+          "deck": "Photosynthèse",
+          "due": "11 cartes à réviser aujourd’hui",
+          "question": "Pourquoi la photorespiration gaspille-t-elle de l’énergie ?",
+          "answer": "Elle consomme de l’ATP et libère du dioxyde de carbone déjà fixé par la plante, sans produire de sucre.",
+          "source": "Biologie végétale, chapitre 3",
+          "page": "page 4"
+        }
+      }
+    },
+    "exam": {
+      "title": "Examen blanc de mi-semestre",
+      "clockLabel": "18 minutes et 42 secondes restantes",
+      "progress": "Question 7 sur 20",
+      "question": "Par temps chaud et sec, pourquoi la photorespiration augmente-t-elle chez les plantes C3 ?",
+      "optionsLabel": "Réponses",
+      "letters": ["A", "B", "C", "D"],
+      "options": [
+        "La feuille n’a plus de chlorophylle",
+        "Les stomates fermés laissent l’oxygène s’accumuler dans la feuille",
+        "L’eau n’atteint plus le photosystème II",
+        "L’ATP synthase travaille trop vite"
+      ],
+      "why": "Après l’examen : B est juste. Quand les stomates se ferment, le dioxyde de carbone baisse et l’oxygène monte, donc la rubisco fixe plus souvent l’oxygène. <chip>page 4</chip>"
+    },
+    "tutor": {
+      "opening": "Le photosystème II perd des électrons chaque fois que la lumière le frappe. Où pourrait-il en trouver d’autres ?",
+      "wrong": "Dans la chlorophylle ?",
+      "hint": "C’est justement la chlorophylle qui les perd. Pensez à ce que la plante absorbe par ses racines.",
+      "right": "L’eau ?",
+      "closing": "Oui. L’eau est scindée, ce qui rend les électrons. Cette étape libère aussi un gaz que nous respirons. Lequel ? <chip>diapositive 3</chip>"
+    },
+    "matrix": {
+      "label": "Matrice de littérature, défile horizontalement",
+      "columns": [
+        "Article",
+        "Question",
+        "Échantillon",
+        "Résultats clés",
+        "Limites",
+        "Efficacité d’utilisation de l’eau"
+      ],
+      "rows": [
+        {
+          "title": "The evolution of C4 photosynthesis: a synthesis",
+          "author": "Sandoval, 2004",
+          "cells": [
+            "Pourquoi et comment la voie C4 est-elle apparue tant de fois séparément ? <chip>p. 1</chip>",
+            "45 lignées indépendantes dans 19 familles de plantes <chip>p. 2</chip>",
+            "Peu de CO₂, de la chaleur et de l’aridité ont favorisé les plantes C4 <chip>p. 3</chip>",
+            "Les dates reposent sur des horloges moléculaires très imprécises <chip>p. 3</chip>",
+            "Environ 1,5 à 2 fois celle des C3 <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "C4 photosynthesis and water stress",
+          "author": "Lindqvist, 2009",
+          "cells": [
+            "Les C4 sont-elles plus ou moins sensibles à la sécheresse que les C3 ? <chip>p. 1</chip>",
+            "31 études, surtout des graminées C4 et du maïs <chip>p. 2</chip>",
+            "L’avantage tient en sécheresse modérée, pas en stress sévère <chip>p. 3</chip>",
+            "Surtout des essais en pot avec des sécheresses courtes <chip>p. 3</chip>",
+            "Environ 1,5 à 2 fois celle des C3 <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Drought constraints within one grass species",
+          "author": "Achebe, 2007",
+          "cells": [
+            "L’avantage des C4 résiste-t-il à la sécheresse au sein d’une même espèce ? <chip>p. 1</chip>",
+            "Sous-espèces C3 et C4, 8 plantes par traitement <chip>p. 2</chip>",
+            "La sous-espèce C4 a perdu son avantage en sécheresse sévère <chip>p. 3</chip>",
+            "Une seule espèce, en serre uniquement <chip>p. 3</chip>",
+            "Plus élevée seulement avec un bon arrosage <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Increasing water use efficiency along the C3 to C4 pathway",
+          "author": "Whitfield, 2014",
+          "cells": [
+            "Comment le comportement des stomates change-t-il entre C3 et C4 ? <chip>p. 1</chip>",
+            "11 espèces de <i>Flaveria</i>, de C3 à C4 <chip>p. 2</chip>",
+            "L’efficacité augmente par étapes, pas seulement au stade C4 complet <chip>p. 3</chip>",
+            "Suppose une température de feuille constante <chip>p. 3</chip>",
+            "Les espèces intermédiaires en gagnent déjà une partie <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Stomatal trait diversity amongst grasses",
+          "author": "Nakamura, 2011",
+          "cells": [
+            "La voie et l’habitat expliquent-ils les traits des stomates ? <chip>p. 1</chip>",
+            "62 espèces de graminées <chip>p. 2</chip>",
+            "Les graminées C4 avaient des stomates plus petits et plus denses <chip>p. 3</chip>",
+            "Cultivées pendant une seule saison <chip>p. 3</chip>",
+            "Non indiqué"
+          ]
+        }
+      ]
+    },
+    "ram": {
+      "label": "Mémoire de l’ordinateur",
+      "unit": "{size} Go",
+      "model": "Modèle suggéré",
+      "disk": "Taille sur le disque",
+      "goodFor": "Convient pour",
+      "once": "{size} Go, téléchargés une seule fois",
+      "advice": {
+        "4": "Questions rapides et cartes mémoire. Plus faible pour les longs textes et pour l’arabe.",
+        "8": "Questions, résumés, cartes mémoire et documents courts.",
+        "16": "Toute l’application, y compris les rapports plus longs.",
+        "32": "La meilleure qualité d’écriture et les documents les plus longs."
+      }
+    },
+    "board": {
+      "codeLabel": "Code de la classe : K 7 M, 2 Q X",
+      "names": ["Amina", "Yonas", "Claire", "Omar", "Leïla", "Mateo"],
+      "answering": "Reçoit une réponse",
+      "next": "Prochaine réponse",
+      "second": "Deuxième dans la file",
+      "reading": "Lit"
+    },
+    "privacyLine": {
+      "insideItems": [
+        "Vos fichiers et votre bibliothèque",
+        "Chaque question et chaque réponse",
+        "Le modèle d’IA lui-même",
+        "Les documents et leur historique",
+        "Cartes, quiz et notes obtenues",
+        "Surlignages et annotations",
+        "La recherche dans tout votre contenu",
+        "Exports et sauvegardes"
+      ]
+    }
+  },
+  "landing": {
+    "hero": {
+      "title": ["Interrogez votre manuel.", "Voyez la page."],
+      "lead": "ScholarDesk est une application pour étudier et écrire, avec l’IA à l’intérieur. Elle tourne sur votre ordinateur : elle marche sans internet et vos fichiers restent chez vous.",
+      "download": "Télécharger pour Windows",
+      "see": "Découvrir",
+      "note": "Gratuit. Aussi pour <link>macOS et Linux</link>.",
+      "demo": {
+        "chat": "Comparer les plantes C3 et C4",
+        "offline": "Hors ligne",
+        "question": "Quelle est la différence entre les plantes C3 et C4 ?",
+        "answer": "Les deux fabriquent du sucre avec le cycle de Calvin, mais elles captent le dioxyde de carbone différemment. Chez les plantes C3, la rubisco le fixe directement dans un composé à trois carbones [1]. Les plantes C4 le fixent d’abord dans un composé à quatre carbones grâce à la PEP carboxylase [2], puis le libèrent autour de la rubisco. À température égale, elles utilisent l’eau environ deux fois mieux [3], d’où la réussite du maïs par forte chaleur.",
+        "citation": "Citation {number}, {page}",
+        "sources": "Sources",
+        "pages": [
+          {
+            "source": "Biologie végétale, chapitre 3",
+            "page": "page 3",
+            "running": ["Biologie végétale", "Chapitre 3"],
+            "heading": "3.3 Le cycle de Calvin",
+            "before": "Le cycle de Calvin comporte trois phases. Pendant la fixation du carbone, l’enzyme rubisco attache le dioxyde de carbone à un sucre à cinq carbones, le ribulose bisphosphate (RuBP). <mark>Le produit à six carbones, instable, se scinde aussitôt en deux molécules de 3-phosphoglycérate (3-PGA).</mark>",
+            "caption": "Figure 3.4. Les trois phases du cycle de Calvin.",
+            "after": "Comme le premier produit stable est un composé à trois carbones, les plantes qui n’utilisent que cette voie sont dites C3. Le riz, le blé et le soja sont des plantes C3.",
+            "number": "3"
+          },
+          {
+            "source": "Biologie végétale, chapitre 3",
+            "page": "page 5",
+            "running": ["Biologie végétale", "Chapitre 3"],
+            "heading": "3.5 Les plantes C4",
+            "before": "Les plantes C4 réduisent la photorespiration en séparant dans l’espace la capture du carbone et le cycle de Calvin. <mark>Dans les cellules du mésophylle, l’enzyme PEP carboxylase fixe le dioxyde de carbone dans un composé à quatre carbones, l’oxaloacétate.</mark>",
+            "caption": "Figure 3.7. Coupe transversale d’une feuille de maïs. Les cellules de la gaine entourent chaque nervure.",
+            "after": "Ce composé passe dans les cellules de la gaine, où il libère du dioxyde de carbone autour de la rubisco. Comme le dioxyde de carbone y est concentré, la rubisco fixe rarement l’oxygène.",
+            "number": "5"
+          },
+          {
+            "source": "The evolution of C4 photosynthesis",
+            "page": "page 3",
+            "running": ["M. Sandoval", "Plant Evolution Review, 2004"],
+            "heading": "Résultats et discussion",
+            "before": "Un air pauvre en dioxyde de carbone, associé à la chaleur et à l’aridité, a favorisé l’apparition de la photosynthèse C4. La plupart des lignées datent des 30 derniers millions d’années, après la baisse du dioxyde de carbone.",
+            "caption": "Figure 2. Lignées C4 selon leur âge estimé, en millions d’années.",
+            "after": "<mark>À même température de feuille, les plantes C4 utilisent l’eau environ 1,5 à 2 fois plus efficacement que les plantes C3,</mark> car elles perdent moins d’eau pour chaque unité de carbone gagnée.",
+            "number": "3"
+          }
+        ],
+        "figures": {
+          "calvin": {
+            "alt": "Le cycle de Calvin en trois phases",
+            "name": ["Cycle", "de Calvin"],
+            "fixation": ["Fixation", "forme du 3-PGA"],
+            "reduction": ["Réduction", "utilise l’ATP"],
+            "regeneration": ["Régénération", "refait le RuBP"]
+          },
+          "leaf": {
+            "alt": "Coupe transversale d’une feuille de maïs : les cellules de la gaine entourent chaque nervure, au milieu du mésophylle",
+            "mesophyll": "Mésophylle",
+            "sheath": "Cellule de la gaine",
+            "vein": "Nervure",
+            "stoma": "Stomate"
+          },
+          "lineages": "Nuage de points des lignées C4 selon leur âge en millions d’années"
+        }
+      }
+    },
+    "facts": [
+      {
+        "title": "Sans internet",
+        "body": "Téléchargez-le une fois. Ensuite, tout ce que vous étudiez et écrivez se fait hors ligne."
+      },
+      {
+        "title": "Sans compte",
+        "body": "Ouvrez l’application et commencez. Il n’y a aucune inscription."
+      },
+      {
+        "title": "Sans frais",
+        "body": "Pas d’abonnement, pas de crédits, pas de fonction bloquée."
+      },
+      {
+        "title": "Sans machine spéciale",
+        "body": "Un portable avec 8 Go de mémoire et sans carte graphique suffit."
+      }
+    ],
+    "problem": {
+      "title": "Une bonne IA ne devrait pas dépendre d’un bon internet.",
+      "lead": "La plupart de ces outils demandent une connexion rapide, un paiement mensuel et une copie de vos fichiers. Cela exclut beaucoup d’élèves, d’enseignants et de chercheurs.",
+      "columns": ["Critère", "Un site d’IA classique", "ScholarDesk"],
+      "rows": [
+        {
+          "label": "Connexion",
+          "other": "Nécessaire à chaque question",
+          "ours": "Une seule fois, pour l’installation"
+        },
+        {
+          "label": "Prix",
+          "other": "Usage gratuit limité, puis mensuel",
+          "ours": "Gratuit"
+        },
+        {
+          "label": "Vos fichiers",
+          "other": "Envoyés sur les serveurs d’une entreprise",
+          "ours": "Restent sur votre ordinateur"
+        },
+        {
+          "label": "Réponses",
+          "other": "Souvent difficiles à vérifier",
+          "ours": "Reliées à la page d’où elles viennent"
+        },
+        {
+          "label": "Travail fini",
+          "other": "Du texte à mettre en forme vous-même",
+          "ours": "Un PDF, un fichier Word ou un diaporama soigné"
+        }
+      ]
+    },
+    "create": {
+      "title": "Écrivez une fois. Habillez de dix façons.",
+      "lead": "Décrivez ce qu’il vous faut et validez le plan. ScholarDesk rédige section par section, puis vous choisissez un thème. Changer de thème ne change jamais vos mots.",
+      "link": "Comment fonctionne la création",
+      "formats": [
+        {
+          "name": "PDF",
+          "note": "Prêt à rendre"
+        },
+        {
+          "name": "Word",
+          "note": "À modifier où vous voulez"
+        },
+        {
+          "name": "PowerPoint",
+          "note": "Graphiques modifiables"
+        },
+        {
+          "name": "Page web",
+          "note": "Un fichier, lisible partout"
+        },
+        {
+          "name": "Markdown",
+          "note": "Simple et portable"
+        }
+      ]
+    },
+    "refine": {
+      "title": "Changez un paragraphe, pas toute la page.",
+      "lead": "Sélectionnez un passage et dites ce que vous voulez. Vous voyez exactement ce qui changerait, et rien n’est enregistré sans votre accord.",
+      "link": "En savoir plus sur la retouche"
+    },
+    "ask": {
+      "title": "Apportez les fichiers que vous avez déjà.",
+      "lead": "Ajoutez un fichier et posez vos questions. ScholarDesk garde à côté de la réponse les passages utilisés.",
+      "shotAlt": "Une discussion dans ScholarDesk avec les passages cités à côté de la réponse",
+      "files": [
+        {
+          "name": "Manuels et articles",
+          "note": "S’ouvrent à la page citée"
+        },
+        {
+          "name": "Diaporamas de cours",
+          "note": "Lit aussi les notes de l’intervenant"
+        },
+        {
+          "name": "Documents Word et notes",
+          "note": "Et aussi EPUB, texte et Markdown"
+        },
+        {
+          "name": "Photos et numérisations",
+          "note": "Avec le lecteur de texte facultatif"
+        }
+      ]
+    },
+    "practice": {
+      "title": "Puis fermez le livre et testez-vous.",
+      "lead": "Les cartes, les quiz et les examens chronométrés viennent de vos propres documents, et chacun renvoie à sa source.",
+      "link": "Tous les outils d’étude",
+      "tutorTitle": "Ou laissez le tuteur poser les questions.",
+      "tutorLead": "Il donne d’abord des indices et la réponse en dernier : c’est vous qui réfléchissez."
+    },
+    "research": {
+      "title": "Cinq articles, un tableau, une page pour chaque case.",
+      "lead": "Choisissez les articles que vous avez réunis. ScholarDesk lit chacun d’eux et remplit la comparaison. Si un article ne dit rien, le tableau l’indique.",
+      "link": "Outils de recherche"
+    },
+    "privacy": {
+      "title": "Votre travail reste de ce côté de la ligne.",
+      "inside": "Sur votre ordinateur",
+      "outside": "En ligne, seulement si vous le demandez",
+      "outsideItems": [
+        {
+          "title": "Obtenir un modèle",
+          "body": "Un seul téléchargement, ou une copie depuis une clé USB."
+        },
+        {
+          "title": "Trouver de nouveaux articles",
+          "body": "Seuls vos mots de recherche sont envoyés."
+        },
+        {
+          "title": "Chercher des mises à jour",
+          "body": "Uniquement quand vous appuyez sur le bouton."
+        }
+      ],
+      "switch": "La recherche en ligne est désactivée tant que vous ne l’activez pas",
+      "link": "Lire la page Confidentialité"
+    },
+    "classroom": {
+      "board": "Donnez ce code à votre classe",
+      "title": "Un bon ordinateur suffit pour toute la classe.",
+      "lead": "L’ordinateur de l’enseignant fait tourner le modèle. Les élèves s’y connectent par le Wi-Fi de la salle avec un code de six caractères. L’école n’a pas besoin d’internet.",
+      "note": "Les fichiers des élèves restent sur leurs appareils. Leurs questions, et les courts passages nécessaires pour y répondre, vont vers l’ordinateur de l’enseignant.",
+      "link": "Préparer une classe"
+    },
+    "people": {
+      "title": "Pour qui",
+      "items": [
+        {
+          "title": "Élèves et étudiants",
+          "body": "Posez des questions sur le diaporama du cours, transformez un chapitre en vingt cartes, passez un examen blanc la veille et rendez un rapport de laboratoire qui a l’air fini."
+        },
+        {
+          "title": "Chercheurs",
+          "body": "Comparez vingt articles dans un tableau, sortez les chiffres de leurs PDF et rédigez une revue de littérature qui ne cite que votre bibliothèque."
+        },
+        {
+          "title": "Enseignants",
+          "body": "Préparez un plan de cours et un diaporama annoté, créez un quiz sur le chapitre de demain et partagez un modèle avec la salle."
+        },
+        {
+          "title": "Documents confidentiels",
+          "body": "Rédigez propositions, rapports et comptes rendus à partir de fichiers qui n’ont pas le droit de quitter le bâtiment."
+        }
+      ]
+    },
+    "laptop": {
+      "title": "Est-ce que ça marchera sur mon portable ?",
+      "lead": "Sans doute. Indiquez sa quantité de mémoire.",
+      "note": "ScholarDesk examine votre ordinateur au premier lancement et vous suggère un modèle."
+    },
+    "start": {
+      "title": "Trois étapes, puis vous pouvez débrancher.",
+      "steps": [
+        {
+          "title": "Installez l’application",
+          "body": "Sur Windows, macOS ou Linux. Sous Windows, aucun droit d’administrateur n’est nécessaire."
+        },
+        {
+          "title": "Obtenez un modèle",
+          "body": "Téléchargez celui qui est suggéré, importez un fichier depuis une clé USB ou rejoignez l’ordinateur de votre enseignant."
+        },
+        {
+          "title": "Ajoutez votre premier fichier",
+          "body": "Déposez un chapitre et posez une question. À partir de là, vous pouvez couper internet."
+        }
+      ]
+    },
+    "languages": {
+      "title": "English, français, العربية.",
+      "lead": "Toute l’application est traduite. En arabe, chaque écran se lit de droite à gauche.",
+      "shots": {
+        "fr": "L’écran d’accueil de ScholarDesk en français",
+        "en": "L’écran d’accueil de ScholarDesk en anglais",
+        "ar": "L’écran d’accueil de ScholarDesk en arabe, disposé de droite à gauche"
+      },
+      "comforts": [
+        {
+          "title": "Texte plus grand",
+          "body": "Réglez la taille de 90 à 150 %."
+        },
+        {
+          "title": "Police pour la dyslexie",
+          "body": "Un seul réglage, dans toute l’application."
+        },
+        {
+          "title": "Au clavier seulement",
+          "body": "Appuyez sur <kbd>Ctrl</kbd> <kbd>K</kbd> : toutes les actions sont là."
+        },
+        {
+          "title": "Clair et sombre",
+          "body": "Suit votre système, ou votre choix."
+        }
+      ]
+    },
+    "openSource": {
+      "title": "Un code ouvert, pour que vous puissiez tout vérifier.",
+      "lead": "Vous n’avez pas à nous croire sur parole quant à vos fichiers. Le code est public sous licence AGPL. Chacun peut le lire, l’améliorer et le partager, et les versions partagées doivent rester ouvertes elles aussi.",
+      "code": "Voir le code",
+      "help": "Participer"
+    },
+    "faq": {
+      "title": "Les premières questions",
+      "items": [
+        {
+          "question": "Est-ce vraiment gratuit ?",
+          "answer": "Oui. Pas de crédits, pas d’essai, pas de fonction payante. Rien ne tourne sur nos serveurs, donc il n’y a aucun coût à vous répercuter."
+        },
+        {
+          "question": "Est-ce que cela marche sans aucun internet ?",
+          "answer": "Oui, une fois l’installation faite. Il vous faut l’application et un modèle. Si l’ordinateur n’est jamais en ligne, copiez les deux depuis une clé USB."
+        },
+        {
+          "question": "Les réponses peuvent-elles être fausses ?",
+          "answer": "Oui. Un modèle qui tient sur un portable fait des erreurs. C’est pourquoi les réponses tirées de vos documents renvoient à leur page. Lisez la page quand c’est important."
+        },
+        {
+          "question": "Va-t-il inventer des références ?",
+          "answer": "Les citations ne peuvent renvoyer qu’à des documents de votre bibliothèque. Si un détail n’est pas dans la source, il est omis."
+        },
+        {
+          "question": "Pourquoi mon ordinateur affiche-t-il un avertissement à l’installation ?",
+          "answer": "Les installateurs ne sont pas encore signés auprès de Microsoft ou d’Apple, ce qui coûte de l’argent. La page de téléchargement explique comment vérifier le fichier et l’ouvrir en sécurité."
+        },
+        {
+          "question": "Existe-t-il une application pour téléphone ?",
+          "answer": "Non. ScholarDesk est fait pour les ordinateurs portables et de bureau."
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Cette page n’est pas dans le livre.",
+    "lead": "Le lien est peut-être ancien, ou l’adresse contient une faute de frappe.",
+    "home": "Aller à l’accueil",
+    "docs": "Chercher dans les guides",
+    "missing": "Pages manquantes"
+  }
+}

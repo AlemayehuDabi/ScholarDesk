@@ -1,0 +1,124 @@
+.book {
+  position: relative;
+  min-height: 690px;
+}
+.book-page {
+  position: absolute;
+  inset: 0;
+  background: #fffefb;
+  color: #22302a;
+  border-radius: 2px;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+  padding: clamp(26px, 3.1vw, 46px) clamp(24px, 3.4vw, 52px) 52px;
+  font: 400 1rem/1.58 var(--font-serif);
+  opacity: 0;
+  visibility: hidden;
+  transform: perspective(1800px) rotateY(-9deg);
+  transform-origin: left center;
+  transition:
+    opacity 0.34s,
+    transform 0.55s var(--ease-page),
+    visibility 0s 0.4s;
+  box-shadow:
+    inset 22px 0 26px -22px rgba(20, 40, 34, 0.22),
+    2px 1px 0 #f2f0e8,
+    3px 1px 0 #cfd2c9,
+    5px 2px 0 #f5f3ec,
+    6px 2px 0 #cfd2c9,
+    8px 3px 0 #f2f0e8,
+    9px 3px 0 #c3c8bf,
+    var(--shadow-lift);
+}
+.book-page.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.34s,
+    transform 0.55s var(--ease-page);
+}
+.book-page header,
+.book-page footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8438rem;
+  color: #6b7670;
+}
+.book-page header {
+  margin-bottom: 22px;
+}
+.book-page footer {
+  position: absolute;
+  bottom: 20px;
+  inset-inline: clamp(24px, 3.4vw, 52px);
+  justify-content: center;
+}
+.book-page h4 {
+  font: 500 1.6rem/1.15 var(--font-serif);
+  letter-spacing: -0.012em;
+  margin-bottom: 12px;
+}
+.book-page p + p {
+  margin-top: 0.7em;
+}
+.book-page .fig {
+  margin: 20px 0 8px;
+}
+.book-page figure {
+  margin-bottom: 16px;
+}
+.fig-label {
+  font: 400 18px var(--font-sans);
+  fill: #2c3f37;
+}
+.fig-label-strong {
+  font-weight: 600;
+}
+.book-page figcaption {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #55615b;
+}
+.is-open mark {
+  background-size: 100% 100%;
+}
+@media (max-width: 860px) {
+  .book {
+    min-height: 640px;
+  }
+  .book-page:not(.is-open),
+  [dir="rtl"] .book-page:not(.is-open) {
+    transform: none;
+  }
+}
+@media (max-width: 560px) {
+  .book-page {
+    font-size: 0.9375rem;
+  }
+}
+
+.book-page:lang(ar) {
+  font-size: 1.0938rem;
+}
+
+/* An Arabic book is bound on the right. */
+[dir="rtl"] .book-page {
+  transform: perspective(1800px) rotateY(9deg);
+  transform-origin: right center;
+  box-shadow:
+    inset -22px 0 26px -22px rgba(20, 40, 34, 0.22),
+    -2px 1px 0 #f2f0e8,
+    -3px 1px 0 #cfd2c9,
+    -5px 2px 0 #f5f3ec,
+    -6px 2px 0 #cfd2c9,
+    -8px 3px 0 #f2f0e8,
+    -9px 3px 0 #c3c8bf,
+    var(--shadow-lift);
+}
+[dir="rtl"] .book-page.is-open {
+  transform: none;
+}
+[dir="rtl"] .book-page mark {
+  background-position: 100% 0;
+}

@@ -1,0 +1,701 @@
+{
+  "meta": {
+    "home": {
+      "title": "ScholarDesk: study and write with AI that runs on your own computer",
+      "description": "A free, offline desktop app. Ask your own documents and see the page each answer came from. Write reports and slides. No account, no internet needed."
+    },
+    "features": {
+      "title": "Features: everything in ScholarDesk",
+      "description": "Create, refine, study, research and teach, all in one offline desktop app."
+    },
+    "create": {
+      "title": "Create reports, essays and slides offline with ScholarDesk",
+      "description": "Describe a document, approve the outline, and get a finished PDF, Word file or slide deck."
+    },
+    "refine": {
+      "title": "Refine your writing, one paragraph at a time",
+      "description": "Select text, say what to change, and accept or reject it. Every change can be undone."
+    },
+    "study": {
+      "title": "Study your own files with cited answers, flashcards and exams",
+      "description": "Ask questions, make flashcards and quizzes, sit timed exams and learn with a tutor, all from your own documents and offline."
+    },
+    "research": {
+      "title": "Research tools that show the page behind every claim",
+      "description": "Compare papers, extract tables and references, search open databases when you choose to, and keep Wikipedia offline."
+    },
+    "themes": {
+      "title": "Ten document themes for reports, essays and slides",
+      "description": "See every ScholarDesk theme, shown with real exports of the same report and slide deck."
+    },
+    "classroom": {
+      "title": "Classroom: one computer runs the AI for the whole room",
+      "description": "Share one model with every student over the classroom Wi-Fi. No internet needed."
+    },
+    "download": {
+      "title": "Download ScholarDesk for Windows, macOS and Linux",
+      "description": "Free installers for Windows, macOS and Linux, with help for security warnings and choosing a model."
+    },
+    "privacy": {
+      "title": "Privacy: what stays on your computer and what doesn’t",
+      "description": "ScholarDesk has no account and no tracking. See exactly what can go online, and when."
+    },
+    "docs": {
+      "title": "ScholarDesk documentation",
+      "description": "Short guides for setting up and using ScholarDesk."
+    },
+    "firstSteps": {
+      "title": "First steps with ScholarDesk",
+      "description": "Install ScholarDesk, get a model and ask your first question."
+    },
+    "changelog": {
+      "title": "Changelog",
+      "description": "What is new in each version of ScholarDesk."
+    },
+    "about": {
+      "title": "About ScholarDesk and how to help",
+      "description": "Why ScholarDesk exists, what it will always be, and how you can contribute."
+    },
+    "compare": {
+      "title": "Is ScholarDesk right for you?",
+      "description": "An honest comparison with AI websites and notes apps, including when to use something else."
+    },
+    "blog": {
+      "title": "Blog: notes from building ScholarDesk",
+      "description": "How ScholarDesk is made, and what we learned along the way."
+    },
+    "pageNumbers": {
+      "title": "Why every answer carries a page number",
+      "description": "A citation you can’t check is decoration. How ScholarDesk makes its citations land on the exact page."
+    },
+    "legal": {
+      "title": "Licence and notices",
+      "description": "ScholarDesk is licensed under the AGPL. See the open-source projects it is built on."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "This page isn’t in the book."
+    }
+  },
+  "header": {
+    "skip": "Skip to content",
+    "mainNav": "Main",
+    "mobileNav": "Mobile",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "nav": {
+    "features": "Features",
+    "themes": "Themes",
+    "classroom": "Classroom",
+    "privacy": "Privacy",
+    "docs": "Docs",
+    "create": "Create",
+    "refine": "Refine",
+    "study": "Study",
+    "research": "Research",
+    "download": "Download",
+    "firstSteps": "First steps",
+    "changelog": "Changelog",
+    "about": "About and contribute",
+    "blog": "Blog",
+    "compare": "Compare",
+    "legal": "Licence and notices"
+  },
+  "footer": {
+    "about": "A private, offline studio for studying and writing. Free and open source.",
+    "columns": {
+      "product": "Product",
+      "start": "Get started",
+      "project": "Project",
+      "trust": "Trust"
+    },
+    "license": "Licensed under the AGPL, version 3 or later",
+    "tracking": "This site has no cookies and no trackers",
+    "docs": "Documentation"
+  },
+  "backCover": {
+    "title": ["Download it once.", "It’s yours to keep."],
+    "lead": "Free for Windows, macOS and Linux. After setup it works without the internet, for as long as you like.",
+    "windows": "Download for Windows"
+  },
+  "themes": {
+    "academic": {
+      "name": "Academic",
+      "best": "reports, theses and papers",
+      "about": "Serif text, numbered headings and a running header. What an examiner expects to see."
+    },
+    "editorial": {
+      "name": "Editorial",
+      "best": "essays and long reads",
+      "about": "Warm paper, large serif headlines and a red rule. Made for reading from start to finish."
+    },
+    "classic-report": {
+      "name": "Classic Report",
+      "best": "formal reports with a cover and contents",
+      "about": "Opens with a cover page and a table of contents, then sets everything in a formal serif."
+    },
+    "modern": {
+      "name": "Modern",
+      "best": "proposals and business plans",
+      "about": "Blue bars beside bold headings. Clear at a glance in a meeting."
+    },
+    "minimal": {
+      "name": "Minimal",
+      "best": "notes and short essays",
+      "about": "A plain sans-serif and wide margins. Nothing on the page that isn’t yours."
+    },
+    "bold-pitch": {
+      "name": "Bold Pitch",
+      "best": "presentations that need to land",
+      "about": "Heavy type and strong blocks of colour that still read from the back row."
+    },
+    "obsidian": {
+      "name": "Obsidian",
+      "best": "dark documents and talks",
+      "about": "Charcoal pages with gold and soft green. Serif headings, sans-serif text."
+    },
+    "dark-slides": {
+      "name": "Dark Slides",
+      "best": "lectures in a dim room",
+      "about": "Deep navy with bright blue accents, for lectures with the lights down."
+    },
+    "teacher": {
+      "name": "Teacher",
+      "best": "lesson plans and handouts",
+      "about": "Bigger text, open spacing and friendly green headings for classroom handouts."
+    },
+    "resume": {
+      "name": "Résumé",
+      "best": "CVs and cover letters",
+      "about": "Two compact columns that keep a career on one page."
+    }
+  },
+  "demos": {
+    "studio": {
+      "label": "Document themes",
+      "bestFor": "Best for:",
+      "altBehind": "{theme} theme, first page",
+      "altFront": "{theme} theme, results page",
+      "altTitle": "{theme} theme, title slide",
+      "altSlide": "{theme} theme, slide"
+    },
+    "refine": {
+      "label": "Quick actions",
+      "foreignLang": "fr",
+      "actions": {
+        "simplify": "Simplify",
+        "shorten": "Shorten",
+        "formalize": "Make it formal",
+        "translate": "Translate",
+        "expand": "Expand"
+      },
+      "accept": "Accept change",
+      "reject": "Reject",
+      "pending": "Nothing changes until you accept it.",
+      "accepted": "Accepted and saved as version 6. You can undo it.",
+      "rejected": "Rejected. Your paragraph is unchanged.",
+      "lab": {
+        "simplify": "RuBisCO<del>, the enzyme that fixes carbon in the Calvin cycle, also binds oxygen.</del><ins> is the enzyme that captures carbon for the plant, but it sometimes grabs oxygen by mistake.</ins> <del>In hot, dry conditions this oxygenation wastes fixed carbon in a process called</del> <ins>When it is hot and dry this happens more, and the plant loses carbon it had already captured. This is called</ins> photorespiration <chip>Okafor, 2023</chip>",
+        "shorten": "RuBisCO<del>, the enzyme that fixes carbon in the Calvin cycle,</del> also binds oxygen. In hot, dry conditions this <del>oxygenation</del> wastes fixed carbon<del> in a process</del><ins>, which is</ins> called photorespiration <chip>Okafor, 2023</chip>",
+        "formalize": "RuBisCO, the enzyme <del>that fixes carbon in</del><ins>responsible for carbon fixation in</ins> the Calvin cycle, also <del>binds oxygen. In hot, dry conditions this oxygenation wastes</del><ins>exhibits affinity for oxygen. Under hot and arid conditions, the resulting oxygenation dissipates previously</ins> fixed carbon in a process <del>called</del><ins>termed</ins> photorespiration <chip>Okafor, 2023</chip>",
+        "translate": "<del>RuBisCO, the enzyme that fixes carbon in the Calvin cycle, also binds oxygen. In hot, dry conditions this oxygenation wastes fixed carbon in a process called photorespiration</del> <foreign>La RuBisCO, l’enzyme qui fixe le carbone dans le cycle de Calvin, se lie aussi à l’oxygène. Par temps chaud et sec, cette oxygénation gaspille du carbone déjà fixé : c’est la photorespiration</foreign> <chip>Okafor, 2023</chip>"
+      },
+      "discussion": {
+        "formalize": "Our maize values <del>fell slightly</del><ins>exhibited a marginal decline</ins> at 35 °C, which may <del>reflect</del><ins>be attributable to</ins> stomatal closure rather than photorespiration. A <del>repeat with controlled humidity would separate the two effects</del><ins>replication under controlled humidity would be required to distinguish between the two effects</ins>.",
+        "simplify": "Our maize values <del>fell slightly</del><ins>dropped a little</ins> at 35 °C<del>, which may reflect stomatal closure rather than photorespiration</del>. <ins>The leaves may have closed their pores to save water.</ins> <del>A repeat with controlled humidity would separate the two effects</del><ins>Doing the test again with steady humidity would tell us for sure</ins>.",
+        "expand": "Our maize values fell slightly at 35 °C, which may reflect stomatal closure rather than photorespiration. <ins>When stomata close, less carbon dioxide enters the leaf, so uptake falls even if the C4 pathway is working normally.</ins> A repeat with controlled humidity would separate the two effects.",
+        "shorten": "Our maize values fell slightly at 35 °C, <del>which may reflect</del><ins>perhaps from</ins> stomatal closure<del> rather than photorespiration</del>. A repeat with controlled humidity would <del>separate the two effects</del><ins>confirm it</ins>."
+      }
+    },
+    "flashcard": {
+      "flip": "Select the card to turn it over",
+      "flipBack": "Select again to see the question",
+      "answerLabel": "Answer",
+      "rateLabel": "How well did you know it?",
+      "ratings": [
+        {
+          "label": "Again",
+          "interval": "1 minute"
+        },
+        {
+          "label": "Hard",
+          "interval": "2 days"
+        },
+        {
+          "label": "Good",
+          "interval": "6 days"
+        },
+        {
+          "label": "Easy",
+          "interval": "2 weeks"
+        }
+      ],
+      "cards": {
+        "calvin": {
+          "deck": "Calvin cycle",
+          "due": "4 cards due today",
+          "question": "What are the two molecules formed when RuBP gains a carbon dioxide?",
+          "answer": "Two molecules of 3-phosphoglycerate (3-PGA). The six-carbon product is unstable, so it splits immediately.",
+          "source": "Plant Biology, chapter 3",
+          "page": "page 3"
+        },
+        "photosynthesis": {
+          "deck": "Photosynthesis",
+          "due": "11 cards due today",
+          "question": "Why does photorespiration waste energy?",
+          "answer": "It uses ATP and releases carbon dioxide the plant had already fixed, without making any sugar.",
+          "source": "Plant Biology, chapter 3",
+          "page": "page 4"
+        }
+      }
+    },
+    "exam": {
+      "title": "Midterm mock exam",
+      "clockLabel": "18 minutes 42 seconds left",
+      "progress": "Question 7 of 20",
+      "question": "On hot, dry days, why does photorespiration increase in C3 plants?",
+      "optionsLabel": "Answers",
+      "letters": ["A", "B", "C", "D"],
+      "options": [
+        "The leaf runs out of chlorophyll",
+        "Closed stomata let oxygen build up inside the leaf",
+        "Water stops reaching photosystem II",
+        "ATP synthase works too quickly"
+      ],
+      "why": "After the exam: B is right. When stomata close, carbon dioxide falls and oxygen rises, so rubisco binds oxygen more often. <chip>page 4</chip>"
+    },
+    "tutor": {
+      "opening": "Photosystem II loses electrons every time light hits it. Where could it get new ones?",
+      "wrong": "From chlorophyll?",
+      "hint": "Chlorophyll is what loses them. Think about what a plant takes up through its roots.",
+      "right": "Water?",
+      "closing": "Yes. Water is split, which gives the electrons back. That step also releases a gas we breathe. Which one? <chip>slide 3</chip>"
+    },
+    "matrix": {
+      "label": "Literature matrix, scrolls sideways",
+      "columns": [
+        "Paper",
+        "Question",
+        "Sample",
+        "Key findings",
+        "Limitations",
+        "Water-use efficiency"
+      ],
+      "rows": [
+        {
+          "title": "The evolution of C4 photosynthesis: a synthesis",
+          "author": "Sandoval, 2004",
+          "cells": [
+            "Why and how did the C4 pathway evolve so many separate times? <chip>p. 1</chip>",
+            "45 independent lineages across 19 plant families <chip>p. 2</chip>",
+            "Low CO₂ plus heat and aridity favoured C4 origins <chip>p. 3</chip>",
+            "Dates rest on molecular clocks with wide error ranges <chip>p. 3</chip>",
+            "About 1.5 to 2 times that of C3 <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "C4 photosynthesis and water stress",
+          "author": "Lindqvist, 2009",
+          "cells": [
+            "Is C4 more or less sensitive to drought than C3? <chip>p. 1</chip>",
+            "31 studies, mostly C4 grasses and maize <chip>p. 2</chip>",
+            "Keeps its advantage in mild drought, not in severe stress <chip>p. 3</chip>",
+            "Mostly pot experiments with short drought cycles <chip>p. 3</chip>",
+            "Roughly 1.5 to 2 times that of C3 <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Drought constraints within one grass species",
+          "author": "Achebe, 2007",
+          "cells": [
+            "Does the C4 advantage survive drought in a single species? <chip>p. 1</chip>",
+            "C3 and C4 subspecies, 8 plants per treatment <chip>p. 2</chip>",
+            "The C4 subspecies lost its advantage in severe drought <chip>p. 3</chip>",
+            "Single species, greenhouse only <chip>p. 3</chip>",
+            "Higher only when well watered <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Increasing water use efficiency along the C3 to C4 pathway",
+          "author": "Whitfield, 2014",
+          "cells": [
+            "How does stomatal behaviour change between C3 and C4 species? <chip>p. 1</chip>",
+            "11 <i>Flaveria</i> species, C3 to C4 <chip>p. 2</chip>",
+            "Efficiency rises step by step, not only at full C4 <chip>p. 3</chip>",
+            "Assumes constant leaf temperature <chip>p. 3</chip>",
+            "Intermediate species already gain part of it <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Stomatal trait diversity amongst grasses",
+          "author": "Nakamura, 2011",
+          "cells": [
+            "Do pathway and habitat explain stomatal traits? <chip>p. 1</chip>",
+            "62 grass species <chip>p. 2</chip>",
+            "C4 grasses had smaller, denser stomata <chip>p. 3</chip>",
+            "Grown for a single season <chip>p. 3</chip>",
+            "Not reported"
+          ]
+        }
+      ]
+    },
+    "ram": {
+      "label": "Computer memory",
+      "unit": "{size} GB",
+      "model": "Suggested model",
+      "disk": "Size on disk",
+      "goodFor": "Good for",
+      "once": "{size} GB, downloaded once",
+      "advice": {
+        "4": "Quick questions and flashcards. Weaker at long writing and at Arabic.",
+        "8": "Questions, summaries, flashcards and shorter documents.",
+        "16": "Everything in the app, including longer reports.",
+        "32": "The best writing quality and the longest documents."
+      }
+    },
+    "board": {
+      "codeLabel": "Class code K 7 M, 2 Q X",
+      "names": ["Amina", "Yonas", "Claire", "Omar", "Leïla", "Mateo"],
+      "answering": "Getting an answer",
+      "next": "Next in line",
+      "second": "Second in line",
+      "reading": "Reading"
+    },
+    "privacyLine": {
+      "insideItems": [
+        "Your files and library",
+        "Every question and answer",
+        "The AI model itself",
+        "Documents and their history",
+        "Flashcards, quizzes, scores",
+        "Highlights and notes",
+        "Search across everything",
+        "Exports and backups"
+      ]
+    }
+  },
+  "landing": {
+    "hero": {
+      "title": ["Ask your textbook.", "See the page."],
+      "lead": "ScholarDesk is a study and writing app with the AI built in. It runs on your own computer, so it works without internet and your files stay with you.",
+      "download": "Download for Windows",
+      "see": "See what it does",
+      "note": "Free. Also for <link>macOS and Linux</link>.",
+      "demo": {
+        "chat": "C3 and C4 plants compared",
+        "offline": "Working offline",
+        "question": "What is the difference between C3 and C4 plants?",
+        "answer": "Both build sugar with the Calvin cycle, but they capture carbon dioxide differently. In C3 plants, rubisco fixes it directly into a three-carbon compound [1]. C4 plants first fix it into a four-carbon compound with PEP carboxylase [2], then release it around rubisco. They use water about twice as well at the same temperature [3], which is why maize thrives in the heat.",
+        "citation": "Citation {number}, {page}",
+        "sources": "Sources",
+        "pages": [
+          {
+            "source": "Plant Biology, chapter 3",
+            "page": "page 3",
+            "running": ["Plant Biology", "Chapter 3"],
+            "heading": "3.3 The Calvin cycle",
+            "before": "The Calvin cycle has three phases. In carbon fixation the enzyme rubisco attaches carbon dioxide to the five-carbon sugar ribulose bisphosphate (RuBP). <mark>The unstable six-carbon product splits immediately into two molecules of 3-phosphoglycerate (3-PGA).</mark>",
+            "caption": "Figure 3.4. The three phases of the Calvin cycle.",
+            "after": "Because the first stable product is a three-carbon compound, plants that rely on this pathway alone are called C3 plants. Rice, wheat and soybeans are C3 plants.",
+            "number": "3"
+          },
+          {
+            "source": "Plant Biology, chapter 3",
+            "page": "page 5",
+            "running": ["Plant Biology", "Chapter 3"],
+            "heading": "3.5 C4 plants",
+            "before": "C4 plants reduce photorespiration by separating carbon capture from the Calvin cycle in space. <mark>In mesophyll cells the enzyme PEP carboxylase fixes carbon dioxide into a four-carbon compound, oxaloacetate.</mark>",
+            "caption": "Figure 3.7. Cross-section of a maize leaf. Bundle-sheath cells form a ring around each vein.",
+            "after": "The four-carbon compound is carried into bundle-sheath cells, where it releases carbon dioxide around rubisco. Because carbon dioxide is concentrated there, rubisco rarely binds oxygen.",
+            "number": "5"
+          },
+          {
+            "source": "The evolution of C4 photosynthesis",
+            "page": "page 3",
+            "running": ["M. Sandoval", "Plant Evolution Review, 2004"],
+            "heading": "Results and discussion",
+            "before": "Low atmospheric carbon dioxide combined with heat and aridity favoured the origin of C4 photosynthesis. Most lineages arose in the last 30 million years, after carbon dioxide levels fell.",
+            "caption": "Figure 2. C4 lineages by estimated age, in millions of years.",
+            "after": "<mark>At the same leaf temperature, C4 plants reach water-use efficiency roughly 1.5 to 2 times that of C3 plants,</mark> because they lose less water for each unit of carbon gained.",
+            "number": "3"
+          }
+        ],
+        "figures": {
+          "calvin": {
+            "alt": "The Calvin cycle in three phases",
+            "name": ["Calvin", "cycle"],
+            "fixation": ["Carbon fixation", "makes 3-PGA"],
+            "reduction": ["Reduction", "uses ATP"],
+            "regeneration": ["Regeneration", "ATP rebuilds RuBP"]
+          },
+          "leaf": {
+            "alt": "Cross-section of a maize leaf: bundle-sheath cells ring each vein, surrounded by mesophyll cells",
+            "mesophyll": "Mesophyll cell",
+            "sheath": "Bundle-sheath cell",
+            "vein": "Vein",
+            "stoma": "Stoma"
+          },
+          "lineages": "Dot plot of C4 lineages by age in millions of years"
+        }
+      }
+    },
+    "facts": [
+      {
+        "title": "No internet needed",
+        "body": "Download it once. After that, everything you study and write works offline."
+      },
+      {
+        "title": "No account",
+        "body": "Open the app and start. There is nothing to sign up for."
+      },
+      {
+        "title": "No cost",
+        "body": "No subscription, no credits, no locked features."
+      },
+      {
+        "title": "No special computer",
+        "body": "It runs on a laptop with 8 GB of memory and no graphics card."
+      }
+    ],
+    "problem": {
+      "title": "Good AI tools shouldn’t depend on good internet.",
+      "lead": "Most of them need a fast connection, a monthly payment and a copy of your files. That leaves out a lot of students, teachers and researchers.",
+      "columns": ["What", "A typical AI website", "ScholarDesk"],
+      "rows": [
+        {
+          "label": "Connection",
+          "other": "Needed for every question",
+          "ours": "Needed once, to set up"
+        },
+        {
+          "label": "Price",
+          "other": "Limited free use, then monthly",
+          "ours": "Free"
+        },
+        {
+          "label": "Your files",
+          "other": "Uploaded to a company’s servers",
+          "ours": "Stay on your computer"
+        },
+        {
+          "label": "Answers",
+          "other": "Often hard to check",
+          "ours": "Linked to the page they came from"
+        },
+        {
+          "label": "Finished work",
+          "other": "Text you still have to format",
+          "ours": "A designed PDF, Word file or slide deck"
+        }
+      ]
+    },
+    "create": {
+      "title": "Write it once. Dress it ten ways.",
+      "lead": "Describe what you need and approve the outline. ScholarDesk writes it section by section, then you choose a theme. Changing the theme never changes your words.",
+      "link": "How creating works",
+      "formats": [
+        {
+          "name": "PDF",
+          "note": "Ready to hand in"
+        },
+        {
+          "name": "Word",
+          "note": "Keep editing anywhere"
+        },
+        {
+          "name": "PowerPoint",
+          "note": "Charts stay editable"
+        },
+        {
+          "name": "Web page",
+          "note": "One file, opens anywhere"
+        },
+        {
+          "name": "Markdown",
+          "note": "Plain and portable"
+        }
+      ]
+    },
+    "refine": {
+      "title": "Change one paragraph, not the whole page.",
+      "lead": "Select some text and say what you want. You see exactly what would change, and nothing is saved until you accept it.",
+      "link": "More about refining"
+    },
+    "ask": {
+      "title": "Bring the files you already have.",
+      "lead": "Add a file and ask about it. ScholarDesk keeps the passages it used beside the answer.",
+      "shotAlt": "A chat in ScholarDesk with cited passages listed beside the answer",
+      "files": [
+        {
+          "name": "Textbooks and papers",
+          "note": "Opens at the cited page"
+        },
+        {
+          "name": "Lecture slides",
+          "note": "Reads the speaker notes too"
+        },
+        {
+          "name": "Word documents and notes",
+          "note": "Also EPUB, text and Markdown"
+        },
+        {
+          "name": "Photos and scans",
+          "note": "With the optional text reader"
+        }
+      ]
+    },
+    "practice": {
+      "title": "Then close the book and test yourself.",
+      "lead": "Flashcards, quizzes and timed exams are made from your own material, and every one of them links back to its source.",
+      "link": "All the study tools",
+      "tutorTitle": "Or let the tutor ask the questions.",
+      "tutorLead": "It gives hints first and the answer last, so you do the thinking."
+    },
+    "research": {
+      "title": "Five papers, one table, every cell with its page.",
+      "lead": "Choose the papers you have collected. ScholarDesk reads each one and fills in the comparison. If a paper doesn’t say, the table says so.",
+      "link": "Research tools"
+    },
+    "privacy": {
+      "title": "Your work stays on this side of the line.",
+      "inside": "On your computer",
+      "outside": "Online, only when you ask",
+      "outsideItems": [
+        {
+          "title": "Getting a model",
+          "body": "One download, or copy it from a USB stick."
+        },
+        {
+          "title": "Finding new papers",
+          "body": "Only your search words are sent."
+        },
+        {
+          "title": "Checking for updates",
+          "body": "Only when you press the button."
+        }
+      ],
+      "switch": "Online research is off until you turn it on",
+      "link": "Read the privacy page"
+    },
+    "classroom": {
+      "board": "Give your class this code",
+      "title": "One good computer can serve the whole class.",
+      "lead": "The teacher’s computer runs the model. Students connect over the room’s Wi-Fi with a six-character code. The school doesn’t need internet.",
+      "note": "Students’ files stay on their own devices. Their questions, and the short passages needed to answer them, go to the teacher’s computer.",
+      "link": "Set up a classroom"
+    },
+    "people": {
+      "title": "Who it is for",
+      "items": [
+        {
+          "title": "Students",
+          "body": "Ask about the lecture slides, turn a chapter into twenty flashcards, sit a timed mock exam the night before, and hand in a lab report that looks finished."
+        },
+        {
+          "title": "Researchers",
+          "body": "Compare twenty papers in one table, pull the numbers out of their PDFs, and draft a literature review that cites only what is in your library."
+        },
+        {
+          "title": "Teachers",
+          "body": "Build a lesson plan and slides with speaker notes, make a quiz from tomorrow’s chapter, and share one model with the room."
+        },
+        {
+          "title": "Anyone with private documents",
+          "body": "Write proposals, reports and minutes from files that are not allowed to leave the building."
+        }
+      ]
+    },
+    "laptop": {
+      "title": "Will it run on my laptop?",
+      "lead": "Probably. Choose how much memory it has.",
+      "note": "ScholarDesk checks your computer on first launch and suggests a model for you."
+    },
+    "start": {
+      "title": "Three steps, then you can unplug.",
+      "steps": [
+        {
+          "title": "Install the app",
+          "body": "On Windows, macOS or Linux. You don’t need administrator rights on Windows."
+        },
+        {
+          "title": "Get a model",
+          "body": "Download the suggested one, import a file from a USB stick, or join your teacher’s computer."
+        },
+        {
+          "title": "Add your first file",
+          "body": "Drop in a chapter and ask it something. From here on you can turn the internet off."
+        }
+      ]
+    },
+    "languages": {
+      "title": "English, français, العربية.",
+      "lead": "The whole app is translated. In Arabic, every screen is laid out from right to left.",
+      "shots": {
+        "fr": "The ScholarDesk home screen in French",
+        "en": "The ScholarDesk home screen in English",
+        "ar": "The ScholarDesk home screen in Arabic, laid out from right to left"
+      },
+      "comforts": [
+        {
+          "title": "Larger text",
+          "body": "Scale everything from 90 to 150 percent."
+        },
+        {
+          "title": "Dyslexia-friendly font",
+          "body": "One switch, across the whole app."
+        },
+        {
+          "title": "Keyboard only",
+          "body": "Press <kbd>Ctrl</kbd> <kbd>K</kbd> and every action is there."
+        },
+        {
+          "title": "Light and dark",
+          "body": "Follows your system, or choose one."
+        }
+      ]
+    },
+    "openSource": {
+      "title": "Open source, so you can check all of this.",
+      "lead": "You don’t have to take our word for what the app does with your files. The code is public under the AGPL licence. Anyone can read it, improve it and share it, and shared versions have to stay open too.",
+      "code": "View the code",
+      "help": "Help build it"
+    },
+    "faq": {
+      "title": "Questions people ask first",
+      "items": [
+        {
+          "question": "Is it really free?",
+          "answer": "Yes. There are no credits, trials or paid features. Nothing runs on our servers, so there are no running costs to pass on to you."
+        },
+        {
+          "question": "Does it work with no internet at all?",
+          "answer": "Yes, once it is set up. You need the app and one model. If the computer is never online, copy both from a USB stick."
+        },
+        {
+          "question": "Can the answers be wrong?",
+          "answer": "Yes. A model that fits on a laptop makes mistakes. That is why answers from your documents link to the page they came from. Read the page when it matters."
+        },
+        {
+          "question": "Will it invent references?",
+          "answer": "Citations can only point to documents in your library. If a detail isn’t in the source, it is left out."
+        },
+        {
+          "question": "Why does my computer warn me when I install it?",
+          "answer": "The installers aren’t signed by Microsoft or Apple yet, which costs money. The download page shows how to check the file and open it safely."
+        },
+        {
+          "question": "Is there a phone app?",
+          "answer": "No. ScholarDesk is for laptops and desktop computers."
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "This page isn’t in the book.",
+    "lead": "The link may be old, or the address may have a typing mistake.",
+    "home": "Go to the home page",
+    "docs": "Search the guides",
+    "missing": "Missing pages"
+  }
+}
