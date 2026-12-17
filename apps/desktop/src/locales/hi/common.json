@@ -1,0 +1,125 @@
+{
+  "app": {
+    "name": "ScholarDesk",
+    "tagline": "निजी, ऑफ़लाइन अध्ययन और लेखन स्टूडियो"
+  },
+  "nav": {
+    "home": "होम",
+    "create": "बनाएँ",
+    "study": "अध्ययन",
+    "library": "लाइब्रेरी",
+    "research": "शोध",
+    "models": "मॉडल",
+    "packs": "नॉलेज पैक",
+    "settings": "सेटिंग",
+    "chat": "चैट",
+    "recent": "हाल के",
+    "system": "इस कंप्यूटर पर"
+  },
+  "actions": {
+    "commandPalette": "कार्रवाइयाँ खोजें…",
+    "collapse": "पैनल छोटा करें",
+    "expand": "पैनल बड़ा करें",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "retry": "फिर कोशिश करें",
+    "stop": "रोकें",
+    "close": "बंद करें",
+    "delete": "हटाएँ",
+    "undo": "पूर्ववत करें",
+    "redo": "फिर से करें",
+    "send": "भेजें",
+    "back": "वापस",
+    "next": "आगे"
+  },
+  "status": {
+    "backendOk": "इंजन तैयार है",
+    "backendDown": "इंजन से संपर्क नहीं हो पा रहा",
+    "connecting": "इंजन शुरू हो रहा है…",
+    "offline": "ऑफ़लाइन मोड",
+    "online": "ऑनलाइन शोध चालू है",
+    "private": "कुछ भी इस कंप्यूटर से बाहर नहीं जाता"
+  },
+  "settings": {
+    "title": "सेटिंग",
+    "language": "भाषा",
+    "theme": "थीम",
+    "themeLight": "लाइट",
+    "themeDark": "डार्क",
+    "themeSystem": "सिस्टम",
+    "textSize": "टेक्स्ट का आकार",
+    "dyslexiaFont": "डिस्लेक्सिया के अनुकूल फ़ॉन्ट",
+    "online": "ऑनलाइन शोध",
+    "onlineHelp": "डिफ़ॉल्ट रूप से बंद। केवल खोज के शब्द बाहर जाते हैं; आपके दस्तावेज़ कभी इस डिवाइस से बाहर नहीं जाते।",
+    "contactEmail": "संपर्क ईमेल (वैकल्पिक)",
+    "contactEmailHelp": "कुछ मुफ़्त डेटाबेस संपर्क पता माँगते हैं, ताकि कोई प्रोग्राम गड़बड़ करे तो वे आपसे संपर्क कर सकें। यह केवल तब भेजा जाता है जब ऑनलाइन शोध चालू हो।"
+  },
+  "home": {
+    "welcome": "आज आप किस पर काम कर रहे हैं?",
+    "recentTitle": "जहाँ छोड़ा था, वहीं से शुरू करें",
+    "startTitle": "कुछ नया शुरू करें",
+    "todayTitle": "आज",
+    "studyDashboard": "अध्ययन डैशबोर्ड",
+    "cardsDue": "फ़्लैशकार्ड बाकी हैं",
+    "dueHint": "छोटा सा सत्र उन्हें ताज़ा रखता है।",
+    "noneDue": "आज कुछ बाकी नहीं है।",
+    "startReview": "रिव्यू शुरू करें",
+    "streak": "{{count}} दिन की अध्ययन स्ट्रीक",
+    "greeting": {
+      "morning": "सुप्रभात।",
+      "afternoon": "नमस्कार।",
+      "evening": "शुभ संध्या।"
+    },
+    "askLabel": "अपनी लाइब्रेरी से पूछें",
+    "askPlaceholder": "अपने दस्तावेज़ों के बारे में कुछ भी पूछें…",
+    "askHint": "उत्तर में उस पेज का हवाला होता है जहाँ से वे लिए गए हैं।",
+    "ask": "पूछें",
+    "suggestions": "सुझाए गए प्रश्न",
+    "chatRow": "चैट",
+    "tileDocTitle": "दस्तावेज़ लिखें",
+    "tileDocBody": "प्रॉम्प्ट से रिपोर्ट, निबंध या थीसिस अध्याय",
+    "tileSlidesTitle": "PDF से स्लाइड",
+    "tileSlidesBody": "किसी अध्याय को स्पीकर नोट्स वाली डेक में बदलें",
+    "tileCardsTitle": "फ़्लैशकार्ड बनाएँ",
+    "tileCardsBody": "किसी दस्तावेज़, अध्याय या आपकी हाइलाइट से",
+    "tileMatrixTitle": "शोध पत्रों की तुलना करें",
+    "tileMatrixBody": "कई पेपर के लिए साहित्य मैट्रिक्स बनाएँ",
+    "weakest": "सबसे कमज़ोर विषय: {{topic}}",
+    "lastWeek": "पिछले 7 दिन"
+  },
+  "errors": {
+    "generic": "कुछ गड़बड़ हो गई।",
+    "notFound": "पेज नहीं मिला"
+  },
+  "palette": {
+    "title": "कमांड पैलेट",
+    "placeholder": "कोई कमांड लिखें…",
+    "empty": "कोई मेल खाती कार्रवाई नहीं",
+    "groups": {
+      "navigate": "यहाँ जाएँ",
+      "view": "दृश्य",
+      "chat": "चैट",
+      "language": "भाषा"
+    },
+    "toggleTheme": "डार्क मोड बदलें",
+    "toggleSidebar": "साइडबार बदलें",
+    "toggleRightPanel": "साइड पैनल बदलें",
+    "newChat": "नई चैट",
+    "goTo": "{{page}} पर जाएँ",
+    "switchTo": "भाषा बदलकर {{language}} करें",
+    "lang": {
+      "en": "Switch language to English",
+      "fr": "Switch language to Français",
+      "ar": "Switch language to العربية",
+      "es": "Switch language to Español",
+      "pt-BR": "Switch language to Português (Brasil)",
+      "de": "Switch language to Deutsch",
+      "tr": "Switch language to Türkçe",
+      "ru": "Switch language to Русский",
+      "hi": "Switch language to हिन्दी",
+      "ko": "Switch language to 한국어",
+      "zh-Hans": "Switch language to 简体中文",
+      "ja": "Switch language to 日本語"
+    }
+  }
+}

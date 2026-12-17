@@ -1,0 +1,23 @@
+{
+  "title": "Copias de seguridad de proyectos",
+  "help": "Guarda un proyecto completo (artículos, documentos, chats y tarjetas) en un solo archivo que puedes llevar en una memoria USB y restaurar en otro equipo.",
+  "noProjects": "Aún no hay proyectos para respaldar.",
+  "project": "Proyecto",
+  "make": "Hacer copia",
+  "working": "Procesando…",
+  "made": "Copia guardada: {{name}}",
+  "list": "Copias en este equipo",
+  "restore": "Restaurar",
+  "restoreOne": "Restaurar {{project}}",
+  "saveCopy": "Guardar una copia…",
+  "saveCopyOne": "Guardar una copia de {{project}}",
+  "savedTo": "Guardado: {{where}}",
+  "delete": "Eliminar",
+  "deleteOne": "Eliminar la copia de {{project}}",
+  "confirmDelete": "¿Eliminar {{name}}?",
+  "restored": "Restaurado como «{{name}}».",
+  "fromFile": "Restaurar desde un archivo",
+  "chooseFile": "Elegir un archivo de copia…",
+  "pathLabel": "Ruta del archivo de copia",
+  "error": "Algo salió mal: {{error}}"
+}

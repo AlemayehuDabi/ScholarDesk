@@ -1,0 +1,125 @@
+{
+  "app": {
+    "name": "ScholarDesk",
+    "tagline": "Estúdio privado e offline de estudo e escrita"
+  },
+  "nav": {
+    "home": "Início",
+    "create": "Criar",
+    "study": "Estudo",
+    "library": "Biblioteca",
+    "research": "Pesquisa",
+    "models": "Modelos",
+    "packs": "Pacotes de conhecimento",
+    "settings": "Configurações",
+    "chat": "Chat",
+    "recent": "Recentes",
+    "system": "Neste computador"
+  },
+  "actions": {
+    "commandPalette": "Buscar ações…",
+    "collapse": "Recolher painel",
+    "expand": "Expandir painel",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "retry": "Tentar de novo",
+    "stop": "Parar",
+    "close": "Fechar",
+    "delete": "Excluir",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "send": "Enviar",
+    "back": "Voltar",
+    "next": "Avançar"
+  },
+  "status": {
+    "backendOk": "Mecanismo pronto",
+    "backendDown": "Mecanismo inacessível",
+    "connecting": "Iniciando o mecanismo…",
+    "offline": "Modo offline",
+    "online": "Pesquisa online ativada",
+    "private": "Nada sai deste computador"
+  },
+  "settings": {
+    "title": "Configurações",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
+    "textSize": "Tamanho do texto",
+    "dyslexiaFont": "Fonte para dislexia",
+    "online": "Pesquisa online",
+    "onlineHelp": "Desativada por padrão. Só as buscas saem do computador; seus documentos nunca saem deste dispositivo.",
+    "contactEmail": "E-mail de contato (opcional)",
+    "contactEmailHelp": "Alguns bancos de dados gratuitos pedem um e-mail de contato para falar com você caso um programa se comporte mal. Ele só é enviado quando a pesquisa online está ativada."
+  },
+  "home": {
+    "welcome": "No que você está trabalhando hoje?",
+    "recentTitle": "Continue de onde parou",
+    "startTitle": "Comece algo novo",
+    "todayTitle": "Hoje",
+    "studyDashboard": "Painel de estudo",
+    "cardsDue": "flashcards para revisar",
+    "dueHint": "Uma sessão curta ajuda a manter tudo fresco.",
+    "noneDue": "Nada para revisar hoje.",
+    "startReview": "Iniciar revisão",
+    "streak": "Sequência de {{count}} dias de estudo",
+    "greeting": {
+      "morning": "Bom dia.",
+      "afternoon": "Boa tarde.",
+      "evening": "Boa noite."
+    },
+    "askLabel": "Pergunte à sua biblioteca",
+    "askPlaceholder": "Pergunte qualquer coisa sobre seus documentos…",
+    "askHint": "As respostas citam a página de onde vieram.",
+    "ask": "Perguntar",
+    "suggestions": "Perguntas sugeridas",
+    "chatRow": "Chat",
+    "tileDocTitle": "Escrever um documento",
+    "tileDocBody": "Relatório, redação ou capítulo de tese a partir de um pedido",
+    "tileSlidesTitle": "Slides a partir de um PDF",
+    "tileSlidesBody": "Transforme um capítulo em apresentação com notas do apresentador",
+    "tileCardsTitle": "Criar flashcards",
+    "tileCardsBody": "A partir de um documento, um capítulo ou seus destaques",
+    "tileMatrixTitle": "Comparar artigos",
+    "tileMatrixBody": "Monte uma matriz de literatura com vários artigos",
+    "weakest": "Tópico mais fraco: {{topic}}",
+    "lastWeek": "Últimos 7 dias"
+  },
+  "errors": {
+    "generic": "Algo deu errado.",
+    "notFound": "Página não encontrada"
+  },
+  "palette": {
+    "title": "Paleta de comandos",
+    "placeholder": "Digite um comando…",
+    "empty": "Nenhuma ação encontrada",
+    "groups": {
+      "navigate": "Ir para",
+      "view": "Exibir",
+      "chat": "Chat",
+      "language": "Idioma"
+    },
+    "toggleTheme": "Alternar modo escuro",
+    "toggleSidebar": "Alternar barra lateral",
+    "toggleRightPanel": "Alternar painel lateral",
+    "newChat": "Novo chat",
+    "goTo": "Ir para {{page}}",
+    "switchTo": "Mudar o idioma para {{language}}",
+    "lang": {
+      "en": "Switch language to English",
+      "fr": "Switch language to Français",
+      "ar": "Switch language to العربية",
+      "es": "Switch language to Español",
+      "pt-BR": "Switch language to Português (Brasil)",
+      "de": "Switch language to Deutsch",
+      "tr": "Switch language to Türkçe",
+      "ru": "Switch language to Русский",
+      "hi": "Switch language to हिन्दी",
+      "ko": "Switch language to 한국어",
+      "zh-Hans": "Switch language to 简体中文",
+      "ja": "Switch language to 日本語"
+    }
+  }
+}

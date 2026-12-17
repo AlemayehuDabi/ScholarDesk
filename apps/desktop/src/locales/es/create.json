@@ -1,0 +1,447 @@
+{
+  "title": "Crear un documento",
+  "subtitle": "Describe lo que necesitas. Revisarás el esquema antes de que se escriba nada.",
+  "kinds": {
+    "document": "Documento",
+    "presentation": "Presentación"
+  },
+  "docKind": {
+    "report": "Informe",
+    "essay": "Ensayo",
+    "slides": "Diapositivas",
+    "cv": "CV",
+    "letter": "Carta",
+    "notes": "Apuntes",
+    "lesson_plan": "Plan de clase",
+    "proposal": "Propuesta",
+    "minutes": "Acta",
+    "custom": "Documento"
+  },
+  "gallery": {
+    "templates": "Empieza con una plantilla",
+    "blank": "En blanco",
+    "blankDesc": "Una página vacía. Describe abajo lo que quieres o escríbelo tú mismo.",
+    "describe": "Describe lo que quieres",
+    "promptPlaceholder": "p. ej. Introducción a la fotosíntesis para biología de primer año, 12 diapositivas",
+    "sources": "Usar mis documentos como fuentes",
+    "noSources": "Aún no hay documentos en tu Biblioteca.",
+    "slideCount": "Número de diapositivas",
+    "targetWords": "Extensión (palabras)",
+    "tone": "Tono",
+    "level": "Nivel de lectura",
+    "create": "Redactar el esquema",
+    "creating": "Creando…",
+    "yourDocs": "Tus documentos",
+    "noDocs": "Aún no hay nada. Elige una plantilla para empezar.",
+    "open": "Abrir",
+    "confirmDelete": "¿Eliminar «{{title}}»? Esta acción no se puede deshacer.",
+    "delete": "Eliminar",
+    "stepsLabel": "Progreso",
+    "steps": {
+      "describe": "Describir",
+      "outline": "Revisar esquema",
+      "write": "Escribir secciones",
+      "export": "Tema y exportación"
+    },
+    "type": "Tipo de documento",
+    "sourcesHelp": "Los datos y las citas provienen solo de estos archivos.",
+    "pages": "{{count}} págs.",
+    "writtenWith": "Escrito en este equipo con {{model}}.",
+    "noModelYet": "Aún no hay ningún modelo activo. Elige uno en Modelos.",
+    "theme": "Tema",
+    "themeNote": "Cambiar de tema después es instantáneo y nunca reescribe tu texto."
+  },
+  "tones": {
+    "neutral": "Neutro",
+    "formal": "Formal",
+    "friendly": "Cercano",
+    "persuasive": "Persuasivo"
+  },
+  "levels": {
+    "school": "Escolar",
+    "undergrad": "Grado",
+    "graduate": "Posgrado",
+    "expert": "Experto"
+  },
+  "templates": {
+    "lab_report": {
+      "label": "Informe de laboratorio",
+      "description": "Objetivo, método, resultados y discusión de un experimento."
+    },
+    "thesis_chapter": {
+      "label": "Capítulo de tesis",
+      "description": "Un capítulo estructurado con secciones y citas."
+    },
+    "research_proposal": {
+      "label": "Propuesta de investigación",
+      "description": "Problema, objetivos, método, cronograma e impacto esperado."
+    },
+    "essay": {
+      "label": "Ensayo",
+      "description": "Introducción, desarrollo argumentado y conclusión."
+    },
+    "lesson_plan": {
+      "label": "Plan de clase",
+      "description": "Objetivos, actividades y evaluación de una clase."
+    },
+    "cv": {
+      "label": "CV / currículum",
+      "description": "Un CV compacto de una página."
+    },
+    "cover_letter": {
+      "label": "Carta de presentación",
+      "description": "Una carta de una página para una solicitud de empleo."
+    },
+    "business_plan": {
+      "label": "Plan de negocio",
+      "description": "Problema, solución, mercado, modelo y finanzas."
+    },
+    "meeting_minutes": {
+      "label": "Acta de reunión",
+      "description": "Asistentes, decisiones y tareas pendientes."
+    },
+    "study_notes": {
+      "label": "Apuntes de estudio",
+      "description": "Apuntes claros sobre un tema con términos clave y ejemplos."
+    },
+    "lecture_slides": {
+      "label": "Diapositivas de clase",
+      "description": "Una presentación didáctica con notas del orador."
+    }
+  },
+  "editor": {
+    "placeholder": "Escribe aquí o teclea / para insertar bloques…",
+    "label": "Documento",
+    "slidePlaceholder": "Contenido de la diapositiva… teclea / para insertar bloques",
+    "slideLabel": "Contenido de la diapositiva",
+    "saved": "Todos los cambios guardados",
+    "saving": "Guardando…",
+    "saveError": "No se pudo guardar",
+    "conflict": "Este documento se modificó en otro lugar. Recarga para continuar.",
+    "reload": "Recargar",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "history": "Historial",
+    "words": "{{count}} palabras",
+    "title": "Título",
+    "back": "Volver a los documentos",
+    "notes": "Notas del orador",
+    "notesPlaceholder": "¿Qué dirás en esta diapositiva?",
+    "layout": "Diseño",
+    "slide": "Diapositiva {{n}}",
+    "addSlide": "Añadir diapositiva",
+    "insertData": "Insertar desde datos",
+    "dataTitle": "Tabla o gráfico a partir de datos",
+    "dataHelp": "Pega filas de una hoja de cálculo o de un CSV. La primera fila es el encabezado.",
+    "dataAsTable": "Tabla",
+    "dataAsChart": "Gráfico",
+    "dataInsert": "Insertar",
+    "dataCancel": "Cancelar",
+    "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
+    "readOnlyWhileWriting": "El documento es de solo lectura mientras se escribe.",
+    "properties": "Ajustes",
+    "dataLabel": "Datos"
+  },
+  "outline": {
+    "title": "Esquema",
+    "hint": "Revisa el plan. Reordena, renombra o quita partes y luego escribe el documento.",
+    "write": "Escribir el documento",
+    "writeSection": "Escribir esta sección",
+    "writing": "Escribiendo…",
+    "stop": "Detener",
+    "empty": "Aún no hay secciones. Describe lo que quieres o añade una.",
+    "add": "Añadir sección",
+    "addSlide": "Añadir diapositiva",
+    "sectionTitle": "Título de la sección",
+    "intent": "Qué debe abarcar",
+    "level": "Nivel",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "remove": "Quitar",
+    "planning": "Planificando la estructura…",
+    "status": {
+      "outline": "Planificado",
+      "generating": "Escribiendo",
+      "done": "Escrito"
+    },
+    "failed": "No se pudieron escribir {{count}} parte(s). Inténtalo de nuevo.",
+    "genError": "Algo salió mal: {{error}}"
+  },
+  "layouts": {
+    "title": "Título",
+    "title_bullets": "Título y viñetas",
+    "two_column": "Dos columnas",
+    "image_text": "Imagen y texto",
+    "chart": "Gráfico",
+    "quote": "Cita",
+    "section_header": "Encabezado de sección",
+    "table": "Tabla"
+  },
+  "history": {
+    "title": "Historial",
+    "current": "Actual",
+    "restore": "Restaurar",
+    "versionLabel": "Versión {{n}}",
+    "author": {
+      "user": "Tú",
+      "ai_outline": "Esquema de la IA",
+      "ai_write": "Redacción de la IA",
+      "ai_refine": "Edición de la IA",
+      "ai_proofread": "Revisión de la IA"
+    },
+    "kind": {
+      "create": "Creado",
+      "edit": "Editado",
+      "undo": "Deshecho",
+      "redo": "Rehecho",
+      "revert": "Restaurado",
+      "merge": "Fusionado"
+    },
+    "restored": "Versión {{n}} restaurada",
+    "empty": "Aún no hay historial."
+  },
+  "block": {
+    "headerCell": "Encabezado {{n}}",
+    "cell": "Fila {{row}}, columna {{col}}",
+    "addRow": "Añadir fila",
+    "addColumn": "Añadir columna",
+    "removeRow": "Quitar la última fila",
+    "column": "Columna",
+    "caption": "Pie de figura",
+    "chartType": "Tipo de gráfico",
+    "chart_bar": "Barras",
+    "chart_line": "Líneas",
+    "chart_pie": "Circular",
+    "chart_scatter": "Dispersión",
+    "chartTitle": "Título del gráfico",
+    "chartData": "Datos (la primera columna es la etiqueta)",
+    "equation": "Ecuación",
+    "diagram": "Diagrama (Mermaid)",
+    "diagramError": "Este diagrama tiene un error.",
+    "diagramRendering": "Dibujando el diagrama…",
+    "image": "Imagen",
+    "alt": "Descripción",
+    "pageBreak": "Salto de página"
+  },
+  "slash": {
+    "title": "Insertar bloque",
+    "heading1": "Título 1",
+    "heading2": "Título 2",
+    "heading3": "Título 3",
+    "bullets": "Lista con viñetas",
+    "numbered": "Lista numerada",
+    "quote": "Cita",
+    "callout": "Nota destacada",
+    "table": "Tabla",
+    "chart": "Gráfico",
+    "equation": "Ecuación",
+    "diagram": "Diagrama",
+    "pageBreak": "Salto de página"
+  },
+  "export": {
+    "button": "Exportar",
+    "title": "Exportar",
+    "format": "Formato",
+    "theme": "Tema",
+    "citationStyle": "Estilo de cita",
+    "styleDefault": "Usar el mío predeterminado",
+    "start": "Crear archivo",
+    "close": "Cerrar",
+    "working": "Creando el archivo…",
+    "ready": "{{name}} está listo.",
+    "save": "Guardar una copia…",
+    "saved": "Guardado: {{where}}",
+    "failed": "Error al exportar: {{error}}",
+    "preview": "Vista previa",
+    "previewError": "No se pudo mostrar la vista previa.",
+    "formats": {
+      "pdf": "PDF",
+      "docx": "Word (.docx)",
+      "pptx": "PowerPoint (.pptx)",
+      "md": "Markdown",
+      "html": "Página web (HTML)"
+    },
+    "styles": {
+      "apa": "APA",
+      "mla": "MLA",
+      "ieee": "IEEE",
+      "harvard": "Harvard"
+    },
+    "themes": {
+      "academic": "Académico",
+      "minimal": "Minimalista",
+      "modern": "Moderno",
+      "classic-report": "Informe clásico",
+      "bold-pitch": "Presentación audaz",
+      "dark-slides": "Diapositivas oscuras",
+      "teacher": "Docente",
+      "resume": "Currículum",
+      "editorial": "Editorial",
+      "obsidian": "Obsidiana"
+    },
+    "formatHints": {
+      "pdf": "Diseño fijo con fuentes incrustadas. Ideal para imprimir.",
+      "docx": "Totalmente editable. Ideal para compartir y revisar.",
+      "pptx": "Diapositivas editables para presentar.",
+      "md": "Texto plano con estructura. Ideal para apuntes.",
+      "html": "Un único archivo autónomo que se abre en cualquier lugar."
+    },
+    "themeHints": {
+      "academic": "Serif · Azul marino",
+      "minimal": "Sans · Monocromo",
+      "modern": "Sans · Azul cobalto",
+      "classic-report": "Serif · Burdeos",
+      "bold-pitch": "Impacto · Naranja",
+      "dark-slides": "Noche · Azul cielo",
+      "teacher": "Cercano · Verde",
+      "resume": "Compacto · Índigo",
+      "editorial": "Revista · Bermellón",
+      "obsidian": "Carbón · Latón"
+    },
+    "styleHints": {
+      "default": "Tu elección en Ajustes",
+      "apa": "Autor–fecha · ciencias",
+      "mla": "Autor–página · humanidades",
+      "ieee": "Numerado · ingeniería",
+      "harvard": "Autor–fecha · uso general"
+    },
+    "new": "Nuevo",
+    "themesCount": "{{count}} temas",
+    "themeNote": "Cambiar de tema es instantáneo y nunca reescribe tu texto.",
+    "privacy": "Creado en este equipo. No se sube nada."
+  },
+  "refine": {
+    "button": "Refinar",
+    "tab": "Refinar",
+    "title": "Refinar con IA",
+    "noTarget": "Haz clic en un párrafo o selecciona texto para refinarlo.",
+    "target": "{{count}} bloque(s) en «{{section}}»",
+    "targetSnippet": "Las palabras seleccionadas en «{{section}}»",
+    "untitled": "Sin título",
+    "scope": "Qué refinar",
+    "scopeSelection": "Selección",
+    "scopeSection": "Sección completa",
+    "quick": "Acciones rápidas",
+    "language": "Idioma",
+    "actions": {
+      "shorten": "Acortar",
+      "expand": "Ampliar",
+      "formalize": "Hacer más formal",
+      "simplify": "Simplificar",
+      "translate": "Traducir",
+      "add_example": "Añadir un ejemplo",
+      "fix_grammar": "Corregir gramática"
+    },
+    "instruction": "O indica qué cambiar",
+    "placeholder": "Por ejemplo: hazlo más convincente y añade un ejemplo breve.",
+    "run": "Refinar",
+    "working": "Reescribiendo…",
+    "review": "Revisa los cambios",
+    "nothingChanged": "La IA no cambió nada.",
+    "acceptChange": "Aceptar el cambio {{n}}",
+    "change": "Cambio {{n}}",
+    "blockType": {
+      "paragraph": "Párrafo",
+      "heading": "Título",
+      "bullets": "Lista",
+      "quote": "Cita",
+      "table": "Tabla",
+      "chart": "Gráfico",
+      "callout": "Nota destacada",
+      "equation": "Ecuación",
+      "diagram": "Diagrama",
+      "image": "Imagen"
+    },
+    "splitInto": "se convierte en {{count}} bloques",
+    "droppedCitations": "Este cambio elimina {{count}} cita(s).",
+    "snippetFallback": "Tu selección abarca varios formatos, así que se reescribió el párrafo completo.",
+    "skipped": "Sin cambios",
+    "skipReason": {
+      "not_text": "Un bloque que no es texto se dejó tal como estaba.",
+      "failed": "La IA no pudo reescribir un bloque, así que se dejó tal como estaba.",
+      "invalid": "La IA devolvió algo inutilizable para un bloque, así que se dejó tal como estaba.",
+      "unchanged": "Un bloque no necesitaba ningún cambio."
+    },
+    "conflict": "El documento cambió desde que se propuso esto. Vuelve a refinar para continuar.",
+    "again": "Refinar de nuevo",
+    "failed": "No se pudo refinar: {{error}}",
+    "apply": "Aplicar {{count}} seleccionados",
+    "discard": "Descartar",
+    "close": "Cerrar",
+    "removed": "Eliminado",
+    "added": "Añadido",
+    "toolbar": "Herramientas de IA para el texto seleccionado",
+    "ask": "Preguntar a la IA…",
+    "controls": "Tono, extensión y nivel",
+    "formality": "Tono",
+    "formalitySteps": {
+      "n2": "Muy informal",
+      "n1": "Relajado",
+      "zero": "Tal cual",
+      "p1": "Formal",
+      "p2": "Muy formal"
+    },
+    "length": "Extensión",
+    "lengthSteps": {
+      "n2": "Mucho más corto",
+      "n1": "Más corto",
+      "zero": "Tal cual",
+      "p1": "Más largo",
+      "p2": "Mucho más largo"
+    },
+    "level": "Nivel de lectura",
+    "levelKeep": "Tal cual",
+    "resetControls": "Restablecer controles",
+    "drift": "Es posible que esta reescritura se haya alejado del significado original. Revísala con cuidado.",
+    "tryBranch": "Probar en una rama",
+    "branchSaved": "Guardado en la rama «{{name}}». Compárala en el Historial y luego fusiónala o elimínala.",
+    "smallModel": "Lee siempre los cambios. Los modelos pequeños pueden pasar por alto detalles; los modelos más grandes (4B o más) reescriben con mayor fiabilidad."
+  },
+  "proofread": {
+    "title": "Revisión ortográfica",
+    "hint": "Encuentra problemas de ortografía, gramática, claridad y repetición. Tú aceptas o rechazas cada sugerencia.",
+    "run": "Revisar el documento",
+    "running": "Revisando el texto…",
+    "none": "No se encontraron problemas.",
+    "found": "{{count}} sugerencia(s)",
+    "truncated": "Solo se revisó la primera parte del documento.",
+    "failedParts": "No se pudieron revisar {{count}} parte(s).",
+    "skipped": "{{count}} sugerencia(s) ya no coincidían con el texto y se omitieron.",
+    "accept": "Aceptar el cambio de «{{original}}»",
+    "apply": "Aplicar {{count}} seleccionadas",
+    "kind": {
+      "spelling": "Ortografía",
+      "grammar": "Gramática",
+      "clarity": "Claridad",
+      "repetition": "Repetición"
+    }
+  },
+  "compare": {
+    "button": "Comparar",
+    "title": "Comparar versiones",
+    "from": "Desde",
+    "to": "Hasta",
+    "branch": "Rama: {{name}}",
+    "error": "No se pudieron comparar estas versiones.",
+    "same": "Estas dos versiones son iguales.",
+    "summary": "{{added}} añadidos, {{removed}} eliminados, {{changed}} modificados",
+    "words": "{{before}} → {{after}} palabras",
+    "moved": "Movido",
+    "withCurrent": "Comparar la versión {{n}} con la actual",
+    "status": {
+      "added": "Añadido",
+      "removed": "Eliminado",
+      "changed": "Modificado",
+      "moved": "Movido"
+    }
+  },
+  "branches": {
+    "title": "Ramas",
+    "compare": "Comparar con {{name}}",
+    "merge": "Fusionar {{name}} con el documento",
+    "mergeShort": "Fusionar",
+    "drop": "Eliminar la rama {{name}}",
+    "dropShort": "Eliminar",
+    "help": "Una rama es una copia de prueba. Tu original se queda como está hasta que fusiones."
+  }
+}

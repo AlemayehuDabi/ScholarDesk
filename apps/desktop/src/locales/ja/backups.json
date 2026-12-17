@@ -1,0 +1,23 @@
+{
+  "title": "プロジェクトのバックアップ",
+  "help": "プロジェクト全体（論文、ドキュメント、チャット、フラッシュカード）を1つのファイルに保存します。USBメモリに保管し、別のコンピューターで復元できます。",
+  "noProjects": "バックアップできるプロジェクトはまだありません。",
+  "project": "プロジェクト",
+  "make": "バックアップ",
+  "working": "処理中…",
+  "made": "バックアップを保存しました：{{name}}",
+  "list": "このコンピューター上のバックアップ",
+  "restore": "復元",
+  "restoreOne": "{{project}}を復元",
+  "saveCopy": "コピーを保存…",
+  "saveCopyOne": "{{project}}のコピーを保存",
+  "savedTo": "保存しました：{{where}}",
+  "delete": "削除",
+  "deleteOne": "{{project}}のバックアップを削除",
+  "confirmDelete": "{{name}}を削除しますか？",
+  "restored": "「{{name}}」として復元しました。",
+  "fromFile": "ファイルから復元",
+  "chooseFile": "バックアップファイルを選択…",
+  "pathLabel": "バックアップファイルのパス",
+  "error": "問題が発生しました：{{error}}"
+}

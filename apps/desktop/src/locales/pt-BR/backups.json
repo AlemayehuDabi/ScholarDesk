@@ -1,0 +1,23 @@
+{
+  "title": "Backups de projetos",
+  "help": "Salve um projeto inteiro (artigos, documentos, chats, flashcards) em um único arquivo que você pode guardar em um pen drive e restaurar em outro computador.",
+  "noProjects": "Ainda não há projetos para fazer backup.",
+  "project": "Projeto",
+  "make": "Fazer backup",
+  "working": "Trabalhando…",
+  "made": "Backup salvo: {{name}}",
+  "list": "Backups neste computador",
+  "restore": "Restaurar",
+  "restoreOne": "Restaurar {{project}}",
+  "saveCopy": "Salvar uma cópia…",
+  "saveCopyOne": "Salvar uma cópia de {{project}}",
+  "savedTo": "Salvo: {{where}}",
+  "delete": "Excluir",
+  "deleteOne": "Excluir o backup de {{project}}",
+  "confirmDelete": "Excluir {{name}}?",
+  "restored": "Restaurado como “{{name}}”.",
+  "fromFile": "Restaurar de um arquivo",
+  "chooseFile": "Escolher um arquivo de backup…",
+  "pathLabel": "Caminho do arquivo de backup",
+  "error": "Algo deu errado: {{error}}"
+}

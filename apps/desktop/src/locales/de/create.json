@@ -1,0 +1,447 @@
+{
+  "title": "Dokument erstellen",
+  "subtitle": "Beschreiben Sie, was Sie brauchen. Sie prüfen die Gliederung, bevor etwas geschrieben wird.",
+  "kinds": {
+    "document": "Dokument",
+    "presentation": "Präsentation"
+  },
+  "docKind": {
+    "report": "Bericht",
+    "essay": "Aufsatz",
+    "slides": "Folien",
+    "cv": "Lebenslauf",
+    "letter": "Brief",
+    "notes": "Notizen",
+    "lesson_plan": "Unterrichtsplan",
+    "proposal": "Antrag",
+    "minutes": "Protokoll",
+    "custom": "Dokument"
+  },
+  "gallery": {
+    "templates": "Mit einer Vorlage beginnen",
+    "blank": "Leer",
+    "blankDesc": "Eine leere Seite. Beschreiben Sie unten, was Sie möchten, oder schreiben Sie selbst.",
+    "describe": "Beschreiben Sie, was Sie möchten",
+    "promptPlaceholder": "z. B. Einführung in die Fotosynthese für das erste Biologiesemester, 12 Folien",
+    "sources": "Meine Dokumente als Quellen verwenden",
+    "noSources": "Noch keine Dokumente in Ihrer Bibliothek.",
+    "slideCount": "Anzahl der Folien",
+    "targetWords": "Länge (Wörter)",
+    "tone": "Tonfall",
+    "level": "Leseniveau",
+    "create": "Gliederung entwerfen",
+    "creating": "Wird erstellt…",
+    "yourDocs": "Ihre Dokumente",
+    "noDocs": "Noch nichts da. Wählen Sie eine Vorlage, um zu beginnen.",
+    "open": "Öffnen",
+    "confirmDelete": "„{{title}}“ löschen? Das lässt sich nicht rückgängig machen.",
+    "delete": "Löschen",
+    "stepsLabel": "Fortschritt",
+    "steps": {
+      "describe": "Beschreiben",
+      "outline": "Gliederung prüfen",
+      "write": "Abschnitte schreiben",
+      "export": "Design und Export"
+    },
+    "type": "Dokumenttyp",
+    "sourcesHelp": "Fakten und Quellenangaben stammen nur aus diesen Dateien.",
+    "pages": "{{count}} S.",
+    "writtenWith": "Auf diesem Computer mit {{model}} geschrieben.",
+    "noModelYet": "Noch kein Modell aktiv. Wählen Sie eines unter Modelle.",
+    "theme": "Design",
+    "themeNote": "Das Design lässt sich später sofort wechseln, ohne Ihren Text neu zu schreiben."
+  },
+  "tones": {
+    "neutral": "Neutral",
+    "formal": "Förmlich",
+    "friendly": "Freundlich",
+    "persuasive": "Überzeugend"
+  },
+  "levels": {
+    "school": "Schule",
+    "undergrad": "Bachelor",
+    "graduate": "Master",
+    "expert": "Experte"
+  },
+  "templates": {
+    "lab_report": {
+      "label": "Laborbericht",
+      "description": "Ziel, Methode, Ergebnisse und Diskussion eines Experiments."
+    },
+    "thesis_chapter": {
+      "label": "Abschlussarbeit-Kapitel",
+      "description": "Ein gegliedertes Kapitel mit Abschnitten und Quellenangaben."
+    },
+    "research_proposal": {
+      "label": "Forschungsantrag",
+      "description": "Problem, Ziele, Methode, Zeitplan und erwartete Wirkung."
+    },
+    "essay": {
+      "label": "Aufsatz",
+      "description": "Einleitung, argumentierender Hauptteil und Schluss."
+    },
+    "lesson_plan": {
+      "label": "Unterrichtsplan",
+      "description": "Lernziele, Aktivitäten und Bewertung für eine Unterrichtsstunde."
+    },
+    "cv": {
+      "label": "Lebenslauf",
+      "description": "Ein kompakter einseitiger Lebenslauf."
+    },
+    "cover_letter": {
+      "label": "Anschreiben",
+      "description": "Ein einseitiges Anschreiben für eine Bewerbung."
+    },
+    "business_plan": {
+      "label": "Businessplan",
+      "description": "Problem, Lösung, Markt, Modell und Finanzen."
+    },
+    "meeting_minutes": {
+      "label": "Sitzungsprotokoll",
+      "description": "Teilnehmende, Beschlüsse und Aufgaben."
+    },
+    "study_notes": {
+      "label": "Lernnotizen",
+      "description": "Klare Notizen zu einem Thema mit Schlüsselbegriffen und Beispielen."
+    },
+    "lecture_slides": {
+      "label": "Vorlesungsfolien",
+      "description": "Eine Lehrpräsentation mit Sprechernotizen."
+    }
+  },
+  "editor": {
+    "placeholder": "Hier schreiben oder / für Blöcke eingeben…",
+    "label": "Dokument",
+    "slidePlaceholder": "Folieninhalt… / für Blöcke eingeben",
+    "slideLabel": "Folieninhalt",
+    "saved": "Alle Änderungen gespeichert",
+    "saving": "Wird gespeichert…",
+    "saveError": "Speichern nicht möglich",
+    "conflict": "Dieses Dokument wurde anderswo geändert. Zum Fortfahren neu laden.",
+    "reload": "Neu laden",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "history": "Verlauf",
+    "words": "{{count}} Wörter",
+    "title": "Titel",
+    "back": "Zurück zu den Dokumenten",
+    "notes": "Sprechernotizen",
+    "notesPlaceholder": "Was sagen Sie auf dieser Folie?",
+    "layout": "Layout",
+    "slide": "Folie {{n}}",
+    "addSlide": "Folie hinzufügen",
+    "insertData": "Aus Daten einfügen",
+    "dataTitle": "Tabelle oder Diagramm aus Daten",
+    "dataHelp": "Fügen Sie Zeilen aus einer Tabellenkalkulation oder CSV ein. Die erste Zeile ist die Kopfzeile.",
+    "dataAsTable": "Tabelle",
+    "dataAsChart": "Diagramm",
+    "dataInsert": "Einfügen",
+    "dataCancel": "Abbrechen",
+    "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
+    "readOnlyWhileWriting": "Das Dokument ist schreibgeschützt, solange es geschrieben wird.",
+    "properties": "Einstellungen",
+    "dataLabel": "Daten"
+  },
+  "outline": {
+    "title": "Gliederung",
+    "hint": "Prüfen Sie den Plan. Ordnen Sie Teile um, benennen Sie sie um oder entfernen Sie sie, und lassen Sie dann das Dokument schreiben.",
+    "write": "Dokument schreiben",
+    "writeSection": "Diesen Abschnitt schreiben",
+    "writing": "Wird geschrieben…",
+    "stop": "Stopp",
+    "empty": "Noch keine Abschnitte. Beschreiben Sie, was Sie möchten, oder fügen Sie einen hinzu.",
+    "add": "Abschnitt hinzufügen",
+    "addSlide": "Folie hinzufügen",
+    "sectionTitle": "Titel des Abschnitts",
+    "intent": "Was er abdecken soll",
+    "level": "Ebene",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "remove": "Entfernen",
+    "planning": "Struktur wird geplant…",
+    "status": {
+      "outline": "Geplant",
+      "generating": "Wird geschrieben",
+      "done": "Geschrieben"
+    },
+    "failed": "{{count}} Teil(e) konnten nicht geschrieben werden. Versuchen Sie es erneut.",
+    "genError": "Etwas ist schiefgelaufen: {{error}}"
+  },
+  "layouts": {
+    "title": "Titel",
+    "title_bullets": "Titel und Stichpunkte",
+    "two_column": "Zwei Spalten",
+    "image_text": "Bild und Text",
+    "chart": "Diagramm",
+    "quote": "Zitat",
+    "section_header": "Abschnittsüberschrift",
+    "table": "Tabelle"
+  },
+  "history": {
+    "title": "Verlauf",
+    "current": "Aktuell",
+    "restore": "Wiederherstellen",
+    "versionLabel": "Version {{n}}",
+    "author": {
+      "user": "Sie",
+      "ai_outline": "KI-Gliederung",
+      "ai_write": "KI-Text",
+      "ai_refine": "KI-Bearbeitung",
+      "ai_proofread": "KI-Korrektur"
+    },
+    "kind": {
+      "create": "Erstellt",
+      "edit": "Bearbeitet",
+      "undo": "Rückgängig gemacht",
+      "redo": "Wiederholt",
+      "revert": "Wiederhergestellt",
+      "merge": "Zusammengeführt"
+    },
+    "restored": "Version {{n}} wiederhergestellt",
+    "empty": "Noch kein Verlauf."
+  },
+  "block": {
+    "headerCell": "Kopf {{n}}",
+    "cell": "Zeile {{row}}, Spalte {{col}}",
+    "addRow": "Zeile hinzufügen",
+    "addColumn": "Spalte hinzufügen",
+    "removeRow": "Letzte Zeile entfernen",
+    "column": "Spalte",
+    "caption": "Beschriftung",
+    "chartType": "Diagrammtyp",
+    "chart_bar": "Balken",
+    "chart_line": "Linie",
+    "chart_pie": "Kreis",
+    "chart_scatter": "Streuung",
+    "chartTitle": "Diagrammtitel",
+    "chartData": "Daten (erste Spalte ist die Beschriftung)",
+    "equation": "Formel",
+    "diagram": "Diagramm (Mermaid)",
+    "diagramError": "Dieses Diagramm enthält einen Fehler.",
+    "diagramRendering": "Diagramm wird gezeichnet…",
+    "image": "Bild",
+    "alt": "Beschreibung",
+    "pageBreak": "Seitenumbruch"
+  },
+  "slash": {
+    "title": "Block einfügen",
+    "heading1": "Überschrift 1",
+    "heading2": "Überschrift 2",
+    "heading3": "Überschrift 3",
+    "bullets": "Aufzählung",
+    "numbered": "Nummerierte Liste",
+    "quote": "Zitat",
+    "callout": "Hinweisbox",
+    "table": "Tabelle",
+    "chart": "Diagramm",
+    "equation": "Formel",
+    "diagram": "Diagramm",
+    "pageBreak": "Seitenumbruch"
+  },
+  "export": {
+    "button": "Exportieren",
+    "title": "Exportieren",
+    "format": "Format",
+    "theme": "Design",
+    "citationStyle": "Zitierstil",
+    "styleDefault": "Meine Vorgabe verwenden",
+    "start": "Datei erstellen",
+    "close": "Schließen",
+    "working": "Datei wird erstellt…",
+    "ready": "{{name}} ist bereit.",
+    "save": "Kopie speichern…",
+    "saved": "Gespeichert: {{where}}",
+    "failed": "Export fehlgeschlagen: {{error}}",
+    "preview": "Vorschau",
+    "previewError": "Die Vorschau konnte nicht angezeigt werden.",
+    "formats": {
+      "pdf": "PDF",
+      "docx": "Word (.docx)",
+      "pptx": "PowerPoint (.pptx)",
+      "md": "Markdown",
+      "html": "Webseite (HTML)"
+    },
+    "styles": {
+      "apa": "APA",
+      "mla": "MLA",
+      "ieee": "IEEE",
+      "harvard": "Harvard"
+    },
+    "themes": {
+      "academic": "Akademisch",
+      "minimal": "Minimal",
+      "modern": "Modern",
+      "classic-report": "Klassischer Bericht",
+      "bold-pitch": "Kräftiger Pitch",
+      "dark-slides": "Dunkle Folien",
+      "teacher": "Lehrkraft",
+      "resume": "Lebenslauf",
+      "editorial": "Editorial",
+      "obsidian": "Obsidian"
+    },
+    "formatHints": {
+      "pdf": "Festes Layout mit eingebetteten Schriften. Ideal zum Drucken.",
+      "docx": "Voll bearbeitbar. Ideal zum Teilen und Prüfen.",
+      "pptx": "Bearbeitbare Folien zum Präsentieren.",
+      "md": "Reiner Text mit Struktur. Ideal für Notizen.",
+      "html": "Eine eigenständige Datei, die überall funktioniert."
+    },
+    "themeHints": {
+      "academic": "Serif · Marineblau",
+      "minimal": "Sans · Einfarbig",
+      "modern": "Sans · Kobaltblau",
+      "classic-report": "Serif · Burgunderrot",
+      "bold-pitch": "Impact · Orange",
+      "dark-slides": "Nacht · Himmelblau",
+      "teacher": "Freundlich · Grün",
+      "resume": "Kompakt · Indigo",
+      "editorial": "Magazin · Zinnoberrot",
+      "obsidian": "Anthrazit · Messing"
+    },
+    "styleHints": {
+      "default": "Ihre Wahl in den Einstellungen",
+      "apa": "Autor–Jahr · Naturwissenschaften",
+      "mla": "Autor–Seite · Geisteswissenschaften",
+      "ieee": "Nummeriert · Technik",
+      "harvard": "Autor–Jahr · allgemein"
+    },
+    "new": "Neu",
+    "themesCount": "{{count}} Designs",
+    "themeNote": "Das Design lässt sich sofort wechseln, ohne Ihren Text neu zu schreiben.",
+    "privacy": "Auf diesem Computer erstellt. Nichts wird hochgeladen."
+  },
+  "refine": {
+    "button": "Verfeinern",
+    "tab": "Verfeinern",
+    "title": "Mit KI verfeinern",
+    "noTarget": "Klicken Sie in einen Absatz oder markieren Sie Text, um ihn zu verfeinern.",
+    "target": "{{count}} Block/Blöcke in „{{section}}“",
+    "targetSnippet": "Die markierten Wörter in „{{section}}“",
+    "untitled": "Ohne Titel",
+    "scope": "Was verfeinert werden soll",
+    "scopeSelection": "Auswahl",
+    "scopeSection": "Ganzer Abschnitt",
+    "quick": "Schnellaktionen",
+    "language": "Sprache",
+    "actions": {
+      "shorten": "Kürzen",
+      "expand": "Erweitern",
+      "formalize": "Förmlicher machen",
+      "simplify": "Vereinfachen",
+      "translate": "Übersetzen",
+      "add_example": "Beispiel ergänzen",
+      "fix_grammar": "Grammatik korrigieren"
+    },
+    "instruction": "Oder sagen Sie, was geändert werden soll",
+    "placeholder": "Zum Beispiel: Mach das überzeugender und füge ein kurzes Beispiel hinzu.",
+    "run": "Verfeinern",
+    "working": "Wird umgeschrieben…",
+    "review": "Änderungen prüfen",
+    "nothingChanged": "Die KI hat nichts geändert.",
+    "acceptChange": "Änderung {{n}} übernehmen",
+    "change": "Änderung {{n}}",
+    "blockType": {
+      "paragraph": "Absatz",
+      "heading": "Überschrift",
+      "bullets": "Liste",
+      "quote": "Zitat",
+      "table": "Tabelle",
+      "chart": "Diagramm",
+      "callout": "Hinweisbox",
+      "equation": "Formel",
+      "diagram": "Diagramm",
+      "image": "Bild"
+    },
+    "splitInto": "wird zu {{count}} Blöcken",
+    "droppedCitations": "Diese Änderung entfernt {{count}} Quellenangabe(n).",
+    "snippetFallback": "Ihre Auswahl umfasst mehrere Formatierungen, deshalb wurde der ganze Absatz umgeschrieben.",
+    "skipped": "Nicht geändert",
+    "skipReason": {
+      "not_text": "Ein Block, der kein Text ist, blieb unverändert.",
+      "failed": "Die KI konnte einen Block nicht umschreiben, deshalb blieb er unverändert.",
+      "invalid": "Die KI lieferte für einen Block etwas Unbrauchbares, deshalb blieb er unverändert.",
+      "unchanged": "Ein Block brauchte keine Änderung."
+    },
+    "conflict": "Das Dokument hat sich seit diesem Vorschlag geändert. Verfeinern Sie erneut, um fortzufahren.",
+    "again": "Erneut verfeinern",
+    "failed": "Verfeinern nicht möglich: {{error}}",
+    "apply": "{{count}} ausgewählte übernehmen",
+    "discard": "Verwerfen",
+    "close": "Schließen",
+    "removed": "Entfernt",
+    "added": "Hinzugefügt",
+    "toolbar": "KI-Werkzeuge für den markierten Text",
+    "ask": "KI fragen…",
+    "controls": "Tonfall, Länge und Niveau",
+    "formality": "Tonfall",
+    "formalitySteps": {
+      "n2": "Sehr locker",
+      "n1": "Entspannt",
+      "zero": "Unverändert",
+      "p1": "Förmlich",
+      "p2": "Sehr förmlich"
+    },
+    "length": "Länge",
+    "lengthSteps": {
+      "n2": "Viel kürzer",
+      "n1": "Kürzer",
+      "zero": "Unverändert",
+      "p1": "Länger",
+      "p2": "Viel länger"
+    },
+    "level": "Leseniveau",
+    "levelKeep": "Unverändert",
+    "resetControls": "Regler zurücksetzen",
+    "drift": "Diese Überarbeitung könnte vom ursprünglichen Sinn abweichen. Prüfen Sie sie sorgfältig.",
+    "tryBranch": "In einem Zweig ausprobieren",
+    "branchSaved": "Im Zweig „{{name}}“ gespeichert. Vergleichen Sie ihn im Verlauf und führen Sie ihn dann zusammen oder löschen Sie ihn.",
+    "smallModel": "Lesen Sie die Änderungen immer durch. Kleine Modelle übersehen Details; größere Modelle (ab 4B) schreiben zuverlässiger um."
+  },
+  "proofread": {
+    "title": "Korrekturlesen",
+    "hint": "Finden Sie Rechtschreib-, Grammatik-, Verständlichkeits- und Wiederholungsprobleme. Sie übernehmen oder verwerfen jeden Vorschlag.",
+    "run": "Dokument prüfen",
+    "running": "Text wird geprüft…",
+    "none": "Keine Probleme gefunden.",
+    "found": "{{count}} Vorschlag/Vorschläge",
+    "truncated": "Nur der erste Teil des Dokuments wurde geprüft.",
+    "failedParts": "{{count}} Teil(e) konnten nicht geprüft werden.",
+    "skipped": "{{count}} Vorschlag/Vorschläge passten nicht mehr zum Text und wurden übersprungen.",
+    "accept": "Änderung an „{{original}}“ übernehmen",
+    "apply": "{{count}} ausgewählte übernehmen",
+    "kind": {
+      "spelling": "Rechtschreibung",
+      "grammar": "Grammatik",
+      "clarity": "Verständlichkeit",
+      "repetition": "Wiederholung"
+    }
+  },
+  "compare": {
+    "button": "Vergleichen",
+    "title": "Versionen vergleichen",
+    "from": "Von",
+    "to": "Bis",
+    "branch": "Zweig: {{name}}",
+    "error": "Diese Versionen konnten nicht verglichen werden.",
+    "same": "Diese beiden Versionen sind identisch.",
+    "summary": "{{added}} hinzugefügt, {{removed}} entfernt, {{changed}} geändert",
+    "words": "{{before}} → {{after}} Wörter",
+    "moved": "Verschoben",
+    "withCurrent": "Version {{n}} mit der aktuellen vergleichen",
+    "status": {
+      "added": "Hinzugefügt",
+      "removed": "Entfernt",
+      "changed": "Geändert",
+      "moved": "Verschoben"
+    }
+  },
+  "branches": {
+    "title": "Zweige",
+    "compare": "Mit {{name}} vergleichen",
+    "merge": "{{name}} in das Dokument zusammenführen",
+    "mergeShort": "Zusammenführen",
+    "drop": "Zweig {{name}} löschen",
+    "dropShort": "Löschen",
+    "help": "Ein Zweig ist eine Probekopie. Ihr Original bleibt unverändert, bis Sie zusammenführen."
+  }
+}

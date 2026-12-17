@@ -1,0 +1,23 @@
+{
+  "title": "Proje yedekleri",
+  "help": "Bir projenin tamamını (makaleler, belgeler, sohbetler, bilgi kartları) USB belleğinizde saklayıp başka bir bilgisayarda geri yükleyebileceğiniz tek bir dosyaya kaydedin.",
+  "noProjects": "Henüz yedeklenecek proje yok.",
+  "project": "Proje",
+  "make": "Yedekle",
+  "working": "Çalışıyor…",
+  "made": "Yedek kaydedildi: {{name}}",
+  "list": "Bu bilgisayardaki yedekler",
+  "restore": "Geri yükle",
+  "restoreOne": "{{project}} projesini geri yükle",
+  "saveCopy": "Kopya kaydet…",
+  "saveCopyOne": "{{project}} projesinin kopyasını kaydet",
+  "savedTo": "Kaydedildi: {{where}}",
+  "delete": "Sil",
+  "deleteOne": "{{project}} yedeğini sil",
+  "confirmDelete": "{{name}} silinsin mi?",
+  "restored": "“{{name}}” olarak geri yüklendi.",
+  "fromFile": "Dosyadan geri yükle",
+  "chooseFile": "Yedek dosyası seçin…",
+  "pathLabel": "Yedek dosyasının yolu",
+  "error": "Bir sorun oluştu: {{error}}"
+}

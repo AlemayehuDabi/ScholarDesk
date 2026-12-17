@@ -110,7 +110,16 @@
     "lang": {
       "en": "Changer la langue en English",
       "fr": "Changer la langue en Français",
-      "ar": "Changer la langue en العربية"
+      "ar": "Changer la langue en العربية",
+      "es": "Changer la langue en Español",
+      "pt-BR": "Changer la langue en Português (Brasil)",
+      "de": "Changer la langue en Deutsch",
+      "tr": "Changer la langue en Türkçe",
+      "ru": "Changer la langue en Русский",
+      "hi": "Changer la langue en हिन्दी",
+      "ko": "Changer la langue en 한국어",
+      "zh-Hans": "Changer la langue en 简体中文",
+      "ja": "Changer la langue en 日本語"
     }
   }
 }

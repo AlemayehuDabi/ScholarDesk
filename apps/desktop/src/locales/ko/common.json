@@ -1,0 +1,125 @@
+{
+  "app": {
+    "name": "ScholarDesk",
+    "tagline": "개인용 오프라인 학습·글쓰기 스튜디오"
+  },
+  "nav": {
+    "home": "홈",
+    "create": "만들기",
+    "study": "학습",
+    "library": "라이브러리",
+    "research": "연구",
+    "models": "모델",
+    "packs": "지식 팩",
+    "settings": "설정",
+    "chat": "채팅",
+    "recent": "최근",
+    "system": "이 컴퓨터"
+  },
+  "actions": {
+    "commandPalette": "동작 검색…",
+    "collapse": "패널 접기",
+    "expand": "패널 펼치기",
+    "save": "저장",
+    "cancel": "취소",
+    "retry": "다시 시도",
+    "stop": "중지",
+    "close": "닫기",
+    "delete": "삭제",
+    "undo": "실행 취소",
+    "redo": "다시 실행",
+    "send": "보내기",
+    "back": "뒤로",
+    "next": "다음"
+  },
+  "status": {
+    "backendOk": "엔진 준비됨",
+    "backendDown": "엔진에 연결할 수 없음",
+    "connecting": "엔진 시작 중…",
+    "offline": "오프라인 모드",
+    "online": "온라인 연구 켜짐",
+    "private": "이 컴퓨터 밖으로 나가는 정보 없음"
+  },
+  "settings": {
+    "title": "설정",
+    "language": "언어",
+    "theme": "테마",
+    "themeLight": "라이트",
+    "themeDark": "다크",
+    "themeSystem": "시스템",
+    "textSize": "글자 크기",
+    "dyslexiaFont": "난독증 친화 글꼴",
+    "online": "온라인 연구",
+    "onlineHelp": "기본값은 꺼짐이에요. 검색어만 전송되며 문서는 이 기기를 떠나지 않아요.",
+    "contactEmail": "연락처 이메일(선택)",
+    "contactEmailHelp": "일부 무료 데이터베이스는 프로그램에 문제가 생겼을 때 연락할 수 있도록 연락처를 요청해요. 온라인 연구가 켜져 있을 때만 전송돼요."
+  },
+  "home": {
+    "welcome": "오늘은 무엇을 작업하시나요?",
+    "recentTitle": "하던 작업 이어서 하기",
+    "startTitle": "새로 시작하기",
+    "todayTitle": "오늘",
+    "studyDashboard": "학습 대시보드",
+    "cardsDue": "복습할 플래시카드",
+    "dueHint": "짧게 복습하면 기억이 오래 가요.",
+    "noneDue": "오늘 복습할 카드가 없어요.",
+    "startReview": "복습 시작",
+    "streak": "{{count}}일 연속 학습",
+    "greeting": {
+      "morning": "좋은 아침이에요.",
+      "afternoon": "좋은 오후예요.",
+      "evening": "좋은 저녁이에요."
+    },
+    "askLabel": "라이브러리에 질문",
+    "askPlaceholder": "문서에 대해 무엇이든 물어보세요…",
+    "askHint": "답변에는 출처 페이지가 표시돼요.",
+    "ask": "질문",
+    "suggestions": "추천 질문",
+    "chatRow": "채팅",
+    "tileDocTitle": "문서 작성",
+    "tileDocBody": "프롬프트로 보고서, 에세이, 논문 챕터 만들기",
+    "tileSlidesTitle": "PDF로 슬라이드 만들기",
+    "tileSlidesBody": "챕터를 발표자 노트가 있는 슬라이드로 변환",
+    "tileCardsTitle": "플래시카드 만들기",
+    "tileCardsBody": "문서, 챕터, 하이라이트에서 생성",
+    "tileMatrixTitle": "논문 비교",
+    "tileMatrixBody": "여러 논문을 비교하는 문헌 매트릭스 만들기",
+    "weakest": "가장 약한 주제: {{topic}}",
+    "lastWeek": "최근 7일"
+  },
+  "errors": {
+    "generic": "문제가 발생했어요.",
+    "notFound": "페이지를 찾을 수 없음"
+  },
+  "palette": {
+    "title": "명령 팔레트",
+    "placeholder": "명령 입력…",
+    "empty": "일치하는 동작 없음",
+    "groups": {
+      "navigate": "이동",
+      "view": "보기",
+      "chat": "채팅",
+      "language": "언어"
+    },
+    "toggleTheme": "다크 모드 전환",
+    "toggleSidebar": "사이드바 전환",
+    "toggleRightPanel": "측면 패널 전환",
+    "newChat": "새 채팅",
+    "goTo": "{{page}}(으)로 이동",
+    "switchTo": "언어를 {{language}}(으)로 전환",
+    "lang": {
+      "en": "Switch language to English",
+      "fr": "Switch language to Français",
+      "ar": "Switch language to العربية",
+      "es": "Switch language to Español",
+      "pt-BR": "Switch language to Português (Brasil)",
+      "de": "Switch language to Deutsch",
+      "tr": "Switch language to Türkçe",
+      "ru": "Switch language to Русский",
+      "hi": "Switch language to हिन्दी",
+      "ko": "Switch language to 한국어",
+      "zh-Hans": "Switch language to 简体中文",
+      "ja": "Switch language to 日本語"
+    }
+  }
+}

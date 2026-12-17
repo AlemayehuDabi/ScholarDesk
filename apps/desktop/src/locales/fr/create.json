@@ -323,11 +323,6 @@
     "scopeSection": "Section entière",
     "quick": "Actions rapides",
     "language": "Langue",
-    "lang": {
-      "en": "Anglais",
-      "fr": "Français",
-      "ar": "Arabe"
-    },
     "actions": {
       "shorten": "Raccourcir",
       "expand": "Développer",

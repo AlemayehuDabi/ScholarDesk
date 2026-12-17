@@ -1,0 +1,125 @@
+{
+  "app": {
+    "name": "ScholarDesk",
+    "tagline": "Özel, çevrimdışı çalışma ve yazma stüdyosu"
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "create": "Oluştur",
+    "study": "Çalış",
+    "library": "Kitaplık",
+    "research": "Araştırma",
+    "models": "Modeller",
+    "packs": "Bilgi paketleri",
+    "settings": "Ayarlar",
+    "chat": "Sohbet",
+    "recent": "Son kullanılanlar",
+    "system": "Bu bilgisayarda"
+  },
+  "actions": {
+    "commandPalette": "Eylem ara…",
+    "collapse": "Paneli daralt",
+    "expand": "Paneli genişlet",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "retry": "Tekrar dene",
+    "stop": "Durdur",
+    "close": "Kapat",
+    "delete": "Sil",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "send": "Gönder",
+    "back": "Geri",
+    "next": "İleri"
+  },
+  "status": {
+    "backendOk": "Motor hazır",
+    "backendDown": "Motora ulaşılamıyor",
+    "connecting": "Motor başlatılıyor…",
+    "offline": "Çevrimdışı mod",
+    "online": "Çevrimiçi araştırma açık",
+    "private": "Hiçbir şey bu bilgisayardan çıkmaz"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "theme": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "textSize": "Metin boyutu",
+    "dyslexiaFont": "Disleksi dostu yazı tipi",
+    "online": "Çevrimiçi araştırma",
+    "onlineHelp": "Varsayılan olarak kapalıdır. Yalnızca arama sorguları dışarı gider; belgeleriniz bu cihazdan asla çıkmaz.",
+    "contactEmail": "İletişim e-postası (isteğe bağlı)",
+    "contactEmailHelp": "Bazı ücretsiz veritabanları, bir program sorun çıkarırsa size ulaşabilmek için iletişim adresi ister. Yalnızca çevrimiçi araştırma açıkken gönderilir."
+  },
+  "home": {
+    "welcome": "Bugün ne üzerinde çalışıyorsunuz?",
+    "recentTitle": "Kaldığınız yerden devam edin",
+    "startTitle": "Yeni bir şey başlatın",
+    "todayTitle": "Bugün",
+    "studyDashboard": "Çalışma panosu",
+    "cardsDue": "bilgi kartı bekliyor",
+    "dueHint": "Kısa bir oturum onları taze tutar.",
+    "noneDue": "Bugün bekleyen yok.",
+    "startReview": "Tekrarı başlat",
+    "streak": "{{count}} günlük çalışma serisi",
+    "greeting": {
+      "morning": "Günaydın.",
+      "afternoon": "İyi günler.",
+      "evening": "İyi akşamlar."
+    },
+    "askLabel": "Kitaplığınıza sorun",
+    "askPlaceholder": "Belgeleriniz hakkında her şeyi sorun…",
+    "askHint": "Yanıtlar, geldikleri sayfayı gösterir.",
+    "ask": "Sor",
+    "suggestions": "Önerilen sorular",
+    "chatRow": "Sohbet",
+    "tileDocTitle": "Belge yazın",
+    "tileDocBody": "Bir istemden rapor, deneme veya tez bölümü",
+    "tileSlidesTitle": "PDF'den slayt",
+    "tileSlidesBody": "Bir bölümü konuşmacı notlu sunuma dönüştürün",
+    "tileCardsTitle": "Bilgi kartı oluşturun",
+    "tileCardsBody": "Bir belgeden, bölümden veya vurgulamalarınızdan",
+    "tileMatrixTitle": "Makaleleri karşılaştırın",
+    "tileMatrixBody": "Birkaç makale arasında literatür matrisi oluşturun",
+    "weakest": "En zayıf konu: {{topic}}",
+    "lastWeek": "Son 7 gün"
+  },
+  "errors": {
+    "generic": "Bir sorun oluştu.",
+    "notFound": "Sayfa bulunamadı"
+  },
+  "palette": {
+    "title": "Komut paleti",
+    "placeholder": "Bir komut yazın…",
+    "empty": "Eşleşen eylem yok",
+    "groups": {
+      "navigate": "Git",
+      "view": "Görünüm",
+      "chat": "Sohbet",
+      "language": "Dil"
+    },
+    "toggleTheme": "Koyu modu aç/kapat",
+    "toggleSidebar": "Kenar çubuğunu aç/kapat",
+    "toggleRightPanel": "Yan paneli aç/kapat",
+    "newChat": "Yeni sohbet",
+    "goTo": "Şuraya git: {{page}}",
+    "switchTo": "Dili şuna değiştir: {{language}}",
+    "lang": {
+      "en": "Switch language to English",
+      "fr": "Switch language to Français",
+      "ar": "Switch language to العربية",
+      "es": "Switch language to Español",
+      "pt-BR": "Switch language to Português (Brasil)",
+      "de": "Switch language to Deutsch",
+      "tr": "Switch language to Türkçe",
+      "ru": "Switch language to Русский",
+      "hi": "Switch language to हिन्दी",
+      "ko": "Switch language to 한국어",
+      "zh-Hans": "Switch language to 简体中文",
+      "ja": "Switch language to 日本語"
+    }
+  }
+}

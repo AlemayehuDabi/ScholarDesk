@@ -1,0 +1,125 @@
+{
+  "app": {
+    "name": "ScholarDesk",
+    "tagline": "私密的离线学习与写作工作室"
+  },
+  "nav": {
+    "home": "主页",
+    "create": "创作",
+    "study": "学习",
+    "library": "资料库",
+    "research": "研究",
+    "models": "模型",
+    "packs": "知识包",
+    "settings": "设置",
+    "chat": "对话",
+    "recent": "最近",
+    "system": "本机"
+  },
+  "actions": {
+    "commandPalette": "搜索操作…",
+    "collapse": "收起面板",
+    "expand": "展开面板",
+    "save": "保存",
+    "cancel": "取消",
+    "retry": "重试",
+    "stop": "停止",
+    "close": "关闭",
+    "delete": "删除",
+    "undo": "撤销",
+    "redo": "重做",
+    "send": "发送",
+    "back": "返回",
+    "next": "下一步"
+  },
+  "status": {
+    "backendOk": "引擎已就绪",
+    "backendDown": "无法连接引擎",
+    "connecting": "正在启动引擎…",
+    "offline": "离线模式",
+    "online": "在线研究已开启",
+    "private": "数据不会离开本机"
+  },
+  "settings": {
+    "title": "设置",
+    "language": "语言",
+    "theme": "主题",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeSystem": "跟随系统",
+    "textSize": "文字大小",
+    "dyslexiaFont": "阅读障碍友好字体",
+    "online": "在线研究",
+    "onlineHelp": "默认关闭。只会发送搜索关键词，您的文档绝不会离开本设备。",
+    "contactEmail": "联系邮箱（可选）",
+    "contactEmailHelp": "部分免费数据库会要求提供联系地址，以便在程序行为异常时联系您。仅在开启在线研究时才会发送。"
+  },
+  "home": {
+    "welcome": "今天要做什么？",
+    "recentTitle": "继续上次的工作",
+    "startTitle": "开始新的内容",
+    "todayTitle": "今天",
+    "studyDashboard": "学习概览",
+    "cardsDue": "张闪卡待复习",
+    "dueHint": "简短复习一下，记忆更牢固。",
+    "noneDue": "今天没有待复习的内容。",
+    "startReview": "开始复习",
+    "streak": "已连续学习 {{count}} 天",
+    "greeting": {
+      "morning": "早上好。",
+      "afternoon": "下午好。",
+      "evening": "晚上好。"
+    },
+    "askLabel": "向资料库提问",
+    "askPlaceholder": "询问有关文档的任何问题…",
+    "askHint": "回答会标明出处页码。",
+    "ask": "提问",
+    "suggestions": "推荐问题",
+    "chatRow": "对话",
+    "tileDocTitle": "撰写文档",
+    "tileDocBody": "根据提示生成报告、论文或毕业论文章节",
+    "tileSlidesTitle": "由 PDF 生成幻灯片",
+    "tileSlidesBody": "将一章内容转为带演讲者备注的演示文稿",
+    "tileCardsTitle": "制作闪卡",
+    "tileCardsBody": "来自文档、章节或您的高亮内容",
+    "tileMatrixTitle": "对比论文",
+    "tileMatrixBody": "为多篇论文生成文献矩阵",
+    "weakest": "最薄弱的主题：{{topic}}",
+    "lastWeek": "最近 7 天"
+  },
+  "errors": {
+    "generic": "出了点问题。",
+    "notFound": "找不到页面"
+  },
+  "palette": {
+    "title": "命令面板",
+    "placeholder": "输入命令…",
+    "empty": "没有匹配的操作",
+    "groups": {
+      "navigate": "前往",
+      "view": "视图",
+      "chat": "对话",
+      "language": "语言"
+    },
+    "toggleTheme": "切换深色模式",
+    "toggleSidebar": "切换侧边栏",
+    "toggleRightPanel": "切换侧面板",
+    "newChat": "新对话",
+    "goTo": "前往{{page}}",
+    "switchTo": "将语言切换为{{language}}",
+    "lang": {
+      "en": "将语言切换为 English",
+      "fr": "将语言切换为 Français",
+      "ar": "将语言切换为 العربية",
+      "es": "将语言切换为 Español",
+      "pt-BR": "将语言切换为 Português (Brasil)",
+      "de": "将语言切换为 Deutsch",
+      "tr": "将语言切换为 Türkçe",
+      "ru": "将语言切换为 Русский",
+      "hi": "将语言切换为 हिन्दी",
+      "ko": "将语言切换为 한국어",
+      "zh-Hans": "将语言切换为 简体中文",
+      "ja": "将语言切换为 日本語"
+    }
+  }
+}

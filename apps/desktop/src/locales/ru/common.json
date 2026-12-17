@@ -1,0 +1,125 @@
+{
+  "app": {
+    "name": "ScholarDesk",
+    "tagline": "Приватная студия для учёбы и письма, работающая офлайн"
+  },
+  "nav": {
+    "home": "Главная",
+    "create": "Создать",
+    "study": "Учёба",
+    "library": "Библиотека",
+    "research": "Исследования",
+    "models": "Модели",
+    "packs": "Пакеты знаний",
+    "settings": "Настройки",
+    "chat": "Чат",
+    "recent": "Недавние",
+    "system": "На этом компьютере"
+  },
+  "actions": {
+    "commandPalette": "Поиск действий…",
+    "collapse": "Свернуть панель",
+    "expand": "Развернуть панель",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "retry": "Повторить",
+    "stop": "Остановить",
+    "close": "Закрыть",
+    "delete": "Удалить",
+    "undo": "Отменить",
+    "redo": "Повторить",
+    "send": "Отправить",
+    "back": "Назад",
+    "next": "Далее"
+  },
+  "status": {
+    "backendOk": "Движок готов",
+    "backendDown": "Движок недоступен",
+    "connecting": "Запуск движка…",
+    "offline": "Офлайн-режим",
+    "online": "Онлайн-поиск включён",
+    "private": "Ничто не покидает этот компьютер"
+  },
+  "settings": {
+    "title": "Настройки",
+    "language": "Язык",
+    "theme": "Тема",
+    "themeLight": "Светлая",
+    "themeDark": "Тёмная",
+    "themeSystem": "Системная",
+    "textSize": "Размер текста",
+    "dyslexiaFont": "Шрифт для людей с дислексией",
+    "online": "Онлайн-поиск",
+    "onlineHelp": "По умолчанию выключен. Отправляются только поисковые запросы; ваши документы не покидают устройство.",
+    "contactEmail": "Контактный e-mail (необязательно)",
+    "contactEmailHelp": "Некоторые бесплатные базы данных просят указать адрес, чтобы связаться с вами при сбоях программы. Он отправляется, только когда включён онлайн-поиск."
+  },
+  "home": {
+    "welcome": "Над чем вы работаете сегодня?",
+    "recentTitle": "Продолжить с того же места",
+    "startTitle": "Начать что-то новое",
+    "todayTitle": "Сегодня",
+    "studyDashboard": "Панель учёбы",
+    "cardsDue": "карточек к повторению",
+    "dueHint": "Короткое занятие поможет не забыть.",
+    "noneDue": "На сегодня повторений нет.",
+    "startReview": "Начать повторение",
+    "streak": "Серия занятий: {{count}} дн.",
+    "greeting": {
+      "morning": "Доброе утро.",
+      "afternoon": "Добрый день.",
+      "evening": "Добрый вечер."
+    },
+    "askLabel": "Спросить библиотеку",
+    "askPlaceholder": "Спросите что угодно о ваших документах…",
+    "askHint": "В ответах указана страница-источник.",
+    "ask": "Спросить",
+    "suggestions": "Предлагаемые вопросы",
+    "chatRow": "Чат",
+    "tileDocTitle": "Написать документ",
+    "tileDocBody": "Реферат, эссе или глава диплома по запросу",
+    "tileSlidesTitle": "Слайды из PDF",
+    "tileSlidesBody": "Превратите главу в презентацию с заметками докладчика",
+    "tileCardsTitle": "Создать карточки",
+    "tileCardsBody": "Из документа, главы или ваших выделений",
+    "tileMatrixTitle": "Сравнить статьи",
+    "tileMatrixBody": "Составьте обзорную матрицу по нескольким статьям",
+    "weakest": "Слабая тема: {{topic}}",
+    "lastWeek": "Последние 7 дней"
+  },
+  "errors": {
+    "generic": "Что-то пошло не так.",
+    "notFound": "Страница не найдена"
+  },
+  "palette": {
+    "title": "Палитра команд",
+    "placeholder": "Введите команду…",
+    "empty": "Нет подходящих действий",
+    "groups": {
+      "navigate": "Перейти",
+      "view": "Вид",
+      "chat": "Чат",
+      "language": "Язык"
+    },
+    "toggleTheme": "Переключить тёмный режим",
+    "toggleSidebar": "Показать или скрыть боковое меню",
+    "toggleRightPanel": "Показать или скрыть боковую панель",
+    "newChat": "Новый чат",
+    "goTo": "Перейти: {{page}}",
+    "switchTo": "Сменить язык на {{language}}",
+    "lang": {
+      "en": "Switch language to English",
+      "fr": "Switch language to Français",
+      "ar": "Switch language to العربية",
+      "es": "Switch language to Español",
+      "pt-BR": "Switch language to Português (Brasil)",
+      "de": "Switch language to Deutsch",
+      "tr": "Switch language to Türkçe",
+      "ru": "Switch language to Русский",
+      "hi": "Switch language to हिन्दी",
+      "ko": "Switch language to 한국어",
+      "zh-Hans": "Switch language to 简体中文",
+      "ja": "Switch language to 日本語"
+    }
+  }
+}

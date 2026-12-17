@@ -1,0 +1,23 @@
+{
+  "title": "Projekt-Backups",
+  "help": "Sichern Sie ein ganzes Projekt (Arbeiten, Dokumente, Chats, Lernkarten) in einer Datei, die Sie auf einem USB-Stick aufbewahren und auf einem anderen Computer wiederherstellen können.",
+  "noProjects": "Es gibt noch keine Projekte zum Sichern.",
+  "project": "Projekt",
+  "make": "Sichern",
+  "working": "Wird bearbeitet…",
+  "made": "Backup gespeichert: {{name}}",
+  "list": "Backups auf diesem Computer",
+  "restore": "Wiederherstellen",
+  "restoreOne": "{{project}} wiederherstellen",
+  "saveCopy": "Kopie speichern…",
+  "saveCopyOne": "Kopie von {{project}} speichern",
+  "savedTo": "Gespeichert: {{where}}",
+  "delete": "Löschen",
+  "deleteOne": "Backup von {{project}} löschen",
+  "confirmDelete": "{{name}} löschen?",
+  "restored": "Wiederhergestellt als „{{name}}“.",
+  "fromFile": "Aus einer Datei wiederherstellen",
+  "chooseFile": "Backup-Datei auswählen…",
+  "pathLabel": "Pfad der Backup-Datei",
+  "error": "Etwas ist schiefgelaufen: {{error}}"
+}
