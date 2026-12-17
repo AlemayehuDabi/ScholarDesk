@@ -91,13 +91,13 @@
   display: grid;
   gap: 26px;
 }
-.sliders label {
+.sliders p {
   display: flex;
   justify-content: space-between;
   font-weight: 500;
   margin-bottom: 12px;
 }
-.sliders label span {
+.sliders p span {
   color: var(--color-muted);
   font-weight: 400;
 }

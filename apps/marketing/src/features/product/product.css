@@ -196,9 +196,21 @@
 .flashcard-top {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
   height: 46px;
   font-size: 0.9375rem;
   color: var(--color-muted);
+  white-space: nowrap;
+}
+.flashcard-top > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 560px) {
+  .flashcard-top {
+    font-size: 0.8125rem;
+  }
 }
 .flashcard-text {
   font: 400 clamp(1.5rem, 2.5vw, 2.125rem)/38px var(--font-serif);

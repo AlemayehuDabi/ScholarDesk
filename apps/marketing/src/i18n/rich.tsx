@@ -6,7 +6,7 @@ type Render = (children: ReactNode) => ReactNode;
 const TAGS: Record<string, Render> = {
   b: (children) => <b>{children}</b>,
   i: (children) => <i>{children}</i>,
-  kbd: (children) => <kbd>{children}</kbd>,
+  kbd: (children) => <kbd dir="ltr">{children}</kbd>,
   mark: (children) => <mark>{children}</mark>,
   del: (children) => <del>{children}</del>,
   ins: (children) => <ins>{children}</ins>,

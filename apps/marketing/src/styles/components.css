@@ -437,6 +437,14 @@ button.chip:hover {
 .data-table th:last-child {
   padding-inline-end: 0;
 }
+.comparison thead th:first-child {
+  width: 22%;
+}
+.comparison thead th:nth-child(2) {
+  width: 27%;
+  color: var(--color-ink);
+  font-weight: 600;
+}
 .scroll-x {
   overflow-x: auto;
 }
@@ -465,12 +473,14 @@ button.chip:hover {
 .article {
   max-width: 700px;
 }
-.article h2 {
+.article h2,
+.article h3 {
   font: 450 1.875rem/1.2 var(--font-serif);
   letter-spacing: -0.014em;
   margin: 2.1em 0 0.6em;
 }
-.article h2:first-child {
+.article h2:first-child,
+.article h3:first-child {
   margin-top: 0;
 }
 .article p,
