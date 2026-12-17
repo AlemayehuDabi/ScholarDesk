@@ -2,7 +2,7 @@
 
 ScholarDesk est un atelier privé d’étude et d’écriture. Un modèle de langage tourne **sur votre ordinateur** : pas de compte, pas de crédits, pas besoin d’internet.
 
-1. **Choisissez votre langue** (English, Français, العربية).
+1. **Choisissez votre langue** (English, Español, 简体中文, हिन्दी, العربية, Português (Brasil), Français, Русский, 日本語, Deutsch, 한국어, Türkçe).
 2. **Votre ordinateur** : ScholarDesk vérifie la mémoire et propose une taille de modèle adaptée.
 3. **Obtenez un modèle** : téléchargez le modèle recommandé, importez un fichier `.gguf` depuis une clé USB, ou connectez-vous à l’ordinateur d’un enseignant (mode Classe).
 4. Créez votre premier projet.

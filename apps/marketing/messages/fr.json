@@ -115,7 +115,10 @@
     "docs": "Documentation"
   },
   "backCover": {
-    "title": ["Téléchargez-le une fois.", "Il est à vous pour toujours."],
+    "title": [
+      "Téléchargez-le une fois.",
+      "Il est à vous pour toujours."
+    ],
     "lead": "Gratuit pour Windows, macOS et Linux. Une fois installé, il fonctionne sans internet, aussi longtemps que vous voulez.",
     "windows": "Télécharger pour Windows"
   },
@@ -256,7 +259,12 @@
       "progress": "Question 7 sur 20",
       "question": "Par temps chaud et sec, pourquoi la photorespiration augmente-t-elle chez les plantes C3 ?",
       "optionsLabel": "Réponses",
-      "letters": ["A", "B", "C", "D"],
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
       "options": [
         "La feuille n’a plus de chlorophylle",
         "Les stomates fermés laissent l’oxygène s’accumuler dans la feuille",
@@ -356,7 +364,14 @@
     },
     "board": {
       "codeLabel": "Code de la classe : K 7 M, 2 Q X",
-      "names": ["Amina", "Yonas", "Claire", "Omar", "Leïla", "Mateo"],
+      "names": [
+        "Amina",
+        "Yonas",
+        "Claire",
+        "Omar",
+        "Leïla",
+        "Mateo"
+      ],
       "answering": "Reçoit une réponse",
       "next": "Prochaine réponse",
       "second": "Deuxième dans la file",
@@ -377,7 +392,10 @@
   },
   "landing": {
     "hero": {
-      "title": ["Interrogez votre manuel.", "Voyez la page."],
+      "title": [
+        "Interrogez votre manuel.",
+        "Voyez la page."
+      ],
       "lead": "ScholarDesk est une application pour étudier et écrire, avec l’IA à l’intérieur. Elle tourne sur votre ordinateur : elle marche sans internet et vos fichiers restent chez vous.",
       "download": "Télécharger pour Windows",
       "see": "Découvrir",
@@ -393,7 +411,10 @@
           {
             "source": "Biologie végétale, chapitre 3",
             "page": "page 3",
-            "running": ["Biologie végétale", "Chapitre 3"],
+            "running": [
+              "Biologie végétale",
+              "Chapitre 3"
+            ],
             "heading": "3.3 Le cycle de Calvin",
             "before": "Le cycle de Calvin comporte trois phases. Pendant la fixation du carbone, l’enzyme rubisco attache le dioxyde de carbone à un sucre à cinq carbones, le ribulose bisphosphate (RuBP). <mark>Le produit à six carbones, instable, se scinde aussitôt en deux molécules de 3-phosphoglycérate (3-PGA).</mark>",
             "caption": "Figure 3.4. Les trois phases du cycle de Calvin.",
@@ -403,7 +424,10 @@
           {
             "source": "Biologie végétale, chapitre 3",
             "page": "page 5",
-            "running": ["Biologie végétale", "Chapitre 3"],
+            "running": [
+              "Biologie végétale",
+              "Chapitre 3"
+            ],
             "heading": "3.5 Les plantes C4",
             "before": "Les plantes C4 réduisent la photorespiration en séparant dans l’espace la capture du carbone et le cycle de Calvin. <mark>Dans les cellules du mésophylle, l’enzyme PEP carboxylase fixe le dioxyde de carbone dans un composé à quatre carbones, l’oxaloacétate.</mark>",
             "caption": "Figure 3.7. Coupe transversale d’une feuille de maïs. Les cellules de la gaine entourent chaque nervure.",
@@ -413,7 +437,10 @@
           {
             "source": "The evolution of C4 photosynthesis",
             "page": "page 3",
-            "running": ["M. Sandoval", "Plant Evolution Review, 2004"],
+            "running": [
+              "M. Sandoval",
+              "Plant Evolution Review, 2004"
+            ],
             "heading": "Résultats et discussion",
             "before": "Un air pauvre en dioxyde de carbone, associé à la chaleur et à l’aridité, a favorisé l’apparition de la photosynthèse C4. La plupart des lignées datent des 30 derniers millions d’années, après la baisse du dioxyde de carbone.",
             "caption": "Figure 2. Lignées C4 selon leur âge estimé, en millions d’années.",
@@ -424,10 +451,22 @@
         "figures": {
           "calvin": {
             "alt": "Le cycle de Calvin en trois phases",
-            "name": ["Cycle", "de Calvin"],
-            "fixation": ["Fixation", "forme du 3-PGA"],
-            "reduction": ["Réduction", "utilise l’ATP"],
-            "regeneration": ["Régénération", "refait le RuBP"]
+            "name": [
+              "Cycle",
+              "de Calvin"
+            ],
+            "fixation": [
+              "Fixation",
+              "forme du 3-PGA"
+            ],
+            "reduction": [
+              "Réduction",
+              "utilise l’ATP"
+            ],
+            "regeneration": [
+              "Régénération",
+              "refait le RuBP"
+            ]
           },
           "leaf": {
             "alt": "Coupe transversale d’une feuille de maïs : les cellules de la gaine entourent chaque nervure, au milieu du mésophylle",
@@ -461,7 +500,11 @@
     "problem": {
       "title": "Une bonne IA ne devrait pas dépendre d’un bon internet.",
       "lead": "La plupart de ces outils demandent une connexion rapide, un paiement mensuel et une copie de vos fichiers. Cela exclut beaucoup d’élèves, d’enseignants et de chercheurs.",
-      "columns": ["Critère", "Un site d’IA classique", "ScholarDesk"],
+      "columns": [
+        "Critère",
+        "Un site d’IA classique",
+        "ScholarDesk"
+      ],
       "rows": [
         {
           "label": "Connexion",
@@ -766,7 +809,7 @@
           "Coffre chiffré protégé par une phrase secrète",
           "Sauvegarde d’un projet dans un seul fichier",
           "Clair, sombre et adapté à la dyslexie",
-          "Anglais, français et arabe",
+          "12 langues, dont l’affichage de droite à gauche",
           "Toutes les actions au clavier"
         ]
       }
@@ -779,7 +822,10 @@
     "prompt": {
       "label": "Vous écrivez",
       "text": "Un rapport de laboratoire qui compare la fixation du carbone chez le maïs et le blé quand la température monte. Utilise mon PDF du chapitre 3 et l’article de Sandoval.",
-      "sources": ["Biologie végétale, chapitre 3", "The evolution of C4 photosynthesis"]
+      "sources": [
+        "Biologie végétale, chapitre 3",
+        "The evolution of C4 photosynthesis"
+      ]
     },
     "outline": {
       "label": "ScholarDesk propose",
@@ -973,7 +1019,15 @@
       "lead": "Dites si vous connaissiez bien chaque carte. Les difficiles reviennent demain, les faciles dans deux semaines environ. Une courte séance par jour suffit.",
       "week": "Révisions de la semaine",
       "chartAlt": "Révisions par jour cette semaine, avec un maximum de 22 jeudi",
-      "days": ["Jeu", "Ven", "Sam", "Dim", "Lun", "Mar", "Auj."],
+      "days": [
+        "Jeu",
+        "Ven",
+        "Sam",
+        "Dim",
+        "Lun",
+        "Mar",
+        "Auj."
+      ],
       "streak": "Une série de 11 jours, et deux sujets à retravailler : la photorespiration et le cycle de Calvin."
     },
     "exam": {
@@ -1006,7 +1060,12 @@
     "tables": {
       "title": "Sortez les chiffres du PDF.",
       "lead": "ScholarDesk trouve les tableaux d’un article et en fait des lignes à ouvrir dans un tableur.",
-      "columns": ["Température", "Maïs (C4)", "Blé (C3)", "Différence"],
+      "columns": [
+        "Température",
+        "Maïs (C4)",
+        "Blé (C3)",
+        "Différence"
+      ],
       "unit": "{value} °C",
       "found": "Trouvé à la page 2",
       "save": "Enregistrer en CSV"
@@ -1108,13 +1167,37 @@
     "travels": {
       "title": "Ce qui traverse la salle",
       "lead": "Nous préférons que vous le sachiez exactement, alors voici la liste.",
-      "columns": ["Quoi", "Appareil de l’élève", "Ordinateur de l’enseignant"],
+      "columns": [
+        "Quoi",
+        "Appareil de l’élève",
+        "Ordinateur de l’enseignant"
+      ],
       "rows": [
-        ["Fichiers et bibliothèque", "Restent ici", "Jamais envoyés"],
-        ["Documents, cartes mémoire et notes obtenues", "Restent ici", "Jamais envoyés"],
-        ["Questions", "Écrites ici", "Envoyées pour obtenir une réponse"],
-        ["Courts passages d’un fichier", "Choisis ici", "Envoyés avec la question qui en a besoin"],
-        ["Nom de l’élève", "Saisi ici", "Affiché dans la liste de la classe"]
+        [
+          "Fichiers et bibliothèque",
+          "Restent ici",
+          "Jamais envoyés"
+        ],
+        [
+          "Documents, cartes mémoire et notes obtenues",
+          "Restent ici",
+          "Jamais envoyés"
+        ],
+        [
+          "Questions",
+          "Écrites ici",
+          "Envoyées pour obtenir une réponse"
+        ],
+        [
+          "Courts passages d’un fichier",
+          "Choisis ici",
+          "Envoyés avec la question qui en a besoin"
+        ],
+        [
+          "Nom de l’élève",
+          "Saisi ici",
+          "Affiché dans la liste de la classe"
+        ]
       ],
       "note": "Les échanges de la classe ne sont pas chiffrés sur le réseau, et toute personne qui a le code peut entrer. Ne donnez le code qu’à votre classe."
     },
@@ -1176,10 +1259,22 @@
     "needs": {
       "title": "Ce qu’il vous faut",
       "rows": [
-        ["Mémoire", "8 Go recommandés"],
-        ["Carte graphique", "Pas nécessaire, utilisée si vous en avez une"],
-        ["Espace libre", "Environ 1 Go, plus 1 à 9 Go pour un modèle"],
-        ["Internet", "Seulement pour les téléchargements"]
+        [
+          "Mémoire",
+          "8 Go recommandés"
+        ],
+        [
+          "Carte graphique",
+          "Pas nécessaire, utilisée si vous en avez une"
+        ],
+        [
+          "Espace libre",
+          "Environ 1 Go, plus 1 à 9 Go pour un modèle"
+        ],
+        [
+          "Internet",
+          "Seulement pour les téléchargements"
+        ]
       ]
     },
     "offline": {
@@ -1323,7 +1418,11 @@
     "menu": [
       {
         "title": "Commencez ici",
-        "items": ["Premiers pas", "Installer depuis une clé USB", "Choisir un modèle"]
+        "items": [
+          "Premiers pas",
+          "Installer depuis une clé USB",
+          "Choisir un modèle"
+        ]
       },
       {
         "title": "Utiliser l’application",
@@ -1336,17 +1435,22 @@
       },
       {
         "title": "À l’école",
-        "items": ["Classe"]
+        "items": [
+          "Classe"
+        ]
       },
       {
         "title": "Aide",
-        "items": ["Dépannage", "Sauvegardes et coffre"]
+        "items": [
+          "Dépannage",
+          "Sauvegardes et coffre"
+        ]
       }
     ],
     "setup": {
       "title": "Configurer l’application",
       "steps": [
-        "<b>Choisissez votre langue.</b> Anglais, français ou arabe. Toute l’application suit, y compris l’affichage de droite à gauche.",
+        "<b>Choisissez votre langue.</b> L’une des 12, de l’anglais au 日本語. Toute l’application suit, y compris l’affichage de droite à gauche.",
         "<b>Laissez-la examiner votre ordinateur.</b> ScholarDesk vérifie la mémoire et suggère un modèle qui tournera bien.",
         "<b>Obtenez le modèle.</b> Téléchargez celui qui est suggéré, importez un fichier <kbd>.gguf</kbd> depuis une clé USB ou connectez-vous à l’ordinateur d’un enseignant.",
         "<b>Créez votre premier projet.</b> Vous pourrez tout changer plus tard dans Paramètres."
@@ -1365,15 +1469,27 @@
     },
     "next": {
       "title": "Et ensuite",
-      "columns": ["Je veux", "Ouvrez"],
+      "columns": [
+        "Je veux",
+        "Ouvrez"
+      ],
       "rows": [
-        ["Réviser un examen", "Étudier, puis Cartes mémoire ou Quiz"],
+        [
+          "Réviser un examen",
+          "Étudier, puis Cartes mémoire ou Quiz"
+        ],
         [
           "Écrire un rapport, une dissertation ou des diapositives",
           "Créer, puis décrivez-le ou choisissez un modèle"
         ],
-        ["Améliorer un paragraphe", "Créer, sélectionnez le texte, puis Retoucher"],
-        ["Comparer des articles", "Recherche, puis Matrice de littérature"]
+        [
+          "Améliorer un paragraphe",
+          "Créer, sélectionnez le texte, puis Retoucher"
+        ],
+        [
+          "Comparer des articles",
+          "Recherche, puis Matrice de littérature"
+        ]
       ]
     },
     "keys": {
@@ -1418,7 +1534,9 @@
           },
           {
             "title": "Enseigner",
-            "items": ["Mode Classe avec code d’accès et file d’attente équitable"]
+            "items": [
+              "Mode Classe avec code d’accès et file d’attente équitable"
+            ]
           },
           {
             "title": "Partout",
@@ -1489,7 +1607,12 @@
   "compare": {
     "title": "ScholarDesk est-il fait pour vous ?",
     "lead": "Il est très bon pour certaines choses et moins bon pour d’autres. Le voici comparé aux deux types d’outils auxquels on pense le plus souvent.",
-    "columns": ["Quoi", "ScholarDesk", "Sites d’IA", "Applis de notes avec IA"],
+    "columns": [
+      "Quoi",
+      "ScholarDesk",
+      "Sites d’IA",
+      "Applis de notes avec IA"
+    ],
     "rows": [
       [
         "Fonctionne hors ligne",
@@ -1509,7 +1632,12 @@
         "Sur les serveurs de l’entreprise",
         "En général sur les serveurs de l’entreprise"
       ],
-      ["Cite la page", "<b>Oui, et l’ouvre</b>", "Certains", "Certaines renvoient à la note"],
+      [
+        "Cite la page",
+        "<b>Oui, et l’ouvre</b>",
+        "Certains",
+        "Certaines renvoient à la note"
+      ],
       [
         "PDF, Word ou diapositives finis",
         "<b>Oui, dans 10 thèmes</b>",
@@ -1528,8 +1656,18 @@
         "<b>Bien plus large</b>",
         "<b>Plus large</b>"
       ],
-      ["Vitesse", "Dépend de votre ordinateur", "<b>Rapide</b>", "<b>Rapide</b>"],
-      ["Sur votre téléphone", "Non", "<b>Oui</b>", "<b>Oui</b>"]
+      [
+        "Vitesse",
+        "Dépend de votre ordinateur",
+        "<b>Rapide</b>",
+        "<b>Rapide</b>"
+      ],
+      [
+        "Sur votre téléphone",
+        "Non",
+        "<b>Oui</b>",
+        "<b>Oui</b>"
+      ]
     ],
     "yes": {
       "title": "Choisissez ScholarDesk si",
@@ -1632,7 +1770,11 @@
     },
     "built": {
       "title": "Construit avec",
-      "columns": ["Projet", "Utilisé pour", "Licence"],
+      "columns": [
+        "Projet",
+        "Utilisé pour",
+        "Licence"
+      ],
       "uses": {
         "llama": "Faire tourner le modèle d’IA",
         "typst": "Produire les PDF",

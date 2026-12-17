@@ -3,7 +3,7 @@
 A private, offline study and writing studio. A local LLM runs on your computer: create documents,
 refine them, and study your own files with page-cited answers. No account, no credits, no internet needed.
 
-License: AGPL-3.0-or-later. User guide: [`guide/en`](guide/en/getting-started.md) · [Français](guide/fr/getting-started.md) · [العربية](guide/ar/getting-started.md). See also `CHANGELOG.md`, `NOTICE.md`.
+License: AGPL-3.0-or-later. User guide: [`guide/en`](guide/en/getting-started.md) · [Français](guide/fr/getting-started.md) · [العربية](guide/ar/getting-started.md) · [Español](guide/es/getting-started.md) · [Português](guide/pt-BR/getting-started.md) · [Deutsch](guide/de/getting-started.md) · [Türkçe](guide/tr/getting-started.md) · [Русский](guide/ru/getting-started.md) · [हिन्दी](guide/hi/getting-started.md) · [한국어](guide/ko/getting-started.md) · [简体中文](guide/zh-Hans/getting-started.md) · [日本語](guide/ja/getting-started.md). See also `CHANGELOG.md`, `NOTICE.md`.
 
 ## Development (everything installs inside this repo)
 

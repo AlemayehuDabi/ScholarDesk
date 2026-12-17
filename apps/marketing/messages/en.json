@@ -115,7 +115,10 @@
     "docs": "Documentation"
   },
   "backCover": {
-    "title": ["Download it once.", "It’s yours to keep."],
+    "title": [
+      "Download it once.",
+      "It’s yours to keep."
+    ],
     "lead": "Free for Windows, macOS and Linux. After setup it works without the internet, for as long as you like.",
     "windows": "Download for Windows"
   },
@@ -256,7 +259,12 @@
       "progress": "Question 7 of 20",
       "question": "On hot, dry days, why does photorespiration increase in C3 plants?",
       "optionsLabel": "Answers",
-      "letters": ["A", "B", "C", "D"],
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
       "options": [
         "The leaf runs out of chlorophyll",
         "Closed stomata let oxygen build up inside the leaf",
@@ -356,7 +364,14 @@
     },
     "board": {
       "codeLabel": "Class code K 7 M, 2 Q X",
-      "names": ["Amina", "Yonas", "Claire", "Omar", "Leïla", "Mateo"],
+      "names": [
+        "Amina",
+        "Yonas",
+        "Claire",
+        "Omar",
+        "Leïla",
+        "Mateo"
+      ],
       "answering": "Getting an answer",
       "next": "Next in line",
       "second": "Second in line",
@@ -377,7 +392,10 @@
   },
   "landing": {
     "hero": {
-      "title": ["Ask your textbook.", "See the page."],
+      "title": [
+        "Ask your textbook.",
+        "See the page."
+      ],
       "lead": "ScholarDesk is a study and writing app with the AI built in. It runs on your own computer, so it works without internet and your files stay with you.",
       "download": "Download for Windows",
       "see": "See what it does",
@@ -393,7 +411,10 @@
           {
             "source": "Plant Biology, chapter 3",
             "page": "page 3",
-            "running": ["Plant Biology", "Chapter 3"],
+            "running": [
+              "Plant Biology",
+              "Chapter 3"
+            ],
             "heading": "3.3 The Calvin cycle",
             "before": "The Calvin cycle has three phases. In carbon fixation the enzyme rubisco attaches carbon dioxide to the five-carbon sugar ribulose bisphosphate (RuBP). <mark>The unstable six-carbon product splits immediately into two molecules of 3-phosphoglycerate (3-PGA).</mark>",
             "caption": "Figure 3.4. The three phases of the Calvin cycle.",
@@ -403,7 +424,10 @@
           {
             "source": "Plant Biology, chapter 3",
             "page": "page 5",
-            "running": ["Plant Biology", "Chapter 3"],
+            "running": [
+              "Plant Biology",
+              "Chapter 3"
+            ],
             "heading": "3.5 C4 plants",
             "before": "C4 plants reduce photorespiration by separating carbon capture from the Calvin cycle in space. <mark>In mesophyll cells the enzyme PEP carboxylase fixes carbon dioxide into a four-carbon compound, oxaloacetate.</mark>",
             "caption": "Figure 3.7. Cross-section of a maize leaf. Bundle-sheath cells form a ring around each vein.",
@@ -413,7 +437,10 @@
           {
             "source": "The evolution of C4 photosynthesis",
             "page": "page 3",
-            "running": ["M. Sandoval", "Plant Evolution Review, 2004"],
+            "running": [
+              "M. Sandoval",
+              "Plant Evolution Review, 2004"
+            ],
             "heading": "Results and discussion",
             "before": "Low atmospheric carbon dioxide combined with heat and aridity favoured the origin of C4 photosynthesis. Most lineages arose in the last 30 million years, after carbon dioxide levels fell.",
             "caption": "Figure 2. C4 lineages by estimated age, in millions of years.",
@@ -424,10 +451,22 @@
         "figures": {
           "calvin": {
             "alt": "The Calvin cycle in three phases",
-            "name": ["Calvin", "cycle"],
-            "fixation": ["Carbon fixation", "makes 3-PGA"],
-            "reduction": ["Reduction", "uses ATP"],
-            "regeneration": ["Regeneration", "ATP rebuilds RuBP"]
+            "name": [
+              "Calvin",
+              "cycle"
+            ],
+            "fixation": [
+              "Carbon fixation",
+              "makes 3-PGA"
+            ],
+            "reduction": [
+              "Reduction",
+              "uses ATP"
+            ],
+            "regeneration": [
+              "Regeneration",
+              "ATP rebuilds RuBP"
+            ]
           },
           "leaf": {
             "alt": "Cross-section of a maize leaf: bundle-sheath cells ring each vein, surrounded by mesophyll cells",
@@ -461,7 +500,11 @@
     "problem": {
       "title": "Good AI tools shouldn’t depend on good internet.",
       "lead": "Most of them need a fast connection, a monthly payment and a copy of your files. That leaves out a lot of students, teachers and researchers.",
-      "columns": ["What", "A typical AI website", "ScholarDesk"],
+      "columns": [
+        "What",
+        "A typical AI website",
+        "ScholarDesk"
+      ],
       "rows": [
         {
           "label": "Connection",
@@ -766,7 +809,7 @@
           "Encrypted vault with a passphrase",
           "Project backups in a single file",
           "Light, dark and dyslexia-friendly",
-          "English, French and Arabic",
+          "12 languages, including right-to-left",
           "Every action from the keyboard"
         ]
       }
@@ -779,7 +822,10 @@
     "prompt": {
       "label": "You write",
       "text": "A lab report comparing carbon fixation in maize and wheat as temperature rises. Use my chapter 3 PDF and the Sandoval paper.",
-      "sources": ["Plant Biology, chapter 3", "The evolution of C4 photosynthesis"]
+      "sources": [
+        "Plant Biology, chapter 3",
+        "The evolution of C4 photosynthesis"
+      ]
     },
     "outline": {
       "label": "ScholarDesk proposes",
@@ -938,7 +984,14 @@
       "title": "Try a bolder version. Keep the safe one.",
       "lead": "Every change is a version you can return to. Start a branch to explore another direction, then compare the two side by side and merge what you like.",
       "alt": "Version history with a branch that is merged back",
-      "versions": ["First draft", "AI writing", "Your edits", "Proofread", "Merged", "Current"],
+      "versions": [
+        "First draft",
+        "AI writing",
+        "Your edits",
+        "Proofread",
+        "Merged",
+        "Current"
+      ],
       "branch": "Shorter introduction, tried on a branch"
     },
     "shotAlt": "The document editor with the refine panel open"
@@ -966,7 +1019,15 @@
       "lead": "Say how well you knew each card. Hard ones return tomorrow, easy ones in a couple of weeks. A short session a day is enough.",
       "week": "Reviews this week",
       "chartAlt": "Reviews per day this week, highest on Thursday with 22",
-      "days": ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Today"],
+      "days": [
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun",
+        "Mon",
+        "Tue",
+        "Today"
+      ],
       "streak": "An 11-day streak, and two topics that need work: photorespiration and the Calvin cycle."
     },
     "exam": {
@@ -999,7 +1060,12 @@
     "tables": {
       "title": "Get the numbers out of the PDF.",
       "lead": "ScholarDesk finds the tables in a paper and turns them into rows you can open in a spreadsheet.",
-      "columns": ["Temperature", "Maize (C4)", "Wheat (C3)", "Difference"],
+      "columns": [
+        "Temperature",
+        "Maize (C4)",
+        "Wheat (C3)",
+        "Difference"
+      ],
       "unit": "{value} °C",
       "found": "Found on page 2",
       "save": "Save as CSV"
@@ -1101,13 +1167,37 @@
     "travels": {
       "title": "What travels across the room",
       "lead": "We would rather you knew exactly, so here it is.",
-      "columns": ["What", "Student’s device", "Teacher’s computer"],
+      "columns": [
+        "What",
+        "Student’s device",
+        "Teacher’s computer"
+      ],
       "rows": [
-        ["Files and library", "Stay here", "Never sent"],
-        ["Documents, flashcards and scores", "Stay here", "Never sent"],
-        ["Questions", "Written here", "Sent, to be answered"],
-        ["Short passages from a file", "Chosen here", "Sent with the question that needs them"],
-        ["Student’s name", "Typed here", "Shown in the class list"]
+        [
+          "Files and library",
+          "Stay here",
+          "Never sent"
+        ],
+        [
+          "Documents, flashcards and scores",
+          "Stay here",
+          "Never sent"
+        ],
+        [
+          "Questions",
+          "Written here",
+          "Sent, to be answered"
+        ],
+        [
+          "Short passages from a file",
+          "Chosen here",
+          "Sent with the question that needs them"
+        ],
+        [
+          "Student’s name",
+          "Typed here",
+          "Shown in the class list"
+        ]
       ],
       "note": "Classroom traffic isn’t encrypted on the network, and anyone with the code can join. Share the code only with your class."
     },
@@ -1169,10 +1259,22 @@
     "needs": {
       "title": "What you need",
       "rows": [
-        ["Memory", "8 GB recommended"],
-        ["Graphics card", "Not needed, used if you have one"],
-        ["Free space", "About 1 GB, plus 1 to 9 GB for a model"],
-        ["Internet", "Only for the downloads"]
+        [
+          "Memory",
+          "8 GB recommended"
+        ],
+        [
+          "Graphics card",
+          "Not needed, used if you have one"
+        ],
+        [
+          "Free space",
+          "About 1 GB, plus 1 to 9 GB for a model"
+        ],
+        [
+          "Internet",
+          "Only for the downloads"
+        ]
       ]
     },
     "offline": {
@@ -1316,7 +1418,11 @@
     "menu": [
       {
         "title": "Start here",
-        "items": ["First steps", "Install from a USB stick", "Choose a model"]
+        "items": [
+          "First steps",
+          "Install from a USB stick",
+          "Choose a model"
+        ]
       },
       {
         "title": "Use it",
@@ -1329,17 +1435,22 @@
       },
       {
         "title": "In school",
-        "items": ["Classroom"]
+        "items": [
+          "Classroom"
+        ]
       },
       {
         "title": "Help",
-        "items": ["Troubleshooting", "Backups and the vault"]
+        "items": [
+          "Troubleshooting",
+          "Backups and the vault"
+        ]
       }
     ],
     "setup": {
       "title": "Set up the app",
       "steps": [
-        "<b>Choose your language.</b> English, French or Arabic. The whole app follows, including right-to-left layout.",
+        "<b>Choose your language.</b> One of 12, from English to 日本語. The whole app follows, including right-to-left layout.",
         "<b>Let it look at your computer.</b> ScholarDesk checks your memory and suggests a model that will run well.",
         "<b>Get the model.</b> Download the suggested one, import a <kbd>.gguf</kbd> file from a USB stick, or connect to a teacher’s computer.",
         "<b>Create your first project.</b> You can change everything later in Settings."
@@ -1358,12 +1469,27 @@
     },
     "next": {
       "title": "What to do next",
-      "columns": ["I want to", "Open"],
+      "columns": [
+        "I want to",
+        "Open"
+      ],
       "rows": [
-        ["Revise for an exam", "Study, then Flashcards or Quizzes"],
-        ["Write a report, essay or slides", "Create, then describe it or pick a template"],
-        ["Improve a paragraph", "Create, select the text, then Refine"],
-        ["Compare papers", "Research, then Literature matrix"]
+        [
+          "Revise for an exam",
+          "Study, then Flashcards or Quizzes"
+        ],
+        [
+          "Write a report, essay or slides",
+          "Create, then describe it or pick a template"
+        ],
+        [
+          "Improve a paragraph",
+          "Create, select the text, then Refine"
+        ],
+        [
+          "Compare papers",
+          "Research, then Literature matrix"
+        ]
       ]
     },
     "keys": {
@@ -1408,7 +1534,9 @@
           },
           {
             "title": "Teach",
-            "items": ["Classroom mode with a join code and a fair queue"]
+            "items": [
+              "Classroom mode with a join code and a fair queue"
+            ]
           },
           {
             "title": "Everywhere",
@@ -1479,22 +1607,67 @@
   "compare": {
     "title": "Is ScholarDesk right for you?",
     "lead": "It is very good at some things and worse at others. Here is how it compares with the two kinds of tools people usually have in mind.",
-    "columns": ["What", "ScholarDesk", "AI websites", "Notes apps with AI"],
+    "columns": [
+      "What",
+      "ScholarDesk",
+      "AI websites",
+      "Notes apps with AI"
+    ],
     "rows": [
-      ["Works offline", "<b>Yes, all of it</b>", "No", "Notes often do, the AI usually doesn’t"],
-      ["Cost", "<b>Free</b>", "Free with limits, or monthly", "AI is often a paid extra"],
+      [
+        "Works offline",
+        "<b>Yes, all of it</b>",
+        "No",
+        "Notes often do, the AI usually doesn’t"
+      ],
+      [
+        "Cost",
+        "<b>Free</b>",
+        "Free with limits, or monthly",
+        "AI is often a paid extra"
+      ],
       [
         "Where your files go",
         "<b>Nowhere</b>",
         "The company’s servers",
         "Usually the company’s servers"
       ],
-      ["Cites the page", "<b>Yes, and opens it</b>", "Some do", "Some link to the note"],
-      ["Finished PDF, Word or slides", "<b>Yes, in 10 themes</b>", "Varies", "Basic export"],
-      ["Flashcards and timed exams", "<b>Built in</b>", "You have to ask each time", "Sometimes"],
-      ["General knowledge", "Limited by a small model", "<b>Much broader</b>", "<b>Broader</b>"],
-      ["Speed", "Depends on your computer", "<b>Fast</b>", "<b>Fast</b>"],
-      ["On your phone", "No", "<b>Yes</b>", "<b>Yes</b>"]
+      [
+        "Cites the page",
+        "<b>Yes, and opens it</b>",
+        "Some do",
+        "Some link to the note"
+      ],
+      [
+        "Finished PDF, Word or slides",
+        "<b>Yes, in 10 themes</b>",
+        "Varies",
+        "Basic export"
+      ],
+      [
+        "Flashcards and timed exams",
+        "<b>Built in</b>",
+        "You have to ask each time",
+        "Sometimes"
+      ],
+      [
+        "General knowledge",
+        "Limited by a small model",
+        "<b>Much broader</b>",
+        "<b>Broader</b>"
+      ],
+      [
+        "Speed",
+        "Depends on your computer",
+        "<b>Fast</b>",
+        "<b>Fast</b>"
+      ],
+      [
+        "On your phone",
+        "No",
+        "<b>Yes</b>",
+        "<b>Yes</b>"
+      ]
     ],
     "yes": {
       "title": "Choose ScholarDesk if",
@@ -1597,7 +1770,11 @@
     },
     "built": {
       "title": "Built with",
-      "columns": ["Project", "Used for", "Licence"],
+      "columns": [
+        "Project",
+        "Used for",
+        "Licence"
+      ],
       "uses": {
         "llama": "Running the AI model",
         "typst": "Making PDFs",
