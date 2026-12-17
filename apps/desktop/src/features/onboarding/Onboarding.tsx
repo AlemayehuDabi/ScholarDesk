@@ -7,13 +7,12 @@ import { Button, ProgressBar } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { api, unwrap } from "@/lib/api";
 import { useJob } from "@/lib/jobs";
-import { LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
+import { LANGUAGE_NAMES, LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
 import { JoinPanel } from "@/features/classroom/JoinPanel";
 import { pickFile } from "@/lib/platform";
 import { useUi } from "@/stores/ui";
 import { startImport, startJob, useCatalog, useHardware } from "../models/hooks";
 
-const LANGUAGE_NAMES: Record<Language, string> = { en: "English", fr: "Français", ar: "العربية" };
 const TOTAL = 5;
 
 /** First-launch flow (PRODUCT.md Flow A): language → hardware → model → tour → first project. */
@@ -116,7 +115,7 @@ export function Onboarding({ onFinished }: { onFinished: () => void }) {
               <div className="flex gap-2" role="radiogroup" aria-label={t("chooseLanguage")}>
                 {LANGUAGES.map((l) => (
                   <Button key={l} role="radio" aria-checked={language === l} variant={language === l ? "primary" : "secondary"} onClick={() => pickLanguage(l)}>
-                    {LANGUAGE_NAMES[l]}
+                    {LANGUAGE_NAMES[l] ?? l}
                   </Button>
                 ))}
               </div>

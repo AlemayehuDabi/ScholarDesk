@@ -1,8 +1,6 @@
 import { COMMANDS } from "@/lib/commands";
-import { LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
+import { LANGUAGE_NAMES, LANGUAGES, setLanguage } from "@/lib/i18n";
 import { useUi } from "@/stores/ui";
-
-const NAMES: Record<Language, string> = { en: "English", fr: "Français", ar: "العربية" };
 
 /** App-wide palette commands that do not belong to a single feature. Safe to call once. */
 let registered = false;
@@ -17,7 +15,7 @@ export function registerSystemCommands(): void {
   COMMANDS.register({ id: "view.panel", order: 202, labelKey: "palette.toggleRightPanel", groupKey: "palette.groups.view", run: () => useUi.getState().toggleRightPanel() });
   for (const l of LANGUAGES) {
     COMMANDS.register({
-      id: `lang.${l}`, order: 300, labelKey: `palette.lang.${l}`, groupKey: "palette.groups.language", keywords: [NAMES[l]],
+      id: `lang.${l}`, order: 300, labelKey: `palette.lang.${l}`, groupKey: "palette.groups.language", keywords: [LANGUAGE_NAMES[l] ?? l],
       run: () => { useUi.getState().setLanguage(l); void setLanguage(l); },
     });
   }

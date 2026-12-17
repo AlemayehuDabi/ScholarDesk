@@ -2451,9 +2451,8 @@ export interface components {
             /**
              * Language
              * @default en
-             * @enum {string}
              */
-            language: "en" | "fr" | "ar";
+            language: string;
             /**
              * Onboarding Done
              * @default false

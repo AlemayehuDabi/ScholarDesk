@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from scholardesk.languages import is_supported
 
 
 class Health(BaseModel):
@@ -30,7 +32,7 @@ class JobInfo(BaseModel):
 
 
 class AppSettings(BaseModel):
-    language: Literal["en", "fr", "ar"] = "en"
+    language: str = "en"  # a code from languages.json
     theme: Literal["light", "dark", "system"] = "system"
     text_scale: float = Field(1.0, ge=0.9, le=1.5)
     dyslexia_font: bool = False
@@ -41,6 +43,13 @@ class AppSettings(BaseModel):
     ui_language_confirmed: bool = False
     telemetry: bool = False
     feature_flags: dict[str, bool] = Field(default_factory=dict)
+
+    @field_validator("language")
+    @classmethod
+    def _known_language(cls, value: str) -> str:
+        if not is_supported(value):
+            raise ValueError(f"unsupported language: {value}")
+        return value
 
 
 class ErrorBody(BaseModel):
