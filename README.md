@@ -45,5 +45,10 @@ ScholarDesk data folder (no database, or the encrypted vault is on).
 Reload the app after either command. Running them while the backend is up is safe for the database (SQLite WAL
 with a 5 s write timeout); stopping the backend first gives the cleanest result.
 
-Layout: `backend/` FastAPI sidecar · `apps/desktop/` Tauri + React · `themes/` document themes ·
+Layout: `backend/` FastAPI sidecar · `apps/desktop/` Tauri + React · `apps/marketing/` website (Next.js) · `themes/` document themes ·
 `catalog/` model and pack catalogs · `evals/` quality test sets · `scripts/` tooling.
+
+Marketing site: after `source scripts/dev-env.sh`, run `pnpm --filter @scholardesk/marketing dev` (http://localhost:3100)
+or `pnpm --filter @scholardesk/marketing build`, which writes a static site to `apps/marketing/out/`. It is UI only for
+now: download, repository, licence and unwritten guide links are `#` placeholders listed in `PENDING` in
+`apps/marketing/src/lib/routes.ts`.
