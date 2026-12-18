@@ -3,7 +3,7 @@
 A private, offline study and writing studio. A local LLM runs on your computer: create documents,
 refine them, and study your own files with page-cited answers. No account, no credits, no internet needed.
 
-License: AGPL-3.0-or-later. User guide: [`guide/en`](guide/en/getting-started.md) · [Français](guide/fr/getting-started.md) · [العربية](guide/ar/getting-started.md). See also `CHANGELOG.md`, `NOTICE.md`.
+License: AGPL-3.0-or-later. User guide: [`guide/en`](guide/en/getting-started.md) · [Français](guide/fr/getting-started.md) · [العربية](guide/ar/getting-started.md) · [Español](guide/es/getting-started.md) · [Português](guide/pt-BR/getting-started.md) · [Deutsch](guide/de/getting-started.md) · [Türkçe](guide/tr/getting-started.md) · [Русский](guide/ru/getting-started.md) · [हिन्दी](guide/hi/getting-started.md) · [한국어](guide/ko/getting-started.md) · [简体中文](guide/zh-Hans/getting-started.md) · [日本語](guide/ja/getting-started.md). See also `CHANGELOG.md`, `NOTICE.md`.
 
 ## Development (everything installs inside this repo)
 
@@ -45,5 +45,10 @@ ScholarDesk data folder (no database, or the encrypted vault is on).
 Reload the app after either command. Running them while the backend is up is safe for the database (SQLite WAL
 with a 5 s write timeout); stopping the backend first gives the cleanest result.
 
-Layout: `backend/` FastAPI sidecar · `apps/desktop/` Tauri + React · `themes/` document themes ·
+Layout: `backend/` FastAPI sidecar · `apps/desktop/` Tauri + React · `apps/marketing/` website (Next.js) · `themes/` document themes ·
 `catalog/` model and pack catalogs · `evals/` quality test sets · `scripts/` tooling.
+
+Marketing site: after `source scripts/dev-env.sh`, run `pnpm --filter @scholardesk/marketing dev` (http://localhost:3100)
+or `pnpm --filter @scholardesk/marketing build`, which writes a static site to `apps/marketing/out/`. It is UI only for
+now: download, repository, licence and unwritten guide links are `#` placeholders listed in `PENDING` in
+`apps/marketing/src/lib/routes.ts`.

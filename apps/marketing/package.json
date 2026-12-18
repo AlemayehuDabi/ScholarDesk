@@ -1,0 +1,47 @@
+{
+  "name": "@scholardesk/marketing",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "preview": "python3 -m http.server 3100 --directory out",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --write src messages",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "clsx": "^2.1.0",
+    "lucide-react": "^0.460.0",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "@next/eslint-plugin-next": "^16.5.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.5.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "eslint": "^9.14.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^15.12.0",
+    "jsdom": "^25.0.0",
+    "prettier": "^3.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.14.0",
+    "vitest": "^2.1.0"
+  }
+}

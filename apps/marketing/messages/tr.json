@@ -1,0 +1,1801 @@
+{
+  "meta": {
+    "home": {
+      "title": "ScholarDesk: kendi bilgisayarınızda çalışan yapay zekâyla çalışın ve yazın",
+      "description": "Ücretsiz, çevrimdışı bir masaüstü uygulaması. Kendi belgelerinize sorun, her yanıtın geldiği sayfayı görün. Rapor ve slayt yazın. Hesap yok, internet gerekmez."
+    },
+    "features": {
+      "title": "Özellikler: ScholarDesk’te her şey",
+      "description": "Oluşturun, düzeltin, çalışın, araştırın ve öğretin; hepsi tek bir çevrimdışı masaüstü uygulamasında."
+    },
+    "create": {
+      "title": "ScholarDesk ile çevrimdışı rapor, deneme ve slayt oluşturun",
+      "description": "Belgeyi tarif edin, taslağı onaylayın; hazır bir PDF, Word dosyası ya da slayt sunusu elinizde olsun."
+    },
+    "refine": {
+      "title": "Yazınızı paragraf paragraf düzeltin",
+      "description": "Metni seçin, neyin değişeceğini söyleyin, kabul edin ya da reddedin. Her değişiklik geri alınabilir."
+    },
+    "study": {
+      "title": "Kendi dosyalarınızdan kaynaklı yanıtlar, bilgi kartları ve sınavlarla çalışın",
+      "description": "Soru sorun, bilgi kartı ve test hazırlayın, süreli sınav olun ve özel öğretmenle öğrenin; hepsi kendi belgelerinizden ve çevrimdışı."
+    },
+    "research": {
+      "title": "Her iddianın arkasındaki sayfayı gösteren araştırma araçları",
+      "description": "Makaleleri karşılaştırın, tabloları ve kaynakçaları çıkarın, isterseniz açık veritabanlarında arayın, Vikipedi’yi çevrimdışı tutun."
+    },
+    "themes": {
+      "title": "Rapor, deneme ve slaytlar için on belge teması",
+      "description": "Her ScholarDesk temasını, aynı raporun ve slayt sunusunun gerçek çıktılarıyla görün."
+    },
+    "classroom": {
+      "title": "Sınıf: tek bilgisayar tüm sınıf için yapay zekâyı çalıştırır",
+      "description": "Tek bir modeli sınıfın kablosuz ağı üzerinden tüm öğrencilerle paylaşın. İnternet gerekmez."
+    },
+    "download": {
+      "title": "ScholarDesk’i Windows, macOS ve Linux için indirin",
+      "description": "Windows, macOS ve Linux için ücretsiz yükleyiciler; güvenlik uyarıları ve model seçimi için yardımla birlikte."
+    },
+    "privacy": {
+      "title": "Gizlilik: bilgisayarınızda neler kalır, neler kalmaz",
+      "description": "ScholarDesk’te hesap ve izleme yok. Nelerin, ne zaman internete çıkabildiğini tam olarak görün."
+    },
+    "docs": {
+      "title": "ScholarDesk belgeleri",
+      "description": "ScholarDesk’i kurmak ve kullanmak için kısa kılavuzlar."
+    },
+    "firstSteps": {
+      "title": "ScholarDesk ile ilk adımlar",
+      "description": "ScholarDesk’i kurun, bir model edinin ve ilk sorunuzu sorun."
+    },
+    "changelog": {
+      "title": "Değişiklik günlüğü",
+      "description": "ScholarDesk’in her sürümündeki yenilikler."
+    },
+    "about": {
+      "title": "ScholarDesk hakkında ve nasıl katkı verebileceğiniz",
+      "description": "ScholarDesk neden var, her zaman nasıl kalacak ve siz nasıl katkıda bulunabilirsiniz."
+    },
+    "compare": {
+      "title": "ScholarDesk size uygun mu?",
+      "description": "Yapay zekâ sitelerine ve not uygulamalarına dürüst bir karşılaştırma; başka bir şeyin ne zaman daha iyi olduğu dahil."
+    },
+    "blog": {
+      "title": "Blog: ScholarDesk’i yaparken tuttuğumuz notlar",
+      "description": "ScholarDesk nasıl yapılıyor ve yol boyunca neler öğrendik."
+    },
+    "pageNumbers": {
+      "title": "Her yanıt neden bir sayfa numarası taşır",
+      "description": "Denetleyemediğiniz bir atıf süstür. ScholarDesk atıflarını tam doğru sayfaya nasıl ulaştırır."
+    },
+    "legal": {
+      "title": "Lisans ve bildirimler",
+      "description": "ScholarDesk AGPL lisansı altındadır. Üzerine kurulduğu açık kaynak projelerine göz atın."
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı",
+      "description": "Bu sayfa kitapta yok."
+    }
+  },
+  "header": {
+    "skip": "İçeriğe geç",
+    "mainNav": "Ana menü",
+    "mobileNav": "Mobil menü",
+    "language": "Dil",
+    "menu": "Menü"
+  },
+  "nav": {
+    "features": "Özellikler",
+    "themes": "Temalar",
+    "classroom": "Sınıf",
+    "privacy": "Gizlilik",
+    "docs": "Belgeler",
+    "create": "Oluştur",
+    "refine": "Düzelt",
+    "study": "Çalış",
+    "research": "Araştır",
+    "download": "İndir",
+    "firstSteps": "İlk adımlar",
+    "changelog": "Değişiklik günlüğü",
+    "about": "Hakkında ve katkı",
+    "blog": "Blog",
+    "compare": "Karşılaştır",
+    "legal": "Lisans ve bildirimler"
+  },
+  "footer": {
+    "about": "Çalışmak ve yazmak için gizli, çevrimdışı bir stüdyo. Ücretsiz ve açık kaynak.",
+    "columns": {
+      "product": "Ürün",
+      "start": "Başlayın",
+      "project": "Proje",
+      "trust": "Güven"
+    },
+    "license": "AGPL, sürüm 3 veya sonrası altında lisanslıdır",
+    "tracking": "Bu sitede çerez ve izleyici yok",
+    "docs": "Belgeler"
+  },
+  "backCover": {
+    "title": [
+      "Bir kez indirin.",
+      "Hep sizin olsun."
+    ],
+    "lead": "Windows, macOS ve Linux için ücretsiz. Kurulumdan sonra, istediğiniz kadar uzun süre internetsiz çalışır.",
+    "windows": "Windows için indir"
+  },
+  "themes": {
+    "academic": {
+      "name": "Akademik",
+      "best": "raporlar, tezler ve makaleler",
+      "about": "Serifli metin, numaralı başlıklar ve sürekli üst bilgi. Bir jürinin görmeyi beklediği düzen."
+    },
+    "editorial": {
+      "name": "Editoryal",
+      "best": "denemeler ve uzun yazılar",
+      "about": "Sıcak kâğıt, büyük serifli başlıklar ve kırmızı bir çizgi. Baştan sona okumak için yapıldı."
+    },
+    "classic-report": {
+      "name": "Klasik Rapor",
+      "best": "kapaklı ve içindekiler tablolu resmî raporlar",
+      "about": "Kapak sayfası ve içindekiler tablosuyla açılır, ardından her şeyi resmî bir serifle dizer."
+    },
+    "modern": {
+      "name": "Modern",
+      "best": "teklifler ve iş planları",
+      "about": "Kalın başlıkların yanında mavi çubuklar. Toplantıda bir bakışta anlaşılır."
+    },
+    "minimal": {
+      "name": "Minimal",
+      "best": "notlar ve kısa denemeler",
+      "about": "Sade bir sans-serif ve geniş kenar boşlukları. Sayfada size ait olmayan hiçbir şey yok."
+    },
+    "bold-pitch": {
+      "name": "Güçlü Sunum",
+      "best": "etkisini göstermesi gereken sunumlar",
+      "about": "Kalın yazı ve güçlü renk blokları; son sıradan bile okunur."
+    },
+    "obsidian": {
+      "name": "Obsidyen",
+      "best": "koyu belgeler ve konuşmalar",
+      "about": "Altın ve yumuşak yeşille antrasit sayfalar. Başlıklarda serif, metinde sans-serif."
+    },
+    "dark-slides": {
+      "name": "Koyu Slaytlar",
+      "best": "loş bir odadaki dersler",
+      "about": "Parlak mavi vurgulu koyu lacivert; ışıkların kısıldığı dersler için."
+    },
+    "teacher": {
+      "name": "Öğretmen",
+      "best": "ders planları ve çalışma kâğıtları",
+      "about": "Sınıf kâğıtları için daha büyük yazı, ferah aralıklar ve sevimli yeşil başlıklar."
+    },
+    "resume": {
+      "name": "Özgeçmiş",
+      "best": "özgeçmişler ve niyet mektupları",
+      "about": "Bir kariyeri tek sayfada tutan iki derli toplu sütun."
+    }
+  },
+  "demos": {
+    "studio": {
+      "label": "Belge temaları",
+      "bestFor": "En uygun:",
+      "altBehind": "{theme} teması, ilk sayfa",
+      "altFront": "{theme} teması, sonuçlar sayfası",
+      "altTitle": "{theme} teması, başlık slaytı",
+      "altSlide": "{theme} teması, slayt"
+    },
+    "refine": {
+      "label": "Hızlı eylemler",
+      "foreignLang": "en",
+      "actions": {
+        "simplify": "Sadeleştir",
+        "shorten": "Kısalt",
+        "formalize": "Resmîleştir",
+        "translate": "Çevir",
+        "expand": "Genişlet"
+      },
+      "accept": "Değişikliği kabul et",
+      "reject": "Reddet",
+      "pending": "Siz kabul edene kadar hiçbir şey değişmez.",
+      "accepted": "Kabul edildi ve 6. sürüm olarak kaydedildi. Geri alabilirsiniz.",
+      "rejected": "Reddedildi. Paragrafınız değişmedi.",
+      "lab": {
+        "simplify": "RuBisCO<del>, Calvin döngüsünde karbonu bağlayan enzim, oksijene de bağlanır.</del><ins>, bitki için karbonu yakalayan enzimdir ama bazen yanlışlıkla oksijeni de kapar.</ins> <del>Sıcak ve kuru koşullarda bu oksijenasyon bağlanmış karbonu boşa harcar; buna</del> <ins>Hava sıcak ve kuruyken bu daha sık olur ve bitki zaten yakaladığı karbonu kaybeder. Buna</ins> fotosolunum denir <chip>Okafor, 2023</chip>",
+        "shorten": "RuBisCO<del>, Calvin döngüsünde karbonu bağlayan enzim,</del> oksijene de bağlanır. Sıcak ve kuru koşullarda bu <del>oksijenasyon</del><ins>durum</ins> bağlanmış karbonu boşa harcar<del> ve bu sürece</del><ins>, buna</ins> fotosolunum denir <chip>Okafor, 2023</chip>",
+        "formalize": "RuBisCO, Calvin döngüsünde karbonu <del>bağlayan</del><ins>sabitlemekten sorumlu</ins> enzim olup <del>oksijene de bağlanır. Sıcak ve kuru koşullarda bu oksijenasyon, bağlanmış</del><ins>oksijene karşı da afinite gösterir. Sıcak ve kurak koşullarda ortaya çıkan oksijenasyon, daha önce sabitlenmiş</ins> karbonu boşa harcar ve bu sürece <del>fotosolunum denir</del><ins>fotosolunum adı verilir</ins> <chip>Okafor, 2023</chip>",
+        "translate": "<del>RuBisCO, Calvin döngüsünde karbonu bağlayan enzim, oksijene de bağlanır. Sıcak ve kuru koşullarda bu oksijenasyon bağlanmış karbonu boşa harcar; buna fotosolunum denir</del> <foreign>RuBisCO, the enzyme that fixes carbon in the Calvin cycle, also binds oxygen. In hot, dry conditions this oxygenation wastes fixed carbon in a process called photorespiration</foreign> <chip>Okafor, 2023</chip>"
+      },
+      "discussion": {
+        "formalize": "Mısır değerlerimiz 35 °C’de <del>hafif düştü</del><ins>marjinal bir düşüş gösterdi</ins>; bu, fotosolunumdan çok stoma kapanmasına <del>işaret ediyor olabilir</del><ins>atfedilebilir</ins>. <del>Nem denetlenerek yapılacak bir tekrar iki etkiyi birbirinden ayırır</del><ins>İki etkiyi birbirinden ayırt etmek için nemin denetlendiği bir tekrar deneyi gerekecektir</ins>.",
+        "simplify": "Mısır değerlerimiz 35 °C’de <del>hafif düştü</del><ins>biraz azaldı</ins><del>; bu, fotosolunumdan çok stoma kapanmasına işaret ediyor olabilir</del>. <ins>Yapraklar suyu korumak için gözeneklerini kapatmış olabilir.</ins> <del>Nem denetlenerek yapılacak bir tekrar iki etkiyi birbirinden ayırır</del><ins>Testi nemi sabit tutarak yeniden yapmak kesin yanıtı verir</ins>.",
+        "expand": "Mısır değerlerimiz 35 °C’de hafif düştü; bu, fotosolunumdan çok stoma kapanmasına işaret ediyor olabilir. <ins>Stomalar kapandığında yaprağa daha az karbondioksit girer; bu yüzden C4 yolu normal çalışsa bile alım azalır.</ins> Nem denetlenerek yapılacak bir tekrar iki etkiyi birbirinden ayırır.",
+        "shorten": "Mısır değerlerimiz 35 °C’de hafif düştü<del>; bu, fotosolunumdan çok stoma kapanmasına işaret ediyor olabilir</del><ins>, belki stoma kapanmasından</ins>. Nem denetlenerek yapılacak bir tekrar <del>iki etkiyi birbirinden ayırır</del><ins>bunu doğrular</ins>."
+      }
+    },
+    "flashcard": {
+      "flip": "Kartı çevirmek için seçin",
+      "flipBack": "Soruyu görmek için yeniden seçin",
+      "answerLabel": "Yanıt",
+      "rateLabel": "Ne kadar iyi biliyordunuz?",
+      "ratings": [
+        {
+          "label": "Yeniden",
+          "interval": "1 dakika"
+        },
+        {
+          "label": "Zor",
+          "interval": "2 gün"
+        },
+        {
+          "label": "İyi",
+          "interval": "6 gün"
+        },
+        {
+          "label": "Kolay",
+          "interval": "2 hafta"
+        }
+      ],
+      "cards": {
+        "calvin": {
+          "deck": "Calvin döngüsü",
+          "due": "Bugün 4 kart var",
+          "question": "RuBP bir karbondioksit aldığında oluşan iki molekül hangileridir?",
+          "answer": "İki molekül 3-fosfogliserat (3-PGA). Altı karbonlu ürün kararsızdır, bu yüzden hemen ikiye bölünür.",
+          "source": "Bitki Biyolojisi, 3. bölüm",
+          "page": "sayfa 3"
+        },
+        "photosynthesis": {
+          "deck": "Fotosentez",
+          "due": "Bugün 11 kart var",
+          "question": "Fotosolunum neden enerji harcar?",
+          "answer": "ATP kullanır ve bitkinin zaten bağladığı karbondioksiti geri verir, üstelik hiç şeker üretmez.",
+          "source": "Bitki Biyolojisi, 3. bölüm",
+          "page": "sayfa 4"
+        }
+      }
+    },
+    "exam": {
+      "title": "Ara sınav deneme sınavı",
+      "clockLabel": "18 dakika 42 saniye kaldı",
+      "progress": "Soru 7 / 20",
+      "question": "Sıcak ve kurak günlerde C3 bitkilerinde fotosolunum neden artar?",
+      "optionsLabel": "Yanıtlar",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "options": [
+        "Yaprağın klorofili tükenir",
+        "Kapalı stomalar yaprağın içinde oksijenin birikmesine yol açar",
+        "Su fotosistem II’ye ulaşmaz olur",
+        "ATP sentaz çok hızlı çalışır"
+      ],
+      "why": "Sınavdan sonra: B doğru. Stomalar kapandığında karbondioksit azalır, oksijen artar; bu yüzden rubisko oksijene daha sık bağlanır. <chip>sayfa 4</chip>"
+    },
+    "tutor": {
+      "opening": "Fotosistem II’ye ışık her çarptığında elektron kaybeder. Yenilerini nereden alabilir?",
+      "wrong": "Klorofilden mi?",
+      "hint": "Elektronları kaybeden klorofildir. Bir bitkinin kökleriyle neyi aldığını düşünün.",
+      "right": "Su mu?",
+      "closing": "Evet. Su parçalanır ve elektronlar geri verilir. Bu adım ayrıca soluduğumuz bir gazı da açığa çıkarır. Hangisi? <chip>slayt 3</chip>"
+    },
+    "matrix": {
+      "label": "Literatür matrisi, yana kayar",
+      "columns": [
+        "Makale",
+        "Soru",
+        "Örneklem",
+        "Temel bulgular",
+        "Sınırlılıklar",
+        "Su kullanım verimi"
+      ],
+      "rows": [
+        {
+          "title": "C4 fotosentezinin evrimi: bir sentez",
+          "author": "Sandoval, 2004",
+          "cells": [
+            "C4 yolu neden ve nasıl bu kadar çok kez birbirinden bağımsız evrildi? <chip>s. 1</chip>",
+            "19 bitki familyasında 45 bağımsız soy <chip>s. 2</chip>",
+            "Düşük CO₂ ile sıcaklık ve kuraklık C4’ün ortaya çıkmasını destekledi <chip>s. 3</chip>",
+            "Tarihlendirmeler, hata payı geniş moleküler saatlere dayanıyor <chip>s. 3</chip>",
+            "C3’ün yaklaşık 1,5 ila 2 katı <chip>s. 3</chip>"
+          ]
+        },
+        {
+          "title": "C4 fotosentezi ve su stresi",
+          "author": "Lindqvist, 2009",
+          "cells": [
+            "C4, kuraklığa C3’ten daha duyarlı mı, daha az mı? <chip>s. 1</chip>",
+            "31 çalışma, çoğunlukla C4 otları ve mısır <chip>s. 2</chip>",
+            "Hafif kuraklıkta avantajını korur, şiddetli stresde korumaz <chip>s. 3</chip>",
+            "Çoğunlukla kısa kuraklık döngülü saksı deneyleri <chip>s. 3</chip>",
+            "C3’ün kabaca 1,5 ila 2 katı <chip>s. 3</chip>"
+          ]
+        },
+        {
+          "title": "Tek bir ot türünde kuraklık kısıtları",
+          "author": "Achebe, 2007",
+          "cells": [
+            "C4 avantajı tek bir türde kuraklığa dayanır mı? <chip>s. 1</chip>",
+            "C3 ve C4 alt türleri, işlem başına 8 bitki <chip>s. 2</chip>",
+            "C4 alt türü şiddetli kuraklıkta avantajını yitirdi <chip>s. 3</chip>",
+            "Tek tür, yalnızca sera <chip>s. 3</chip>",
+            "Yalnızca iyi sulandığında daha yüksek <chip>s. 3</chip>"
+          ]
+        },
+        {
+          "title": "C3’ten C4 yoluna doğru su kullanım veriminin artması",
+          "author": "Whitfield, 2014",
+          "cells": [
+            "C3 ve C4 türleri arasında stoma davranışı nasıl değişir? <chip>s. 1</chip>",
+            "C3’ten C4’e uzanan 11 <i>Flaveria</i> türü <chip>s. 2</chip>",
+            "Verim yalnızca tam C4’te değil, adım adım artar <chip>s. 3</chip>",
+            "Yaprak sıcaklığının sabit olduğunu varsayar <chip>s. 3</chip>",
+            "Ara türler kazancın bir kısmını şimdiden elde eder <chip>s. 3</chip>"
+          ]
+        },
+        {
+          "title": "Otlarda stoma özelliklerinin çeşitliliği",
+          "author": "Nakamura, 2011",
+          "cells": [
+            "Yol ve yaşam alanı stoma özelliklerini açıklar mı? <chip>s. 1</chip>",
+            "62 ot türü <chip>s. 2</chip>",
+            "C4 otlarının stomaları daha küçük ve daha sıktı <chip>s. 3</chip>",
+            "Yalnızca tek bir mevsim yetiştirildi <chip>s. 3</chip>",
+            "Bildirilmemiş"
+          ]
+        }
+      ]
+    },
+    "ram": {
+      "label": "Bilgisayar belleği",
+      "unit": "{size} GB",
+      "model": "Önerilen model",
+      "disk": "Diskteki boyut",
+      "goodFor": "Şunlara uygun",
+      "once": "{size} GB, bir kez indirilir",
+      "advice": {
+        "4": "Hızlı sorular ve bilgi kartları. Uzun metin yazmada ve Arapçada daha zayıf.",
+        "8": "Sorular, özetler, bilgi kartları ve daha kısa belgeler.",
+        "16": "Uygulamadaki her şey, daha uzun raporlar dahil.",
+        "32": "En iyi yazım kalitesi ve en uzun belgeler."
+      }
+    },
+    "board": {
+      "codeLabel": "Sınıf kodu K 7 M, 2 Q X",
+      "names": [
+        "Amina",
+        "Yonas",
+        "Claire",
+        "Omar",
+        "Leïla",
+        "Mateo"
+      ],
+      "answering": "Yanıt alıyor",
+      "next": "Sırada",
+      "second": "Sırada ikinci",
+      "reading": "Okuyor"
+    },
+    "privacyLine": {
+      "insideItems": [
+        "Dosyalarınız ve kütüphaneniz",
+        "Her soru ve yanıt",
+        "Yapay zekâ modelinin kendisi",
+        "Belgeler ve geçmişleri",
+        "Bilgi kartları, testler, puanlar",
+        "Vurgular ve notlar",
+        "Her şeyde arama",
+        "Dışa aktarmalar ve yedekler"
+      ]
+    }
+  },
+  "landing": {
+    "hero": {
+      "title": [
+        "Ders kitabınıza sorun.",
+        "Sayfayı görün."
+      ],
+      "lead": "ScholarDesk, yapay zekânın içinde yer aldığı bir çalışma ve yazma uygulamasıdır. Kendi bilgisayarınızda çalışır; bu yüzden internetsiz de işler ve dosyalarınız sizde kalır.",
+      "download": "Windows için indir",
+      "see": "Neler yaptığına bakın",
+      "note": "Ücretsiz. <link>macOS ve Linux</link> için de var.",
+      "demo": {
+        "chat": "C3 ve C4 bitkilerinin karşılaştırması",
+        "offline": "Çevrimdışı çalışıyor",
+        "question": "C3 ve C4 bitkileri arasındaki fark nedir?",
+        "answer": "İkisi de şekeri Calvin döngüsüyle üretir ama karbondioksiti farklı yakalar. C3 bitkilerinde rubisko onu doğrudan üç karbonlu bir bileşiğe bağlar [1]. C4 bitkileri ise önce PEP karboksilaz ile dört karbonlu bir bileşiğe bağlar [2], sonra rubiskonun çevresinde serbest bırakır. Aynı sıcaklıkta suyu yaklaşık iki kat daha verimli kullanırlar [3]; mısırın sıcakta iyi gelişmesinin nedeni budur.",
+        "citation": "Atıf {number}, {page}",
+        "sources": "Kaynaklar",
+        "pages": [
+          {
+            "source": "Bitki Biyolojisi, 3. bölüm",
+            "page": "sayfa 3",
+            "running": [
+              "Bitki Biyolojisi",
+              "3. Bölüm"
+            ],
+            "heading": "3.3 Calvin döngüsü",
+            "before": "Calvin döngüsünün üç evresi vardır. Karbon sabitlemede rubisko enzimi, karbondioksiti beş karbonlu şeker olan ribuloz bifosfata (RuBP) bağlar. <mark>Kararsız altı karbonlu ürün hemen iki molekül 3-fosfogliserata (3-PGA) bölünür.</mark>",
+            "caption": "Şekil 3.4. Calvin döngüsünün üç evresi.",
+            "after": "İlk kararlı ürün üç karbonlu bir bileşik olduğundan, yalnızca bu yolu kullanan bitkilere C3 bitkileri denir. Pirinç, buğday ve soya fasulyesi C3 bitkileridir.",
+            "number": "3"
+          },
+          {
+            "source": "Bitki Biyolojisi, 3. bölüm",
+            "page": "sayfa 5",
+            "running": [
+              "Bitki Biyolojisi",
+              "3. Bölüm"
+            ],
+            "heading": "3.5 C4 bitkileri",
+            "before": "C4 bitkileri, karbon yakalamayı Calvin döngüsünden uzamsal olarak ayırarak fotosolunumu azaltır. <mark>Mezofil hücrelerinde PEP karboksilaz enzimi karbondioksiti dört karbonlu bir bileşiğe, oksaloasetata bağlar.</mark>",
+            "caption": "Şekil 3.7. Bir mısır yaprağının kesiti. Demet kını hücreleri her damarın çevresinde bir halka oluşturur.",
+            "after": "Dört karbonlu bileşik demet kını hücrelerine taşınır ve orada rubiskonun çevresinde karbondioksiti serbest bırakır. Karbondioksit orada yoğunlaştığı için rubisko oksijene nadiren bağlanır.",
+            "number": "5"
+          },
+          {
+            "source": "C4 fotosentezinin evrimi",
+            "page": "sayfa 3",
+            "running": [
+              "M. Sandoval",
+              "Plant Evolution Review, 2004"
+            ],
+            "heading": "Sonuçlar ve tartışma",
+            "before": "Atmosferdeki düşük karbondioksit ile sıcaklık ve kuraklık, C4 fotosentezinin ortaya çıkmasını destekledi. Soyların çoğu, karbondioksit düzeyleri düştükten sonra, son 30 milyon yılda ortaya çıktı.",
+            "caption": "Şekil 2. Tahmini yaşa göre C4 soyları, milyon yıl olarak.",
+            "after": "<mark>Aynı yaprak sıcaklığında C4 bitkileri, C3 bitkilerinin kabaca 1,5 ila 2 katı su kullanım verimine ulaşır;</mark> çünkü kazandıkları her karbon birimi için daha az su kaybederler.",
+            "number": "3"
+          }
+        ],
+        "figures": {
+          "calvin": {
+            "alt": "Üç evrede Calvin döngüsü",
+            "name": [
+              "Calvin",
+              "döngüsü"
+            ],
+            "fixation": [
+              "Karbon sabitleme",
+              "3-PGA üretir"
+            ],
+            "reduction": [
+              "İndirgeme",
+              "ATP kullanır"
+            ],
+            "regeneration": [
+              "Yenilenme",
+              "ATP, RuBP’yi yeniden kurar"
+            ]
+          },
+          "leaf": {
+            "alt": "Bir mısır yaprağının kesiti: demet kını hücreleri her damarı halka gibi sarar, etrafında mezofil hücreleri bulunur",
+            "mesophyll": "Mezofil hücresi",
+            "sheath": "Demet kını hücresi",
+            "vein": "Damar",
+            "stoma": "Stoma"
+          },
+          "lineages": "C4 soylarının milyon yıl olarak yaşa göre nokta grafiği"
+        }
+      }
+    },
+    "facts": [
+      {
+        "title": "İnternet gerekmez",
+        "body": "Bir kez indirin. Sonrasında çalıştığınız ve yazdığınız her şey çevrimdışı işler."
+      },
+      {
+        "title": "Hesap yok",
+        "body": "Uygulamayı açın ve başlayın. Üye olunacak hiçbir şey yok."
+      },
+      {
+        "title": "Ücret yok",
+        "body": "Abonelik yok, kredi yok, kilitli özellik yok."
+      },
+      {
+        "title": "Özel bilgisayar gerekmez",
+        "body": "8 GB belleği olan ve ekran kartı bulunmayan bir dizüstünde çalışır."
+      }
+    ],
+    "problem": {
+      "title": "İyi yapay zekâ araçları, iyi internete bağlı olmamalı.",
+      "lead": "Çoğu hızlı bir bağlantı, aylık bir ödeme ve dosyalarınızın bir kopyasını ister. Bu da pek çok öğrenciyi, öğretmeni ve araştırmacıyı dışarıda bırakır.",
+      "columns": [
+        "Ne",
+        "Tipik bir yapay zekâ sitesi",
+        "ScholarDesk"
+      ],
+      "rows": [
+        {
+          "label": "Bağlantı",
+          "other": "Her soru için gerekir",
+          "ours": "Yalnızca kurulum için bir kez gerekir"
+        },
+        {
+          "label": "Fiyat",
+          "other": "Sınırlı ücretsiz kullanım, sonra aylık ücret",
+          "ours": "Ücretsiz"
+        },
+        {
+          "label": "Dosyalarınız",
+          "other": "Bir şirketin sunucularına yüklenir",
+          "ours": "Bilgisayarınızda kalır"
+        },
+        {
+          "label": "Yanıtlar",
+          "other": "Çoğunlukla denetlemesi zor",
+          "ours": "Geldikleri sayfaya bağlıdır"
+        },
+        {
+          "label": "Biten iş",
+          "other": "Hâlâ biçimlendirmeniz gereken metin",
+          "ours": "Tasarımlı bir PDF, Word dosyası ya da slayt sunusu"
+        }
+      ]
+    },
+    "create": {
+      "title": "Bir kez yazın. On farklı biçimde giydirin.",
+      "lead": "İhtiyacınızı tarif edin ve taslağı onaylayın. ScholarDesk bölüm bölüm yazar, sonra siz bir tema seçersiniz. Tema değiştirmek sözcüklerinizi asla değiştirmez.",
+      "link": "Oluşturma nasıl işler",
+      "formats": [
+        {
+          "name": "PDF",
+          "note": "Teslime hazır"
+        },
+        {
+          "name": "Word",
+          "note": "Her yerde düzenlemeye devam edin"
+        },
+        {
+          "name": "PowerPoint",
+          "note": "Grafikler düzenlenebilir kalır"
+        },
+        {
+          "name": "Web sayfası",
+          "note": "Tek dosya, her yerde açılır"
+        },
+        {
+          "name": "Markdown",
+          "note": "Sade ve taşınabilir"
+        }
+      ]
+    },
+    "refine": {
+      "title": "Tüm sayfayı değil, bir paragrafı değiştirin.",
+      "lead": "Biraz metin seçin ve ne istediğinizi söyleyin. Neyin değişeceğini tam olarak görürsünüz ve siz kabul etmeden hiçbir şey kaydedilmez.",
+      "link": "Düzeltme hakkında daha fazlası"
+    },
+    "ask": {
+      "title": "Elinizdeki dosyaları getirin.",
+      "lead": "Bir dosya ekleyin ve ona sorun. ScholarDesk kullandığı pasajları yanıtın yanında tutar.",
+      "shotAlt": "ScholarDesk’te, atıf yapılan pasajların yanıtın yanında listelendiği bir sohbet",
+      "files": [
+        {
+          "name": "Ders kitapları ve makaleler",
+          "note": "Atıf yapılan sayfada açılır"
+        },
+        {
+          "name": "Ders slaytları",
+          "note": "Konuşmacı notlarını da okur"
+        },
+        {
+          "name": "Word belgeleri ve notlar",
+          "note": "EPUB, metin ve Markdown da olur"
+        },
+        {
+          "name": "Fotoğraflar ve taramalar",
+          "note": "İsteğe bağlı metin okuyucuyla"
+        }
+      ]
+    },
+    "practice": {
+      "title": "Sonra kitabı kapatın ve kendinizi sınayın.",
+      "lead": "Bilgi kartları, testler ve süreli sınavlar kendi materyalinizden hazırlanır ve hepsi kaynağına geri bağlanır.",
+      "link": "Tüm çalışma araçları",
+      "tutorTitle": "Ya da soruları özel öğretmen sorsun.",
+      "tutorLead": "Önce ipuçları verir, yanıtı en sona bırakır; düşünme işi sizde kalır."
+    },
+    "research": {
+      "title": "Beş makale, tek tablo, her hücrede sayfası.",
+      "lead": "Topladığınız makaleleri seçin. ScholarDesk her birini okur ve karşılaştırmayı doldurur. Bir makale söylemiyorsa, tablo da bunu söyler.",
+      "link": "Araştırma araçları"
+    },
+    "privacy": {
+      "title": "Çalışmanız çizginin bu tarafında kalır.",
+      "inside": "Bilgisayarınızda",
+      "outside": "Çevrimiçi, yalnızca siz isterseniz",
+      "outsideItems": [
+        {
+          "title": "Model edinme",
+          "body": "Tek indirme ya da bir USB bellekten kopyalama."
+        },
+        {
+          "title": "Yeni makale bulma",
+          "body": "Yalnızca arama sözcükleriniz gönderilir."
+        },
+        {
+          "title": "Güncelleme denetimi",
+          "body": "Yalnızca düğmeye bastığınızda."
+        }
+      ],
+      "switch": "Çevrimiçi araştırma siz açana kadar kapalıdır",
+      "link": "Gizlilik sayfasını okuyun"
+    },
+    "classroom": {
+      "board": "Sınıfınıza bu kodu verin",
+      "title": "İyi bir bilgisayar tüm sınıfa hizmet edebilir.",
+      "lead": "Öğretmenin bilgisayarı modeli çalıştırır. Öğrenciler sınıfın kablosuz ağı üzerinden altı karakterlik bir kodla bağlanır. Okulun internete ihtiyacı yok.",
+      "note": "Öğrencilerin dosyaları kendi cihazlarında kalır. Soruları ve yanıtlamak için gereken kısa pasajlar öğretmenin bilgisayarına gider.",
+      "link": "Sınıf kurun"
+    },
+    "people": {
+      "title": "Kimler için",
+      "items": [
+        {
+          "title": "Öğrenciler",
+          "body": "Ders slaytlarını sorgulayın, bir bölümü yirmi bilgi kartına çevirin, sınavın arifesinde süreli bir deneme sınavına girin ve bitmiş görünen bir laboratuvar raporu teslim edin."
+        },
+        {
+          "title": "Araştırmacılar",
+          "body": "Yirmi makaleyi tek tabloda karşılaştırın, PDF’lerinden sayıları çekin ve yalnızca kütüphanenizdekilere atıf yapan bir literatür taraması taslağı hazırlayın."
+        },
+        {
+          "title": "Öğretmenler",
+          "body": "Konuşmacı notlu bir ders planı ve slaytlar oluşturun, yarınki bölümden bir test hazırlayın ve tek bir modeli sınıfla paylaşın."
+        },
+        {
+          "title": "Özel belgeleri olan herkes",
+          "body": "Binadan çıkması yasak dosyalardan teklif, rapor ve tutanak yazın."
+        }
+      ]
+    },
+    "laptop": {
+      "title": "Dizüstü bilgisayarımda çalışır mı?",
+      "lead": "Büyük olasılıkla. Ne kadar belleği olduğunu seçin.",
+      "note": "ScholarDesk ilk açılışta bilgisayarınızı denetler ve sizin için bir model önerir."
+    },
+    "start": {
+      "title": "Üç adım, sonra fişi çekebilirsiniz.",
+      "steps": [
+        {
+          "title": "Uygulamayı kurun",
+          "body": "Windows, macOS veya Linux’ta. Windows’ta yönetici hakkı gerekmez."
+        },
+        {
+          "title": "Bir model edinin",
+          "body": "Önerileni indirin, bir USB bellekten dosya aktarın ya da öğretmeninizin bilgisayarına katılın."
+        },
+        {
+          "title": "İlk dosyanızı ekleyin",
+          "body": "Bir bölümü bırakın ve ona bir şey sorun. Buradan sonra interneti kapatabilirsiniz."
+        }
+      ]
+    },
+    "languages": {
+      "title": "English, français, العربية.",
+      "lead": "Uygulamanın tamamı çevrilmiştir. Arapçada her ekran sağdan sola düzenlenir.",
+      "shots": {
+        "fr": "ScholarDesk ana ekranı, Fransızca",
+        "en": "ScholarDesk ana ekranı, İngilizce",
+        "ar": "ScholarDesk ana ekranı, Arapça, sağdan sola düzenlenmiş"
+      },
+      "comforts": [
+        {
+          "title": "Daha büyük yazı",
+          "body": "Her şeyi yüzde 90 ile 150 arasında ölçekleyin."
+        },
+        {
+          "title": "Disleksi dostu yazı tipi",
+          "body": "Tek bir anahtar, tüm uygulamada."
+        },
+        {
+          "title": "Yalnızca klavye",
+          "body": "<kbd>Ctrl</kbd> <kbd>K</kbd> tuşlarına basın, tüm eylemler orada."
+        },
+        {
+          "title": "Açık ve koyu",
+          "body": "Sisteminizi izler ya da birini siz seçersiniz."
+        }
+      ]
+    },
+    "openSource": {
+      "title": "Açık kaynak, böylece bunların hepsini denetleyebilirsiniz.",
+      "lead": "Uygulamanın dosyalarınıza ne yaptığı konusunda sözümüze güvenmek zorunda değilsiniz. Kod, AGPL lisansı altında herkese açık. Herkes okuyabilir, geliştirebilir ve paylaşabilir; paylaşılan sürümlerin de açık kalması gerekir.",
+      "code": "Kodu görüntüle",
+      "help": "Yapımına yardım edin"
+    },
+    "faq": {
+      "title": "İnsanların ilk sorduğu sorular",
+      "items": [
+        {
+          "question": "Gerçekten ücretsiz mi?",
+          "answer": "Evet. Kredi, deneme sürümü ya da ücretli özellik yok. Hiçbir şey sunucularımızda çalışmıyor; dolayısıyla size yansıtacağımız bir işletme maliyeti de yok."
+        },
+        {
+          "question": "İnternet olmadan hiç çalışır mı?",
+          "answer": "Evet, kurulum bittikten sonra. Uygulamaya ve bir modele ihtiyacınız var. Bilgisayar hiç çevrimiçi olmuyorsa ikisini de bir USB bellekten kopyalayın."
+        },
+        {
+          "question": "Yanıtlar yanlış olabilir mi?",
+          "answer": "Evet. Bir dizüstüne sığan model hata yapar. Belgelerinizden gelen yanıtların geldikleri sayfaya bağlanmasının nedeni budur. Önemli olduğunda sayfayı okuyun."
+        },
+        {
+          "question": "Kaynak uyduracak mı?",
+          "answer": "Atıflar yalnızca kütüphanenizdeki belgelere işaret edebilir. Bir ayrıntı kaynakta yoksa dışarıda bırakılır."
+        },
+        {
+          "question": "Kurarken bilgisayarım neden uyarı veriyor?",
+          "answer": "Yükleyiciler henüz Microsoft ya da Apple tarafından imzalı değil; bu da para gerektiriyor. İndirme sayfası dosyayı nasıl denetleyeceğinizi ve güvenle açacağınızı gösterir."
+        },
+        {
+          "question": "Telefon uygulaması var mı?",
+          "answer": "Hayır. ScholarDesk dizüstü ve masaüstü bilgisayarlar içindir."
+        }
+      ]
+    }
+  },
+  "features": {
+    "title": "İçindekiler",
+    "lead": "Tek uygulama, beş iş. Her biri çevrimdışı çalışır ve aynı kütüphaneyi paylaşır; böylece pazartesi çalıştığınız bölüm cuma günkü denemenin kaynağı olabilir.",
+    "index": {
+      "create": "Bir tariften ya da dosyalarınızdan raporlar, denemeler ve slaytlar",
+      "refine": "Her seferinde bir bölümü iyileştirin ve her şeyi geri alın",
+      "study": "Kaynaklı yanıtlar, bilgi kartları, testler, sınavlar ve özel öğretmen",
+      "research": "Makaleleri karşılaştırın, tabloları çıkarın, kaynakça toplayın",
+      "classroom": "Tek bilgisayar, odadaki herkes için yapay zekâyı çalıştırır"
+    },
+    "shotAlt": "ScholarDesk çalışma panosu: bekleyen kartlar, gün serisi ve zayıf konular",
+    "listTitle": "Tam liste",
+    "list": [
+      {
+        "title": "Oluştur",
+        "items": [
+          "Önce taslak, sonra bölüm bölüm yazım",
+          "Raporlar, denemeler ve slayt sunuları",
+          "11 şablon",
+          "Kendi dosyalarınızdan oluşturulan belgeler",
+          "Yapıştırılan veriden ya da CSV’den tablolar ve grafikler",
+          "Her slayt için konuşmacı notları",
+          "10 tema",
+          "PDF, Word, PowerPoint, web sayfası, Markdown"
+        ]
+      },
+      {
+        "title": "Düzelt",
+        "items": [
+          "Bir cümleyi, paragrafı, bölümü ya da slaytı yeniden yazın",
+          "Kısaltın, genişletin, sadeleştirin, resmîleştirin, çevirin",
+          "Üslup, uzunluk ve okuma düzeyi",
+          "Dil bilgisi denetimi, her seferinde bir öneri",
+          "Tam sürüm geçmişi",
+          "Başka bir sürümü denemek için dallar"
+        ]
+      },
+      {
+        "title": "Çalış",
+        "items": [
+          "Sayfa atıflarıyla yanıtlanan sorular",
+          "Vurgular ve notlarla yerleşik okuyucu",
+          "Özetler ve sözlükler",
+          "Aralıklı tekrarlı bilgi kartları",
+          "Testler ve süreli sınavlar",
+          "Önce ipucu veren özel öğretmen",
+          "Seri, bekleyen kartlar ve zayıf konular"
+        ]
+      },
+      {
+        "title": "Araştır",
+        "items": [
+          "Her hücresi için bir sayfası olan literatür matrisi",
+          "PDF’lerden CSV’ye tablolar",
+          "BibTeX’e kaynakça listeleri",
+          "Birkaç makalenin ortak özetleri",
+          "Beş açık veritabanında isteğe bağlı arama",
+          "Vikipedi dahil çevrimdışı bilgi paketleri"
+        ]
+      },
+      {
+        "title": "Sınıf",
+        "items": [
+          "Oda için bir model barındırın",
+          "Altı karakterlik katılım kodu",
+          "Her öğrenci için adil sıra",
+          "İnternet olmadan çalışır"
+        ]
+      },
+      {
+        "title": "Çalışmanıza sahip çıkın",
+        "items": [
+          "Parolayla şifrelenmiş kasa",
+          "Tek dosyada proje yedekleri",
+          "Açık, koyu ve disleksi dostu",
+          "12 dil, sağdan sola yazım dahil",
+          "Her eylem klavyeden"
+        ]
+      }
+    ]
+  },
+  "create": {
+    "title": "Bir cümleden, teslim edebileceğiniz bir şeye.",
+    "lead": "Yapının kontrolü sizde kalır. ScholarDesk önce size taslağı gösterir ve yalnızca siz onayladıktan sonra yazar.",
+    "download": "ScholarDesk’i indirin",
+    "prompt": {
+      "label": "Siz yazarsınız",
+      "text": "Sıcaklık arttıkça mısır ve buğdayda karbon sabitlemeyi karşılaştıran bir laboratuvar raporu. 3. bölüm PDF’imi ve Sandoval makalesini kullan.",
+      "sources": [
+        "Bitki Biyolojisi, 3. bölüm",
+        "C4 fotosentezinin evrimi"
+      ]
+    },
+    "outline": {
+      "label": "ScholarDesk önerir",
+      "items": [
+        {
+          "title": "Özet",
+          "note": "80 sözcük"
+        },
+        {
+          "title": "Giriş",
+          "note": "2 kaynak"
+        },
+        {
+          "title": "Gereç ve yöntem",
+          "note": "120 sözcük"
+        },
+        {
+          "title": "Bulgular",
+          "note": "1 tablo, 1 grafik"
+        },
+        {
+          "title": "Tartışma",
+          "note": "1 kaynak"
+        },
+        {
+          "title": "Sonuç",
+          "note": "60 sözcük"
+        }
+      ],
+      "edit": "Taslağı düzenle",
+      "write": "Belgeyi yaz"
+    },
+    "studio": {
+      "title": "Aynı rapor, seçtiğiniz temada",
+      "lead": "Bunlar gerçek dışa aktarmalardır, taslak değil. Sözcükler on temada da aynıdır.",
+      "link": "Tüm temaları ayrıntılı görün"
+    },
+    "templates": {
+      "title": "Bir şablondan başlayın",
+      "lead": "Her biri hangi bölümlerin kendine ait olduğunu zaten bilir.",
+      "items": [
+        {
+          "name": "Laboratuvar raporu",
+          "note": "Amaç, yöntem, bulgular, tartışma"
+        },
+        {
+          "name": "Deneme",
+          "note": "Giriş, savunma, sonuç"
+        },
+        {
+          "name": "Tez bölümü",
+          "note": "Uzun biçim, atıflarla"
+        },
+        {
+          "name": "Araştırma önerisi",
+          "note": "Soru, yöntem, takvim"
+        },
+        {
+          "name": "Ders slaytları",
+          "note": "Konuşmacı notlarıyla"
+        },
+        {
+          "name": "Ders planı",
+          "note": "Kazanımlar, etkinlikler, değerlendirme"
+        },
+        {
+          "name": "Çalışma notları",
+          "note": "Kısa ve göz gezdirmesi kolay"
+        },
+        {
+          "name": "Özgeçmiş",
+          "note": "Derli toplu tek sayfa"
+        },
+        {
+          "name": "Niyet mektubu",
+          "note": "Bir iş için tek sayfa"
+        },
+        {
+          "name": "İş planı",
+          "note": "Sorun, pazar, finans"
+        },
+        {
+          "name": "Toplantı tutanağı",
+          "note": "Kararlar ve eylemler"
+        },
+        {
+          "name": "Boş",
+          "note": "Tarif edin ya da kendiniz yazın"
+        }
+      ]
+    },
+    "citations": {
+      "title": "İstenen stilde atıflar.",
+      "lead": "Yalnızca kütüphanenizdeki belgelerden gelirler. Stili değiştirin, tüm kaynakça onu izler.",
+      "label": "Atıf stili"
+    },
+    "slides": {
+      "shotAlt": "Küçük resimleri, geçerli slaytı ve konuşmacı notlarını gösteren slayt düzenleyicisi",
+      "items": [
+        {
+          "title": "Konuşmacı notları dahil",
+          "body": "Her slayt, sesli okuyabileceğiniz ya da yeniden yazabileceğiniz notlarla gelir."
+        },
+        {
+          "title": "Hâlâ düzenleyebileceğiniz grafikler",
+          "body": "PowerPoint’te grafikler ve tablolar yerel olduğundan bir sayıyı sonradan değiştirebilirsiniz."
+        },
+        {
+          "title": "Verileriniz, şekilleriniz",
+          "body": "Bir tablo ya da CSV yapıştırın ve belgede grafiğe dönüştürün."
+        }
+      ]
+    }
+  },
+  "refine": {
+    "title": "Her sözcükte son söz sizin.",
+    "lead": "ScholarDesk önerir. Farkı tam olarak görür ve siz karar verirsiniz. Seçmediğiniz paragraflar değişemez.",
+    "controls": {
+      "title": "Üslubu ayarlayın, sonra isteyin.",
+      "lead": "Kendinizi anlatmak yerine bir kaydırıcıyı oynatın. Okuma düzeyi lise ile doktora arasında değişir.",
+      "label": "Örnek ayarlar",
+      "items": [
+        {
+          "name": "Üslup",
+          "value": "Daha resmî"
+        },
+        {
+          "name": "Uzunluk",
+          "value": "Biraz daha kısa"
+        },
+        {
+          "name": "Okuma düzeyi",
+          "value": "Lisans"
+        }
+      ]
+    },
+    "proofread": {
+      "title": "Sürprizsiz dil bilgisi denetimi.",
+      "lead": "Dil bilgisi, yazım, açıklık ve tekrar. Her öneri ayrıdır; ikisini alıp birini bırakabilirsiniz.",
+      "items": [
+        {
+          "text": "Sonuçlar bu fikri <del>destekliyorlar</del> <ins>destekliyor</ins>",
+          "reason": "Dil bilgisi: yüklem tekil olmalı"
+        },
+        {
+          "text": "<del>yaklaşık yüzde 55 civarında</del> <ins>yüzde 55 civarında</ins> tutuldu",
+          "reason": "Açıklık"
+        },
+        {
+          "text": "Mısırın <del>bu nedenle dolayısıyla</del> <ins>bu nedenle</ins> daha iyi olmasını bekledik",
+          "reason": "Tekrar"
+        }
+      ]
+    },
+    "branches": {
+      "title": "Daha cesur bir sürümü deneyin. Güvenli olanı saklayın.",
+      "lead": "Her değişiklik, geri dönebileceğiniz bir sürümdür. Başka bir yönü keşfetmek için bir dal açın, sonra ikisini yan yana karşılaştırın ve beğendiklerinizi birleştirin.",
+      "alt": "Geri birleştirilen bir dalın bulunduğu sürüm geçmişi",
+      "versions": [
+        "İlk taslak",
+        "Yapay zekâ yazımı",
+        "Sizin düzenlemeleriniz",
+        "Dil denetimi",
+        "Birleştirildi",
+        "Güncel"
+      ],
+      "branch": "Daha kısa giriş, bir dalda denendi"
+    },
+    "shotAlt": "Düzeltme paneli açık olan belge düzenleyicisi"
+  },
+  "study": {
+    "title": "Okuyun. Sorun. Akılda tutun.",
+    "lead": "Her şey, dersinizin size zaten verdiği dosyalardan başlar.",
+    "shotAlt": "Okuyucuda açık bir ders kitabı sayfası; yanında vurgular ve notlar",
+    "basics": [
+      {
+        "title": "Sorun ve denetleyin",
+        "body": "Tek bir dosyaya, bir dersin tamamına ya da elinizdeki her şeye sorun. Bir atıf seçin, okuyucu o sayfada açılsın."
+      },
+      {
+        "title": "Vurgulayın ve toplayın",
+        "body": "Vurgularınız kendiliğinden notlarda toplanır. Zor bir pasajı seçin, daha basit anlatılsın."
+      },
+      {
+        "title": "Özetleyin ve tanımlayın",
+        "body": "Kısa, ayrıntılı ya da madde işaretli bir özet ve bir belgedeki anahtar terimlerin sözlüğünü alın."
+      }
+    ],
+    "cards": {
+      "title": "Unutmadan hemen önce geri gelen bilgi kartları.",
+      "lead": "Her kartı ne kadar iyi bildiğinizi söyleyin. Zor olanlar yarın, kolay olanlar birkaç hafta sonra döner. Günde kısa bir oturum yeter.",
+      "week": "Bu haftaki tekrarlar",
+      "chartAlt": "Bu hafta günlük tekrarlar, en yüksek 22 ile perşembe",
+      "days": [
+        "Per",
+        "Cum",
+        "Cmt",
+        "Paz",
+        "Pzt",
+        "Sal",
+        "Bugün"
+      ],
+      "streak": "11 günlük bir seri ve çalışma gerektiren iki konu: fotosolunum ve Calvin döngüsü."
+    },
+    "exam": {
+      "title": "Sınavdan önce sınav olun.",
+      "lead": "Bölümleri, soru sayısını ve süreyi seçin. Sonra puanınızı, her yanıtın açıklamasını ve yeniden okunacak sayfayı görürsünüz."
+    },
+    "tutor": {
+      "title": "Size hemen söyleyivermeyen bir öğretmen.",
+      "lead": "Sorar, bekler ve takılırsanız daha iyi bir ipucu verir. Yanıtı iki kez isterseniz pes eder."
+    }
+  },
+  "research": {
+    "title": "Yirmi makale okuyun. Hepsini takip edin.",
+    "lead": "Makaleleri yan yana koyun, ihtiyacınız olanı çıkarın ve hangi sayfadan geldiğini hep bilin.",
+    "shotAlt": "Beş makaleyi karşılaştıran, her hücresinde sayfa numaraları bulunan bir literatür matrisi",
+    "matrix": [
+      {
+        "title": "Sütunlarınızı seçin",
+        "body": "Soru, yöntem, örneklem, bulgular ve sınırlılıklarla başlayın, sonra kendinizinkileri ekleyin."
+      },
+      {
+        "title": "Her şeyi düzeltin",
+        "body": "Sayfayı açın, iddiayı denetleyin, hücreyi düzenleyin. Düzenlemeleriniz işaretlenir."
+      },
+      {
+        "title": "Yanınızda götürün",
+        "body": "Tabloyu Excel’e ya da CSV’ye aktarın."
+      }
+    ],
+    "tables": {
+      "title": "Sayıları PDF’in içinden çıkarın.",
+      "lead": "ScholarDesk bir makaledeki tabloları bulur ve bir hesap tablosunda açabileceğiniz satırlara dönüştürür.",
+      "columns": [
+        "Sıcaklık",
+        "Mısır (C4)",
+        "Buğday (C3)",
+        "Fark"
+      ],
+      "unit": "{value} °C",
+      "found": "2. sayfada bulundu",
+      "save": "CSV olarak kaydet"
+    },
+    "references": {
+      "title": "Güvenebileceğiniz kaynakçalar.",
+      "lead": "Bir makalenin kaynakçası kütüphanenizde kayıtlara dönüşür. Her ayrıntı özgün metinle karşılaştırılır; orada olmayan her şey atılır. Gerektiğinde BibTeX’e aktarın.",
+      "fields": {
+        "author": "Yazar",
+        "year": "Yıl",
+        "title": "Başlık",
+        "journal": "Dergi"
+      },
+      "missing": "Metinde yok, bu yüzden boş bırakıldı"
+    },
+    "online": {
+      "title": "Çevrimiçi olun, ama yalnızca yeni bir şey bulmak için.",
+      "lead": "Çevrimiçi araştırmayı açın ve beş açık veritabanında aynı anda arayın. Ücretsiz PDF’ler doğrudan kütüphanenize girer. Arama sözcükleriniz gönderilir, belgeleriniz gönderilmez.",
+      "databases": {
+        "openalex": "Her alanda çalışmalar",
+        "semanticScholar": "Makaleler ve özetleri",
+        "arxiv": "Fizik, matematik ve bilgisayar bilimlerinde ön baskılar",
+        "crossref": "DOI’den ya da başlıktan atıf ayrıntıları",
+        "pubmed": "Tıp ve yaşam bilimleri"
+      },
+      "queue": "Şu anda bağlantı yok mu? Aramalarınızı ve indirmelerinizi sıraya alın, bağlandığınızda çalıştırın."
+    },
+    "packs": {
+      "title": "Kütüphane olmadığında bir kütüphane.",
+      "lead": "Bilgi paketleri, Kiwix projesinden çevrimdışı başvuru koleksiyonlarıdır. Birini kurun, sonra soru sorun ve maddeye atıf yapan yanıtlar alın.",
+      "size": "Paketler 14 ile 300 MB arasındadır. Bir USB bellekten kendi paketinizi de getirebilirsiniz.",
+      "items": [
+        {
+          "title": "Vikipedi’nin temelleri",
+          "note": "En önemli maddelerin girişleri"
+        },
+        {
+          "title": "Konu paketleri",
+          "note": "Tıp, matematik, fizik ve kimya"
+        },
+        {
+          "title": "Üç dilde",
+          "note": "İngilizce, Fransızca ve Arapça sürümler"
+        },
+        {
+          "title": "USB bellekten",
+          "note": "Her .zim dosyası çalışır"
+        }
+      ]
+    }
+  },
+  "themesPage": {
+    "title": "Tek rapor, giydirmenin on yolu.",
+    "lead": "Aşağıdaki her sayfa ScholarDesk’ten dışa aktarıldı. Metin hiç değişmez, yalnızca tasarım değişir. Her tema belgeleri ve slaytları kapsar; böylece tüm proje uyumlu olabilir.",
+    "jump": "Temalar",
+    "colors": "Renkler"
+  },
+  "classroom": {
+    "title": "Tüm sınıf için tek bilgisayar.",
+    "lead": "Odadaki en güçlü bilgisayar modeli çalıştırır. Diğer herkes ona kablosuz ağ ya da kabloyla bağlanır. Okulun internete ihtiyacı yok.",
+    "board": {
+      "name": "12. oda, biyoloji",
+      "join": "Bu kodla katılın"
+    },
+    "teacher": {
+      "title": "Öğretmen için",
+      "steps": [
+        {
+          "title": "Sınıfı başlatın",
+          "body": "Ayarlar’ı açın, Sınıf’ı seçin ve Sınıfı başlat’a basın."
+        },
+        {
+          "title": "Kodu tahtaya yazın",
+          "body": "Altı karakter, arkadan bile kolay okunur."
+        },
+        {
+          "title": "Ders verin",
+          "body": "Kimin bağlı olduğunu ve modelin ne kadar meşgul olduğunu görün. İstediğiniz zaman birini çıkarın, kodu değiştirin ya da durdurun."
+        }
+      ]
+    },
+    "student": {
+      "title": "Öğrenci için",
+      "steps": [
+        {
+          "title": "ScholarDesk’i açın",
+          "body": "Eski bir dizüstü bile olur, çünkü model başka bir yerde çalışır."
+        },
+        {
+          "title": "Sınıfı seçin",
+          "body": "Kendiliğinden görünür. Görünmezse öğretmenin adresini yazın."
+        },
+        {
+          "title": "Kodu ve adınızı girin",
+          "body": "Artık uygulamadaki her şey, öğretmenin bilgisayarı kullanılarak çalışır."
+        }
+      ]
+    },
+    "travels": {
+      "title": "Oda boyunca neler yol alır",
+      "lead": "Tam olarak bilmenizi tercih ederiz; işte burada.",
+      "columns": [
+        "Ne",
+        "Öğrencinin cihazı",
+        "Öğretmenin bilgisayarı"
+      ],
+      "rows": [
+        [
+          "Dosyalar ve kütüphane",
+          "Burada kalır",
+          "Asla gönderilmez"
+        ],
+        [
+          "Belgeler, bilgi kartları ve puanlar",
+          "Burada kalır",
+          "Asla gönderilmez"
+        ],
+        [
+          "Sorular",
+          "Burada yazılır",
+          "Yanıtlanmak üzere gönderilir"
+        ],
+        [
+          "Bir dosyadan kısa pasajlar",
+          "Burada seçilir",
+          "İhtiyaç duyan soruyla birlikte gönderilir"
+        ],
+        [
+          "Öğrencinin adı",
+          "Burada yazılır",
+          "Sınıf listesinde gösterilir"
+        ]
+      ],
+      "note": "Sınıf trafiği ağ üzerinde şifrelenmez ve kodu olan herkes katılabilir. Kodu yalnızca sınıfınızla paylaşın."
+    },
+    "setup": {
+      "title": "Zil çalmadan kurun.",
+      "lead": "Aynı anda kaç öğrencinin yanıtlanacağını seçin. Yavaş bir bilgisayarda daha azı, her biri için daha hızlıdır; diğerleri adil bir sırada bekler.",
+      "link": "Sınıf kılavuzunu okuyun",
+      "shotAlt": "Sınıf ayarları; bir sınıf başlatma ya da sınıfa katılma seçenekleriyle"
+    }
+  },
+  "download": {
+    "title": "ScholarDesk’i indirin",
+    "lead": "Ücretsiz, üye olunacak bir şey yok. Bilgisayarınızı seçin.",
+    "windows": {
+      "body": "Windows 10 veya 11, 64 bit. Yönetici hakkı gerekmez.",
+      "button": "Windows için indir",
+      "file": "Yükleyici, .exe"
+    },
+    "mac": {
+      "body": "Apple silicon işlemcili Mac’ler için.",
+      "button": "macOS için indir",
+      "file": "Disk görüntüsü, .dmg"
+    },
+    "linux": {
+      "body": "64 bit dağıtımların çoğunda çalışır.",
+      "button": "AppImage’i indir",
+      "file": "Ya da <link>Ubuntu ve Debian için .deb</link> dosyasını edinin"
+    },
+    "warnings": {
+      "title": "Bilgisayarınız büyük olasılıkla sizi uyaracak. Nedeni şu.",
+      "lead": "Microsoft ve Apple, doğrulamadıkları uygulamalar için uyarı gösterir ve ScholarDesk henüz doğrulanmış değil. Dosyayı buradan indirdiğinizden emin olun, sonra şöyle devam edin.",
+      "windows": {
+        "alt": "Daha fazla bilgi seçeneğinin vurgulandığı Windows uyarısının çizimi",
+        "title": "Windows bilgisayarınızı korudu",
+        "body": "Microsoft Defender SmartScreen, tanınmayan bir uygulamanın başlatılmasını engelledi.",
+        "more": "Daha fazla bilgi",
+        "stop": "Çalıştırma",
+        "heading": "Windows’ta",
+        "steps": "<b>Daha fazla bilgi</b>’yi, ardından <b>Yine de çalıştır</b>’ı seçin."
+      },
+      "mac": {
+        "alt": "Yine de Aç seçeneğinin vurgulandığı macOS Gizlilik ve Güvenlik ayarlarının çizimi",
+        "title": "Gizlilik ve Güvenlik",
+        "section": "Güvenlik",
+        "body": "“ScholarDesk”, Mac’inizi korumak için engellendi.",
+        "open": "Yine de Aç",
+        "heading": "macOS’ta",
+        "steps": "Uygulamayı bir kez açıp uyarıyı kapatın. Sonra <b>Sistem Ayarları</b>’na, <b>Gizlilik ve Güvenlik</b>’e gidin ve <b>Yine de Aç</b>’ı seçin."
+      },
+      "checksum": {
+        "title": "İsterseniz önce dosyayı denetleyin",
+        "body": "Her sürüm bir SHA-256 sağlama toplamı listeler. Bunu çalıştırın ve sonucu sürüm sayfasındakiyle karşılaştırın."
+      }
+    },
+    "model": {
+      "title": "Sonra bir model seçin.",
+      "lead": "Uygulama sizin için bir tane önerir. Önceden planlamak için ne kadar belleğiniz olduğunu seçin."
+    },
+    "needs": {
+      "title": "Neye ihtiyacınız var",
+      "rows": [
+        [
+          "Bellek",
+          "8 GB önerilir"
+        ],
+        [
+          "Ekran kartı",
+          "Gerekmez, varsa kullanılır"
+        ],
+        [
+          "Boş alan",
+          "Yaklaşık 1 GB, artı bir model için 1 ila 9 GB"
+        ],
+        [
+          "İnternet",
+          "Yalnızca indirmeler için"
+        ]
+      ]
+    },
+    "offline": {
+      "title": "Bulunduğunuz yerde internet yok mu?",
+      "lead": "Yükleyiciyi ve bir model dosyasını başka bir bilgisayarda indirin, ikisini de bir USB belleğe kopyalayın ve ilk açılışta modeli içe aktarın.",
+      "link": "USB bellekten nasıl kurulur"
+    }
+  },
+  "privacy": {
+    "title": "Çalışmanızı göremeyiz. Gidebileceği bir yer de yok.",
+    "lead": "ScholarDesk’in sunucusu yok. Uygulama, yapay zekâ modeli ve kütüphaneniz bilgisayarınızda durur.",
+    "inside": "Asla çıkmaz",
+    "outside": "İsterseniz internete çıkabilir",
+    "outsideItems": [
+      {
+        "title": "Arama sözcükleriniz",
+        "body": "Çevrimiçi araştırma açıkken ve makale ararken."
+      },
+      {
+        "title": "Bir indirme isteği",
+        "body": "Bir model, bilgi paketi ya da ücretsiz PDF edinirken."
+      },
+      {
+        "title": "Bir sürüm denetimi",
+        "body": "Güncellemeleri denetle’ye bastığınızda."
+      }
+    ],
+    "detail": "Ayrıntılı olarak",
+    "sections": [
+      {
+        "title": "Çevrimiçi araştırma",
+        "body": "Uygulamayı kurduğunuzda kapalıdır. Açtığınızda, arama sözcükleriniz aradığınız veritabanlarına gider: OpenAlex, Semantic Scholar, arXiv, Crossref ve PubMed. Belgeleriniz hiçbir zaman bir aramanın parçası olmaz. Bu hizmetler için bir iletişim e-postası ekleyebilirsiniz, ama zorunda değilsiniz."
+      },
+      {
+        "title": "Sınıf",
+        "body": "Bir sınıfa katılırsanız, soru ve bunları yanıtlamak için gereken kısa pasajlar yerel ağ üzerinden öğretmenin bilgisayarına gönderilir. Dosyalarınız cihazınızda kalır. Bu trafik şifrelenmez; bu yüzden yalnızca tanıdığınız sınıflara katılın."
+      },
+      {
+        "title": "Kütüphanenizi kilitleme",
+        "body": "Şifreli kasa; kütüphanenizi, belgelerinizi ve sohbetlerinizi bir parolayla korur. Kilitliyken diskte okunabilir hiçbir şey saklanmaz. Dışa aktarmalar ve yedekler şifrelenmez."
+      },
+      {
+        "title": "Kullanım verileri",
+        "body": "Uygulama hiç toplamaz. Analiz yok ve arka planda gönderilen çökme raporu yok."
+      },
+      {
+        "title": "Bu web sitesi",
+        "body": "Çerez yok, analiz yok ve başka şirketlerden yüklenen yazı tipi ya da betik yok. Yükleyiciler GitHub’da barındırılır; indirmeyi kendi gizlilik ilkesi çerçevesinde GitHub yürütür."
+      },
+      {
+        "title": "Kendiniz denetleyin",
+        "body": "Kod herkese açık. Her ağ isteği uygulamadaki tek bir geçitten geçer ve bir şey onu aşmaya çalışırsa otomatik testler başarısız olur."
+      }
+    ],
+    "passphrase": "Unutulan bir parola, ne sizin ne de bizim tarafımızdan kurtarılamaz. Güvenli bir yerde bir yedek tutun.",
+    "code": "Kodu görüntüle"
+  },
+  "docs": {
+    "title": "Size nasıl yardımcı olabiliriz?",
+    "search": "Kılavuzlarda ara",
+    "groups": [
+      {
+        "title": "Buradan başlayın",
+        "guides": [
+          {
+            "title": "İlk adımlar",
+            "body": "Uygulamayı kurmaktan ilk kaynaklı yanıtınıza kadar."
+          },
+          {
+            "title": "USB bellekten kurulum",
+            "body": "Hiç çevrimiçi olmayan bilgisayarlar için."
+          },
+          {
+            "title": "Model seçin",
+            "body": "Belleğinize ne uyar ve daha büyük bir modelle ne kazanırsınız."
+          }
+        ]
+      },
+      {
+        "title": "Kullanın",
+        "guides": [
+          {
+            "title": "Belgelerinize sorun",
+            "body": "Dosya ekleyin, soru sorun ve atıfları izleyin."
+          },
+          {
+            "title": "Bilgi kartları ve sınavlar",
+            "body": "Kart hazırlayın, tekrarları planlayın ve süreli sınav olun."
+          },
+          {
+            "title": "Yazın ve düzeltin",
+            "body": "Taslaklar, temalar, dışa aktarmalar ve sürüm geçmişi."
+          },
+          {
+            "title": "Araştırma ve bilgi paketleri",
+            "body": "Makaleleri karşılaştırın, yenilerini bulun, Vikipedi’yi çevrimdışı tutun."
+          }
+        ]
+      },
+      {
+        "title": "Okulda",
+        "guides": [
+          {
+            "title": "Sınıf kurun",
+            "body": "Tek bir modeli sınıfla paylaşın ve bir sınıf bulunamazsa ne yapılacağı."
+          }
+        ]
+      }
+    ],
+    "help": {
+      "title": "Bir şeyler ters gidiyor",
+      "items": [
+        {
+          "question": "Yanıtlar yavaş",
+          "answer": "Modeller sayfasında daha küçük bir model seçin, diğer programları kapatın ya da bir Sınıf sunucusuna bağlanın."
+        },
+        {
+          "question": "Taranmış bir PDF’te metin yok",
+          "answer": "Taramalar için isteğe bağlı metin okuyucuyu kurun, sonra belgeyi yeniden dizinleyin."
+        },
+        {
+          "question": "“Etkin model yok”",
+          "answer": "Modeller’i açın ve birini seçin ya da indirin."
+        },
+        {
+          "question": "Bir PDF’teki Arapça metin kopyalanamıyor",
+          "answer": "Doğru görüntülenir ama kopyalama bozuk çıkar. İnsanların metni seçmesi gerekiyorsa Word’e aktarın."
+        },
+        {
+          "question": "Kasa parolamı unuttum",
+          "answer": "Kurtarılamaz. Daha önce aldığınız bir yedeği geri yükleyin ya da baştan başlayın."
+        }
+      ]
+    }
+  },
+  "firstSteps": {
+    "title": "İlk adımlar",
+    "lead": "Uygulamaya, bir modele ve çalışacak bir dosyaya ihtiyacınız var. Sonrasında internetsiz çalışabilirsiniz.",
+    "guides": "Kılavuzlar",
+    "onThisPage": "Bu sayfada",
+    "menu": [
+      {
+        "title": "Buradan başlayın",
+        "items": [
+          "İlk adımlar",
+          "USB bellekten kurulum",
+          "Model seçin"
+        ]
+      },
+      {
+        "title": "Kullanın",
+        "items": [
+          "Belgelerinize sorun",
+          "Bilgi kartları ve sınavlar",
+          "Yazın ve düzeltin",
+          "Araştırma ve paketler"
+        ]
+      },
+      {
+        "title": "Okulda",
+        "items": [
+          "Sınıf"
+        ]
+      },
+      {
+        "title": "Yardım",
+        "items": [
+          "Sorun giderme",
+          "Yedekler ve kasa"
+        ]
+      }
+    ],
+    "setup": {
+      "title": "Uygulamayı kurun",
+      "steps": [
+        "<b>Dilinizi seçin.</b> 12 dilden biri, İngilizceden 日本語’ya kadar. Tüm uygulama buna uyar, sağdan sola düzen de dahil.",
+        "<b>Bilgisayarınıza bakmasına izin verin.</b> ScholarDesk belleğinizi denetler ve iyi çalışacak bir model önerir.",
+        "<b>Modeli edinin.</b> Önerileni indirin, bir USB bellekten <kbd>.gguf</kbd> dosyası aktarın ya da bir öğretmenin bilgisayarına bağlanın.",
+        "<b>İlk projenizi oluşturun.</b> Her şeyi sonradan Ayarlar’dan değiştirebilirsiniz."
+      ],
+      "shotAlt": "Dil seçtiğiniz karşılama ekranı"
+    },
+    "ask": {
+      "title": "İlk sorunuzu sorun",
+      "steps": [
+        "<b>Kütüphane</b>’yi açın ve bir PDF, Word dosyası, slayt sunusu ya da e-kitap ekleyin.",
+        "<b>Hazır</b> yazana kadar bekleyin. Bu arada uygulamayı kullanmaya devam edebilirsiniz.",
+        "<b>Sohbet</b>’i açın, <b>Belgelerinize sorun</b>’u seçin ve bir soru yazın.",
+        "Geldiği sayfayı açmak için bir atıf seçin."
+      ],
+      "note": "Küçük bir model yanılabilir. Atıflı yanıtları tercih edin ve önemli olduğunda atıf yapılan sayfayı okuyun. 4B ve üzeri modeller yeniden yazmada belirgin biçimde daha iyidir."
+    },
+    "next": {
+      "title": "Sırada ne var",
+      "columns": [
+        "Şunu yapmak istiyorum",
+        "Şunu açın"
+      ],
+      "rows": [
+        [
+          "Sınava çalışmak",
+          "Çalış, sonra Bilgi kartları ya da Testler"
+        ],
+        [
+          "Rapor, deneme ya da slayt yazmak",
+          "Oluştur, sonra tarif edin ya da bir şablon seçin"
+        ],
+        [
+          "Bir paragrafı iyileştirmek",
+          "Oluştur, metni seçin, sonra Düzelt"
+        ],
+        [
+          "Makaleleri karşılaştırmak",
+          "Araştır, sonra Literatür matrisi"
+        ]
+      ]
+    },
+    "keys": {
+      "title": "Klavyeden çalışın",
+      "body": "Herhangi bir eylemi bulmak için Windows ve Linux’ta <kbd>Ctrl</kbd> <kbd>K</kbd>, Mac’te <kbd>⌘</kbd> <kbd>K</kbd> tuşlarına basın. <kbd>Esc</kbd> açık olan her şeyi kapatır."
+    },
+    "missing": "Eksik bir şey mi var?",
+    "suggest": "Düzenleme önerin",
+    "nextGuide": "Sonraki: Model seçin"
+  },
+  "changelog": {
+    "title": "Yenilikler",
+    "lead": "ScholarDesk güncellemeleri yalnızca siz istediğinizde denetler; bu yüzden bakılacak yer burası.",
+    "releases": [
+      {
+        "version": "1.0",
+        "date": "Henüz yayımlanmadı",
+        "summary": "İlk herkese açık sürüm: kendi bilgisayarınızda, internetsiz çalışın, yazın ve araştırın.",
+        "groups": [
+          {
+            "title": "Çalış",
+            "items": [
+              "Dosyalarınızdan sayfa atıflarıyla yanıtlanan sorular",
+              "Aralıklı tekrarlı bilgi kartları, testler, süreli sınavlar ve özel öğretmen"
+            ]
+          },
+          {
+            "title": "Yaz",
+            "items": [
+              "Onayladığınız bir taslaktan raporlar, denemeler ve slaytlar",
+              "Yeniden yazma, dil denetimi, sürüm karşılaştırma ve dallar",
+              "10 temada PDF, Word, PowerPoint, Markdown ve web sayfası olarak dışa aktarma"
+            ]
+          },
+          {
+            "title": "Araştır",
+            "items": [
+              "Literatür matrisi, tablolar, kaynakçalar ve çok makaleli özetler",
+              "İsteğe bağlı çevrimiçi arama ve çevrimdışı bilgi paketleri",
+              "Proje yedekleme ve geri yükleme"
+            ]
+          },
+          {
+            "title": "Öğret",
+            "items": [
+              "Katılım kodlu ve adil sıralı Sınıf kipi"
+            ]
+          },
+          {
+            "title": "Her yerde",
+            "items": [
+              "Uygulama kilidiyle şifreli kasa",
+              "Sağdan sola düzenle İngilizce, Fransızca ve Arapça"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "İnternetin bekletip durduğu insanlar için yapıldı.",
+    "story": [
+      "Ortak bir dizüstü ve yavaş bir bağlantısı olan bir öğrenci, herkesle aynı sınava girer. Yayımlanmamış sonuçları olan bir araştırmacı onları bir web sitesine yapıştıramaz. Otuz öğrencisi olan bir öğretmen otuz abonelik satın alamaz.",
+      "Yapay zekâ modelleri sıradan bir bilgisayarda çalışacak kadar küçüldü. ScholarDesk birini özenli bir çalışma ve yazma uygulamasının içine koyuyor ve bedavaya veriyor."
+    ],
+    "promises": {
+      "title": "Değişmeyecek olanlar",
+      "items": [
+        {
+          "title": "Çevrimdışı çalışır",
+          "body": "Bağlantı gerektiren her şey isteğe bağlıdır, etiketlidir ve başta kapalıdır."
+        },
+        {
+          "title": "Ücretsizdir",
+          "body": "Ödenecek sunucu yok, dolayısıyla ücret alınacak bir şey de yok."
+        },
+        {
+          "title": "Kaynaklarını gösterir",
+          "body": "Belgelerinizden gelen yanıtlar sayfayı gösterir. Kaynakça hiçbir zaman uydurulmaz."
+        },
+        {
+          "title": "Sıradan bilgisayarlarda çalışır",
+          "body": "Ekran kartı olmayan 8 GB’lık bir dizüstü, tasarım yaptığımız makinedir."
+        }
+      ]
+    },
+    "help": {
+      "title": "Yapımına yardım edin.",
+      "lead": "Kod yazmanız gerekmez. En yararlı işlerden bazıları test etmek ve çevirmektir.",
+      "button": "Projeyi GitHub’da açın",
+      "items": [
+        {
+          "title": "Çevirin",
+          "body": "Bir dil ekleyin ya da Fransızca ve Arapça kılavuzları iyileştirin."
+        },
+        {
+          "title": "Test edin",
+          "body": "Eski bir dizüstünde deneyin ve neyin yavaş olduğunu bize söyleyin."
+        },
+        {
+          "title": "Tema tasarlayın",
+          "body": "Bir tema; renklerden, yazı tiplerinden ve boyutlardan oluşan küçük bir dosyadır."
+        },
+        {
+          "title": "Kod yazın",
+          "body": "Dosya türleri, dışa aktarmalar ve veritabanları ayrı modüllerdir; böylece birini, gerisine dokunmadan ekleyebilirsiniz."
+        },
+        {
+          "title": "Sorun bildirin",
+          "body": "Ne yaptığınızı ve ne olduğunu yazın. Ekran görüntüsü yardımcı olur."
+        }
+      ]
+    }
+  },
+  "compare": {
+    "title": "ScholarDesk size uygun mu?",
+    "lead": "Bazı şeylerde çok iyi, bazılarında daha zayıf. İnsanların genellikle aklında olan iki tür araçla nasıl kıyaslandığı şöyle.",
+    "columns": [
+      "Ne",
+      "ScholarDesk",
+      "Yapay zekâ siteleri",
+      "Yapay zekâlı not uygulamaları"
+    ],
+    "rows": [
+      [
+        "Çevrimdışı çalışır",
+        "<b>Evet, tamamı</b>",
+        "Hayır",
+        "Notlar çoğu zaman çalışır, yapay zekâ genellikle çalışmaz"
+      ],
+      [
+        "Maliyet",
+        "<b>Ücretsiz</b>",
+        "Sınırlı ücretsiz ya da aylık",
+        "Yapay zekâ çoğunlukla ücretli bir ek"
+      ],
+      [
+        "Dosyalarınız nereye gider",
+        "<b>Hiçbir yere</b>",
+        "Şirketin sunucularına",
+        "Genellikle şirketin sunucularına"
+      ],
+      [
+        "Sayfayı belirtir",
+        "<b>Evet ve açar</b>",
+        "Bazıları belirtir",
+        "Bazıları nota bağlar"
+      ],
+      [
+        "Bitmiş PDF, Word ya da slayt",
+        "<b>Evet, 10 temada</b>",
+        "Değişir",
+        "Temel dışa aktarma"
+      ],
+      [
+        "Bilgi kartları ve süreli sınavlar",
+        "<b>Yerleşik</b>",
+        "Her seferinde istemeniz gerekir",
+        "Bazen"
+      ],
+      [
+        "Genel bilgi",
+        "Küçük bir modelle sınırlı",
+        "<b>Çok daha geniş</b>",
+        "<b>Daha geniş</b>"
+      ],
+      [
+        "Hız",
+        "Bilgisayarınıza bağlı",
+        "<b>Hızlı</b>",
+        "<b>Hızlı</b>"
+      ],
+      [
+        "Telefonunuzda",
+        "Hayır",
+        "<b>Evet</b>",
+        "<b>Evet</b>"
+      ]
+    ],
+    "yes": {
+      "title": "Şu durumlarda ScholarDesk’i seçin",
+      "items": [
+        "bağlantınız yavaş, pahalı ya da yoksa",
+        "dosyalarınız özelse",
+        "kendi ders materyalinizden çalışıyorsanız",
+        "bir iddianın nereden geldiğini göstermeniz gerekiyorsa"
+      ]
+    },
+    "no": {
+      "title": "Şu durumlarda başka bir şey seçin",
+      "items": [
+        "en son haberlere ya da çok geniş bilgiye ihtiyacınız varsa",
+        "çoğunlukla telefonda ya da tablette çalışıyorsanız",
+        "birden çok kişi aynı belgeyi aynı anda düzenliyorsa",
+        "bilgisayarınızın belleği 4 GB’tan azsa"
+      ]
+    }
+  },
+  "blog": {
+    "title": "Atölyeden notlar",
+    "lead": "ScholarDesk nasıl yapılıyor, neyi ölçtük ve önce neyi yanlış yaptık.",
+    "posts": [
+      {
+        "title": "Her yanıt neden bir sayfa numarası taşır",
+        "summary": "Denetleyemediğiniz bir atıf süstür. Bizimkini tam doğru sayfaya nasıl ulaştırdık."
+      },
+      {
+        "title": "Küçük bir modele boşluk bırakmayı öğretmek",
+        "summary": "Bizimki bir keresinde bir DOI uydurdu. Şimdi her alan özgün metinle denetleniyor."
+      },
+      {
+        "title": "Otuz öğrenci, bir dizüstü, internet yok",
+        "summary": "Sınıf için adil bir sıra kurmak ve odanın içinde nelerin dolaşabileceğine karar vermek."
+      },
+      {
+        "title": "Arapça için kendi etrafında dönen bir uygulama yapmak",
+        "summary": "Sağdan sola yazım, kenar çubuğunu çevirmekten fazlasıdır."
+      },
+      {
+        "title": "290 megabayt nereye gitti",
+        "summary": "İnsanların gerçekten indirebilmesi için yükleyiciden neleri çıkardık."
+      }
+    ]
+  },
+  "pageNumbers": {
+    "back": "Tüm notlar",
+    "title": "Her yanıt neden bir sayfa numarası taşır",
+    "time": "İki dakikada okunur",
+    "intro": [
+      "Küçük modeller hata yapar. Bunu engelleyemiyoruz; bu yüzden hataların yakalanmasını kolaylaştırmaya karar verdik. ScholarDesk belgelerinizden yanıt verdiğinde her iddia, geldiği sayfaya bağlanır.",
+      "Kulağa basit geliyor. Zor kısım “sayfa” sözcüğü."
+    ],
+    "cut": {
+      "title": "Sayfanın içinden değil, sayfada kesin",
+      "body": [
+        "Bir ders kitabında arama yapmak için uygulama önce onu pasajlara böler. Çoğu araç uzunluğa göre böler; bu yüzden bir pasaj 41. sayfada başlayıp 42. sayfada bitebilir. Ona atıf yaparsanız, okuyucuyu yarı yarıya yanlış yere gönderirsiniz.",
+        "Bizim pasajlarımız bir sayfayı ya da slaytı asla aşmaz. Bazıları kısa kalır ve aramanın biraz daha çok çalışması gerekir. Karşılığında bir atıf her zaman tam olarak tek bir sayfaya iner."
+      ]
+    },
+    "figure": {
+      "alt": "Metni bölmenin iki yolu: uzunluğa göre, sayfa sonunu aşarak ve sayfaya göre, orada durarak",
+      "length": "Uzunluğa göre bölünmüş",
+      "page": "Sayfada bölünmüş",
+      "break": "Sayfa sonu"
+    },
+    "refuse": {
+      "title": "Atıf yapacak bir şey yoksa reddedin",
+      "body": [
+        "Hiçbir pasaj soruya yeterince yakın değilse, uygulama belgelerinizin bunu kapsamadığını söyler. Bu, kendinden emin bir paragraftan daha az etkileyicidir ve sınavın arifesinde çok daha yararlıdır."
+      ]
+    },
+    "measured": {
+      "title": "Neyi ölçtük",
+      "body": [
+        "26 soruluk küçük bir test kümesinde doğru pasaj yüzde 96 oranında ilk sonuçtu ve her seferinde ilk üçteydi. Bu, derli toplu belgeler üzerinde küçük bir test; bu yüzden onu söz olarak değil, iyi bir başlangıç olarak düşünün.",
+        "Sayfa numarası geri kalan durumlar için orada. Seçin, paragrafı okuyun ve kendiniz karar verin."
+      ]
+    }
+  },
+  "legal": {
+    "title": "Lisans ve bildirimler",
+    "lead": "ScholarDesk, GNU Affero Genel Kamu Lisansı’nın 3. veya sonraki sürümü altında özgür yazılımdır.",
+    "plain": {
+      "title": "Sade sözlerle",
+      "body": [
+        "ScholarDesk’i her amaçla kullanabilir, nasıl çalıştığını inceleyebilir, değiştirebilir ve paylaşabilirsiniz. Değiştirilmiş bir sürümü paylaşırsanız ya da insanların onu bir ağ üzerinden kullanmasına izin verirseniz, kaynak kodunu aynı lisans altında onlara sunmanız gerekir.",
+        "Garantisiz sunulur. Bu özet, lisansın kendisinin yerini tutmaz."
+      ],
+      "link": "Lisansın tamamını okuyun"
+    },
+    "yours": {
+      "title": "Ürettikleriniz",
+      "body": "Belgeleriniz, bilgi kartlarınız ve dışa aktarmalarınız sizindir. Lisans uygulamayı kapsar, onunla ürettiklerinizi değil."
+    },
+    "models": {
+      "title": "Yapay zekâ modelleri",
+      "body": "Modeller, kendi lisansları olan ayrı indirmelerdir. Uygulama, bir modeli indirmeden önce lisansını gösterir."
+    },
+    "built": {
+      "title": "Şunlarla yapıldı",
+      "columns": [
+        "Proje",
+        "Kullanım amacı",
+        "Lisans"
+      ],
+      "uses": {
+        "llama": "Yapay zekâ modelini çalıştırma",
+        "typst": "PDF üretme",
+        "pymupdf": "PDF okuma",
+        "sqliteVec": "Arama",
+        "e5": "Birçok dilde arama",
+        "libzim": "Bilgi paketleri",
+        "noto": "Dışa aktarılan belgeler",
+        "csl": "Kaynakçalar"
+      },
+      "noto": "Noto yazı tipleri",
+      "csl": "Atıf stilleri",
+      "mitOrApache": "MIT veya Apache 2.0",
+      "gplLater": "GPL 2.0 veya sonrası"
+    }
+  },
+  "notFound": {
+    "title": "Bu sayfa kitapta yok.",
+    "lead": "Bağlantı eski olabilir ya da adreste bir yazım hatası bulunabilir.",
+    "home": "Ana sayfaya gidin",
+    "docs": "Kılavuzlarda ara",
+    "missing": "Eksik sayfalar"
+  }
+}

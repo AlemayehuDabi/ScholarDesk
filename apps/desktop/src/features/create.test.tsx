@@ -349,6 +349,59 @@ describe("slides", () => {
   });
 });
 
+describe("slide ribbon", () => {
+  const deck = (): Document => document({ kind: "slides", themeId: "bold-pitch", version: 3, sections: [
+    sec("p1", "Photosynthesis", { layout: "title", status: "done", blocks: [para("a", "An introduction")], notes: "Welcome everyone." }),
+    sec("p2", "The Calvin cycle", { layout: "title_bullets", status: "done", blocks: [para("b", "Fixes carbon")], notes: "Explain the cycle." }),
+  ] as never });
+  const THEMES = [
+    { id: "bold-pitch", name: "Bold pitch", description: "", bestFor: "", kinds: ["slides"], colors: { bg: "#fff", text: "#111", accent: "#c4451a", heading: "#111", chart: ["#c4451a"] }, slides: { bg: "#fff", text: "#222", title: "#fff", accent: "#c4451a", titleBlock: true }, fonts: { body: "Noto Sans", heading: "Noto Sans" } },
+    { id: "dark-slides", name: "Dark slides", description: "", bestFor: "", kinds: ["slides"], colors: { bg: "#0f172a", text: "#e2e8f0", accent: "#38bdf8", heading: "#f8fafc", chart: ["#38bdf8"] }, slides: { bg: "#0f172a", text: "#e2e8f0", title: "#f8fafc", accent: "#38bdf8", titleBlock: false }, fonts: { body: "Noto Sans", heading: "Noto Sans" } },
+    { id: "academic", name: "Academic", description: "", bestFor: "", kinds: ["report"], colors: { bg: "#fff", text: "#111", accent: "#1d4ed8", heading: "#111", chart: ["#1d4ed8"] }, slides: { bg: "#fff", text: "#111", title: "#111", accent: "#1d4ed8", titleBlock: false }, fonts: { body: "Noto Serif", heading: "Noto Serif" } },
+  ];
+  const open = (extra: Record<string, unknown> = {}) => { const m = mockApi(base(deck(), { "GET /api/v1/themes": THEMES, ...extra })); renderAt("/create/doc1"); return m; };
+
+  it("shows Home, Insert and Design tabs and a status bar", async () => {
+    open();
+    const user = userEvent.setup();
+    expect(await screen.findByRole("tab", { name: "Home" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: "New slide" })).toBeInTheDocument();
+    expect(screen.getByText("Slide 1 of 2")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Insert" }));
+    expect(screen.getByRole("button", { name: "Insert from data" })).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Home" }));
+    expect(screen.getByRole("button", { name: "Compare" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Slide 2: The Calvin cycle" }));
+    expect(screen.getByText("Slide 2 of 2")).toBeInTheDocument();
+  });
+
+  it("changes the theme from the Design tab (only themes that fit slides) and saves it as set_meta", async () => {
+    const mock = open({ "POST /api/v1/documents/doc1/ops": { ...deck(), themeId: "dark-slides", version: 4 } });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("tab", { name: "Design" }));
+    const gallery = screen.getByRole("radiogroup", { name: "Theme" });
+    expect(within(gallery).getByRole("radio", { name: "Bold pitch" })).toHaveAttribute("aria-checked", "true");
+    expect(within(gallery).queryByRole("radio", { name: "Academic" })).not.toBeInTheDocument();
+    await user.click(within(gallery).getByRole("radio", { name: "Dark slides" }));
+    await waitFor(() => expect(opsCalls(mock).length).toBe(1));
+    expect(opsCalls(mock)[0]!.body).toMatchObject({ ops: [{ op: "set_meta", patch: { themeId: "dark-slides" } }] });
+    expect(await within(await screen.findByRole("radiogroup", { name: "Theme" })).findByRole("radio", { name: "Dark slides" })).toHaveAttribute("aria-checked", "true");
+    expect(mock.calls.some((c) => c.path.endsWith("/generate") || c.path.endsWith("/outline"))).toBe(false); // restyling never calls the AI
+  });
+
+  it("duplicates and deletes the selected slide", async () => {
+    const mock = open({ "POST /api/v1/documents/doc1/ops": { ...deck(), version: 4 } });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Duplicate slide" }));
+    expect(await screen.findByRole("button", { name: /Slide 2: Photosynthesis/ })).toBeInTheDocument();
+    expect(screen.getByText("Slide 2 of 3")).toBeInTheDocument();
+    await waitFor(() => expect(opsCalls(mock).length).toBe(1), { timeout: 4000 });
+    expect((opsCalls(mock)[0]!.body as { ops: { op: string }[] }).ops[0]!.op).toBe("insert_section");
+    await user.click(screen.getByRole("button", { name: "Delete slide" }));
+    expect(screen.getByText("Slide 1 of 2")).toBeInTheDocument();
+  });
+});
+
 describe("export", () => {
   const THEMES = [
     { id: "academic", name: "Academic", description: "", bestFor: "", kinds: ["report"], colors: { bg: "#ffffff", text: "#111111", accent: "#1d4ed8", heading: "#111111", chart: ["#1d4ed8", "#d97706"] }, slides: { bg: "#fff", text: "#111", title: "#111", accent: "#1d4ed8", titleBlock: false }, fonts: { body: "Noto Serif", heading: "Noto Serif" } },
@@ -364,26 +417,40 @@ describe("export", () => {
     ...extra,
   }));
 
-  it("offers the formats and only the themes that fit the document, with a live preview", async () => {
+  it("suggests Word for a report, offers only the themes that fit the document, and shows a live preview", async () => {
     setup();
     renderAt("/create/doc1");
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Export" }));
     const dialog = await screen.findByRole("dialog", { name: "Export" });
-    expect(await within(dialog).findByRole("combobox", { name: "Format: Markdown" })).toBeInTheDocument();
-    expect(within(dialog).getByRole("combobox", { name: "Theme: Academic" })).toBeInTheDocument(); // the document's own theme
+    const format = await within(dialog).findByRole("radiogroup", { name: "Format" });
+    expect(await within(format).findByRole("radio", { name: /Word \(\.docx\)/ })).toHaveAttribute("aria-checked", "true"); // not simply the first in the list
+    expect(within(format).getByRole("radio", { name: /Word.*Suggested/ })).toBeInTheDocument();
+    expect(within(format).getByRole("radio", { name: /PDF/ })).toHaveAttribute("aria-checked", "false");
+    expect(within(format).getByRole("radio", { name: /Markdown/ })).toBeInTheDocument();
+    const themes = within(dialog).getByRole("radiogroup", { name: "Theme" });
+    expect(within(themes).getByRole("radio", { name: "Academic" })).toHaveAttribute("aria-checked", "true"); // the document's own theme
+    expect(within(themes).getByRole("radio", { name: "Dark slides" })).toBeInTheDocument();
+    expect(within(themes).queryByRole("radio", { name: "Résumé" })).not.toBeInTheDocument(); // a cv theme does not fit a report
     expect(within(dialog).getByRole("combobox", { name: /^Citation style/ })).toBeInTheDocument();
-    await user.click(within(dialog).getByRole("combobox", { name: /^Format/ }));
-    expect(await screen.findByRole("option", { name: /PDF/ })).toBeInTheDocument();
-    expect(screen.getByRole("option", { name: /Word \(\.docx\)/ })).toBeInTheDocument();
-    await user.keyboard("{Escape}");
-    await user.click(within(dialog).getByRole("combobox", { name: /^Theme/ }));
-    expect(await screen.findByRole("option", { name: /Dark slides/ })).toBeInTheDocument();
-    expect(screen.queryByRole("option", { name: /Résumé/ })).not.toBeInTheDocument(); // a cv theme does not fit a report
-    await user.keyboard("{Escape}");
-    expect(screen.getByRole("dialog", { name: "Export" })).toBeInTheDocument(); // Escape closed only the list
+    expect(within(dialog).getByText(/Preview shown as a web page/)).toBeInTheDocument();
     await waitFor(() => expect(within(dialog).getByTitle("Preview")).toHaveAttribute("srcdoc", expect.stringContaining("theme=academic")));
     expect(within(dialog).getByTitle("Preview")).toHaveAttribute("sandbox", ""); // exported content can never run scripts
+  });
+
+  it("suggests PowerPoint for a slide deck and has no citation style", async () => {
+    const SLIDE_FORMATS = [{ key: "html", label: "Web page", ext: ".html" }, { key: "pdf", label: "PDF", ext: ".pdf" }, { key: "pptx", label: "PowerPoint", ext: ".pptx" }];
+    const deck = document({ kind: "slides", themeId: "dark-slides", version: 3, sections: [sec("p1", "Photosynthesis", { layout: "title", status: "done", blocks: [para("a", "Intro")] })] as never });
+    mockApi(base(deck, { "GET /api/v1/themes": THEMES, "GET /api/v1/export/formats": SLIDE_FORMATS, "GET /api/v1/documents/doc1/preview": html("deck") }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Export" }));
+    const dialog = await screen.findByRole("dialog", { name: "Export" });
+    expect(await within(dialog).findByRole("radio", { name: /PowerPoint/ })).toHaveAttribute("aria-checked", "true"); // HTML is listed first, but a deck is not a web page
+    expect(within(dialog).queryByRole("combobox", { name: /^Citation style/ })).not.toBeInTheDocument();
+    await user.click(within(dialog).getByRole("radio", { name: /Web page/ }));
+    expect(within(dialog).getByRole("radio", { name: /Web page/ })).toHaveAttribute("aria-checked", "true");
+    expect(within(dialog).queryByText(/Preview shown as a web page/)).not.toBeInTheDocument(); // the preview is the file itself
   });
 
   it("re-renders the preview when the theme changes, without saving or generating anything", async () => {
@@ -392,7 +459,7 @@ describe("export", () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Export" }));
     const dialog = await screen.findByRole("dialog", { name: "Export" });
-    await pickOption(user, await within(dialog).findByRole("combobox", { name: /^Theme/ }), "dark-slides");
+    await user.click(await within(dialog).findByRole("radio", { name: "Dark slides" }));
     await waitFor(() => expect(within(dialog).getByTitle("Preview")).toHaveAttribute("srcdoc", expect.stringContaining("theme=dark-slides")));
     expect(previews(mock).length).toBe(2);
     expect(opsCalls(mock).length).toBe(0);
@@ -412,8 +479,8 @@ describe("export", () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Export" }));
     const dialog = await screen.findByRole("dialog", { name: "Export" });
-    await pickOption(user, await within(dialog).findByRole("combobox", { name: /^Format/ }), "pdf");
-    await pickOption(user, within(dialog).getByRole("combobox", { name: /^Theme/ }), "dark-slides");
+    await user.click(await within(dialog).findByRole("radio", { name: /PDF/ }));
+    await user.click(within(dialog).getByRole("radio", { name: "Dark slides" }));
     await pickOption(user, within(dialog).getByRole("combobox", { name: /^Citation style/ }), "ieee");
     await user.click(within(dialog).getByRole("button", { name: "Create file" }));
     expect(await within(dialog).findByText("My-report.pdf is ready.")).toBeInTheDocument();

@@ -1,0 +1,23 @@
+{
+  "title": "项目备份",
+  "help": "将整个项目（论文、文档、对话、闪卡）保存为一个文件，可存放在 U 盘中，并在另一台电脑上恢复。",
+  "noProjects": "还没有可备份的项目。",
+  "project": "项目",
+  "make": "备份",
+  "working": "处理中…",
+  "made": "备份已保存：{{name}}",
+  "list": "本机上的备份",
+  "restore": "恢复",
+  "restoreOne": "恢复{{project}}",
+  "saveCopy": "另存副本…",
+  "saveCopyOne": "另存{{project}}的副本",
+  "savedTo": "已保存：{{where}}",
+  "delete": "删除",
+  "deleteOne": "删除{{project}}的备份",
+  "confirmDelete": "要删除{{name}}吗？",
+  "restored": "已恢复为“{{name}}”。",
+  "fromFile": "从文件恢复",
+  "chooseFile": "选择备份文件…",
+  "pathLabel": "备份文件路径",
+  "error": "出了点问题：{{error}}"
+}

@@ -1,0 +1,459 @@
+{
+  "title": "문서 만들기",
+  "subtitle": "필요한 내용을 설명하세요. 글을 쓰기 전에 개요를 먼저 검토해요.",
+  "kinds": {
+    "document": "문서",
+    "presentation": "프레젠테이션"
+  },
+  "docKind": {
+    "report": "보고서",
+    "essay": "에세이",
+    "slides": "슬라이드",
+    "cv": "이력서",
+    "letter": "편지",
+    "notes": "노트",
+    "lesson_plan": "수업 계획서",
+    "proposal": "제안서",
+    "minutes": "회의록",
+    "custom": "문서"
+  },
+  "gallery": {
+    "templates": "템플릿으로 시작",
+    "blank": "빈 문서",
+    "blankDesc": "빈 페이지예요. 아래에 원하는 내용을 설명하거나 직접 작성하세요.",
+    "describe": "원하는 내용 설명",
+    "promptPlaceholder": "예: 1학년 생물학용 광합성 입문, 슬라이드 12장",
+    "sources": "내 문서를 출처로 사용",
+    "noSources": "라이브러리에 문서가 아직 없어요.",
+    "slideCount": "슬라이드 수",
+    "targetWords": "분량(단어 수)",
+    "tone": "어조",
+    "level": "읽기 수준",
+    "create": "개요 초안 작성",
+    "creating": "만드는 중…",
+    "yourDocs": "내 문서",
+    "noDocs": "아직 없어요. 템플릿을 골라 시작하세요.",
+    "open": "열기",
+    "confirmDelete": "“{{title}}” 문서를 삭제할까요? 되돌릴 수 없어요.",
+    "delete": "삭제",
+    "stepsLabel": "진행 상황",
+    "steps": {
+      "describe": "설명",
+      "outline": "개요 검토",
+      "write": "섹션 작성",
+      "export": "테마 및 내보내기"
+    },
+    "type": "문서 유형",
+    "sourcesHelp": "사실과 인용은 이 파일에서만 가져와요.",
+    "pages": "{{count}}쪽",
+    "writtenWith": "이 컴퓨터에서 {{model}} 모델로 작성했어요.",
+    "noModelYet": "사용 중인 모델이 아직 없어요. 모델에서 하나를 선택하세요.",
+    "theme": "테마",
+    "themeNote": "나중에 테마를 바꿔도 즉시 적용되며 텍스트는 다시 쓰이지 않아요."
+  },
+  "tones": {
+    "neutral": "중립적",
+    "formal": "격식체",
+    "friendly": "친근한",
+    "persuasive": "설득력 있는"
+  },
+  "levels": {
+    "school": "중고등학교",
+    "undergrad": "학부",
+    "graduate": "대학원",
+    "expert": "전문가"
+  },
+  "templates": {
+    "lab_report": {
+      "label": "실험 보고서",
+      "description": "실험의 목적, 방법, 결과, 논의."
+    },
+    "thesis_chapter": {
+      "label": "논문 챕터",
+      "description": "섹션과 인용이 있는 구조화된 챕터."
+    },
+    "research_proposal": {
+      "label": "연구 제안서",
+      "description": "문제, 목표, 방법, 일정, 기대 효과."
+    },
+    "essay": {
+      "label": "에세이",
+      "description": "서론, 논증이 담긴 본론, 결론."
+    },
+    "lesson_plan": {
+      "label": "수업 계획서",
+      "description": "한 차시의 목표, 활동, 평가."
+    },
+    "cv": {
+      "label": "이력서",
+      "description": "한 페이지로 간결한 이력서."
+    },
+    "cover_letter": {
+      "label": "자기소개서",
+      "description": "입사 지원용 한 페이지 편지."
+    },
+    "business_plan": {
+      "label": "사업 계획서",
+      "description": "문제, 해결책, 시장, 모델, 재무."
+    },
+    "meeting_minutes": {
+      "label": "회의록",
+      "description": "참석자, 결정 사항, 실행 항목."
+    },
+    "study_notes": {
+      "label": "학습 노트",
+      "description": "핵심 용어와 예시가 있는 주제별 정리 노트."
+    },
+    "lecture_slides": {
+      "label": "강의 슬라이드",
+      "description": "발표자 노트가 있는 강의용 슬라이드."
+    }
+  },
+  "editor": {
+    "placeholder": "여기에 작성하거나 /를 입력해 블록 삽입…",
+    "label": "문서",
+    "slidePlaceholder": "슬라이드 내용… /를 입력해 블록 삽입",
+    "slideLabel": "슬라이드 내용",
+    "saved": "모든 변경 사항 저장됨",
+    "saving": "저장 중…",
+    "saveError": "저장하지 못했어요",
+    "conflict": "다른 곳에서 이 문서가 변경되었어요. 계속하려면 새로고침하세요.",
+    "reload": "새로고침",
+    "undo": "실행 취소",
+    "redo": "다시 실행",
+    "history": "기록",
+    "words": "{{count}}단어",
+    "title": "제목",
+    "back": "문서로 돌아가기",
+    "notes": "발표자 노트",
+    "notesPlaceholder": "이 슬라이드에서 무슨 말을 할까요?",
+    "layout": "레이아웃",
+    "slide": "슬라이드 {{n}}",
+    "addSlide": "슬라이드 추가",
+    "insertData": "데이터에서 삽입",
+    "dataTitle": "데이터로 표 또는 차트 만들기",
+    "dataHelp": "스프레드시트나 CSV의 행을 붙여넣으세요. 첫 행은 머리글이에요.",
+    "dataAsTable": "표",
+    "dataAsChart": "차트",
+    "dataInsert": "삽입",
+    "dataCancel": "취소",
+    "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
+    "readOnlyWhileWriting": "작성 중에는 문서를 읽기 전용으로만 볼 수 있어요.",
+    "properties": "설정",
+    "dataLabel": "데이터",
+    "slideOf": "슬라이드 {{n}} / {{total}}"
+  },
+  "outline": {
+    "title": "개요",
+    "hint": "계획을 확인하세요. 순서를 바꾸거나 이름을 고치거나 삭제한 다음 문서를 작성하세요.",
+    "write": "문서 작성",
+    "writeSection": "이 섹션 작성",
+    "writing": "작성 중…",
+    "stop": "중지",
+    "empty": "아직 섹션이 없어요. 원하는 내용을 설명하거나 섹션을 추가하세요.",
+    "add": "섹션 추가",
+    "addSlide": "슬라이드 추가",
+    "sectionTitle": "섹션 제목",
+    "intent": "다룰 내용",
+    "level": "수준",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "remove": "삭제",
+    "planning": "구조 계획 중…",
+    "status": {
+      "outline": "계획됨",
+      "generating": "작성 중",
+      "done": "작성됨"
+    },
+    "failed": "{{count}}개 부분을 작성하지 못했어요. 다시 시도하세요.",
+    "genError": "문제가 발생했어요: {{error}}"
+  },
+  "layouts": {
+    "title": "제목",
+    "title_bullets": "제목 및 글머리 기호",
+    "two_column": "2단",
+    "image_text": "이미지 및 텍스트",
+    "chart": "차트",
+    "quote": "인용문",
+    "section_header": "섹션 머리글",
+    "table": "표"
+  },
+  "history": {
+    "title": "기록",
+    "current": "현재",
+    "restore": "복원",
+    "versionLabel": "버전 {{n}}",
+    "author": {
+      "user": "나",
+      "ai_outline": "AI 개요",
+      "ai_write": "AI 작성",
+      "ai_refine": "AI 편집",
+      "ai_proofread": "AI 교정"
+    },
+    "kind": {
+      "create": "생성됨",
+      "edit": "편집됨",
+      "undo": "실행 취소됨",
+      "redo": "다시 실행됨",
+      "revert": "복원됨",
+      "merge": "병합됨"
+    },
+    "restored": "버전 {{n}} 복원 완료",
+    "empty": "아직 기록이 없어요."
+  },
+  "block": {
+    "headerCell": "머리글 {{n}}",
+    "cell": "{{row}}행 {{col}}열",
+    "addRow": "행 추가",
+    "addColumn": "열 추가",
+    "removeRow": "마지막 행 삭제",
+    "column": "열",
+    "caption": "캡션",
+    "chartType": "차트 유형",
+    "chart_bar": "막대",
+    "chart_line": "선",
+    "chart_pie": "원형",
+    "chart_scatter": "산점도",
+    "chartTitle": "차트 제목",
+    "chartData": "데이터(첫 열은 레이블)",
+    "equation": "수식",
+    "diagram": "다이어그램(Mermaid)",
+    "diagramError": "이 다이어그램에 오류가 있어요.",
+    "diagramRendering": "다이어그램 그리는 중…",
+    "image": "이미지",
+    "alt": "설명",
+    "pageBreak": "페이지 나누기"
+  },
+  "slash": {
+    "title": "블록 삽입",
+    "heading1": "제목 1",
+    "heading2": "제목 2",
+    "heading3": "제목 3",
+    "bullets": "글머리 기호 목록",
+    "numbered": "번호 목록",
+    "quote": "인용문",
+    "callout": "강조 상자",
+    "table": "표",
+    "chart": "차트",
+    "equation": "수식",
+    "diagram": "다이어그램",
+    "pageBreak": "페이지 나누기"
+  },
+  "export": {
+    "button": "내보내기",
+    "title": "내보내기",
+    "format": "형식",
+    "theme": "테마",
+    "citationStyle": "인용 스타일",
+    "styleDefault": "기본값 사용",
+    "start": "파일 만들기",
+    "close": "닫기",
+    "working": "파일 만드는 중…",
+    "ready": "{{name}} 파일이 준비되었어요.",
+    "save": "사본 저장…",
+    "saved": "저장됨: {{where}}",
+    "failed": "내보내기에 실패했어요: {{error}}",
+    "preview": "미리보기",
+    "previewError": "미리보기를 표시할 수 없어요.",
+    "formats": {
+      "pdf": "PDF",
+      "docx": "Word (.docx)",
+      "pptx": "PowerPoint (.pptx)",
+      "md": "Markdown",
+      "html": "웹 페이지(HTML)"
+    },
+    "styles": {
+      "apa": "APA",
+      "mla": "MLA",
+      "ieee": "IEEE",
+      "harvard": "Harvard"
+    },
+    "themes": {
+      "academic": "아카데믹",
+      "minimal": "미니멀",
+      "modern": "모던",
+      "classic-report": "클래식 보고서",
+      "bold-pitch": "볼드 피치",
+      "dark-slides": "다크 슬라이드",
+      "teacher": "교사용",
+      "resume": "이력서",
+      "editorial": "에디토리얼",
+      "obsidian": "옵시디언"
+    },
+    "formatHints": {
+      "pdf": "글꼴이 포함된 고정 레이아웃. 인쇄에 가장 적합해요.",
+      "docx": "완전히 편집 가능. 공유와 검토에 가장 적합해요.",
+      "pptx": "발표용 편집 가능한 슬라이드.",
+      "md": "구조가 있는 일반 텍스트. 노트에 가장 적합해요.",
+      "html": "어디서나 열리는 독립 파일 하나."
+    },
+    "themeHints": {
+      "academic": "세리프 · 네이비",
+      "minimal": "산세리프 · 모노크롬",
+      "modern": "산세리프 · 코발트",
+      "classic-report": "세리프 · 버건디",
+      "bold-pitch": "임팩트 · 오렌지",
+      "dark-slides": "나이트 · 스카이 블루",
+      "teacher": "친근함 · 그린",
+      "resume": "간결함 · 인디고",
+      "editorial": "매거진 · 버밀리언",
+      "obsidian": "차콜 · 황동"
+    },
+    "styleHints": {
+      "default": "설정에서 선택한 스타일",
+      "apa": "저자-연도 · 자연과학",
+      "mla": "저자-쪽수 · 인문학",
+      "ieee": "번호 방식 · 공학",
+      "harvard": "저자-연도 · 일반"
+    },
+    "new": "신규",
+    "themesCount": "테마 {{count}}개",
+    "themeNote": "테마는 즉시 바뀌며 텍스트는 다시 쓰이지 않아요.",
+    "privacy": "이 컴퓨터에서 만들어요. 업로드되는 정보는 없어요.",
+    "suggested": "추천",
+    "previewNote": "미리보기는 웹 페이지로 표시됩니다. 파일에는 같은 테마와 내용이 사용됩니다."
+  },
+  "refine": {
+    "button": "다듬기",
+    "tab": "다듬기",
+    "title": "AI로 다듬기",
+    "noTarget": "문단을 클릭하거나 텍스트를 선택해 다듬어 보세요.",
+    "target": "“{{section}}”의 블록 {{count}}개",
+    "targetSnippet": "“{{section}}”에서 선택한 단어",
+    "untitled": "제목 없음",
+    "scope": "다듬을 범위",
+    "scopeSelection": "선택 영역",
+    "scopeSection": "섹션 전체",
+    "quick": "빠른 동작",
+    "language": "언어",
+    "actions": {
+      "shorten": "줄이기",
+      "expand": "늘리기",
+      "formalize": "격식 있게",
+      "simplify": "쉽게",
+      "translate": "번역",
+      "add_example": "예시 추가",
+      "fix_grammar": "문법 수정"
+    },
+    "instruction": "또는 바꿀 내용을 입력",
+    "placeholder": "예: 더 설득력 있게 바꾸고 짧은 예시를 추가해 줘.",
+    "run": "다듬기",
+    "working": "다시 쓰는 중…",
+    "review": "변경 사항 검토",
+    "nothingChanged": "AI가 아무것도 바꾸지 않았어요.",
+    "acceptChange": "변경 {{n}} 수락",
+    "change": "변경 {{n}}",
+    "blockType": {
+      "paragraph": "문단",
+      "heading": "제목",
+      "bullets": "목록",
+      "quote": "인용문",
+      "table": "표",
+      "chart": "차트",
+      "callout": "강조 상자",
+      "equation": "수식",
+      "diagram": "다이어그램",
+      "image": "이미지"
+    },
+    "splitInto": "블록 {{count}}개로 나뉨",
+    "droppedCitations": "이 변경으로 인용 {{count}}개가 사라져요.",
+    "snippetFallback": "선택 영역이 서식 경계를 넘어서 문단 전체를 다시 썼어요.",
+    "skipped": "변경 안 됨",
+    "skipReason": {
+      "not_text": "텍스트가 아닌 블록은 그대로 두었어요.",
+      "failed": "AI가 블록 하나를 다시 쓰지 못해서 그대로 두었어요.",
+      "invalid": "AI가 블록 하나에 쓸 수 없는 결과를 반환해서 그대로 두었어요.",
+      "unchanged": "블록 하나는 변경할 필요가 없었어요."
+    },
+    "conflict": "제안된 이후 문서가 변경되었어요. 계속하려면 다시 다듬으세요.",
+    "again": "다시 다듬기",
+    "failed": "다듬지 못했어요: {{error}}",
+    "apply": "선택한 {{count}}개 적용",
+    "discard": "버리기",
+    "close": "닫기",
+    "removed": "삭제됨",
+    "added": "추가됨",
+    "toolbar": "선택한 텍스트용 AI 도구",
+    "ask": "AI에게 요청…",
+    "controls": "어조, 길이, 수준",
+    "formality": "어조",
+    "formalitySteps": {
+      "n2": "매우 편하게",
+      "n1": "편하게",
+      "zero": "그대로",
+      "p1": "격식 있게",
+      "p2": "매우 격식 있게"
+    },
+    "length": "길이",
+    "lengthSteps": {
+      "n2": "훨씬 짧게",
+      "n1": "짧게",
+      "zero": "그대로",
+      "p1": "길게",
+      "p2": "훨씬 길게"
+    },
+    "level": "읽기 수준",
+    "levelKeep": "그대로",
+    "resetControls": "설정 초기화",
+    "drift": "이 수정본은 원래 의미에서 벗어났을 수 있어요. 꼼꼼히 확인하세요.",
+    "tryBranch": "브랜치에서 시도",
+    "branchSaved": "“{{name}}” 브랜치에 저장했어요. 기록에서 비교한 뒤 병합하거나 삭제하세요.",
+    "smallModel": "변경 사항은 항상 읽어 보세요. 작은 모델은 세부 내용을 놓칠 수 있고, 큰 모델(4B 이상)이 더 안정적으로 다시 써요."
+  },
+  "proofread": {
+    "title": "교정",
+    "hint": "맞춤법, 문법, 명확성, 반복 문제를 찾아요. 각 제안은 수락하거나 거부할 수 있어요.",
+    "run": "문서 검사",
+    "running": "텍스트 검사 중…",
+    "none": "문제가 없어요.",
+    "found": "제안 {{count}}개",
+    "truncated": "문서의 앞부분만 검사했어요.",
+    "failedParts": "{{count}}개 부분을 검사하지 못했어요.",
+    "skipped": "제안 {{count}}개가 텍스트와 더 이상 맞지 않아 건너뛰었어요.",
+    "accept": "“{{original}}” 변경 수락",
+    "apply": "선택한 {{count}}개 적용",
+    "kind": {
+      "spelling": "맞춤법",
+      "grammar": "문법",
+      "clarity": "명확성",
+      "repetition": "반복"
+    }
+  },
+  "compare": {
+    "button": "비교",
+    "title": "버전 비교",
+    "from": "이전",
+    "to": "이후",
+    "branch": "브랜치: {{name}}",
+    "error": "이 버전들을 비교하지 못했어요.",
+    "same": "두 버전이 같아요.",
+    "summary": "추가 {{added}}, 삭제 {{removed}}, 변경 {{changed}}",
+    "words": "{{before}} → {{after}}단어",
+    "moved": "이동됨",
+    "withCurrent": "현재 버전과 비교: 버전 {{n}}",
+    "status": {
+      "added": "추가됨",
+      "removed": "삭제됨",
+      "changed": "변경됨",
+      "moved": "이동됨"
+    }
+  },
+  "branches": {
+    "title": "브랜치",
+    "compare": "{{name}} 브랜치와 비교",
+    "merge": "{{name}} 브랜치를 문서에 병합",
+    "mergeShort": "병합",
+    "drop": "{{name}} 브랜치 삭제",
+    "dropShort": "삭제",
+    "help": "브랜치는 시험용 사본이에요. 병합하기 전까지 원본은 그대로 유지돼요."
+  },
+  "ribbon": {
+    "label": "리본",
+    "home": "홈",
+    "insert": "삽입",
+    "design": "디자인",
+    "newSlide": "새 슬라이드",
+    "duplicate": "슬라이드 복제",
+    "delete": "슬라이드 삭제"
+  }
+}

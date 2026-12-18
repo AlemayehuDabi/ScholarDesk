@@ -1,0 +1,459 @@
+{
+  "title": "ドキュメントを作成",
+  "subtitle": "必要なものを説明してください。文章を書く前に、構成を確認できます。",
+  "kinds": {
+    "document": "ドキュメント",
+    "presentation": "プレゼンテーション"
+  },
+  "docKind": {
+    "report": "レポート",
+    "essay": "エッセイ",
+    "slides": "スライド",
+    "cv": "履歴書",
+    "letter": "手紙",
+    "notes": "ノート",
+    "lesson_plan": "授業計画",
+    "proposal": "企画書",
+    "minutes": "議事録",
+    "custom": "ドキュメント"
+  },
+  "gallery": {
+    "templates": "テンプレートから始める",
+    "blank": "白紙",
+    "blankDesc": "空白のページです。下に内容を説明するか、自分で書いてください。",
+    "describe": "内容を説明してください",
+    "promptPlaceholder": "例：大学1年生向け生物学の光合成の入門、スライド12枚",
+    "sources": "自分のドキュメントを出典として使う",
+    "noSources": "ライブラリにドキュメントがまだありません。",
+    "slideCount": "スライド数",
+    "targetWords": "長さ（語数）",
+    "tone": "トーン",
+    "level": "読解レベル",
+    "create": "構成を作成",
+    "creating": "作成中…",
+    "yourDocs": "ドキュメント",
+    "noDocs": "まだありません。テンプレートを選んで始めましょう。",
+    "open": "開く",
+    "confirmDelete": "「{{title}}」を削除しますか？この操作は取り消せません。",
+    "delete": "削除",
+    "stepsLabel": "進行状況",
+    "steps": {
+      "describe": "説明",
+      "outline": "構成を確認",
+      "write": "セクションを執筆",
+      "export": "テーマとエクスポート"
+    },
+    "type": "ドキュメントの種類",
+    "sourcesHelp": "事実と引用は、これらのファイルからのみ取り込まれます。",
+    "pages": "{{count}}ページ",
+    "writtenWith": "このコンピューター上で{{model}}を使って作成されました。",
+    "noModelYet": "有効なモデルがまだありません。モデルで選択してください。",
+    "theme": "テーマ",
+    "themeNote": "テーマはあとからすぐに切り替えられ、文章が書き換えられることはありません。"
+  },
+  "tones": {
+    "neutral": "中立",
+    "formal": "フォーマル",
+    "friendly": "親しみやすい",
+    "persuasive": "説得力のある"
+  },
+  "levels": {
+    "school": "学校",
+    "undergrad": "学部",
+    "graduate": "大学院",
+    "expert": "専門家"
+  },
+  "templates": {
+    "lab_report": {
+      "label": "実験レポート",
+      "description": "実験の目的、方法、結果、考察。"
+    },
+    "thesis_chapter": {
+      "label": "論文の章",
+      "description": "セクションと引用を備えた構造化された章。"
+    },
+    "research_proposal": {
+      "label": "研究計画書",
+      "description": "課題、目的、方法、スケジュール、期待される効果。"
+    },
+    "essay": {
+      "label": "エッセイ",
+      "description": "序論、論証を行う本論、結論。"
+    },
+    "lesson_plan": {
+      "label": "授業計画",
+      "description": "1回の授業の目標、活動、評価。"
+    },
+    "cv": {
+      "label": "履歴書・職務経歴書",
+      "description": "1ページにまとめた簡潔な履歴書。"
+    },
+    "cover_letter": {
+      "label": "カバーレター",
+      "description": "求職応募用の1ページの手紙。"
+    },
+    "business_plan": {
+      "label": "事業計画書",
+      "description": "課題、解決策、市場、モデル、財務。"
+    },
+    "meeting_minutes": {
+      "label": "議事録",
+      "description": "出席者、決定事項、アクション項目。"
+    },
+    "study_notes": {
+      "label": "学習ノート",
+      "description": "重要用語と例を含む、トピックの分かりやすいノート。"
+    },
+    "lecture_slides": {
+      "label": "講義スライド",
+      "description": "スピーカーノート付きの講義用スライド。"
+    }
+  },
+  "editor": {
+    "placeholder": "ここに入力、または / でブロックを挿入…",
+    "label": "ドキュメント",
+    "slidePlaceholder": "スライドの内容… / でブロックを挿入",
+    "slideLabel": "スライドの内容",
+    "saved": "すべての変更を保存しました",
+    "saving": "保存中…",
+    "saveError": "保存できませんでした",
+    "conflict": "このドキュメントは別の場所で変更されました。続けるには再読み込みしてください。",
+    "reload": "再読み込み",
+    "undo": "元に戻す",
+    "redo": "やり直し",
+    "history": "履歴",
+    "words": "{{count}}語",
+    "title": "タイトル",
+    "back": "ドキュメント一覧に戻る",
+    "notes": "スピーカーノート",
+    "notesPlaceholder": "このスライドで何を話しますか？",
+    "layout": "レイアウト",
+    "slide": "スライド {{n}}",
+    "addSlide": "スライドを追加",
+    "insertData": "データから挿入",
+    "dataTitle": "データから表やグラフを作成",
+    "dataHelp": "スプレッドシートやCSVの行を貼り付けてください。1行目は見出しです。",
+    "dataAsTable": "表",
+    "dataAsChart": "グラフ",
+    "dataInsert": "挿入",
+    "dataCancel": "キャンセル",
+    "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
+    "readOnlyWhileWriting": "執筆中は、ドキュメントは読み取り専用です。",
+    "properties": "設定",
+    "dataLabel": "データ",
+    "slideOf": "スライド {{n}} / {{total}}"
+  },
+  "outline": {
+    "title": "構成",
+    "hint": "構成を確認してください。並べ替え、名前の変更、削除をしてから、ドキュメントを執筆します。",
+    "write": "ドキュメントを執筆",
+    "writeSection": "このセクションを執筆",
+    "writing": "執筆中…",
+    "stop": "停止",
+    "empty": "セクションはまだありません。内容を説明するか、追加してください。",
+    "add": "セクションを追加",
+    "addSlide": "スライドを追加",
+    "sectionTitle": "セクションのタイトル",
+    "intent": "扱う内容",
+    "level": "レベル",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "remove": "削除",
+    "planning": "構成を計画中…",
+    "status": {
+      "outline": "計画済み",
+      "generating": "執筆中",
+      "done": "執筆済み"
+    },
+    "failed": "{{count}}件の箇所を執筆できませんでした。再試行してください。",
+    "genError": "問題が発生しました：{{error}}"
+  },
+  "layouts": {
+    "title": "タイトル",
+    "title_bullets": "タイトルと箇条書き",
+    "two_column": "2段組",
+    "image_text": "画像とテキスト",
+    "chart": "グラフ",
+    "quote": "引用",
+    "section_header": "セクション見出し",
+    "table": "表"
+  },
+  "history": {
+    "title": "履歴",
+    "current": "現在",
+    "restore": "復元",
+    "versionLabel": "バージョン {{n}}",
+    "author": {
+      "user": "あなた",
+      "ai_outline": "AIによる構成",
+      "ai_write": "AIによる執筆",
+      "ai_refine": "AIによる編集",
+      "ai_proofread": "AIによる校正"
+    },
+    "kind": {
+      "create": "作成",
+      "edit": "編集",
+      "undo": "元に戻した",
+      "redo": "やり直した",
+      "revert": "復元",
+      "merge": "マージ"
+    },
+    "restored": "バージョン {{n}} を復元しました",
+    "empty": "履歴はまだありません。"
+  },
+  "block": {
+    "headerCell": "見出し {{n}}",
+    "cell": "{{row}}行目、{{col}}列目",
+    "addRow": "行を追加",
+    "addColumn": "列を追加",
+    "removeRow": "最後の行を削除",
+    "column": "列",
+    "caption": "キャプション",
+    "chartType": "グラフの種類",
+    "chart_bar": "棒",
+    "chart_line": "折れ線",
+    "chart_pie": "円",
+    "chart_scatter": "散布図",
+    "chartTitle": "グラフのタイトル",
+    "chartData": "データ（1列目がラベル）",
+    "equation": "数式",
+    "diagram": "図（Mermaid）",
+    "diagramError": "この図にエラーがあります。",
+    "diagramRendering": "図を描画中…",
+    "image": "画像",
+    "alt": "説明",
+    "pageBreak": "改ページ"
+  },
+  "slash": {
+    "title": "ブロックを挿入",
+    "heading1": "見出し1",
+    "heading2": "見出し2",
+    "heading3": "見出し3",
+    "bullets": "箇条書き",
+    "numbered": "番号付きリスト",
+    "quote": "引用",
+    "callout": "コールアウト",
+    "table": "表",
+    "chart": "グラフ",
+    "equation": "数式",
+    "diagram": "図",
+    "pageBreak": "改ページ"
+  },
+  "export": {
+    "button": "エクスポート",
+    "title": "エクスポート",
+    "format": "形式",
+    "theme": "テーマ",
+    "citationStyle": "引用スタイル",
+    "styleDefault": "既定のものを使用",
+    "start": "ファイルを作成",
+    "close": "閉じる",
+    "working": "ファイルを作成中…",
+    "ready": "{{name}}の準備ができました。",
+    "save": "コピーを保存…",
+    "saved": "保存しました：{{where}}",
+    "failed": "エクスポートに失敗しました：{{error}}",
+    "preview": "プレビュー",
+    "previewError": "プレビューを表示できませんでした。",
+    "formats": {
+      "pdf": "PDF",
+      "docx": "Word (.docx)",
+      "pptx": "PowerPoint (.pptx)",
+      "md": "Markdown",
+      "html": "Webページ（HTML）"
+    },
+    "styles": {
+      "apa": "APA",
+      "mla": "MLA",
+      "ieee": "IEEE",
+      "harvard": "Harvard"
+    },
+    "themes": {
+      "academic": "アカデミック",
+      "minimal": "ミニマル",
+      "modern": "モダン",
+      "classic-report": "クラシックレポート",
+      "bold-pitch": "ボールドピッチ",
+      "dark-slides": "ダークスライド",
+      "teacher": "ティーチャー",
+      "resume": "履歴書",
+      "editorial": "エディトリアル",
+      "obsidian": "オブシディアン"
+    },
+    "formatHints": {
+      "pdf": "フォントを埋め込んだ固定レイアウト。印刷に最適です。",
+      "docx": "完全に編集可能。共有やレビューに最適です。",
+      "pptx": "発表用の編集可能なスライド。",
+      "md": "構造を持つプレーンテキスト。ノートに最適です。",
+      "html": "どこでも開ける、単一の自己完結型ファイル。"
+    },
+    "themeHints": {
+      "academic": "明朝体 · ネイビー",
+      "minimal": "ゴシック体 · モノクロ",
+      "modern": "ゴシック体 · コバルト",
+      "classic-report": "明朝体 · バーガンディ",
+      "bold-pitch": "インパクト · オレンジ",
+      "dark-slides": "ナイト · スカイブルー",
+      "teacher": "親しみやすい · グリーン",
+      "resume": "コンパクト · インディゴ",
+      "editorial": "雑誌風 · 朱色",
+      "obsidian": "チャコール · 真鍮色"
+    },
+    "styleHints": {
+      "default": "設定での選択",
+      "apa": "著者・年方式 · 理系",
+      "mla": "著者・ページ方式 · 人文系",
+      "ieee": "番号方式 · 工学",
+      "harvard": "著者・年方式 · 一般"
+    },
+    "new": "新規",
+    "themesCount": "{{count}}個のテーマ",
+    "themeNote": "テーマはすぐに切り替えられ、文章が書き換えられることはありません。",
+    "privacy": "このコンピューター上で作成されます。何もアップロードされません。",
+    "suggested": "おすすめ",
+    "previewNote": "プレビューはウェブページとして表示されます。ファイルには同じテーマと内容が使われます。"
+  },
+  "refine": {
+    "button": "推敲",
+    "tab": "推敲",
+    "title": "AIで推敲",
+    "noTarget": "段落をクリックするかテキストを選択すると、推敲できます。",
+    "target": "「{{section}}」内の{{count}}個のブロック",
+    "targetSnippet": "「{{section}}」内の選択した語句",
+    "untitled": "無題",
+    "scope": "推敲の対象",
+    "scopeSelection": "選択範囲",
+    "scopeSection": "セクション全体",
+    "quick": "クイックアクション",
+    "language": "言語",
+    "actions": {
+      "shorten": "短くする",
+      "expand": "長くする",
+      "formalize": "フォーマルにする",
+      "simplify": "簡単にする",
+      "translate": "翻訳",
+      "add_example": "例を追加",
+      "fix_grammar": "文法を修正"
+    },
+    "instruction": "または変更内容を指示",
+    "placeholder": "例：もっと説得力のある文章にして、短い例を加えてください。",
+    "run": "推敲",
+    "working": "書き換え中…",
+    "review": "変更内容を確認",
+    "nothingChanged": "AIは何も変更しませんでした。",
+    "acceptChange": "変更 {{n}} を承認",
+    "change": "変更 {{n}}",
+    "blockType": {
+      "paragraph": "段落",
+      "heading": "見出し",
+      "bullets": "リスト",
+      "quote": "引用",
+      "table": "表",
+      "chart": "グラフ",
+      "callout": "コールアウト",
+      "equation": "数式",
+      "diagram": "図",
+      "image": "画像"
+    },
+    "splitInto": "{{count}}個のブロックに分割されます",
+    "droppedCitations": "この変更により、{{count}}件の引用が削除されます。",
+    "snippetFallback": "選択範囲が書式をまたいでいるため、段落全体を書き換えました。",
+    "skipped": "変更なし",
+    "skipReason": {
+      "not_text": "テキストではないブロックはそのままにしました。",
+      "failed": "AIが1つのブロックを書き換えられなかったため、そのままにしました。",
+      "invalid": "AIが1つのブロックについて使用できない結果を返したため、そのままにしました。",
+      "unchanged": "1つのブロックは変更の必要がありませんでした。"
+    },
+    "conflict": "提案後にドキュメントが変更されました。続けるにはもう一度推敲してください。",
+    "again": "もう一度推敲",
+    "failed": "推敲できませんでした：{{error}}",
+    "apply": "選択した{{count}}件を適用",
+    "discard": "破棄",
+    "close": "閉じる",
+    "removed": "削除",
+    "added": "追加",
+    "toolbar": "選択したテキスト用のAIツール",
+    "ask": "AIに依頼…",
+    "controls": "トーン、長さ、レベル",
+    "formality": "トーン",
+    "formalitySteps": {
+      "n2": "かなりくだけた",
+      "n1": "ややくだけた",
+      "zero": "そのまま",
+      "p1": "フォーマル",
+      "p2": "かなりフォーマル"
+    },
+    "length": "長さ",
+    "lengthSteps": {
+      "n2": "かなり短く",
+      "n1": "短く",
+      "zero": "そのまま",
+      "p1": "長く",
+      "p2": "かなり長く"
+    },
+    "level": "読解レベル",
+    "levelKeep": "そのまま",
+    "resetControls": "コントロールをリセット",
+    "drift": "この書き換えは、元の意味から外れている可能性があります。注意して確認してください。",
+    "tryBranch": "ブランチで試す",
+    "branchSaved": "ブランチ「{{name}}」に保存しました。履歴で比較し、マージするか削除してください。",
+    "smallModel": "必ず変更内容を確認してください。小さなモデルは細部を見落とすことがあり、大きなモデル（4B以上）のほうが安定して書き換えられます。"
+  },
+  "proofread": {
+    "title": "校正",
+    "hint": "スペル、文法、明瞭さ、重複の問題を見つけます。提案ごとに承認または却下できます。",
+    "run": "ドキュメントをチェック",
+    "running": "テキストをチェック中…",
+    "none": "問題は見つかりませんでした。",
+    "found": "{{count}}件の提案",
+    "truncated": "ドキュメントの前半のみチェックしました。",
+    "failedParts": "{{count}}件の箇所をチェックできませんでした。",
+    "skipped": "{{count}}件の提案はテキストと一致しなくなったため、スキップしました。",
+    "accept": "「{{original}}」の変更を承認",
+    "apply": "選択した{{count}}件を適用",
+    "kind": {
+      "spelling": "スペル",
+      "grammar": "文法",
+      "clarity": "明瞭さ",
+      "repetition": "重複"
+    }
+  },
+  "compare": {
+    "button": "比較",
+    "title": "バージョンを比較",
+    "from": "比較元",
+    "to": "比較先",
+    "branch": "ブランチ：{{name}}",
+    "error": "これらのバージョンを比較できませんでした。",
+    "same": "この2つのバージョンは同じです。",
+    "summary": "{{added}}件追加、{{removed}}件削除、{{changed}}件変更",
+    "words": "{{before}} → {{after}}語",
+    "moved": "移動",
+    "withCurrent": "バージョン {{n}} を現在のものと比較",
+    "status": {
+      "added": "追加",
+      "removed": "削除",
+      "changed": "変更",
+      "moved": "移動"
+    }
+  },
+  "branches": {
+    "title": "ブランチ",
+    "compare": "{{name}}と比較",
+    "merge": "{{name}}をドキュメントにマージ",
+    "mergeShort": "マージ",
+    "drop": "ブランチ{{name}}を削除",
+    "dropShort": "削除",
+    "help": "ブランチは試用のコピーです。マージするまで、元のドキュメントはそのまま残ります。"
+  },
+  "ribbon": {
+    "label": "リボン",
+    "home": "ホーム",
+    "insert": "挿入",
+    "design": "デザイン",
+    "newSlide": "新しいスライド",
+    "duplicate": "スライドを複製",
+    "delete": "スライドを削除"
+  }
+}

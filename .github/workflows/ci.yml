@@ -30,6 +30,18 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+  marketing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @scholardesk/marketing lint
+      - run: pnpm --filter @scholardesk/marketing typecheck
+      - run: pnpm --filter @scholardesk/marketing test
+      - run: pnpm --filter @scholardesk/marketing build
   rust-core:
     runs-on: ubuntu-latest
     steps:

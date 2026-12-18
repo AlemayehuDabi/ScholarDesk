@@ -1,0 +1,1801 @@
+{
+  "meta": {
+    "home": {
+      "title": "ScholarDesk: Lernen und Schreiben mit KI, die auf Ihrem eigenen Computer läuft",
+      "description": "Eine kostenlose Desktop-App für den Offline-Einsatz. Fragen Sie Ihre eigenen Dokumente und sehen Sie die Seite, aus der jede Antwort stammt. Schreiben Sie Berichte und Folien. Ohne Konto, ohne Internet."
+    },
+    "features": {
+      "title": "Funktionen: alles in ScholarDesk",
+      "description": "Erstellen, Überarbeiten, Lernen, Recherchieren und Unterrichten, alles in einer Offline-Desktop-App."
+    },
+    "create": {
+      "title": "Berichte, Aufsätze und Folien offline erstellen mit ScholarDesk",
+      "description": "Beschreiben Sie ein Dokument, bestätigen Sie die Gliederung und erhalten Sie ein fertiges PDF, eine Word-Datei oder eine Präsentation."
+    },
+    "refine": {
+      "title": "Ihren Text überarbeiten, Absatz für Absatz",
+      "description": "Text markieren, sagen, was sich ändern soll, und die Änderung annehmen oder ablehnen. Jede Änderung lässt sich rückgängig machen."
+    },
+    "study": {
+      "title": "Mit den eigenen Dateien lernen: Antworten mit Quellen, Karteikarten und Prüfungen",
+      "description": "Stellen Sie Fragen, erstellen Sie Karteikarten und Quizze, schreiben Sie Probeklausuren auf Zeit und lernen Sie mit einem Tutor, alles aus Ihren eigenen Dokumenten und offline."
+    },
+    "research": {
+      "title": "Recherche-Werkzeuge, die die Seite hinter jeder Aussage zeigen",
+      "description": "Vergleichen Sie Aufsätze, extrahieren Sie Tabellen und Literaturangaben, durchsuchen Sie offene Datenbanken, wenn Sie es wollen, und behalten Sie Wikipedia offline."
+    },
+    "themes": {
+      "title": "Zehn Dokumentdesigns für Berichte, Aufsätze und Folien",
+      "description": "Alle ScholarDesk-Designs im Überblick, dargestellt mit echten Exporten desselben Berichts und derselben Präsentation."
+    },
+    "classroom": {
+      "title": "Klassenzimmer: ein Computer betreibt die KI für den ganzen Raum",
+      "description": "Teilen Sie ein Modell mit allen Lernenden über das WLAN des Klassenzimmers. Kein Internet nötig."
+    },
+    "download": {
+      "title": "ScholarDesk für Windows, macOS und Linux herunterladen",
+      "description": "Kostenlose Installationsprogramme für Windows, macOS und Linux, mit Hilfe bei Sicherheitswarnungen und bei der Wahl eines Modells."
+    },
+    "privacy": {
+      "title": "Datenschutz: was auf Ihrem Computer bleibt und was nicht",
+      "description": "ScholarDesk hat kein Konto und kein Tracking. Sehen Sie genau, was ins Internet gelangen kann und wann."
+    },
+    "docs": {
+      "title": "ScholarDesk-Dokumentation",
+      "description": "Kurze Anleitungen zur Einrichtung und Nutzung von ScholarDesk."
+    },
+    "firstSteps": {
+      "title": "Erste Schritte mit ScholarDesk",
+      "description": "ScholarDesk installieren, ein Modell laden und die erste Frage stellen."
+    },
+    "changelog": {
+      "title": "Änderungsprotokoll",
+      "description": "Was in jeder Version von ScholarDesk neu ist."
+    },
+    "about": {
+      "title": "Über ScholarDesk und wie Sie mithelfen können",
+      "description": "Warum es ScholarDesk gibt, was es immer bleiben wird und wie Sie mitwirken können."
+    },
+    "compare": {
+      "title": "Ist ScholarDesk das Richtige für Sie?",
+      "description": "Ein ehrlicher Vergleich mit KI-Websites und Notiz-Apps, einschließlich der Fälle, in denen Sie besser etwas anderes nutzen."
+    },
+    "blog": {
+      "title": "Blog: Notizen aus der Entwicklung von ScholarDesk",
+      "description": "Wie ScholarDesk entsteht und was wir dabei gelernt haben."
+    },
+    "pageNumbers": {
+      "title": "Warum jede Antwort eine Seitenzahl trägt",
+      "description": "Eine Quellenangabe, die man nicht prüfen kann, ist bloße Dekoration. So landen die Zitate von ScholarDesk auf der exakten Seite."
+    },
+    "legal": {
+      "title": "Lizenz und Hinweise",
+      "description": "ScholarDesk steht unter der AGPL. Hier sehen Sie die Open-Source-Projekte, auf denen es aufbaut."
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "description": "Diese Seite steht nicht im Buch."
+    }
+  },
+  "header": {
+    "skip": "Zum Inhalt springen",
+    "mainNav": "Hauptnavigation",
+    "mobileNav": "Mobile Navigation",
+    "language": "Sprache",
+    "menu": "Menü"
+  },
+  "nav": {
+    "features": "Funktionen",
+    "themes": "Designs",
+    "classroom": "Klassenzimmer",
+    "privacy": "Datenschutz",
+    "docs": "Dokumentation",
+    "create": "Erstellen",
+    "refine": "Überarbeiten",
+    "study": "Lernen",
+    "research": "Recherchieren",
+    "download": "Download",
+    "firstSteps": "Erste Schritte",
+    "changelog": "Änderungsprotokoll",
+    "about": "Über uns und mitmachen",
+    "blog": "Blog",
+    "compare": "Vergleich",
+    "legal": "Lizenz und Hinweise"
+  },
+  "footer": {
+    "about": "Ein privates Offline-Studio zum Lernen und Schreiben. Kostenlos und Open Source.",
+    "columns": {
+      "product": "Produkt",
+      "start": "Loslegen",
+      "project": "Projekt",
+      "trust": "Vertrauen"
+    },
+    "license": "Lizenziert unter der AGPL, Version 3 oder später",
+    "tracking": "Diese Website hat keine Cookies und keine Tracker",
+    "docs": "Dokumentation"
+  },
+  "backCover": {
+    "title": [
+      "Einmal herunterladen.",
+      "Es gehört Ihnen für immer."
+    ],
+    "lead": "Kostenlos für Windows, macOS und Linux. Nach der Einrichtung funktioniert es ohne Internet, so lange Sie möchten.",
+    "windows": "Für Windows herunterladen"
+  },
+  "themes": {
+    "academic": {
+      "name": "Academic",
+      "best": "Berichte, Abschlussarbeiten und Aufsätze",
+      "about": "Serifenschrift, nummerierte Überschriften und eine Kopfzeile. Das, was Prüfende erwarten."
+    },
+    "editorial": {
+      "name": "Editorial",
+      "best": "Essays und lange Texte",
+      "about": "Warmes Papier, große Serifen-Überschriften und eine rote Linie. Gemacht zum Lesen von vorn bis hinten."
+    },
+    "classic-report": {
+      "name": "Classic Report",
+      "best": "formelle Berichte mit Deckblatt und Inhaltsverzeichnis",
+      "about": "Beginnt mit einem Deckblatt und einem Inhaltsverzeichnis und setzt dann alles in einer formellen Serifenschrift."
+    },
+    "modern": {
+      "name": "Modern",
+      "best": "Angebote und Businesspläne",
+      "about": "Blaue Balken neben fetten Überschriften. In einer Besprechung auf einen Blick klar."
+    },
+    "minimal": {
+      "name": "Minimal",
+      "best": "Notizen und kurze Essays",
+      "about": "Eine schlichte Groteskschrift und breite Ränder. Nichts auf der Seite, was nicht von Ihnen ist."
+    },
+    "bold-pitch": {
+      "name": "Bold Pitch",
+      "best": "Präsentationen, die überzeugen müssen",
+      "about": "Kräftige Schrift und starke Farbflächen, die sich noch aus der letzten Reihe lesen lassen."
+    },
+    "obsidian": {
+      "name": "Obsidian",
+      "best": "dunkle Dokumente und Vorträge",
+      "about": "Anthrazitfarbene Seiten mit Gold und sanftem Grün. Überschriften mit Serifen, Text ohne."
+    },
+    "dark-slides": {
+      "name": "Dark Slides",
+      "best": "Vorlesungen in abgedunkelten Räumen",
+      "about": "Tiefes Marineblau mit leuchtend blauen Akzenten, für Vorlesungen bei gedimmtem Licht."
+    },
+    "teacher": {
+      "name": "Teacher",
+      "best": "Unterrichtsentwürfe und Arbeitsblätter",
+      "about": "Größere Schrift, luftiger Abstand und freundliche grüne Überschriften für Arbeitsblätter im Unterricht."
+    },
+    "resume": {
+      "name": "Résumé",
+      "best": "Lebensläufe und Anschreiben",
+      "about": "Zwei kompakte Spalten, die einen Werdegang auf einer Seite halten."
+    }
+  },
+  "demos": {
+    "studio": {
+      "label": "Dokumentdesigns",
+      "bestFor": "Am besten für:",
+      "altBehind": "Design {theme}, erste Seite",
+      "altFront": "Design {theme}, Ergebnisseite",
+      "altTitle": "Design {theme}, Titelfolie",
+      "altSlide": "Design {theme}, Folie"
+    },
+    "refine": {
+      "label": "Schnellaktionen",
+      "foreignLang": "en",
+      "actions": {
+        "simplify": "Vereinfachen",
+        "shorten": "Kürzen",
+        "formalize": "Förmlicher formulieren",
+        "translate": "Übersetzen",
+        "expand": "Erweitern"
+      },
+      "accept": "Änderung annehmen",
+      "reject": "Ablehnen",
+      "pending": "Nichts ändert sich, bevor Sie es annehmen.",
+      "accepted": "Angenommen und als Version 6 gespeichert. Sie können es rückgängig machen.",
+      "rejected": "Abgelehnt. Ihr Absatz bleibt unverändert.",
+      "lab": {
+        "simplify": "RuBisCO<del>, das Enzym, das im Calvin-Zyklus Kohlenstoff fixiert, bindet auch Sauerstoff.</del><ins> ist das Enzym, das für die Pflanze Kohlenstoff einfängt, aber manchmal versehentlich Sauerstoff greift.</ins> <del>Bei Hitze und Trockenheit verschwendet diese Oxygenierung fixierten Kohlenstoff in einem Prozess namens</del> <ins>Wenn es heiß und trocken ist, passiert das häufiger, und die Pflanze verliert Kohlenstoff, den sie schon eingefangen hatte. Das nennt man</ins> Photorespiration <chip>Okafor, 2023</chip>",
+        "shorten": "RuBisCO<del>, das Enzym, das im Calvin-Zyklus Kohlenstoff fixiert,</del> bindet auch Sauerstoff. Bei Hitze und Trockenheit verschwendet diese <del>Oxygenierung</del> fixierten Kohlenstoff<del> in einem Prozess namens</del><ins> (</ins>Photorespiration<ins>)</ins> <chip>Okafor, 2023</chip>",
+        "formalize": "RuBisCO, das Enzym, das im Calvin-Zyklus <del>Kohlenstoff fixiert</del><ins>die Kohlenstofffixierung katalysiert</ins>, bindet auch Sauerstoff. <del>Bei Hitze und Trockenheit verschwendet diese Oxygenierung fixierten Kohlenstoff in einem Prozess namens</del><ins>Unter heißen und ariden Bedingungen führt die resultierende Oxygenierung zu einem Verlust bereits fixierten Kohlenstoffs im Rahmen der</ins> Photorespiration <chip>Okafor, 2023</chip>",
+        "translate": "<del>RuBisCO, das Enzym, das im Calvin-Zyklus Kohlenstoff fixiert, bindet auch Sauerstoff. Bei Hitze und Trockenheit verschwendet diese Oxygenierung fixierten Kohlenstoff in einem Prozess namens Photorespiration</del> <foreign>RuBisCO, the enzyme that fixes carbon in the Calvin cycle, also binds oxygen. In hot, dry conditions this oxygenation wastes fixed carbon in a process called photorespiration</foreign> <chip>Okafor, 2023</chip>"
+      },
+      "discussion": {
+        "formalize": "Bei 35 °C <del>fielen unsere Maiswerte leicht ab</del><ins>verzeichneten unsere Maiswerte einen geringfügigen Rückgang</ins>, was <del>auf einen Stomataschluss statt auf Photorespiration zurückzuführen sein könnte</del><ins>möglicherweise eher auf einen Stomataschluss als auf Photorespiration zurückzuführen ist</ins>. <del>Eine Wiederholung bei kontrollierter Luftfeuchtigkeit würde die beiden Effekte trennen</del><ins>Eine Wiederholung unter kontrollierter Luftfeuchtigkeit wäre erforderlich, um beide Effekte voneinander zu unterscheiden</ins>.",
+        "simplify": "Bei 35 °C <del>fielen unsere Maiswerte leicht ab</del><ins>sanken unsere Maiswerte ein wenig</ins><del>, was auf einen Stomataschluss statt auf Photorespiration zurückzuführen sein könnte</del>. <ins>Die Blätter haben vielleicht ihre Poren geschlossen, um Wasser zu sparen.</ins> <del>Eine Wiederholung bei kontrollierter Luftfeuchtigkeit würde die beiden Effekte trennen</del><ins>Wenn wir den Test mit gleichbleibender Luftfeuchtigkeit wiederholen, wissen wir es sicher</ins>.",
+        "expand": "Bei 35 °C fielen unsere Maiswerte leicht ab, was auf einen Stomataschluss statt auf Photorespiration zurückzuführen sein könnte. <ins>Wenn sich die Stomata schließen, gelangt weniger Kohlendioxid ins Blatt, sodass die Aufnahme sinkt, selbst wenn der C4-Weg normal arbeitet.</ins> Eine Wiederholung bei kontrollierter Luftfeuchtigkeit würde die beiden Effekte trennen.",
+        "shorten": "Bei 35 °C fielen unsere Maiswerte leicht ab, <del>was auf</del><ins>vielleicht durch</ins> einen Stomataschluss<del> statt auf Photorespiration zurückzuführen sein könnte</del>. Eine Wiederholung bei kontrollierter Luftfeuchtigkeit würde <del>die beiden Effekte trennen</del><ins>das bestätigen</ins>."
+      }
+    },
+    "flashcard": {
+      "flip": "Karte auswählen, um sie umzudrehen",
+      "flipBack": "Erneut auswählen, um die Frage zu sehen",
+      "answerLabel": "Antwort",
+      "rateLabel": "Wie gut wussten Sie es?",
+      "ratings": [
+        {
+          "label": "Nochmal",
+          "interval": "1 Minute"
+        },
+        {
+          "label": "Schwer",
+          "interval": "2 Tage"
+        },
+        {
+          "label": "Gut",
+          "interval": "6 Tage"
+        },
+        {
+          "label": "Leicht",
+          "interval": "2 Wochen"
+        }
+      ],
+      "cards": {
+        "calvin": {
+          "deck": "Calvin-Zyklus",
+          "due": "4 Karten heute fällig",
+          "question": "Welche zwei Moleküle entstehen, wenn RuBP ein Kohlendioxid aufnimmt?",
+          "answer": "Zwei Moleküle 3-Phosphoglycerat (3-PGA). Das Produkt mit sechs Kohlenstoffatomen ist instabil und zerfällt sofort.",
+          "source": "Pflanzenbiologie, Kapitel 3",
+          "page": "Seite 3"
+        },
+        "photosynthesis": {
+          "deck": "Photosynthese",
+          "due": "11 Karten heute fällig",
+          "question": "Warum verschwendet die Photorespiration Energie?",
+          "answer": "Sie verbraucht ATP und setzt Kohlendioxid frei, das die Pflanze bereits fixiert hatte, ohne dabei Zucker zu bilden.",
+          "source": "Pflanzenbiologie, Kapitel 3",
+          "page": "Seite 4"
+        }
+      }
+    },
+    "exam": {
+      "title": "Probeklausur zur Zwischenprüfung",
+      "clockLabel": "Noch 18 Minuten 42 Sekunden",
+      "progress": "Frage 7 von 20",
+      "question": "Warum nimmt die Photorespiration bei C3-Pflanzen an heißen, trockenen Tagen zu?",
+      "optionsLabel": "Antworten",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "options": [
+        "Dem Blatt geht das Chlorophyll aus",
+        "Geschlossene Stomata lassen Sauerstoff im Blatt ansteigen",
+        "Wasser erreicht das Photosystem II nicht mehr",
+        "Die ATP-Synthase arbeitet zu schnell"
+      ],
+      "why": "Nach der Prüfung: B ist richtig. Wenn sich die Stomata schließen, sinkt das Kohlendioxid und der Sauerstoff steigt, sodass RuBisCO häufiger Sauerstoff bindet. <chip>Seite 4</chip>"
+    },
+    "tutor": {
+      "opening": "Photosystem II verliert bei jedem Lichteinfall Elektronen. Woher könnte es neue bekommen?",
+      "wrong": "Aus dem Chlorophyll?",
+      "hint": "Das Chlorophyll ist es, das sie verliert. Überlegen Sie, was eine Pflanze über ihre Wurzeln aufnimmt.",
+      "right": "Wasser?",
+      "closing": "Ja. Wasser wird gespalten, und das gibt die Elektronen zurück. Dabei wird auch ein Gas frei, das wir atmen. Welches? <chip>Folie 3</chip>"
+    },
+    "matrix": {
+      "label": "Literaturmatrix, seitlich scrollbar",
+      "columns": [
+        "Aufsatz",
+        "Fragestellung",
+        "Stichprobe",
+        "Zentrale Ergebnisse",
+        "Einschränkungen",
+        "Wassernutzungseffizienz"
+      ],
+      "rows": [
+        {
+          "title": "The evolution of C4 photosynthesis: a synthesis",
+          "author": "Sandoval, 2004",
+          "cells": [
+            "Warum und wie hat sich der C4-Weg so oft unabhängig entwickelt? <chip>S. 1</chip>",
+            "45 unabhängige Linien in 19 Pflanzenfamilien <chip>S. 2</chip>",
+            "Niedriges CO₂ plus Hitze und Trockenheit begünstigte die Entstehung von C4 <chip>S. 3</chip>",
+            "Die Datierungen beruhen auf molekularen Uhren mit großen Fehlerbereichen <chip>S. 3</chip>",
+            "Etwa das 1,5- bis 2-Fache von C3 <chip>S. 3</chip>"
+          ]
+        },
+        {
+          "title": "C4 photosynthesis and water stress",
+          "author": "Lindqvist, 2009",
+          "cells": [
+            "Reagiert C4 empfindlicher oder weniger empfindlich auf Trockenheit als C3? <chip>S. 1</chip>",
+            "31 Studien, überwiegend zu C4-Gräsern und Mais <chip>S. 2</chip>",
+            "Behält seinen Vorteil bei leichter Trockenheit, nicht bei starkem Stress <chip>S. 3</chip>",
+            "Überwiegend Topfversuche mit kurzen Trockenzyklen <chip>S. 3</chip>",
+            "Etwa das 1,5- bis 2-Fache von C3 <chip>S. 3</chip>"
+          ]
+        },
+        {
+          "title": "Drought constraints within one grass species",
+          "author": "Achebe, 2007",
+          "cells": [
+            "Bleibt der C4-Vorteil bei Trockenheit innerhalb einer einzigen Art erhalten? <chip>S. 1</chip>",
+            "C3- und C4-Unterarten, 8 Pflanzen pro Behandlung <chip>S. 2</chip>",
+            "Die C4-Unterart verlor ihren Vorteil bei starker Trockenheit <chip>S. 3</chip>",
+            "Nur eine Art, nur Gewächshaus <chip>S. 3</chip>",
+            "Nur bei guter Wasserversorgung höher <chip>S. 3</chip>"
+          ]
+        },
+        {
+          "title": "Increasing water use efficiency along the C3 to C4 pathway",
+          "author": "Whitfield, 2014",
+          "cells": [
+            "Wie verändert sich das Stomataverhalten zwischen C3- und C4-Arten? <chip>S. 1</chip>",
+            "11 <i>Flaveria</i>-Arten, von C3 bis C4 <chip>S. 2</chip>",
+            "Die Effizienz steigt schrittweise, nicht erst bei vollem C4 <chip>S. 3</chip>",
+            "Setzt eine konstante Blatttemperatur voraus <chip>S. 3</chip>",
+            "Zwischenformen gewinnen bereits einen Teil davon <chip>S. 3</chip>"
+          ]
+        },
+        {
+          "title": "Stomatal trait diversity amongst grasses",
+          "author": "Nakamura, 2011",
+          "cells": [
+            "Erklären Stoffwechselweg und Lebensraum die Stomata-Merkmale? <chip>S. 1</chip>",
+            "62 Grasarten <chip>S. 2</chip>",
+            "C4-Gräser hatten kleinere, dichtere Stomata <chip>S. 3</chip>",
+            "Nur eine Vegetationsperiode lang gezogen <chip>S. 3</chip>",
+            "Nicht angegeben"
+          ]
+        }
+      ]
+    },
+    "ram": {
+      "label": "Arbeitsspeicher",
+      "unit": "{size} GB",
+      "model": "Empfohlenes Modell",
+      "disk": "Größe auf der Festplatte",
+      "goodFor": "Geeignet für",
+      "once": "{size} GB, einmal heruntergeladen",
+      "advice": {
+        "4": "Kurze Fragen und Karteikarten. Schwächer bei langen Texten und bei Arabisch.",
+        "8": "Fragen, Zusammenfassungen, Karteikarten und kürzere Dokumente.",
+        "16": "Alles in der App, auch längere Berichte.",
+        "32": "Die beste Schreibqualität und die längsten Dokumente."
+      }
+    },
+    "board": {
+      "codeLabel": "Klassencode K 7 M, 2 Q X",
+      "names": [
+        "Amina",
+        "Yonas",
+        "Claire",
+        "Omar",
+        "Leïla",
+        "Mateo"
+      ],
+      "answering": "Erhält eine Antwort",
+      "next": "Als Nächstes dran",
+      "second": "Als Übernächstes dran",
+      "reading": "Liest"
+    },
+    "privacyLine": {
+      "insideItems": [
+        "Ihre Dateien und Ihre Bibliothek",
+        "Jede Frage und jede Antwort",
+        "Das KI-Modell selbst",
+        "Dokumente und ihr Verlauf",
+        "Karteikarten, Quizze, Ergebnisse",
+        "Markierungen und Notizen",
+        "Suche über alles",
+        "Exporte und Sicherungen"
+      ]
+    }
+  },
+  "landing": {
+    "hero": {
+      "title": [
+        "Fragen Sie Ihr Lehrbuch.",
+        "Sehen Sie die Seite."
+      ],
+      "lead": "ScholarDesk ist eine App zum Lernen und Schreiben mit eingebauter KI. Sie läuft auf Ihrem eigenen Computer, funktioniert also ohne Internet, und Ihre Dateien bleiben bei Ihnen.",
+      "download": "Für Windows herunterladen",
+      "see": "Sehen, was es kann",
+      "note": "Kostenlos. Auch für <link>macOS und Linux</link>.",
+      "demo": {
+        "chat": "C3- und C4-Pflanzen im Vergleich",
+        "offline": "Arbeitet offline",
+        "question": "Was ist der Unterschied zwischen C3- und C4-Pflanzen?",
+        "answer": "Beide bauen Zucker über den Calvin-Zyklus auf, nehmen Kohlendioxid aber unterschiedlich auf. Bei C3-Pflanzen fixiert RuBisCO es direkt in einer Verbindung mit drei Kohlenstoffatomen [1]. C4-Pflanzen fixieren es zuerst mit der PEP-Carboxylase in einer Verbindung mit vier Kohlenstoffatomen [2] und setzen es dann rund um RuBisCO frei. Bei gleicher Temperatur nutzen sie Wasser etwa doppelt so gut [3], weshalb Mais in der Hitze gedeiht.",
+        "citation": "Zitat {number}, {page}",
+        "sources": "Quellen",
+        "pages": [
+          {
+            "source": "Pflanzenbiologie, Kapitel 3",
+            "page": "Seite 3",
+            "running": [
+              "Pflanzenbiologie",
+              "Kapitel 3"
+            ],
+            "heading": "3.3 Der Calvin-Zyklus",
+            "before": "Der Calvin-Zyklus hat drei Phasen. Bei der Kohlenstofffixierung lagert das Enzym RuBisCO Kohlendioxid an den Zucker Ribulosebisphosphat (RuBP) mit fünf Kohlenstoffatomen an. <mark>Das instabile Produkt mit sechs Kohlenstoffatomen zerfällt sofort in zwei Moleküle 3-Phosphoglycerat (3-PGA).</mark>",
+            "caption": "Abbildung 3.4. Die drei Phasen des Calvin-Zyklus.",
+            "after": "Weil das erste stabile Produkt eine Verbindung mit drei Kohlenstoffatomen ist, heißen Pflanzen, die allein auf diesen Weg setzen, C3-Pflanzen. Reis, Weizen und Sojabohnen sind C3-Pflanzen.",
+            "number": "3"
+          },
+          {
+            "source": "Pflanzenbiologie, Kapitel 3",
+            "page": "Seite 5",
+            "running": [
+              "Pflanzenbiologie",
+              "Kapitel 3"
+            ],
+            "heading": "3.5 C4-Pflanzen",
+            "before": "C4-Pflanzen verringern die Photorespiration, indem sie die Kohlenstoffaufnahme räumlich vom Calvin-Zyklus trennen. <mark>In den Mesophyllzellen fixiert das Enzym PEP-Carboxylase Kohlendioxid in einer Verbindung mit vier Kohlenstoffatomen, dem Oxalacetat.</mark>",
+            "caption": "Abbildung 3.7. Querschnitt durch ein Maisblatt. Die Bündelscheidenzellen bilden einen Ring um jede Leitbahn.",
+            "after": "Die Verbindung mit vier Kohlenstoffatomen wird in die Bündelscheidenzellen transportiert und setzt dort Kohlendioxid rund um RuBisCO frei. Weil das Kohlendioxid dort angereichert ist, bindet RuBisCO nur selten Sauerstoff.",
+            "number": "5"
+          },
+          {
+            "source": "The evolution of C4 photosynthesis",
+            "page": "Seite 3",
+            "running": [
+              "M. Sandoval",
+              "Plant Evolution Review, 2004"
+            ],
+            "heading": "Ergebnisse und Diskussion",
+            "before": "Niedriges atmosphärisches Kohlendioxid in Verbindung mit Hitze und Trockenheit begünstigte die Entstehung der C4-Photosynthese. Die meisten Linien entstanden in den letzten 30 Millionen Jahren, nachdem die Kohlendioxidwerte gesunken waren.",
+            "caption": "Abbildung 2. C4-Linien nach geschätztem Alter, in Millionen Jahren.",
+            "after": "<mark>Bei gleicher Blatttemperatur erreichen C4-Pflanzen eine etwa 1,5- bis 2-mal so hohe Wassernutzungseffizienz wie C3-Pflanzen,</mark> weil sie pro gewonnener Kohlenstoffeinheit weniger Wasser verlieren.",
+            "number": "3"
+          }
+        ],
+        "figures": {
+          "calvin": {
+            "alt": "Der Calvin-Zyklus in drei Phasen",
+            "name": [
+              "Calvin-",
+              "Zyklus"
+            ],
+            "fixation": [
+              "Kohlenstofffixierung",
+              "bildet 3-PGA"
+            ],
+            "reduction": [
+              "Reduktion",
+              "verbraucht ATP"
+            ],
+            "regeneration": [
+              "Regeneration",
+              "ATP baut RuBP wieder auf"
+            ]
+          },
+          "leaf": {
+            "alt": "Querschnitt durch ein Maisblatt: Bündelscheidenzellen umgeben jede Leitbahn und sind von Mesophyllzellen umgeben",
+            "mesophyll": "Mesophyllzelle",
+            "sheath": "Bündelscheidenzelle",
+            "vein": "Leitbahn",
+            "stoma": "Spaltöffnung"
+          },
+          "lineages": "Punktdiagramm der C4-Linien nach Alter in Millionen Jahren"
+        }
+      }
+    },
+    "facts": [
+      {
+        "title": "Kein Internet nötig",
+        "body": "Einmal herunterladen. Danach funktioniert alles, was Sie lernen und schreiben, offline."
+      },
+      {
+        "title": "Kein Konto",
+        "body": "App öffnen und loslegen. Es gibt nichts, wofür Sie sich anmelden müssten."
+      },
+      {
+        "title": "Keine Kosten",
+        "body": "Kein Abo, keine Guthaben, keine gesperrten Funktionen."
+      },
+      {
+        "title": "Kein Spezialcomputer",
+        "body": "Läuft auf einem Laptop mit 8 GB Arbeitsspeicher und ohne Grafikkarte."
+      }
+    ],
+    "problem": {
+      "title": "Gute KI-Werkzeuge sollten nicht von einem guten Internet abhängen.",
+      "lead": "Die meisten brauchen eine schnelle Verbindung, eine monatliche Zahlung und eine Kopie Ihrer Dateien. Damit bleiben viele Studierende, Lehrkräfte und Forschende außen vor.",
+      "columns": [
+        "Was",
+        "Eine typische KI-Website",
+        "ScholarDesk"
+      ],
+      "rows": [
+        {
+          "label": "Verbindung",
+          "other": "Für jede Frage nötig",
+          "ours": "Einmal nötig, zur Einrichtung"
+        },
+        {
+          "label": "Preis",
+          "other": "Begrenzte kostenlose Nutzung, dann monatlich",
+          "ours": "Kostenlos"
+        },
+        {
+          "label": "Ihre Dateien",
+          "other": "Auf die Server eines Unternehmens hochgeladen",
+          "ours": "Bleiben auf Ihrem Computer"
+        },
+        {
+          "label": "Antworten",
+          "other": "Oft schwer zu prüfen",
+          "ours": "Mit der Seite verknüpft, aus der sie stammen"
+        },
+        {
+          "label": "Fertige Arbeit",
+          "other": "Text, den Sie noch formatieren müssen",
+          "ours": "Ein gestaltetes PDF, eine Word-Datei oder eine Präsentation"
+        }
+      ]
+    },
+    "create": {
+      "title": "Einmal schreiben. Auf zehn Arten einkleiden.",
+      "lead": "Beschreiben Sie, was Sie brauchen, und bestätigen Sie die Gliederung. ScholarDesk schreibt Abschnitt für Abschnitt, danach wählen Sie ein Design. Ein Designwechsel ändert nie Ihre Worte.",
+      "link": "So funktioniert das Erstellen",
+      "formats": [
+        {
+          "name": "PDF",
+          "note": "Bereit zur Abgabe"
+        },
+        {
+          "name": "Word",
+          "note": "Überall weiterbearbeiten"
+        },
+        {
+          "name": "PowerPoint",
+          "note": "Diagramme bleiben bearbeitbar"
+        },
+        {
+          "name": "Webseite",
+          "note": "Eine Datei, öffnet sich überall"
+        },
+        {
+          "name": "Markdown",
+          "note": "Schlicht und portabel"
+        }
+      ]
+    },
+    "refine": {
+      "title": "Einen Absatz ändern, nicht die ganze Seite.",
+      "lead": "Markieren Sie Text und sagen Sie, was Sie möchten. Sie sehen genau, was sich ändern würde, und nichts wird gespeichert, bevor Sie es annehmen.",
+      "link": "Mehr zum Überarbeiten"
+    },
+    "ask": {
+      "title": "Bringen Sie die Dateien mit, die Sie schon haben.",
+      "lead": "Fügen Sie eine Datei hinzu und fragen Sie danach. ScholarDesk zeigt die verwendeten Passagen neben der Antwort an.",
+      "shotAlt": "Ein Chat in ScholarDesk mit zitierten Passagen neben der Antwort",
+      "files": [
+        {
+          "name": "Lehrbücher und Fachaufsätze",
+          "note": "Öffnet sich auf der zitierten Seite"
+        },
+        {
+          "name": "Vorlesungsfolien",
+          "note": "Liest auch die Vortragsnotizen"
+        },
+        {
+          "name": "Word-Dokumente und Notizen",
+          "note": "Auch EPUB, Text und Markdown"
+        },
+        {
+          "name": "Fotos und Scans",
+          "note": "Mit der optionalen Texterkennung"
+        }
+      ]
+    },
+    "practice": {
+      "title": "Dann Buch zu und sich selbst testen.",
+      "lead": "Karteikarten, Quizze und Prüfungen auf Zeit entstehen aus Ihrem eigenen Material, und jede davon verweist auf ihre Quelle.",
+      "link": "Alle Lernwerkzeuge",
+      "tutorTitle": "Oder lassen Sie den Tutor die Fragen stellen.",
+      "tutorLead": "Er gibt zuerst Hinweise und zuletzt die Antwort, damit Sie selbst nachdenken."
+    },
+    "research": {
+      "title": "Fünf Aufsätze, eine Tabelle, jede Zelle mit ihrer Seite.",
+      "lead": "Wählen Sie die Aufsätze, die Sie gesammelt haben. ScholarDesk liest jeden einzelnen und füllt den Vergleich aus. Wenn ein Aufsatz etwas nicht sagt, steht das so in der Tabelle.",
+      "link": "Recherche-Werkzeuge"
+    },
+    "privacy": {
+      "title": "Ihre Arbeit bleibt auf dieser Seite der Linie.",
+      "inside": "Auf Ihrem Computer",
+      "outside": "Online, nur auf Ihren Wunsch",
+      "outsideItems": [
+        {
+          "title": "Ein Modell laden",
+          "body": "Ein Download, oder von einem USB-Stick kopieren."
+        },
+        {
+          "title": "Neue Aufsätze finden",
+          "body": "Es werden nur Ihre Suchbegriffe gesendet."
+        },
+        {
+          "title": "Nach Updates suchen",
+          "body": "Nur, wenn Sie auf die Schaltfläche klicken."
+        }
+      ],
+      "switch": "Die Online-Recherche ist aus, bis Sie sie einschalten",
+      "link": "Zur Datenschutzseite"
+    },
+    "classroom": {
+      "board": "Geben Sie Ihrer Klasse diesen Code",
+      "title": "Ein guter Computer kann die ganze Klasse versorgen.",
+      "lead": "Der Computer der Lehrkraft betreibt das Modell. Die Lernenden verbinden sich über das WLAN des Raums mit einem sechsstelligen Code. Die Schule braucht kein Internet.",
+      "note": "Die Dateien der Lernenden bleiben auf ihren eigenen Geräten. Ihre Fragen und die kurzen Passagen, die zur Beantwortung nötig sind, gehen an den Computer der Lehrkraft.",
+      "link": "Ein Klassenzimmer einrichten"
+    },
+    "people": {
+      "title": "Für wen es gedacht ist",
+      "items": [
+        {
+          "title": "Studierende",
+          "body": "Fragen Sie nach den Vorlesungsfolien, machen Sie aus einem Kapitel zwanzig Karteikarten, schreiben Sie am Vorabend eine Probeklausur auf Zeit und geben Sie ein Laborprotokoll ab, das fertig aussieht."
+        },
+        {
+          "title": "Forschende",
+          "body": "Vergleichen Sie zwanzig Aufsätze in einer Tabelle, ziehen Sie die Zahlen aus deren PDFs und entwerfen Sie einen Literaturüberblick, der nur zitiert, was in Ihrer Bibliothek steht."
+        },
+        {
+          "title": "Lehrkräfte",
+          "body": "Erstellen Sie einen Unterrichtsentwurf und Folien mit Vortragsnotizen, machen Sie ein Quiz zum Kapitel von morgen und teilen Sie ein Modell mit dem ganzen Raum."
+        },
+        {
+          "title": "Alle mit vertraulichen Dokumenten",
+          "body": "Schreiben Sie Angebote, Berichte und Protokolle aus Dateien, die das Haus nicht verlassen dürfen."
+        }
+      ]
+    },
+    "laptop": {
+      "title": "Läuft es auf meinem Laptop?",
+      "lead": "Wahrscheinlich. Wählen Sie, wie viel Arbeitsspeicher er hat.",
+      "note": "ScholarDesk prüft Ihren Computer beim ersten Start und schlägt Ihnen ein Modell vor."
+    },
+    "start": {
+      "title": "Drei Schritte, dann können Sie den Stecker ziehen.",
+      "steps": [
+        {
+          "title": "Die App installieren",
+          "body": "Unter Windows, macOS oder Linux. Unter Windows brauchen Sie keine Administratorrechte."
+        },
+        {
+          "title": "Ein Modell laden",
+          "body": "Laden Sie das vorgeschlagene herunter, importieren Sie eine Datei von einem USB-Stick oder verbinden Sie sich mit dem Computer Ihrer Lehrkraft."
+        },
+        {
+          "title": "Die erste Datei hinzufügen",
+          "body": "Ziehen Sie ein Kapitel hinein und stellen Sie eine Frage. Ab hier können Sie das Internet ausschalten."
+        }
+      ]
+    },
+    "languages": {
+      "title": "English, français, العربية.",
+      "lead": "Die gesamte App ist übersetzt. Auf Arabisch ist jeder Bildschirm von rechts nach links aufgebaut.",
+      "shots": {
+        "fr": "Der ScholarDesk-Startbildschirm auf Französisch",
+        "en": "Der ScholarDesk-Startbildschirm auf Englisch",
+        "ar": "Der ScholarDesk-Startbildschirm auf Arabisch, von rechts nach links aufgebaut"
+      },
+      "comforts": [
+        {
+          "title": "Größere Schrift",
+          "body": "Skalieren Sie alles von 90 bis 150 Prozent."
+        },
+        {
+          "title": "Legasthenie-freundliche Schrift",
+          "body": "Ein Schalter, für die ganze App."
+        },
+        {
+          "title": "Nur mit der Tastatur",
+          "body": "Drücken Sie <kbd>Ctrl</kbd> <kbd>K</kbd>, und jede Aktion ist da."
+        },
+        {
+          "title": "Hell und dunkel",
+          "body": "Folgt Ihrem System, oder Sie wählen selbst."
+        }
+      ]
+    },
+    "openSource": {
+      "title": "Open Source, damit Sie das alles prüfen können.",
+      "lead": "Sie müssen uns nicht glauben, was die App mit Ihren Dateien macht. Der Code ist öffentlich unter der AGPL-Lizenz. Jeder kann ihn lesen, verbessern und weitergeben, und weitergegebene Versionen müssen ebenfalls offen bleiben.",
+      "code": "Code ansehen",
+      "help": "Mitentwickeln"
+    },
+    "faq": {
+      "title": "Fragen, die zuerst gestellt werden",
+      "items": [
+        {
+          "question": "Ist es wirklich kostenlos?",
+          "answer": "Ja. Es gibt keine Guthaben, Testzeiträume oder kostenpflichtigen Funktionen. Nichts läuft auf unseren Servern, also gibt es keine laufenden Kosten, die wir an Sie weitergeben könnten."
+        },
+        {
+          "question": "Funktioniert es ganz ohne Internet?",
+          "answer": "Ja, sobald es eingerichtet ist. Sie brauchen die App und ein Modell. Ist der Computer nie online, kopieren Sie beides von einem USB-Stick."
+        },
+        {
+          "question": "Können die Antworten falsch sein?",
+          "answer": "Ja. Ein Modell, das auf einen Laptop passt, macht Fehler. Deshalb verweisen Antworten aus Ihren Dokumenten auf die Seite, aus der sie stammen. Lesen Sie die Seite, wenn es darauf ankommt."
+        },
+        {
+          "question": "Erfindet es Literaturangaben?",
+          "answer": "Zitate können nur auf Dokumente in Ihrer Bibliothek verweisen. Steht ein Detail nicht in der Quelle, wird es weggelassen."
+        },
+        {
+          "question": "Warum warnt mich mein Computer bei der Installation?",
+          "answer": "Die Installationsprogramme sind noch nicht von Microsoft oder Apple signiert, was Geld kostet. Auf der Download-Seite sehen Sie, wie Sie die Datei prüfen und sicher öffnen."
+        },
+        {
+          "question": "Gibt es eine App für das Smartphone?",
+          "answer": "Nein. ScholarDesk ist für Laptops und Desktop-Computer."
+        }
+      ]
+    }
+  },
+  "features": {
+    "title": "Inhalt",
+    "lead": "Eine App, fünf Aufgaben. Jede funktioniert offline und nutzt dieselbe Bibliothek, sodass das Kapitel, das Sie am Montag gelernt haben, eine Quelle für den Aufsatz am Freitag sein kann.",
+    "index": {
+      "create": "Berichte, Aufsätze und Folien aus einer Beschreibung oder aus Ihren Dateien",
+      "refine": "Einen Teil nach dem anderen verbessern und alles rückgängig machen",
+      "study": "Antworten mit Quellen, Karteikarten, Quizze, Prüfungen und ein Tutor",
+      "research": "Aufsätze vergleichen, Tabellen extrahieren, Literaturangaben sammeln",
+      "classroom": "Ein Computer betreibt die KI für alle im Raum"
+    },
+    "shotAlt": "Das ScholarDesk-Lern-Dashboard mit fälligen Karten, Tagesserie und schwachen Themen",
+    "listTitle": "Die vollständige Liste",
+    "list": [
+      {
+        "title": "Erstellen",
+        "items": [
+          "Erst die Gliederung, dann Abschnitt für Abschnitt schreiben",
+          "Berichte, Aufsätze und Präsentationen",
+          "11 Vorlagen",
+          "Dokumente aus Ihren eigenen Dateien",
+          "Tabellen und Diagramme aus eingefügten Daten oder CSV",
+          "Vortragsnotizen für jede Folie",
+          "10 Designs",
+          "PDF, Word, PowerPoint, Webseite, Markdown"
+        ]
+      },
+      {
+        "title": "Überarbeiten",
+        "items": [
+          "Einen Satz, Absatz, Abschnitt oder eine Folie umschreiben",
+          "Kürzen, erweitern, vereinfachen, förmlicher formulieren, übersetzen",
+          "Ton, Länge und Leseniveau",
+          "Korrekturlesen, ein Vorschlag nach dem anderen",
+          "Vollständiger Versionsverlauf",
+          "Zweige, um eine andere Version auszuprobieren"
+        ]
+      },
+      {
+        "title": "Lernen",
+        "items": [
+          "Fragen mit Seitenangaben beantwortet",
+          "Integrierter Reader mit Markierungen und Notizen",
+          "Zusammenfassungen und Glossare",
+          "Karteikarten mit verteilter Wiederholung",
+          "Quizze und Prüfungen auf Zeit",
+          "Ein Tutor, der zuerst Hinweise gibt",
+          "Serie, fällige Karten und schwache Themen"
+        ]
+      },
+      {
+        "title": "Recherchieren",
+        "items": [
+          "Literaturmatrix mit einer Seite für jede Zelle",
+          "Tabellen aus PDFs nach CSV",
+          "Literaturlisten nach BibTeX",
+          "Zusammenfassungen über mehrere Aufsätze",
+          "Optionale Suche in fünf offenen Datenbanken",
+          "Offline-Wissenspakete, darunter Wikipedia"
+        ]
+      },
+      {
+        "title": "Klassenzimmer",
+        "items": [
+          "Ein Modell für den Raum bereitstellen",
+          "Sechsstelliger Beitrittscode",
+          "Faire Warteschlange für alle Lernenden",
+          "Funktioniert ohne Internet"
+        ]
+      },
+      {
+        "title": "Ihre Arbeit schützen",
+        "items": [
+          "Verschlüsselter Tresor mit Passphrase",
+          "Projektsicherungen in einer einzigen Datei",
+          "Hell, dunkel und legasthenie-freundlich",
+          "12 Sprachen, auch von rechts nach links",
+          "Jede Aktion über die Tastatur"
+        ]
+      }
+    ]
+  },
+  "create": {
+    "title": "Von einem Satz zu etwas, das Sie abgeben können.",
+    "lead": "Sie behalten die Kontrolle über die Struktur. ScholarDesk zeigt Ihnen zuerst die Gliederung und schreibt erst, wenn Sie zugestimmt haben.",
+    "download": "ScholarDesk herunterladen",
+    "prompt": {
+      "label": "Sie schreiben",
+      "text": "Ein Laborprotokoll, das die Kohlenstofffixierung bei Mais und Weizen bei steigender Temperatur vergleicht. Verwende mein PDF zu Kapitel 3 und den Aufsatz von Sandoval.",
+      "sources": [
+        "Pflanzenbiologie, Kapitel 3",
+        "The evolution of C4 photosynthesis"
+      ]
+    },
+    "outline": {
+      "label": "ScholarDesk schlägt vor",
+      "items": [
+        {
+          "title": "Zusammenfassung",
+          "note": "80 Wörter"
+        },
+        {
+          "title": "Einleitung",
+          "note": "2 Quellen"
+        },
+        {
+          "title": "Material und Methode",
+          "note": "120 Wörter"
+        },
+        {
+          "title": "Ergebnisse",
+          "note": "1 Tabelle, 1 Diagramm"
+        },
+        {
+          "title": "Diskussion",
+          "note": "1 Quelle"
+        },
+        {
+          "title": "Fazit",
+          "note": "60 Wörter"
+        }
+      ],
+      "edit": "Gliederung bearbeiten",
+      "write": "Dokument schreiben"
+    },
+    "studio": {
+      "title": "Derselbe Bericht, im Design Ihrer Wahl",
+      "lead": "Das sind echte Exporte, keine Attrappen. Die Worte sind in allen zehn identisch.",
+      "link": "Alle Designs in voller Größe ansehen"
+    },
+    "templates": {
+      "title": "Mit einer Vorlage beginnen",
+      "lead": "Jede kennt bereits die Abschnitte, die dazugehören.",
+      "items": [
+        {
+          "name": "Laborprotokoll",
+          "note": "Ziel, Methode, Ergebnisse, Diskussion"
+        },
+        {
+          "name": "Essay",
+          "note": "Einleitung, Argumentation, Fazit"
+        },
+        {
+          "name": "Kapitel einer Abschlussarbeit",
+          "note": "Langform, mit Quellenangaben"
+        },
+        {
+          "name": "Forschungsvorhaben",
+          "note": "Fragestellung, Methode, Zeitplan"
+        },
+        {
+          "name": "Vorlesungsfolien",
+          "note": "Mit Vortragsnotizen"
+        },
+        {
+          "name": "Unterrichtsentwurf",
+          "note": "Ziele, Aktivitäten, Bewertung"
+        },
+        {
+          "name": "Lernnotizen",
+          "note": "Kurz und übersichtlich"
+        },
+        {
+          "name": "Lebenslauf",
+          "note": "Eine kompakte Seite"
+        },
+        {
+          "name": "Anschreiben",
+          "note": "Eine Seite für eine Stelle"
+        },
+        {
+          "name": "Businessplan",
+          "note": "Problem, Markt, Finanzen"
+        },
+        {
+          "name": "Sitzungsprotokoll",
+          "note": "Beschlüsse und Aufgaben"
+        },
+        {
+          "name": "Leer",
+          "note": "Beschreiben Sie es oder schreiben Sie es selbst"
+        }
+      ]
+    },
+    "citations": {
+      "title": "Zitate in dem Stil, der von Ihnen verlangt wird.",
+      "lead": "Sie stammen ausschließlich aus Dokumenten in Ihrer Bibliothek. Wechseln Sie den Stil, und das gesamte Literaturverzeichnis folgt.",
+      "label": "Zitierstil"
+    },
+    "slides": {
+      "shotAlt": "Der Folieneditor mit Miniaturansichten, der aktuellen Folie und ihren Vortragsnotizen",
+      "items": [
+        {
+          "title": "Vortragsnotizen inklusive",
+          "body": "Zu jeder Folie gibt es Notizen, die Sie vorlesen oder umschreiben können."
+        },
+        {
+          "title": "Diagramme, die Sie weiter bearbeiten können",
+          "body": "In PowerPoint sind Diagramme und Tabellen nativ, sodass Sie eine Zahl später noch ändern können."
+        },
+        {
+          "title": "Ihre Daten, Ihre Abbildungen",
+          "body": "Fügen Sie eine Tabelle oder eine CSV ein und machen Sie daraus ein Diagramm im Dokument."
+        }
+      ]
+    }
+  },
+  "refine": {
+    "title": "Sie haben bei jedem Wort das letzte Wort.",
+    "lead": "ScholarDesk macht Vorschläge. Sie sehen den genauen Unterschied und entscheiden. Absätze, die Sie nicht markiert haben, können sich nicht ändern.",
+    "controls": {
+      "title": "Ton einstellen, dann fragen.",
+      "lead": "Verschieben Sie einen Regler, statt sich zu erklären. Das Leseniveau reicht von der Oberstufe bis zur Promotion.",
+      "label": "Beispieleinstellungen",
+      "items": [
+        {
+          "name": "Ton",
+          "value": "Förmlicher"
+        },
+        {
+          "name": "Länge",
+          "value": "Etwas kürzer"
+        },
+        {
+          "name": "Leseniveau",
+          "value": "Bachelor"
+        }
+      ]
+    },
+    "proofread": {
+      "title": "Korrekturlesen ohne Überraschungen.",
+      "lead": "Grammatik, Rechtschreibung, Klarheit und Wiederholungen. Jeder Vorschlag steht für sich, sodass Sie zwei übernehmen und einen ablehnen können.",
+      "items": [
+        {
+          "text": "Die Ergebnisse <del>unterstützt</del> <ins>unterstützen</ins> die These",
+          "reason": "Grammatik: Subjekt im Plural"
+        },
+        {
+          "text": "bei <del>nahe an</del> <ins>etwa</ins> 55 % gehalten",
+          "reason": "Klarheit"
+        },
+        {
+          "text": "Wir erwarteten <del>daher somit</del> <ins>daher</ins> beim Mais",
+          "reason": "Wiederholung"
+        }
+      ]
+    },
+    "branches": {
+      "title": "Eine mutigere Version ausprobieren. Die sichere behalten.",
+      "lead": "Jede Änderung ist eine Version, zu der Sie zurückkehren können. Starten Sie einen Zweig, um eine andere Richtung zu erkunden, vergleichen Sie dann beide nebeneinander und übernehmen Sie, was Ihnen gefällt.",
+      "alt": "Versionsverlauf mit einem Zweig, der wieder zusammengeführt wird",
+      "versions": [
+        "Erster Entwurf",
+        "KI-Text",
+        "Ihre Änderungen",
+        "Korrekturgelesen",
+        "Zusammengeführt",
+        "Aktuell"
+      ],
+      "branch": "Kürzere Einleitung, auf einem Zweig ausprobiert"
+    },
+    "shotAlt": "Der Dokumenteditor mit geöffnetem Überarbeiten-Bereich"
+  },
+  "study": {
+    "title": "Lesen. Fragen. Behalten.",
+    "lead": "Alles beginnt mit den Dateien, die Ihr Kurs Ihnen ohnehin gegeben hat.",
+    "shotAlt": "Eine Lehrbuchseite im Reader, daneben Markierungen und Notizen",
+    "basics": [
+      {
+        "title": "Fragen und prüfen",
+        "body": "Befragen Sie eine Datei, einen ganzen Kurs oder alles, was Sie haben. Wählen Sie ein Zitat aus, und der Reader öffnet sich auf dieser Seite."
+      },
+      {
+        "title": "Markieren und sammeln",
+        "body": "Ihre Markierungen sammeln sich von selbst zu Notizen. Wählen Sie eine schwierige Passage aus, um sie einfacher erklären zu lassen."
+      },
+      {
+        "title": "Zusammenfassen und definieren",
+        "body": "Erhalten Sie eine kurze, ausführliche oder stichpunktartige Zusammenfassung und ein Glossar der wichtigsten Begriffe eines Dokuments."
+      }
+    ],
+    "cards": {
+      "title": "Karteikarten, die kurz vor dem Vergessen wiederkommen.",
+      "lead": "Sagen Sie, wie gut Sie jede Karte kannten. Schwere kommen morgen wieder, leichte in ein paar Wochen. Eine kurze Sitzung am Tag genügt.",
+      "week": "Wiederholungen diese Woche",
+      "chartAlt": "Wiederholungen pro Tag in dieser Woche, am höchsten am Donnerstag mit 22",
+      "days": [
+        "Do",
+        "Fr",
+        "Sa",
+        "So",
+        "Mo",
+        "Di",
+        "Heute"
+      ],
+      "streak": "Eine Serie von 11 Tagen und zwei Themen, die Arbeit brauchen: Photorespiration und der Calvin-Zyklus."
+    },
+    "exam": {
+      "title": "Die Prüfung vor der Prüfung schreiben.",
+      "lead": "Wählen Sie die Kapitel, die Anzahl der Fragen und die Zeit. Danach sehen Sie Ihr Ergebnis, die Erklärung zu jeder Antwort und die Seite zum Nachlesen."
+    },
+    "tutor": {
+      "title": "Ein Tutor, der es Ihnen nicht einfach sagt.",
+      "lead": "Er fragt, wartet und gibt einen besseren Hinweis, wenn Sie nicht weiterkommen. Fragen Sie zweimal nach der Antwort, gibt er nach."
+    }
+  },
+  "research": {
+    "title": "Zwanzig Aufsätze lesen. Den Überblick über alle behalten.",
+    "lead": "Legen Sie Aufsätze nebeneinander, ziehen Sie heraus, was Sie brauchen, und wissen Sie immer, von welcher Seite es stammt.",
+    "shotAlt": "Eine Literaturmatrix, die fünf Aufsätze vergleicht, mit Seitenzahlen in jeder Zelle",
+    "matrix": [
+      {
+        "title": "Spalten auswählen",
+        "body": "Beginnen Sie mit Fragestellung, Methode, Stichprobe, Ergebnissen und Einschränkungen und fügen Sie dann eigene hinzu."
+      },
+      {
+        "title": "Alles korrigieren",
+        "body": "Seite öffnen, Aussage prüfen, Zelle bearbeiten. Ihre Änderungen werden markiert."
+      },
+      {
+        "title": "Mitnehmen",
+        "body": "Exportieren Sie die Tabelle nach Excel oder CSV."
+      }
+    ],
+    "tables": {
+      "title": "Die Zahlen aus dem PDF holen.",
+      "lead": "ScholarDesk findet die Tabellen in einem Aufsatz und macht daraus Zeilen, die Sie in einer Tabellenkalkulation öffnen können.",
+      "columns": [
+        "Temperatur",
+        "Mais (C4)",
+        "Weizen (C3)",
+        "Unterschied"
+      ],
+      "unit": "{value} °C",
+      "found": "Auf Seite 2 gefunden",
+      "save": "Als CSV speichern"
+    },
+    "references": {
+      "title": "Literaturangaben, denen Sie vertrauen können.",
+      "lead": "Das Literaturverzeichnis eines Aufsatzes wird zu Einträgen in Ihrer Bibliothek. Jedes Detail wird mit dem Originaltext abgeglichen, und alles, was dort nicht steht, wird verworfen. Exportieren Sie nach BibTeX, wenn Sie es brauchen.",
+      "fields": {
+        "author": "Autor",
+        "year": "Jahr",
+        "title": "Titel",
+        "journal": "Zeitschrift"
+      },
+      "missing": "Nicht im Text, daher leer gelassen"
+    },
+    "online": {
+      "title": "Nur online gehen, um etwas Neues zu finden.",
+      "lead": "Schalten Sie die Online-Recherche ein und durchsuchen Sie fünf offene Datenbanken gleichzeitig. Kostenlose PDFs landen direkt in Ihrer Bibliothek. Ihre Suchbegriffe werden gesendet, Ihre Dokumente nicht.",
+      "databases": {
+        "openalex": "Werke aus allen Fachgebieten",
+        "semanticScholar": "Aufsätze und ihre Zusammenfassungen",
+        "arxiv": "Preprints aus Physik, Mathematik und Informatik",
+        "crossref": "Zitierangaben anhand einer DOI oder eines Titels",
+        "pubmed": "Medizin und Lebenswissenschaften"
+      },
+      "queue": "Gerade keine Verbindung? Reihen Sie Ihre Suchen und Downloads ein und führen Sie sie aus, sobald Sie wieder verbunden sind."
+    },
+    "packs": {
+      "title": "Eine Bibliothek für den Fall, dass es keine Bibliothek gibt.",
+      "lead": "Wissenspakete sind Offline-Nachschlagewerke aus dem Kiwix-Projekt. Installieren Sie eines, stellen Sie dann Fragen und erhalten Sie Antworten, die den Artikel zitieren.",
+      "size": "Pakete sind 14 bis 300 MB groß. Sie können auch eigene von einem USB-Stick mitbringen.",
+      "items": [
+        {
+          "title": "Wikipedia-Grundlagen",
+          "note": "Die Einleitungen der wichtigsten Artikel"
+        },
+        {
+          "title": "Fachpakete",
+          "note": "Medizin, Mathematik, Physik und Chemie"
+        },
+        {
+          "title": "In drei Sprachen",
+          "note": "Englische, französische und arabische Ausgaben"
+        },
+        {
+          "title": "Von einem USB-Stick",
+          "note": "Jede .zim-Datei funktioniert"
+        }
+      ]
+    }
+  },
+  "themesPage": {
+    "title": "Ein Bericht, zehn Arten, ihn einzukleiden.",
+    "lead": "Jede Seite unten wurde aus ScholarDesk exportiert. Der Text ändert sich nie, nur die Gestaltung. Jedes Design deckt Dokumente und Folien ab, sodass ein ganzes Projekt zusammenpassen kann.",
+    "jump": "Designs",
+    "colors": "Farben"
+  },
+  "classroom": {
+    "title": "Ein Computer für die ganze Klasse.",
+    "lead": "Der leistungsstärkste Computer im Raum betreibt das Modell. Alle anderen verbinden sich per WLAN oder Kabel damit. Die Schule braucht kein Internet.",
+    "board": {
+      "name": "Raum 12, Biologie",
+      "join": "Mit diesem Code beitreten"
+    },
+    "teacher": {
+      "title": "Für die Lehrkraft",
+      "steps": [
+        {
+          "title": "Die Klasse starten",
+          "body": "Öffnen Sie die Einstellungen, wählen Sie Klassenzimmer und klicken Sie auf Klasse starten."
+        },
+        {
+          "title": "Den Code an die Tafel schreiben",
+          "body": "Sechs Zeichen, aus der letzten Reihe gut lesbar."
+        },
+        {
+          "title": "Unterrichten",
+          "body": "Sehen Sie, wer verbunden ist und wie ausgelastet das Modell ist. Entfernen Sie jemanden, ändern Sie den Code oder beenden Sie die Sitzung jederzeit."
+        }
+      ]
+    },
+    "student": {
+      "title": "Für Lernende",
+      "steps": [
+        {
+          "title": "ScholarDesk öffnen",
+          "body": "Ein älterer Laptop reicht, denn das Modell läuft woanders."
+        },
+        {
+          "title": "Die Klasse auswählen",
+          "body": "Sie erscheint von selbst. Falls nicht, geben Sie die Adresse der Lehrkraft ein."
+        },
+        {
+          "title": "Code und Namen eingeben",
+          "body": "Jetzt funktioniert alles in der App, über den Computer der Lehrkraft."
+        }
+      ]
+    },
+    "travels": {
+      "title": "Was durch den Raum wandert",
+      "lead": "Wir möchten, dass Sie es genau wissen, deshalb hier die Übersicht.",
+      "columns": [
+        "Was",
+        "Gerät der Lernenden",
+        "Computer der Lehrkraft"
+      ],
+      "rows": [
+        [
+          "Dateien und Bibliothek",
+          "Bleiben hier",
+          "Nie gesendet"
+        ],
+        [
+          "Dokumente, Karteikarten und Ergebnisse",
+          "Bleiben hier",
+          "Nie gesendet"
+        ],
+        [
+          "Fragen",
+          "Hier geschrieben",
+          "Gesendet, um beantwortet zu werden"
+        ],
+        [
+          "Kurze Passagen aus einer Datei",
+          "Hier ausgewählt",
+          "Gesendet mit der Frage, die sie braucht"
+        ],
+        [
+          "Name der Lernenden",
+          "Hier eingegeben",
+          "In der Klassenliste angezeigt"
+        ]
+      ],
+      "note": "Der Klassenzimmer-Datenverkehr ist im Netzwerk nicht verschlüsselt, und jeder mit dem Code kann beitreten. Teilen Sie den Code nur mit Ihrer Klasse."
+    },
+    "setup": {
+      "title": "Vor dem Klingeln einrichten.",
+      "lead": "Legen Sie fest, wie vielen Lernenden gleichzeitig geantwortet wird. Weniger ist auf einem langsamen Computer für jeden schneller, und alle anderen warten in einer fairen Schlange.",
+      "link": "Die Klassenzimmer-Anleitung lesen",
+      "shotAlt": "Die Klassenzimmer-Einstellungen mit Optionen zum Starten oder Beitreten einer Klasse"
+    }
+  },
+  "download": {
+    "title": "ScholarDesk herunterladen",
+    "lead": "Kostenlos und ohne Anmeldung. Wählen Sie Ihren Computer.",
+    "windows": {
+      "body": "Windows 10 oder 11, 64 Bit. Keine Administratorrechte nötig.",
+      "button": "Für Windows herunterladen",
+      "file": "Installationsprogramm, .exe"
+    },
+    "mac": {
+      "body": "Für Macs mit Apple Silicon.",
+      "button": "Für macOS herunterladen",
+      "file": "Disk-Image, .dmg"
+    },
+    "linux": {
+      "body": "Läuft auf den meisten 64-Bit-Distributionen.",
+      "button": "AppImage herunterladen",
+      "file": "Oder laden Sie das <link>.deb für Ubuntu und Debian</link> herunter"
+    },
+    "warnings": {
+      "title": "Ihr Computer wird Sie wahrscheinlich warnen. Hier ist der Grund.",
+      "lead": "Microsoft und Apple zeigen eine Warnung für Apps an, die sie nicht überprüft haben, und ScholarDesk ist noch nicht überprüft. Vergewissern Sie sich, dass Sie es von hier heruntergeladen haben, und fahren Sie dann so fort.",
+      "windows": {
+        "alt": "Darstellung der Windows-Warnung mit hervorgehobenem Eintrag „Weitere Informationen“",
+        "title": "Der Computer wurde durch Windows geschützt",
+        "body": "Microsoft Defender SmartScreen hat den Start einer unbekannten App verhindert.",
+        "more": "Weitere Informationen",
+        "stop": "Nicht ausführen",
+        "heading": "Unter Windows",
+        "steps": "Wählen Sie <b>Weitere Informationen</b> und dann <b>Trotzdem ausführen</b>."
+      },
+      "mac": {
+        "alt": "Darstellung der macOS-Einstellungen „Datenschutz & Sicherheit“ mit hervorgehobenem „Trotzdem öffnen“",
+        "title": "Datenschutz & Sicherheit",
+        "section": "Sicherheit",
+        "body": "„ScholarDesk“ wurde blockiert, um deinen Mac zu schützen.",
+        "open": "Trotzdem öffnen",
+        "heading": "Unter macOS",
+        "steps": "Öffnen Sie die App einmal und schließen Sie die Warnung. Gehen Sie dann zu <b>Systemeinstellungen</b>, <b>Datenschutz & Sicherheit</b> und wählen Sie <b>Trotzdem öffnen</b>."
+      },
+      "checksum": {
+        "title": "Prüfen Sie die Datei vorab, wenn Sie möchten",
+        "body": "Jede Version nennt eine SHA-256-Prüfsumme. Führen Sie dies aus und vergleichen Sie das Ergebnis mit dem auf der Release-Seite."
+      }
+    },
+    "model": {
+      "title": "Dann ein Modell wählen.",
+      "lead": "Die App schlägt Ihnen eines vor. Um vorauszuplanen, wählen Sie, wie viel Arbeitsspeicher Sie haben."
+    },
+    "needs": {
+      "title": "Was Sie brauchen",
+      "rows": [
+        [
+          "Arbeitsspeicher",
+          "8 GB empfohlen"
+        ],
+        [
+          "Grafikkarte",
+          "Nicht nötig, wird genutzt, falls vorhanden"
+        ],
+        [
+          "Freier Speicher",
+          "Etwa 1 GB, plus 1 bis 9 GB für ein Modell"
+        ],
+        [
+          "Internet",
+          "Nur für die Downloads"
+        ]
+      ]
+    },
+    "offline": {
+      "title": "Kein Internet bei Ihnen?",
+      "lead": "Laden Sie das Installationsprogramm und eine Modelldatei auf einem anderen Computer herunter, kopieren Sie beides auf einen USB-Stick und importieren Sie das Modell beim ersten Start.",
+      "link": "So installieren Sie von einem USB-Stick"
+    }
+  },
+  "privacy": {
+    "title": "Wir können Ihre Arbeit nicht sehen. Es gibt keinen Ort, an den sie gelangen könnte.",
+    "lead": "ScholarDesk hat keinen Server. Die App, das KI-Modell und Ihre Bibliothek liegen alle auf Ihrem Computer.",
+    "inside": "Verlässt nie den Computer",
+    "outside": "Kann online gehen, wenn Sie es wünschen",
+    "outsideItems": [
+      {
+        "title": "Ihre Suchbegriffe",
+        "body": "Wenn die Online-Recherche aktiviert ist und Sie nach Aufsätzen suchen."
+      },
+      {
+        "title": "Eine Download-Anfrage",
+        "body": "Wenn Sie ein Modell, ein Wissenspaket oder ein kostenloses PDF laden."
+      },
+      {
+        "title": "Eine Versionsprüfung",
+        "body": "Wenn Sie auf Nach Updates suchen klicken."
+      }
+    ],
+    "detail": "Im Detail",
+    "sections": [
+      {
+        "title": "Online-Recherche",
+        "body": "Sie ist bei der Installation der App ausgeschaltet. Wenn Sie sie einschalten, gehen Ihre Suchbegriffe an die Datenbanken, die Sie durchsuchen: OpenAlex, Semantic Scholar, arXiv, Crossref und PubMed. Ihre Dokumente sind nie Teil einer Suche. Sie können eine Kontakt-E-Mail-Adresse für diese Dienste angeben, müssen es aber nicht."
+      },
+      {
+        "title": "Klassenzimmer",
+        "body": "Wenn Sie einer Klasse beitreten, werden Ihre Fragen und die kurzen Passagen, die zur Beantwortung nötig sind, über das lokale Netzwerk an den Computer der Lehrkraft gesendet. Ihre Dateien bleiben auf Ihrem Gerät. Dieser Datenverkehr ist nicht verschlüsselt, treten Sie daher nur Klassen bei, die Sie kennen."
+      },
+      {
+        "title": "Ihre Bibliothek sperren",
+        "body": "Der verschlüsselte Tresor schützt Ihre Bibliothek, Dokumente und Chats mit einer Passphrase. Solange er gesperrt ist, wird nichts Lesbares auf dem Datenträger gespeichert. Exporte und Sicherungen sind nicht verschlüsselt."
+      },
+      {
+        "title": "Nutzungsdaten",
+        "body": "Die App erhebt keine. Es gibt keine Analysen und keine im Hintergrund gesendeten Absturzberichte."
+      },
+      {
+        "title": "Diese Website",
+        "body": "Keine Cookies, keine Analysen und keine Schriften oder Skripte von anderen Unternehmen. Die Installationsprogramme liegen bei GitHub, das den Download nach seiner eigenen Datenschutzerklärung abwickelt."
+      },
+      {
+        "title": "Selbst prüfen",
+        "body": "Der Code ist öffentlich. Jede Netzwerkanfrage läuft über ein einziges Tor in der App, und automatisierte Tests schlagen fehl, wenn etwas versucht, daran vorbeizukommen."
+      }
+    ],
+    "passphrase": "Eine vergessene Passphrase lässt sich nicht wiederherstellen, weder von Ihnen noch von uns. Bewahren Sie eine Sicherung an einem sicheren Ort auf.",
+    "code": "Code ansehen"
+  },
+  "docs": {
+    "title": "Wie können wir helfen?",
+    "search": "Anleitungen durchsuchen",
+    "groups": [
+      {
+        "title": "Hier beginnen",
+        "guides": [
+          {
+            "title": "Erste Schritte",
+            "body": "Von der Installation der App bis zur ersten Antwort mit Quellen."
+          },
+          {
+            "title": "Von einem USB-Stick installieren",
+            "body": "Für Computer, die nie online sind."
+          },
+          {
+            "title": "Ein Modell wählen",
+            "body": "Was zu Ihrem Arbeitsspeicher passt und was ein größeres Modell bringt."
+          }
+        ]
+      },
+      {
+        "title": "Anwenden",
+        "guides": [
+          {
+            "title": "Ihre Dokumente befragen",
+            "body": "Dateien hinzufügen, Fragen stellen und Zitaten folgen."
+          },
+          {
+            "title": "Karteikarten und Prüfungen",
+            "body": "Karten erstellen, Wiederholungen planen und eine Prüfung auf Zeit schreiben."
+          },
+          {
+            "title": "Schreiben und überarbeiten",
+            "body": "Gliederungen, Designs, Exporte und Versionsverlauf."
+          },
+          {
+            "title": "Recherche und Wissenspakete",
+            "body": "Aufsätze vergleichen, neue finden, Wikipedia offline behalten."
+          }
+        ]
+      },
+      {
+        "title": "In der Schule",
+        "guides": [
+          {
+            "title": "Ein Klassenzimmer einrichten",
+            "body": "Ein Modell mit dem Raum teilen, und was zu tun ist, wenn eine Klasse nicht gefunden wird."
+          }
+        ]
+      }
+    ],
+    "help": {
+      "title": "Etwas stimmt nicht",
+      "items": [
+        {
+          "question": "Antworten sind langsam",
+          "answer": "Wählen Sie auf der Seite „Modelle“ ein kleineres Modell, schließen Sie andere Programme oder verbinden Sie sich mit einem Klassenzimmer-Host."
+        },
+        {
+          "question": "Ein gescanntes PDF hat keinen Text",
+          "answer": "Installieren Sie die optionale Texterkennung für Scans und indexieren Sie das Dokument dann erneut."
+        },
+        {
+          "question": "„Es ist kein Modell aktiv“",
+          "answer": "Öffnen Sie „Modelle“ und wählen Sie eines aus oder laden Sie eines herunter."
+        },
+        {
+          "question": "Arabischer Text in einem PDF lässt sich nicht kopieren",
+          "answer": "Er wird korrekt angezeigt, aber beim Kopieren entsteht Buchstabensalat. Exportieren Sie nach Word, wenn der Text markierbar sein soll."
+        },
+        {
+          "question": "Ich habe meine Tresor-Passphrase vergessen",
+          "answer": "Sie lässt sich nicht wiederherstellen. Stellen Sie eine früher angelegte Sicherung wieder her oder fangen Sie neu an."
+        }
+      ]
+    }
+  },
+  "firstSteps": {
+    "title": "Erste Schritte",
+    "lead": "Sie brauchen die App, ein Modell und eine Datei zum Lernen. Danach können Sie ohne Internet arbeiten.",
+    "guides": "Anleitungen",
+    "onThisPage": "Auf dieser Seite",
+    "menu": [
+      {
+        "title": "Hier beginnen",
+        "items": [
+          "Erste Schritte",
+          "Von einem USB-Stick installieren",
+          "Ein Modell wählen"
+        ]
+      },
+      {
+        "title": "Anwenden",
+        "items": [
+          "Ihre Dokumente befragen",
+          "Karteikarten und Prüfungen",
+          "Schreiben und überarbeiten",
+          "Recherche und Pakete"
+        ]
+      },
+      {
+        "title": "In der Schule",
+        "items": [
+          "Klassenzimmer"
+        ]
+      },
+      {
+        "title": "Hilfe",
+        "items": [
+          "Fehlerbehebung",
+          "Sicherungen und der Tresor"
+        ]
+      }
+    ],
+    "setup": {
+      "title": "Die App einrichten",
+      "steps": [
+        "<b>Wählen Sie Ihre Sprache.</b> Eine von 12, von Englisch bis 日本語. Die ganze App folgt, auch das Layout von rechts nach links.",
+        "<b>Lassen Sie die App Ihren Computer prüfen.</b> ScholarDesk prüft Ihren Arbeitsspeicher und schlägt ein Modell vor, das gut läuft.",
+        "<b>Laden Sie das Modell.</b> Laden Sie das vorgeschlagene herunter, importieren Sie eine <kbd>.gguf</kbd>-Datei von einem USB-Stick oder verbinden Sie sich mit dem Computer einer Lehrkraft.",
+        "<b>Legen Sie Ihr erstes Projekt an.</b> Alles lässt sich später in den Einstellungen ändern."
+      ],
+      "shotAlt": "Der Willkommensbildschirm, auf dem Sie eine Sprache wählen"
+    },
+    "ask": {
+      "title": "Die erste Frage stellen",
+      "steps": [
+        "Öffnen Sie die <b>Bibliothek</b> und fügen Sie ein PDF, eine Word-Datei, eine Präsentation oder ein E-Book hinzu.",
+        "Warten Sie, bis dort <b>Bereit</b> steht. Sie können die App in der Zwischenzeit weiter nutzen.",
+        "Öffnen Sie den <b>Chat</b>, wählen Sie <b>Ihre Dokumente befragen</b> und geben Sie eine Frage ein.",
+        "Wählen Sie ein Zitat aus, um die Seite zu öffnen, aus der es stammt."
+      ],
+      "note": "Ein kleines Modell kann sich irren. Bevorzugen Sie Antworten mit Zitaten und lesen Sie die zitierte Seite, wenn es darauf ankommt. Modelle ab 4B sind beim Umschreiben spürbar besser."
+    },
+    "next": {
+      "title": "Wie es weitergeht",
+      "columns": [
+        "Ich möchte",
+        "Öffnen"
+      ],
+      "rows": [
+        [
+          "Für eine Prüfung lernen",
+          "Lernen, dann Karteikarten oder Quizze"
+        ],
+        [
+          "Einen Bericht, Aufsatz oder Folien schreiben",
+          "Erstellen, dann beschreiben oder eine Vorlage wählen"
+        ],
+        [
+          "Einen Absatz verbessern",
+          "Erstellen, den Text markieren, dann Überarbeiten"
+        ],
+        [
+          "Aufsätze vergleichen",
+          "Recherche, dann Literaturmatrix"
+        ]
+      ]
+    },
+    "keys": {
+      "title": "Mit der Tastatur arbeiten",
+      "body": "Drücken Sie unter Windows und Linux <kbd>Ctrl</kbd> <kbd>K</kbd> oder auf einem Mac <kbd>⌘</kbd> <kbd>K</kbd>, um jede Aktion zu finden. <kbd>Esc</kbd> schließt, was gerade geöffnet ist."
+    },
+    "missing": "Fehlt etwas?",
+    "suggest": "Eine Änderung vorschlagen",
+    "nextGuide": "Weiter: Ein Modell wählen"
+  },
+  "changelog": {
+    "title": "Was ist neu",
+    "lead": "ScholarDesk sucht nur dann nach Updates, wenn Sie es verlangen, also schauen Sie am besten hier nach.",
+    "releases": [
+      {
+        "version": "1.0",
+        "date": "Noch nicht veröffentlicht",
+        "summary": "Die erste öffentliche Version: Lernen, Schreiben und Recherchieren auf Ihrem eigenen Computer, ohne Internet.",
+        "groups": [
+          {
+            "title": "Lernen",
+            "items": [
+              "Fragen, aus Ihren Dateien beantwortet, mit Seitenzitaten",
+              "Karteikarten mit verteilter Wiederholung, Quizze, Prüfungen auf Zeit und ein Tutor"
+            ]
+          },
+          {
+            "title": "Schreiben",
+            "items": [
+              "Berichte, Aufsätze und Folien aus einer von Ihnen bestätigten Gliederung",
+              "Umschreiben, Korrekturlesen, Versionsvergleich und Zweige",
+              "Export nach PDF, Word, PowerPoint, Markdown und Webseite in 10 Designs"
+            ]
+          },
+          {
+            "title": "Recherchieren",
+            "items": [
+              "Literaturmatrix, Tabellen, Literaturangaben und Zusammenfassungen über mehrere Aufsätze",
+              "Optionale Online-Suche und Offline-Wissenspakete",
+              "Projektsicherung und -wiederherstellung"
+            ]
+          },
+          {
+            "title": "Unterrichten",
+            "items": [
+              "Klassenzimmer-Modus mit Beitrittscode und fairer Warteschlange"
+            ]
+          },
+          {
+            "title": "Überall",
+            "items": [
+              "Verschlüsselter Tresor mit App-Sperre",
+              "Englisch, Französisch und Arabisch, mit Layout von rechts nach links"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "Gemacht für Menschen, die das Internet warten lässt.",
+    "story": [
+      "Eine Studentin mit einem geteilten Laptop und einer langsamen Verbindung hat dieselbe Prüfung wie alle anderen. Ein Forscher mit unveröffentlichten Ergebnissen kann sie nicht in eine Website einfügen. Eine Lehrerin mit dreißig Schülern kann keine dreißig Abonnements kaufen.",
+      "KI-Modelle sind klein genug geworden, um auf einem gewöhnlichen Computer zu laufen. ScholarDesk setzt eines in eine sorgfältige Lern- und Schreib-App und verschenkt sie."
+    ],
+    "promises": {
+      "title": "Was sich nicht ändern wird",
+      "items": [
+        {
+          "title": "Es funktioniert offline",
+          "body": "Alles, was eine Verbindung braucht, ist optional, gekennzeichnet und anfangs ausgeschaltet."
+        },
+        {
+          "title": "Es ist kostenlos",
+          "body": "Es gibt keine Server, die bezahlt werden müssen, also gibt es nichts, wofür wir Geld verlangen könnten."
+        },
+        {
+          "title": "Es zeigt seine Quellen",
+          "body": "Antworten aus Ihren Dokumenten verweisen auf die Seite. Literaturangaben werden nie erfunden."
+        },
+        {
+          "title": "Es läuft auf gewöhnlichen Computern",
+          "body": "Ein Laptop mit 8 GB und ohne Grafikkarte ist die Maschine, für die wir entwickeln."
+        }
+      ]
+    },
+    "help": {
+      "title": "Helfen Sie mit.",
+      "lead": "Sie müssen keinen Code schreiben. Zu den nützlichsten Beiträgen gehören Testen und Übersetzen.",
+      "button": "Das Projekt auf GitHub öffnen",
+      "items": [
+        {
+          "title": "Übersetzen",
+          "body": "Fügen Sie eine Sprache hinzu oder verbessern Sie die französischen und arabischen Anleitungen."
+        },
+        {
+          "title": "Testen",
+          "body": "Probieren Sie es auf einem alten Laptop aus und sagen Sie uns, was langsam war."
+        },
+        {
+          "title": "Ein Design entwerfen",
+          "body": "Ein Design ist eine kleine Datei mit Farben, Schriften und Größen."
+        },
+        {
+          "title": "Code schreiben",
+          "body": "Dateitypen, Exporte und Datenbanken sind getrennte Module, sodass Sie eines hinzufügen können, ohne den Rest anzufassen."
+        },
+        {
+          "title": "Ein Problem melden",
+          "body": "Schreiben Sie, was Sie getan haben und was passiert ist. Ein Screenshot hilft."
+        }
+      ]
+    }
+  },
+  "compare": {
+    "title": "Ist ScholarDesk das Richtige für Sie?",
+    "lead": "Es ist in manchen Dingen sehr gut und in anderen schwächer. So schneidet es im Vergleich zu den beiden Arten von Werkzeugen ab, an die die meisten Menschen zuerst denken.",
+    "columns": [
+      "Was",
+      "ScholarDesk",
+      "KI-Websites",
+      "Notiz-Apps mit KI"
+    ],
+    "rows": [
+      [
+        "Funktioniert offline",
+        "<b>Ja, alles</b>",
+        "Nein",
+        "Notizen oft, die KI meist nicht"
+      ],
+      [
+        "Kosten",
+        "<b>Kostenlos</b>",
+        "Kostenlos mit Grenzen, oder monatlich",
+        "KI ist oft ein kostenpflichtiges Extra"
+      ],
+      [
+        "Wohin Ihre Dateien gehen",
+        "<b>Nirgendwohin</b>",
+        "Auf die Server des Unternehmens",
+        "Meist auf die Server des Unternehmens"
+      ],
+      [
+        "Zitiert die Seite",
+        "<b>Ja, und öffnet sie</b>",
+        "Manche tun es",
+        "Manche verlinken die Notiz"
+      ],
+      [
+        "Fertiges PDF, Word oder Folien",
+        "<b>Ja, in 10 Designs</b>",
+        "Unterschiedlich",
+        "Einfacher Export"
+      ],
+      [
+        "Karteikarten und Prüfungen auf Zeit",
+        "<b>Eingebaut</b>",
+        "Sie müssen jedes Mal darum bitten",
+        "Manchmal"
+      ],
+      [
+        "Allgemeinwissen",
+        "Durch ein kleines Modell begrenzt",
+        "<b>Viel breiter</b>",
+        "<b>Breiter</b>"
+      ],
+      [
+        "Geschwindigkeit",
+        "Hängt von Ihrem Computer ab",
+        "<b>Schnell</b>",
+        "<b>Schnell</b>"
+      ],
+      [
+        "Auf Ihrem Smartphone",
+        "Nein",
+        "<b>Ja</b>",
+        "<b>Ja</b>"
+      ]
+    ],
+    "yes": {
+      "title": "Wählen Sie ScholarDesk, wenn",
+      "items": [
+        "Ihre Verbindung langsam, teuer oder nicht vorhanden ist",
+        "Ihre Dateien vertraulich sind",
+        "Sie mit Ihrem eigenen Kursmaterial lernen",
+        "Sie zeigen müssen, woher eine Aussage stammt"
+      ]
+    },
+    "no": {
+      "title": "Wählen Sie etwas anderes, wenn",
+      "items": [
+        "Sie die neuesten Nachrichten oder sehr breites Wissen brauchen",
+        "Sie hauptsächlich auf einem Smartphone oder Tablet arbeiten",
+        "mehrere Personen gleichzeitig am selben Dokument arbeiten",
+        "Ihr Computer weniger als 4 GB Arbeitsspeicher hat"
+      ]
+    }
+  },
+  "blog": {
+    "title": "Notizen aus der Werkstatt",
+    "lead": "Wie ScholarDesk entsteht, was wir gemessen haben und was wir zuerst falsch gemacht haben.",
+    "posts": [
+      {
+        "title": "Warum jede Antwort eine Seitenzahl trägt",
+        "summary": "Eine Quellenangabe, die man nicht prüfen kann, ist bloße Dekoration. So haben wir unsere auf der exakten Seite landen lassen."
+      },
+      {
+        "title": "Einem kleinen Modell beibringen, eine Lücke zu lassen",
+        "summary": "Unseres hat einmal eine DOI erfunden. Jetzt wird jedes Feld mit dem Originaltext abgeglichen."
+      },
+      {
+        "title": "Dreißig Schüler, ein Laptop, kein Internet",
+        "summary": "Wie wir eine faire Warteschlange für das Klassenzimmer gebaut haben und festlegten, was den Raum durchqueren darf."
+      },
+      {
+        "title": "Eine App bauen, die sich für Arabisch umdreht",
+        "summary": "Von rechts nach links ist mehr, als die Seitenleiste zu spiegeln."
+      },
+      {
+        "title": "Wohin 290 Megabyte verschwunden sind",
+        "summary": "Was wir aus dem Installationsprogramm entfernt haben, damit man es tatsächlich herunterladen kann."
+      }
+    ]
+  },
+  "pageNumbers": {
+    "back": "Alle Notizen",
+    "title": "Warum jede Antwort eine Seitenzahl trägt",
+    "time": "Zwei Minuten Lesezeit",
+    "intro": [
+      "Kleine Modelle machen Fehler. Das können wir nicht verhindern, also haben wir beschlossen, Fehler leicht erkennbar zu machen. Wenn ScholarDesk aus Ihren Dokumenten antwortet, verweist jede Aussage auf die Seite, aus der sie stammt.",
+      "Das klingt einfach. Schwierig ist das Wort „Seite“."
+    ],
+    "cut": {
+      "title": "An der Seite schneiden, nicht quer durch sie",
+      "body": [
+        "Um ein Lehrbuch zu durchsuchen, zerlegt die App es zuerst in Passagen. Die meisten Werkzeuge teilen nach Länge, sodass eine Passage auf Seite 41 beginnen und auf Seite 42 enden kann. Zitiert man sie, schickt man die Leserin oder den Leser in der Hälfte der Fälle an die falsche Stelle.",
+        "Unsere Passagen überschreiten nie eine Seite oder eine Folie. Manche werden dadurch kurz, und die Suche muss etwas härter arbeiten. Dafür landet ein Zitat immer auf genau einer Seite."
+      ]
+    },
+    "figure": {
+      "alt": "Zwei Arten, Text zu teilen: nach Länge, über einen Seitenumbruch hinweg, und nach Seite, am Umbruch endend",
+      "length": "Nach Länge geteilt",
+      "page": "An der Seite geteilt",
+      "break": "Seitenumbruch"
+    },
+    "refuse": {
+      "title": "Verweigern, wenn es nichts zu zitieren gibt",
+      "body": [
+        "Ist keine Passage nah genug an der Frage, sagt die App, dass Ihre Dokumente das Thema nicht abdecken. Das ist weniger beeindruckend als ein selbstsicherer Absatz und am Abend vor einer Prüfung viel nützlicher."
+      ]
+    },
+    "measured": {
+      "title": "Was wir gemessen haben",
+      "body": [
+        "In einem kleinen Testset mit 26 Fragen war die richtige Passage in 96 Prozent der Fälle das erste Ergebnis und jedes Mal unter den ersten drei. Das ist ein kleiner Test mit ordentlichen Dokumenten, sehen Sie es also als guten Anfang und nicht als Versprechen.",
+        "Für die übrigen Fälle gibt es die Seitenzahl. Wählen Sie sie aus, lesen Sie den Absatz und entscheiden Sie selbst."
+      ]
+    }
+  },
+  "legal": {
+    "title": "Lizenz und Hinweise",
+    "lead": "ScholarDesk ist freie Software unter der GNU Affero General Public License, Version 3 oder später.",
+    "plain": {
+      "title": "In einfachen Worten",
+      "body": [
+        "Sie dürfen ScholarDesk für jeden Zweck nutzen, untersuchen, wie es funktioniert, es ändern und weitergeben. Wenn Sie eine geänderte Version weitergeben oder Menschen eine über ein Netzwerk nutzen lassen, müssen Sie ihnen den Quellcode unter derselben Lizenz anbieten.",
+        "Es wird ohne Gewährleistung geliefert. Diese Zusammenfassung ersetzt nicht die Lizenz selbst."
+      ],
+      "link": "Die vollständige Lizenz lesen"
+    },
+    "yours": {
+      "title": "Was Sie erstellen",
+      "body": "Ihre Dokumente, Karteikarten und Exporte gehören Ihnen. Die Lizenz gilt für die App, nicht für das, was Sie damit erstellen."
+    },
+    "models": {
+      "title": "KI-Modelle",
+      "body": "Modelle sind separate Downloads mit eigenen Lizenzen. Die App zeigt die Lizenz an, bevor Sie eines herunterladen."
+    },
+    "built": {
+      "title": "Gebaut mit",
+      "columns": [
+        "Projekt",
+        "Verwendet für",
+        "Lizenz"
+      ],
+      "uses": {
+        "llama": "Ausführen des KI-Modells",
+        "typst": "Erstellen von PDFs",
+        "pymupdf": "Lesen von PDFs",
+        "sqliteVec": "Suche",
+        "e5": "Suche in vielen Sprachen",
+        "libzim": "Wissenspakete",
+        "noto": "Exportierte Dokumente",
+        "csl": "Literaturverzeichnisse"
+      },
+      "noto": "Noto-Schriften",
+      "csl": "Zitierstile",
+      "mitOrApache": "MIT oder Apache 2.0",
+      "gplLater": "GPL 2.0 oder später"
+    }
+  },
+  "notFound": {
+    "title": "Diese Seite steht nicht im Buch.",
+    "lead": "Der Link ist vielleicht veraltet, oder die Adresse enthält einen Tippfehler.",
+    "home": "Zur Startseite",
+    "docs": "Die Anleitungen durchsuchen",
+    "missing": "Fehlende Seiten"
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "title": "创建文档",
+  "subtitle": "描述您的需求。在写作开始之前，您可以先审阅大纲。",
+  "kinds": {
+    "document": "文档",
+    "presentation": "演示文稿"
+  },
+  "docKind": {
+    "report": "报告",
+    "essay": "论文",
+    "slides": "幻灯片",
+    "cv": "简历",
+    "letter": "信函",
+    "notes": "笔记",
+    "lesson_plan": "教案",
+    "proposal": "方案",
+    "minutes": "会议纪要",
+    "custom": "文档"
+  },
+  "gallery": {
+    "templates": "从模板开始",
+    "blank": "空白",
+    "blankDesc": "一张空白页。在下方描述您的需求，或自己动手写。",
+    "describe": "描述您的需求",
+    "promptPlaceholder": "例如：面向生物学一年级学生的光合作用入门，12 张幻灯片",
+    "sources": "将我的文档用作资料来源",
+    "noSources": "资料库中还没有文档。",
+    "slideCount": "幻灯片数量",
+    "targetWords": "篇幅（字数）",
+    "tone": "语气",
+    "level": "阅读水平",
+    "create": "起草大纲",
+    "creating": "创建中…",
+    "yourDocs": "您的文档",
+    "noDocs": "暂无内容。选择一个模板即可开始。",
+    "open": "打开",
+    "confirmDelete": "要删除“{{title}}”吗？此操作无法撤销。",
+    "delete": "删除",
+    "stepsLabel": "进度",
+    "steps": {
+      "describe": "描述",
+      "outline": "审阅大纲",
+      "write": "撰写章节",
+      "export": "主题与导出"
+    },
+    "type": "文档类型",
+    "sourcesHelp": "事实和引用仅来自这些文件。",
+    "pages": "{{count}} 页",
+    "writtenWith": "由{{model}}在本机上撰写。",
+    "noModelYet": "尚未启用任何模型。请在“模型”中选择一个。",
+    "theme": "主题",
+    "themeNote": "之后随时切换主题，立即生效，且不会改写您的文字。"
+  },
+  "tones": {
+    "neutral": "中性",
+    "formal": "正式",
+    "friendly": "亲切",
+    "persuasive": "有说服力"
+  },
+  "levels": {
+    "school": "中小学",
+    "undergrad": "本科",
+    "graduate": "研究生",
+    "expert": "专家"
+  },
+  "templates": {
+    "lab_report": {
+      "label": "实验报告",
+      "description": "实验的目的、方法、结果与讨论。"
+    },
+    "thesis_chapter": {
+      "label": "论文章节",
+      "description": "结构完整、含小节和引用的章节。"
+    },
+    "research_proposal": {
+      "label": "研究计划书",
+      "description": "问题、目标、方法、时间表和预期影响。"
+    },
+    "essay": {
+      "label": "议论文",
+      "description": "引言、论证主体和结论。"
+    },
+    "lesson_plan": {
+      "label": "教案",
+      "description": "一节课的目标、活动和评估。"
+    },
+    "cv": {
+      "label": "简历",
+      "description": "精简的一页简历。"
+    },
+    "cover_letter": {
+      "label": "求职信",
+      "description": "用于求职申请的一页信函。"
+    },
+    "business_plan": {
+      "label": "商业计划书",
+      "description": "问题、方案、市场、模式和财务。"
+    },
+    "meeting_minutes": {
+      "label": "会议纪要",
+      "description": "参会人员、决议和待办事项。"
+    },
+    "study_notes": {
+      "label": "学习笔记",
+      "description": "围绕某一主题的清晰笔记，含关键术语和示例。"
+    },
+    "lecture_slides": {
+      "label": "课堂幻灯片",
+      "description": "带演讲者备注的教学演示文稿。"
+    }
+  },
+  "editor": {
+    "placeholder": "在此书写，或输入 / 插入内容块…",
+    "label": "文档",
+    "slidePlaceholder": "幻灯片内容…输入 / 插入内容块",
+    "slideLabel": "幻灯片内容",
+    "saved": "所有更改已保存",
+    "saving": "保存中…",
+    "saveError": "无法保存",
+    "conflict": "此文档已在别处被修改。请重新加载以继续。",
+    "reload": "重新加载",
+    "undo": "撤销",
+    "redo": "重做",
+    "history": "历史记录",
+    "words": "{{count}} 字",
+    "title": "标题",
+    "back": "返回文档列表",
+    "notes": "演讲者备注",
+    "notesPlaceholder": "这张幻灯片您打算说什么？",
+    "layout": "版式",
+    "slide": "第 {{n}} 张幻灯片",
+    "addSlide": "添加幻灯片",
+    "insertData": "从数据插入",
+    "dataTitle": "由数据生成表格或图表",
+    "dataHelp": "粘贴电子表格或 CSV 中的行。第一行为表头。",
+    "dataAsTable": "表格",
+    "dataAsChart": "图表",
+    "dataInsert": "插入",
+    "dataCancel": "取消",
+    "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
+    "readOnlyWhileWriting": "文档在撰写过程中为只读状态。",
+    "properties": "设置",
+    "dataLabel": "数据",
+    "slideOf": "第 {{n}} 张，共 {{total}} 张"
+  },
+  "outline": {
+    "title": "大纲",
+    "hint": "检查方案。可调整顺序、重命名或删除部分，然后撰写文档。",
+    "write": "撰写文档",
+    "writeSection": "撰写此章节",
+    "writing": "撰写中…",
+    "stop": "停止",
+    "empty": "还没有章节。描述您的需求，或手动添加一个。",
+    "add": "添加章节",
+    "addSlide": "添加幻灯片",
+    "sectionTitle": "章节标题",
+    "intent": "应涵盖的内容",
+    "level": "级别",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "remove": "移除",
+    "planning": "正在规划结构…",
+    "status": {
+      "outline": "已规划",
+      "generating": "撰写中",
+      "done": "已完成"
+    },
+    "failed": "有 {{count}} 个部分未能写成。请重试。",
+    "genError": "出了点问题：{{error}}"
+  },
+  "layouts": {
+    "title": "标题",
+    "title_bullets": "标题和要点",
+    "two_column": "两栏",
+    "image_text": "图片和文字",
+    "chart": "图表",
+    "quote": "引文",
+    "section_header": "章节标题页",
+    "table": "表格"
+  },
+  "history": {
+    "title": "历史记录",
+    "current": "当前",
+    "restore": "恢复",
+    "versionLabel": "版本 {{n}}",
+    "author": {
+      "user": "您",
+      "ai_outline": "AI 大纲",
+      "ai_write": "AI 写作",
+      "ai_refine": "AI 修改",
+      "ai_proofread": "AI 校对"
+    },
+    "kind": {
+      "create": "已创建",
+      "edit": "已编辑",
+      "undo": "已撤销",
+      "redo": "已重做",
+      "revert": "已恢复",
+      "merge": "已合并"
+    },
+    "restored": "已恢复版本 {{n}}",
+    "empty": "还没有历史记录。"
+  },
+  "block": {
+    "headerCell": "表头 {{n}}",
+    "cell": "第 {{row}} 行，第 {{col}} 列",
+    "addRow": "添加行",
+    "addColumn": "添加列",
+    "removeRow": "删除最后一行",
+    "column": "列",
+    "caption": "图注",
+    "chartType": "图表类型",
+    "chart_bar": "柱状图",
+    "chart_line": "折线图",
+    "chart_pie": "饼图",
+    "chart_scatter": "散点图",
+    "chartTitle": "图表标题",
+    "chartData": "数据（第一列为标签）",
+    "equation": "公式",
+    "diagram": "示意图（Mermaid）",
+    "diagramError": "此示意图有错误。",
+    "diagramRendering": "正在绘制示意图…",
+    "image": "图片",
+    "alt": "描述",
+    "pageBreak": "分页符"
+  },
+  "slash": {
+    "title": "插入内容块",
+    "heading1": "标题 1",
+    "heading2": "标题 2",
+    "heading3": "标题 3",
+    "bullets": "项目符号列表",
+    "numbered": "编号列表",
+    "quote": "引文",
+    "callout": "提示框",
+    "table": "表格",
+    "chart": "图表",
+    "equation": "公式",
+    "diagram": "示意图",
+    "pageBreak": "分页符"
+  },
+  "export": {
+    "button": "导出",
+    "title": "导出",
+    "format": "格式",
+    "theme": "主题",
+    "citationStyle": "引用格式",
+    "styleDefault": "使用我的默认设置",
+    "start": "生成文件",
+    "close": "关闭",
+    "working": "正在生成文件…",
+    "ready": "{{name}}已就绪。",
+    "save": "另存副本…",
+    "saved": "已保存：{{where}}",
+    "failed": "导出失败：{{error}}",
+    "preview": "预览",
+    "previewError": "无法显示预览。",
+    "formats": {
+      "pdf": "PDF",
+      "docx": "Word (.docx)",
+      "pptx": "PowerPoint (.pptx)",
+      "md": "Markdown",
+      "html": "网页 (HTML)"
+    },
+    "styles": {
+      "apa": "APA",
+      "mla": "MLA",
+      "ieee": "IEEE",
+      "harvard": "Harvard"
+    },
+    "themes": {
+      "academic": "学术",
+      "minimal": "极简",
+      "modern": "现代",
+      "classic-report": "经典报告",
+      "bold-pitch": "醒目路演",
+      "dark-slides": "深色幻灯片",
+      "teacher": "教师",
+      "resume": "简历",
+      "editorial": "杂志社论",
+      "obsidian": "黑曜石"
+    },
+    "formatHints": {
+      "pdf": "固定版式，内嵌字体。最适合打印。",
+      "docx": "完全可编辑。最适合分享和审阅。",
+      "pptx": "可编辑的幻灯片，用于演示。",
+      "md": "带结构的纯文本。最适合做笔记。",
+      "html": "单个独立文件，随处可打开。"
+    },
+    "themeHints": {
+      "academic": "衬线 · 藏青",
+      "minimal": "无衬线 · 单色",
+      "modern": "无衬线 · 钴蓝",
+      "classic-report": "衬线 · 酒红",
+      "bold-pitch": "粗体 · 橙色",
+      "dark-slides": "夜间 · 天蓝",
+      "teacher": "亲切 · 绿色",
+      "resume": "紧凑 · 靛蓝",
+      "editorial": "杂志 · 朱红",
+      "obsidian": "炭黑 · 黄铜"
+    },
+    "styleHints": {
+      "default": "您在设置中的选择",
+      "apa": "著者—年份 · 理科",
+      "mla": "著者—页码 · 人文学科",
+      "ieee": "编号 · 工程",
+      "harvard": "著者—年份 · 通用"
+    },
+    "new": "新",
+    "themesCount": "{{count}} 个主题",
+    "themeNote": "切换主题立即生效，且不会改写您的文字。",
+    "privacy": "在本机上生成。不会上传任何内容。",
+    "suggested": "推荐",
+    "previewNote": "预览以网页形式显示。导出的文件使用相同的主题和内容。"
+  },
+  "refine": {
+    "button": "润色",
+    "tab": "润色",
+    "title": "用 AI 润色",
+    "noTarget": "点击某个段落或选中文字即可润色。",
+    "target": "“{{section}}”中的 {{count}} 个内容块",
+    "targetSnippet": "“{{section}}”中选中的文字",
+    "untitled": "无标题",
+    "scope": "润色范围",
+    "scopeSelection": "所选内容",
+    "scopeSection": "整个章节",
+    "quick": "快捷操作",
+    "language": "语言",
+    "actions": {
+      "shorten": "缩短",
+      "expand": "扩写",
+      "formalize": "改为正式",
+      "simplify": "简化",
+      "translate": "翻译",
+      "add_example": "添加示例",
+      "fix_grammar": "修正语法"
+    },
+    "instruction": "或说明要修改什么",
+    "placeholder": "例如：让这段更有说服力，并加一个简短的例子。",
+    "run": "润色",
+    "working": "改写中…",
+    "review": "审阅更改",
+    "nothingChanged": "AI 没有做任何更改。",
+    "acceptChange": "接受更改 {{n}}",
+    "change": "更改 {{n}}",
+    "blockType": {
+      "paragraph": "段落",
+      "heading": "标题",
+      "bullets": "列表",
+      "quote": "引文",
+      "table": "表格",
+      "chart": "图表",
+      "callout": "提示框",
+      "equation": "公式",
+      "diagram": "示意图",
+      "image": "图片"
+    },
+    "splitInto": "将变为 {{count}} 个内容块",
+    "droppedCitations": "此更改会移除 {{count}} 条引用。",
+    "snippetFallback": "您的选区跨越了格式范围，因此改写了整个段落。",
+    "skipped": "未更改",
+    "skipReason": {
+      "not_text": "非文本内容块已保持原样。",
+      "failed": "AI 未能改写某个内容块，已保持原样。",
+      "invalid": "AI 针对某个内容块返回了无法使用的结果，已保持原样。",
+      "unchanged": "有一个内容块无需更改。"
+    },
+    "conflict": "自提出此建议以来文档已发生变化。请重新润色以继续。",
+    "again": "重新润色",
+    "failed": "无法润色：{{error}}",
+    "apply": "应用所选的 {{count}} 项",
+    "discard": "放弃",
+    "close": "关闭",
+    "removed": "已删除",
+    "added": "已添加",
+    "toolbar": "所选文字的 AI 工具",
+    "ask": "询问 AI…",
+    "controls": "语气、长度和水平",
+    "formality": "语气",
+    "formalitySteps": {
+      "n2": "非常随意",
+      "n1": "轻松",
+      "zero": "保持原样",
+      "p1": "正式",
+      "p2": "非常正式"
+    },
+    "length": "长度",
+    "lengthSteps": {
+      "n2": "短得多",
+      "n1": "更短",
+      "zero": "保持原样",
+      "p1": "更长",
+      "p2": "长得多"
+    },
+    "level": "阅读水平",
+    "levelKeep": "保持原样",
+    "resetControls": "重置控件",
+    "drift": "此次改写可能偏离了原意。请仔细核对。",
+    "tryBranch": "在分支上尝试",
+    "branchSaved": "已保存到分支“{{name}}”。请在历史记录中对比，然后合并或删除。",
+    "smallModel": "请务必检查更改。小型模型可能遗漏细节；较大的模型（4B 及以上）改写更可靠。"
+  },
+  "proofread": {
+    "title": "校对",
+    "hint": "查找拼写、语法、表达清晰度和重复问题。每条建议由您决定接受或拒绝。",
+    "run": "检查文档",
+    "running": "正在检查文本…",
+    "none": "没有发现问题。",
+    "found": "{{count}} 条建议",
+    "truncated": "仅检查了文档的前一部分。",
+    "failedParts": "有 {{count}} 个部分未能检查。",
+    "skipped": "有 {{count}} 条建议与文本不再匹配，已跳过。",
+    "accept": "接受对“{{original}}”的更改",
+    "apply": "应用所选的 {{count}} 项",
+    "kind": {
+      "spelling": "拼写",
+      "grammar": "语法",
+      "clarity": "清晰度",
+      "repetition": "重复"
+    }
+  },
+  "compare": {
+    "button": "对比",
+    "title": "对比版本",
+    "from": "从",
+    "to": "到",
+    "branch": "分支：{{name}}",
+    "error": "无法对比这些版本。",
+    "same": "这两个版本相同。",
+    "summary": "新增 {{added}}，删除 {{removed}}，修改 {{changed}}",
+    "words": "{{before}} → {{after}} 字",
+    "moved": "已移动",
+    "withCurrent": "将版本 {{n}} 与当前版本对比",
+    "status": {
+      "added": "新增",
+      "removed": "删除",
+      "changed": "修改",
+      "moved": "移动"
+    }
+  },
+  "branches": {
+    "title": "分支",
+    "compare": "与{{name}}对比",
+    "merge": "将{{name}}合并到文档",
+    "mergeShort": "合并",
+    "drop": "删除分支{{name}}",
+    "dropShort": "删除",
+    "help": "分支是试验用的副本。在您合并之前，原文保持不变。"
+  },
+  "ribbon": {
+    "label": "功能区",
+    "home": "开始",
+    "insert": "插入",
+    "design": "设计",
+    "newSlide": "新建幻灯片",
+    "duplicate": "复制幻灯片",
+    "delete": "删除幻灯片"
+  }
+}

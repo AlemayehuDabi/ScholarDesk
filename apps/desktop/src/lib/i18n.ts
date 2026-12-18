@@ -1,9 +1,15 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-export const LANGUAGES = ["en", "fr", "ar"] as const;
-export type Language = (typeof LANGUAGES)[number];
-export const RTL_LANGUAGES: readonly string[] = ["ar", "he", "fa", "ur"];
+import languageList from "../../../../backend/scholardesk/languages.json";
+
+/** The shipped languages: one list (`backend/scholardesk/languages.json`) shared with the backend and the website. */
+export interface LanguageInfo { code: string; name: string; english_name: string; dir: "ltr" | "rtl" }
+export type Language = string;
+export const LANGUAGE_INFO: readonly LanguageInfo[] = languageList as LanguageInfo[];
+export const LANGUAGES: readonly Language[] = LANGUAGE_INFO.map((l) => l.code);
+export const LANGUAGE_NAMES: Record<string, string> = Object.fromEntries(LANGUAGE_INFO.map((l) => [l.code, l.name]));
+export const RTL_LANGUAGES: readonly string[] = ["he", "fa", "ur", ...LANGUAGE_INFO.filter((l) => l.dir === "rtl").map((l) => l.code)];
 
 // Every locales/<lang>/<namespace>.json is picked up automatically.
 const files = import.meta.glob("../locales/*/*.json", { eager: true }) as Record<

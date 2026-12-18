@@ -2,537 +2,1680 @@
  "messages": {
   "No model is active. Open Models and choose one first.": {
    "fr": "Aucun modèle n’est actif. Ouvrez Modèles et choisissez-en un d’abord.",
-   "ar": "لا يوجد نموذج نشط. افتح «النماذج» واختر نموذجًا أولًا."
+   "ar": "لا يوجد نموذج نشط. افتح «النماذج» واختر نموذجًا أولًا.",
+   "es": "No hay ningún modelo activo. Abre Modelos y elige uno primero.",
+   "pt-BR": "Nenhum modelo está ativo. Abra Modelos e escolha um primeiro.",
+   "de": "Es ist kein Modell aktiv. Öffnen Sie Modelle und wählen Sie zuerst eines aus.",
+   "tr": "Etkin bir model yok. Önce Modeller'i açıp birini seçin.",
+   "ru": "Нет активной модели. Откройте «Модели» и сначала выберите одну.",
+   "hi": "कोई मॉडल सक्रिय नहीं है। मॉडल खोलें और पहले एक चुनें।",
+   "ko": "사용 중인 모델이 없어요. 모델을 열어 먼저 하나를 선택하세요.",
+   "zh-Hans": "尚未启用任何模型。请打开“模型”并先选择一个。",
+   "ja": "有効なモデルがありません。先にモデルを開き、1つ選択してください。"
   },
   "Online research is switched off. Turn it on in Settings to use this.": {
    "fr": "La recherche en ligne est désactivée. Activez-la dans les Paramètres pour l’utiliser.",
-   "ar": "البحث عبر الإنترنت متوقف. شغّله من الإعدادات لاستخدام هذه الميزة."
+   "ar": "البحث عبر الإنترنت متوقف. شغّله من الإعدادات لاستخدام هذه الميزة.",
+   "es": "La investigación en línea está desactivada. Actívala en Ajustes para usar esto.",
+   "pt-BR": "A pesquisa online está desativada. Ative-a em Configurações para usar este recurso.",
+   "de": "Die Online-Recherche ist ausgeschaltet. Schalten Sie sie in den Einstellungen ein, um dies zu nutzen.",
+   "tr": "Çevrimiçi araştırma kapalı. Kullanmak için Ayarlar'dan açın.",
+   "ru": "Онлайн-поиск выключен. Включите его в настройках, чтобы использовать эту функцию.",
+   "hi": "ऑनलाइन शोध बंद है। इसका उपयोग करने के लिए सेटिंग में इसे चालू करें।",
+   "ko": "온라인 연구가 꺼져 있어요. 이 기능을 쓰려면 설정에서 켜세요.",
+   "zh-Hans": "在线研究已关闭。请在设置中开启后再使用此功能。",
+   "ja": "オンラインリサーチがオフになっています。利用するには、設定でオンにしてください。"
   },
   "The vault is locked.": {
    "fr": "Le coffre est verrouillé.",
-   "ar": "الخزنة مقفلة."
+   "ar": "الخزنة مقفلة.",
+   "es": "La bóveda está bloqueada.",
+   "pt-BR": "O cofre está bloqueado.",
+   "de": "Der Tresor ist gesperrt.",
+   "tr": "Kasa kilitli.",
+   "ru": "Хранилище заблокировано.",
+   "hi": "वॉल्ट लॉक है।",
+   "ko": "보관함이 잠겨 있어요.",
+   "zh-Hans": "保险库已锁定。",
+   "ja": "保管庫はロックされています。"
   },
   "That passphrase is not right.": {
    "fr": "Cette phrase secrète n’est pas la bonne.",
-   "ar": "عبارة المرور غير صحيحة."
+   "ar": "عبارة المرور غير صحيحة.",
+   "es": "Esa frase de contraseña no es correcta.",
+   "pt-BR": "Essa frase secreta não está correta.",
+   "de": "Diese Passphrase ist nicht richtig.",
+   "tr": "Bu parola doğru değil.",
+   "ru": "Неверная парольная фраза.",
+   "hi": "यह पासफ़्रेज़ सही नहीं है।",
+   "ko": "암호가 올바르지 않아요.",
+   "zh-Hans": "密码短语不正确。",
+   "ja": "パスフレーズが正しくありません。"
   },
   "Too many wrong passphrases. Wait half a minute and try again.": {
    "fr": "Trop de phrases secrètes erronées. Attendez 30 secondes et réessayez.",
-   "ar": "محاولات خاطئة كثيرة. انتظر نصف دقيقة وحاول مجددًا."
+   "ar": "محاولات خاطئة كثيرة. انتظر نصف دقيقة وحاول مجددًا.",
+   "es": "Demasiadas frases de contraseña incorrectas. Espera medio minuto e inténtalo de nuevo.",
+   "pt-BR": "Muitas frases secretas erradas. Aguarde meio minuto e tente de novo.",
+   "de": "Zu viele falsche Passphrasen. Warten Sie eine halbe Minute und versuchen Sie es erneut.",
+   "tr": "Çok fazla yanlış parola girildi. 30 saniye bekleyip tekrar deneyin.",
+   "ru": "Слишком много неверных парольных фраз. Подождите полминуты и повторите попытку.",
+   "hi": "बहुत ज़्यादा गलत पासफ़्रेज़। आधा मिनट रुकें और फिर कोशिश करें।",
+   "ko": "암호를 너무 많이 틀렸어요. 30초 후에 다시 시도하세요.",
+   "zh-Hans": "错误的密码短语次数过多。请等待 30 秒后重试。",
+   "ja": "パスフレーズの誤りが多すぎます。30秒ほど待ってから、もう一度お試しください。"
   },
   "The vault is already on.": {
    "fr": "Le coffre est déjà activé.",
-   "ar": "الخزنة مشغّلة بالفعل."
+   "ar": "الخزنة مشغّلة بالفعل.",
+   "es": "La bóveda ya está activada.",
+   "pt-BR": "O cofre já está ativado.",
+   "de": "Der Tresor ist bereits aktiv.",
+   "tr": "Kasa zaten açık.",
+   "ru": "Хранилище уже включено.",
+   "hi": "वॉल्ट पहले से चालू है।",
+   "ko": "보관함이 이미 켜져 있어요.",
+   "zh-Hans": "保险库已开启。",
+   "ja": "保管庫はすでにオンです。"
   },
   "The vault is not on.": {
    "fr": "Le coffre n’est pas activé.",
-   "ar": "الخزنة غير مشغّلة."
+   "ar": "الخزنة غير مشغّلة.",
+   "es": "La bóveda no está activada.",
+   "pt-BR": "O cofre não está ativado.",
+   "de": "Der Tresor ist nicht aktiv.",
+   "tr": "Kasa açık değil.",
+   "ru": "Хранилище не включено.",
+   "hi": "वॉल्ट चालू नहीं है।",
+   "ko": "보관함이 켜져 있지 않아요.",
+   "zh-Hans": "保险库尚未开启。",
+   "ja": "保管庫はオンになっていません。"
   },
   "That code is not right. Check it with your teacher.": {
    "fr": "Ce code n’est pas le bon. Vérifiez-le avec votre enseignant.",
-   "ar": "الرمز غير صحيح. تحقق منه مع معلمك."
+   "ar": "الرمز غير صحيح. تحقق منه مع معلمك.",
+   "es": "Ese código no es correcto. Compruébalo con tu docente.",
+   "pt-BR": "Esse código não está correto. Confira com o seu professor.",
+   "de": "Dieser Code ist nicht richtig. Prüfen Sie ihn mit Ihrer Lehrkraft.",
+   "tr": "Bu kod doğru değil. Öğretmeninizle kontrol edin.",
+   "ru": "Неверный код. Уточните его у учителя.",
+   "hi": "यह कोड सही नहीं है। अपने शिक्षक से जाँच लें।",
+   "ko": "코드가 올바르지 않아요. 교사에게 확인하세요.",
+   "zh-Hans": "代码不正确。请向您的教师核对。",
+   "ja": "コードが正しくありません。先生に確認してください。"
   },
   "Too many wrong codes. Wait a minute and try again.": {
    "fr": "Trop de codes erronés. Attendez une minute et réessayez.",
-   "ar": "رموز خاطئة كثيرة. انتظر دقيقة وحاول مجددًا."
+   "ar": "رموز خاطئة كثيرة. انتظر دقيقة وحاول مجددًا.",
+   "es": "Demasiados códigos incorrectos. Espera un minuto e inténtalo de nuevo.",
+   "pt-BR": "Muitos códigos errados. Aguarde um minuto e tente de novo.",
+   "de": "Zu viele falsche Codes. Warten Sie eine Minute und versuchen Sie es erneut.",
+   "tr": "Çok fazla yanlış kod girildi. Bir dakika bekleyip tekrar deneyin.",
+   "ru": "Слишком много неверных кодов. Подождите минуту и повторите попытку.",
+   "hi": "बहुत ज़्यादा गलत कोड। एक मिनट रुकें और फिर कोशिश करें।",
+   "ko": "코드를 너무 많이 틀렸어요. 1분 후에 다시 시도하세요.",
+   "zh-Hans": "错误的代码次数过多。请等待一分钟后重试。",
+   "ja": "コードの誤りが多すぎます。1分ほど待ってから、もう一度お試しください。"
   },
   "Choose a model first: the host needs a model on this computer.": {
    "fr": "Choisissez d’abord un modèle : l’hôte a besoin d’un modèle sur cet ordinateur.",
-   "ar": "اختر نموذجًا أولًا: يحتاج المضيف إلى نموذج على هذا الحاسوب."
+   "ar": "اختر نموذجًا أولًا: يحتاج المضيف إلى نموذج على هذا الحاسوب.",
+   "es": "Primero elige un modelo: el anfitrión necesita un modelo en este equipo.",
+   "pt-BR": "Escolha um modelo primeiro: o host precisa de um modelo neste computador.",
+   "de": "Wählen Sie zuerst ein Modell: Der Host braucht ein Modell auf diesem Computer.",
+   "tr": "Önce bir model seçin: sunucunun bu bilgisayarda bir modele ihtiyacı var.",
+   "ru": "Сначала выберите модель: хосту нужна модель на этом компьютере.",
+   "hi": "पहले मॉडल चुनें: होस्ट को इस कंप्यूटर पर एक मॉडल चाहिए।",
+   "ko": "먼저 모델을 선택하세요. 호스트는 이 컴퓨터에 모델이 있어야 해요.",
+   "zh-Hans": "请先选择模型：主机需要在这台电脑上有一个模型。",
+   "ja": "先にモデルを選択してください。ホストにはこのコンピューター上のモデルが必要です。"
   },
   "This computer is already hosting.": {
    "fr": "Cet ordinateur héberge déjà une classe.",
-   "ar": "هذا الحاسوب يستضيف صفًا بالفعل."
+   "ar": "هذا الحاسوب يستضيف صفًا بالفعل.",
+   "es": "Este equipo ya está alojando una clase.",
+   "pt-BR": "Este computador já está hospedando.",
+   "de": "Dieser Computer hostet bereits eine Klasse.",
+   "tr": "Bu bilgisayar zaten sınıfa ev sahipliği yapıyor.",
+   "ru": "Этот компьютер уже является хостом.",
+   "hi": "यह कंप्यूटर पहले से होस्ट कर रहा है।",
+   "ko": "이 컴퓨터는 이미 수업을 호스팅 중이에요.",
+   "zh-Hans": "这台电脑已在作为主机运行。",
+   "ja": "このコンピューターはすでにクラスをホストしています。"
   },
   "This computer is not hosting.": {
    "fr": "Cet ordinateur n’héberge pas de classe.",
-   "ar": "هذا الحاسوب لا يستضيف صفًا."
+   "ar": "هذا الحاسوب لا يستضيف صفًا.",
+   "es": "Este equipo no está alojando ninguna clase.",
+   "pt-BR": "Este computador não está hospedando.",
+   "de": "Dieser Computer hostet keine Klasse.",
+   "tr": "Bu bilgisayar bir sınıfa ev sahipliği yapmıyor.",
+   "ru": "Этот компьютер не является хостом.",
+   "hi": "यह कंप्यूटर होस्ट नहीं कर रहा है।",
+   "ko": "이 컴퓨터는 수업을 호스팅하고 있지 않아요.",
+   "zh-Hans": "这台电脑没有作为主机运行。",
+   "ja": "このコンピューターはクラスをホストしていません。"
   },
   "This computer is using a class host's model. Leave the class first.": {
    "fr": "Cet ordinateur utilise le modèle d’un hôte de classe. Quittez d’abord la classe.",
-   "ar": "يستخدم هذا الحاسوب نموذج مضيف صف. غادر الصف أولًا."
+   "ar": "يستخدم هذا الحاسوب نموذج مضيف صف. غادر الصف أولًا.",
+   "es": "Este equipo está usando el modelo de un anfitrión de clase. Primero sal de la clase.",
+   "pt-BR": "Este computador está usando o modelo de um host de turma. Saia da turma primeiro.",
+   "de": "Dieser Computer nutzt das Modell eines Klassen-Hosts. Verlassen Sie zuerst die Klasse.",
+   "tr": "Bu bilgisayar bir sınıf sunucusunun modelini kullanıyor. Önce sınıftan ayrılın.",
+   "ru": "Этот компьютер использует модель хоста класса. Сначала выйдите из класса.",
+   "hi": "यह कंप्यूटर क्लास होस्ट के मॉडल का उपयोग कर रहा है। पहले क्लास छोड़ें।",
+   "ko": "이 컴퓨터는 수업 호스트의 모델을 사용 중이에요. 먼저 수업을 나가세요.",
+   "zh-Hans": "这台电脑正在使用课堂主机的模型。请先退出课堂。",
+   "ja": "このコンピューターはクラスのホストのモデルを使用しています。先にクラスから退出してください。"
   },
   "Could not reach that computer. Check the address and that you are on the same network.": {
    "fr": "Impossible de joindre cet ordinateur. Vérifiez l’adresse et que vous êtes sur le même réseau.",
-   "ar": "تعذّر الوصول إلى ذلك الحاسوب. تحقق من العنوان ومن أنك على الشبكة نفسها."
+   "ar": "تعذّر الوصول إلى ذلك الحاسوب. تحقق من العنوان ومن أنك على الشبكة نفسها.",
+   "es": "No se pudo acceder a ese equipo. Comprueba la dirección y que estés en la misma red.",
+   "pt-BR": "Não foi possível alcançar esse computador. Confira o endereço e se você está na mesma rede.",
+   "de": "Dieser Computer ist nicht erreichbar. Prüfen Sie die Adresse und ob Sie im selben Netzwerk sind.",
+   "tr": "Bu bilgisayara ulaşılamadı. Adresi ve aynı ağda olduğunuzu kontrol edin.",
+   "ru": "Не удалось связаться с этим компьютером. Проверьте адрес и убедитесь, что вы в той же сети.",
+   "hi": "उस कंप्यूटर तक पहुँचा नहीं जा सका। पता जाँचें और देखें कि आप उसी नेटवर्क पर हैं।",
+   "ko": "해당 컴퓨터에 연결할 수 없어요. 주소와 같은 네트워크에 있는지 확인하세요.",
+   "zh-Hans": "无法连接到那台电脑。请检查地址，并确认您在同一网络中。",
+   "ja": "そのコンピューターに接続できませんでした。アドレスと、同じネットワークに接続していることを確認してください。"
   },
   "Use the address your teacher gave you (a computer on your own network).": {
    "fr": "Utilisez l’adresse donnée par votre enseignant (un ordinateur de votre propre réseau).",
-   "ar": "استخدم العنوان الذي أعطاك إياه معلمك (حاسوب على شبكتك)."
+   "ar": "استخدم العنوان الذي أعطاك إياه معلمك (حاسوب على شبكتك).",
+   "es": "Usa la dirección que te dio tu docente (un equipo de tu propia red).",
+   "pt-BR": "Use o endereço que o seu professor passou (um computador na sua própria rede).",
+   "de": "Verwenden Sie die Adresse, die Ihre Lehrkraft Ihnen gegeben hat (ein Computer in Ihrem eigenen Netzwerk).",
+   "tr": "Öğretmeninizin verdiği adresi kullanın (kendi ağınızdaki bir bilgisayar).",
+   "ru": "Используйте адрес, который дал вам учитель (компьютер в вашей собственной сети).",
+   "hi": "अपने शिक्षक का दिया हुआ पता इस्तेमाल करें (आपके अपने नेटवर्क का कंप्यूटर)।",
+   "ko": "교사가 알려 준 주소(내 네트워크에 있는 컴퓨터)를 사용하세요.",
+   "zh-Hans": "请使用教师给您的地址（您自己网络中的一台电脑）。",
+   "ja": "先生から伝えられたアドレス（同じネットワーク上のコンピューター）を使用してください。"
   },
   "You are not connected to a class.": {
    "fr": "Vous n’êtes pas connecté à une classe.",
-   "ar": "أنت غير متصل بصف."
+   "ar": "أنت غير متصل بصف.",
+   "es": "No estás conectado a ninguna clase.",
+   "pt-BR": "Você não está conectado a uma turma.",
+   "de": "Sie sind mit keiner Klasse verbunden.",
+   "tr": "Bir sınıfa bağlı değilsiniz.",
+   "ru": "Вы не подключены к классу.",
+   "hi": "आप किसी क्लास से जुड़े नहीं हैं।",
+   "ko": "수업에 연결되어 있지 않아요.",
+   "zh-Hans": "您尚未连接到任何课堂。",
+   "ja": "クラスに接続していません。"
   },
   "The class does not know this device any more. Join again with the code.": {
    "fr": "La classe ne reconnaît plus cet appareil. Rejoignez-la avec le code.",
-   "ar": "لم يعد الصف يتعرف على هذا الجهاز. انضم مجددًا بالرمز."
+   "ar": "لم يعد الصف يتعرف على هذا الجهاز. انضم مجددًا بالرمز.",
+   "es": "La clase ya no reconoce este dispositivo. Vuelve a unirte con el código.",
+   "pt-BR": "A turma não reconhece mais este dispositivo. Entre de novo com o código.",
+   "de": "Die Klasse kennt dieses Gerät nicht mehr. Treten Sie mit dem Code erneut bei.",
+   "tr": "Sınıf bu cihazı artık tanımıyor. Kodla yeniden katılın.",
+   "ru": "Класс больше не распознаёт это устройство. Присоединитесь снова с помощью кода.",
+   "hi": "क्लास अब इस डिवाइस को नहीं पहचानती। कोड से दोबारा जुड़ें।",
+   "ko": "수업에서 더 이상 이 기기를 인식하지 못해요. 코드로 다시 참가하세요.",
+   "zh-Hans": "课堂已不再识别此设备。请用代码重新加入。",
+   "ja": "クラスがこのデバイスを認識できなくなりました。コードでもう一度参加してください。"
   },
   "The class is not reachable right now. Check that you are on the same network.": {
    "fr": "La classe est injoignable pour le moment. Vérifiez que vous êtes sur le même réseau.",
-   "ar": "لا يمكن الوصول إلى الصف الآن. تحقق من أنك على الشبكة نفسها."
+   "ar": "لا يمكن الوصول إلى الصف الآن. تحقق من أنك على الشبكة نفسها.",
+   "es": "La clase no está accesible en este momento. Comprueba que estés en la misma red.",
+   "pt-BR": "A turma não está acessível agora. Confira se você está na mesma rede.",
+   "de": "Die Klasse ist derzeit nicht erreichbar. Prüfen Sie, ob Sie im selben Netzwerk sind.",
+   "tr": "Sınıfa şu anda ulaşılamıyor. Aynı ağda olduğunuzu kontrol edin.",
+   "ru": "Класс сейчас недоступен. Убедитесь, что вы в той же сети.",
+   "hi": "क्लास अभी उपलब्ध नहीं है। जाँचें कि आप उसी नेटवर्क पर हैं।",
+   "ko": "지금은 수업에 연결할 수 없어요. 같은 네트워크에 있는지 확인하세요.",
+   "zh-Hans": "目前无法连接到课堂。请检查您是否在同一网络中。",
+   "ja": "現在、クラスに接続できません。同じネットワークに接続していることを確認してください。"
   },
   "No free (open-access) copy of this paper was found.": {
    "fr": "Aucune copie gratuite (accès libre) de cet article n’a été trouvée.",
-   "ar": "لم تُوجد نسخة مجانية (وصول مفتوح) من هذه الورقة."
+   "ar": "لم تُوجد نسخة مجانية (وصول مفتوح) من هذه الورقة.",
+   "es": "No se encontró una copia gratuita (de acceso abierto) de este artículo.",
+   "pt-BR": "Nenhuma cópia gratuita (de acesso aberto) deste artigo foi encontrada.",
+   "de": "Es wurde keine freie (Open-Access-)Kopie dieser Arbeit gefunden.",
+   "tr": "Bu makalenin ücretsiz (açık erişimli) bir kopyası bulunamadı.",
+   "ru": "Бесплатная копия (открытого доступа) этой статьи не найдена.",
+   "hi": "इस पेपर की कोई मुफ़्त (ओपन-एक्सेस) प्रति नहीं मिली।",
+   "ko": "이 논문의 무료(오픈 액세스) 사본을 찾지 못했어요.",
+   "zh-Hans": "没有找到这篇论文的免费（开放获取）副本。",
+   "ja": "この論文の無料（オープンアクセス）版は見つかりませんでした。"
   },
   "The link did not give a PDF file (it may need a login), so nothing was saved.": {
    "fr": "Le lien n’a pas donné de fichier PDF (une connexion est peut-être requise) ; rien n’a été enregistré.",
-   "ar": "لم يعطِ الرابط ملف PDF (قد يتطلب تسجيل دخول)، فلم يُحفظ شيء."
+   "ar": "لم يعطِ الرابط ملف PDF (قد يتطلب تسجيل دخول)، فلم يُحفظ شيء.",
+   "es": "El enlace no devolvió un archivo PDF (puede requerir inicio de sesión), así que no se guardó nada.",
+   "pt-BR": "O link não retornou um arquivo PDF (talvez exija login), então nada foi salvo.",
+   "de": "Der Link lieferte keine PDF-Datei (möglicherweise ist eine Anmeldung nötig), daher wurde nichts gespeichert.",
+   "tr": "Bağlantı bir PDF dosyası vermedi (oturum açmak gerekebilir); bu yüzden hiçbir şey kaydedilmedi.",
+   "ru": "По ссылке не оказалось файла PDF (возможно, нужен вход), поэтому ничего не сохранено.",
+   "hi": "लिंक से PDF फ़ाइल नहीं मिली (शायद लॉगिन चाहिए), इसलिए कुछ सहेजा नहीं गया।",
+   "ko": "링크에서 PDF 파일을 받지 못해(로그인이 필요할 수 있어요) 아무것도 저장되지 않았어요.",
+   "zh-Hans": "该链接没有返回 PDF 文件（可能需要登录），因此未保存任何内容。",
+   "ja": "リンク先からPDFファイルを取得できなかったため（ログインが必要な可能性があります）、何も保存されませんでした。"
   },
   "That file is too large to download here.": {
    "fr": "Ce fichier est trop volumineux pour être téléchargé ici.",
-   "ar": "هذا الملف كبير جدًا للتنزيل هنا."
+   "ar": "هذا الملف كبير جدًا للتنزيل هنا.",
+   "es": "Ese archivo es demasiado grande para descargarlo aquí.",
+   "pt-BR": "Esse arquivo é grande demais para ser baixado aqui.",
+   "de": "Diese Datei ist zu groß, um sie hier herunterzuladen.",
+   "tr": "Bu dosya buradan indirilemeyecek kadar büyük.",
+   "ru": "Этот файл слишком велик для загрузки здесь.",
+   "hi": "यह फ़ाइल यहाँ डाउनलोड करने के लिए बहुत बड़ी है।",
+   "ko": "이 파일은 너무 커서 여기서 다운로드할 수 없어요.",
+   "zh-Hans": "该文件太大，无法在此下载。",
+   "ja": "このファイルは大きすぎて、ここではダウンロードできません。"
   },
   "No matching paper was found.": {
    "fr": "Aucun article correspondant n’a été trouvé.",
-   "ar": "لم تُوجد ورقة مطابقة."
+   "ar": "لم تُوجد ورقة مطابقة.",
+   "es": "No se encontró ningún artículo que coincida.",
+   "pt-BR": "Nenhum artigo correspondente foi encontrado.",
+   "de": "Es wurde keine passende Arbeit gefunden.",
+   "tr": "Eşleşen makale bulunamadı.",
+   "ru": "Подходящая статья не найдена.",
+   "hi": "कोई मेल खाता पेपर नहीं मिला।",
+   "ko": "일치하는 논문을 찾지 못했어요.",
+   "zh-Hans": "没有找到匹配的论文。",
+   "ja": "一致する論文は見つかりませんでした。"
   },
   "Give a DOI or a title.": {
    "fr": "Donnez un DOI ou un titre.",
-   "ar": "أدخل DOI أو عنوانًا."
+   "ar": "أدخل DOI أو عنوانًا.",
+   "es": "Indica un DOI o un título.",
+   "pt-BR": "Informe um DOI ou um título.",
+   "de": "Geben Sie eine DOI oder einen Titel an.",
+   "tr": "Bir DOI veya başlık girin.",
+   "ru": "Укажите DOI или название.",
+   "hi": "कोई DOI या शीर्षक दें।",
+   "ko": "DOI나 제목을 입력하세요.",
+   "zh-Hans": "请输入 DOI 或标题。",
+   "ja": "DOIまたはタイトルを入力してください。"
   },
   "That paper is not ready yet. Wait for it to finish indexing.": {
    "fr": "Cet article n’est pas encore prêt. Attendez la fin de l’indexation.",
-   "ar": "الورقة ليست جاهزة بعد. انتظر انتهاء الفهرسة."
+   "ar": "الورقة ليست جاهزة بعد. انتظر انتهاء الفهرسة.",
+   "es": "Ese artículo aún no está listo. Espera a que termine de indexarse.",
+   "pt-BR": "Esse artigo ainda não está pronto. Aguarde a indexação terminar.",
+   "de": "Diese Arbeit ist noch nicht bereit. Warten Sie, bis die Indizierung abgeschlossen ist.",
+   "tr": "Bu makale henüz hazır değil. Dizinlemenin bitmesini bekleyin.",
+   "ru": "Эта статья ещё не готова. Дождитесь окончания индексации.",
+   "hi": "वह पेपर अभी तैयार नहीं है। इंडेक्सिंग पूरी होने तक प्रतीक्षा करें।",
+   "ko": "이 논문은 아직 준비되지 않았어요. 색인이 끝날 때까지 기다리세요.",
+   "zh-Hans": "这篇论文尚未就绪。请等待索引完成。",
+   "ja": "この論文はまだ準備ができていません。インデックス作成が終わるまでお待ちください。"
   },
   "No readable text was found in this paper.": {
    "fr": "Aucun texte lisible n’a été trouvé dans cet article.",
-   "ar": "لم يُعثر على نص مقروء في هذه الورقة."
+   "ar": "لم يُعثر على نص مقروء في هذه الورقة.",
+   "es": "No se encontró texto legible en este artículo.",
+   "pt-BR": "Nenhum texto legível foi encontrado neste artigo.",
+   "de": "In dieser Arbeit wurde kein lesbarer Text gefunden.",
+   "tr": "Bu makalede okunabilir metin bulunamadı.",
+   "ru": "В этой статье не найден читаемый текст.",
+   "hi": "इस पेपर में पढ़ने योग्य कोई टेक्स्ट नहीं मिला।",
+   "ko": "이 논문에서 읽을 수 있는 텍스트를 찾지 못했어요.",
+   "zh-Hans": "在这篇论文中没有找到可读取的文本。",
+   "ja": "この論文から読み取れるテキストは見つかりませんでした。"
   },
   "Two columns have the same name.": {
    "fr": "Deux colonnes portent le même nom.",
-   "ar": "عمودان لهما الاسم نفسه."
+   "ar": "عمودان لهما الاسم نفسه.",
+   "es": "Dos columnas tienen el mismo nombre.",
+   "pt-BR": "Duas colunas têm o mesmo nome.",
+   "de": "Zwei Spalten haben denselben Namen.",
+   "tr": "İki sütunun adı aynı.",
+   "ru": "У двух столбцов одинаковое название.",
+   "hi": "दो कॉलम का नाम एक ही है।",
+   "ko": "두 열의 이름이 같아요.",
+   "zh-Hans": "有两列的名称相同。",
+   "ja": "同じ名前の列が2つあります。"
   },
   "There is not enough text in these papers to compare them.": {
    "fr": "Il n’y a pas assez de texte dans ces articles pour les comparer.",
-   "ar": "لا يوجد نص كافٍ في هذه الأوراق لمقارنتها."
+   "ar": "لا يوجد نص كافٍ في هذه الأوراق لمقارنتها.",
+   "es": "No hay suficiente texto en estos artículos para compararlos.",
+   "pt-BR": "Não há texto suficiente nestes artigos para compará-los.",
+   "de": "In diesen Arbeiten ist nicht genug Text für einen Vergleich.",
+   "tr": "Bu makalelerde karşılaştırmak için yeterli metin yok.",
+   "ru": "В этих статьях недостаточно текста для сравнения.",
+   "hi": "तुलना करने के लिए इन पेपर में पर्याप्त टेक्स्ट नहीं है।",
+   "ko": "논문을 비교하기에 텍스트가 충분하지 않아요.",
+   "zh-Hans": "这些论文中的文本不足，无法进行对比。",
+   "ja": "これらの論文には、比較するのに十分なテキストがありません。"
   },
   "Table extraction works on PDF files.": {
    "fr": "L’extraction de tableaux fonctionne sur les fichiers PDF.",
-   "ar": "استخراج الجداول يعمل مع ملفات PDF."
+   "ar": "استخراج الجداول يعمل مع ملفات PDF.",
+   "es": "La extracción de tablas funciona con archivos PDF.",
+   "pt-BR": "A extração de tabelas funciona em arquivos PDF.",
+   "de": "Die Tabellenextraktion funktioniert bei PDF-Dateien.",
+   "tr": "Tablo ayıklama PDF dosyalarında çalışır.",
+   "ru": "Извлечение таблиц работает с файлами PDF.",
+   "hi": "तालिका निकालना PDF फ़ाइलों पर काम करता है।",
+   "ko": "표 추출은 PDF 파일에서만 작동해요.",
+   "zh-Hans": "表格提取仅适用于 PDF 文件。",
+   "ja": "表の抽出はPDFファイルで利用できます。"
   },
   "There is no such table on that page.": {
    "fr": "Il n’y a pas de tel tableau sur cette page.",
-   "ar": "لا يوجد جدول كهذا في تلك الصفحة."
+   "ar": "لا يوجد جدول كهذا في تلك الصفحة.",
+   "es": "No existe esa tabla en esa página.",
+   "pt-BR": "Não há essa tabela nessa página.",
+   "de": "Auf dieser Seite gibt es keine solche Tabelle.",
+   "tr": "Bu sayfada böyle bir tablo yok.",
+   "ru": "На этой странице нет такой таблицы.",
+   "hi": "उस पेज पर ऐसी कोई तालिका नहीं है।",
+   "ko": "해당 페이지에는 그런 표가 없어요.",
+   "zh-Hans": "该页面上没有这样的表格。",
+   "ja": "そのページにその表はありません。"
   },
   "That matrix does not exist.": {
    "fr": "Cette matrice n’existe pas.",
-   "ar": "هذه المصفوفة غير موجودة."
+   "ar": "هذه المصفوفة غير موجودة.",
+   "es": "Esa matriz no existe.",
+   "pt-BR": "Essa matriz não existe.",
+   "de": "Diese Matrix existiert nicht.",
+   "tr": "Böyle bir matris yok.",
+   "ru": "Такой матрицы не существует.",
+   "hi": "वह मैट्रिक्स मौजूद नहीं है।",
+   "ko": "해당 매트릭스가 존재하지 않아요.",
+   "zh-Hans": "该矩阵不存在。",
+   "ja": "そのマトリクスは存在しません。"
   },
   "That cell does not exist.": {
    "fr": "Cette cellule n’existe pas.",
-   "ar": "هذه الخلية غير موجودة."
+   "ar": "هذه الخلية غير موجودة.",
+   "es": "Esa celda no existe.",
+   "pt-BR": "Essa célula não existe.",
+   "de": "Diese Zelle existiert nicht.",
+   "tr": "Böyle bir hücre yok.",
+   "ru": "Такой ячейки не существует.",
+   "hi": "वह सेल मौजूद नहीं है।",
+   "ko": "해당 셀이 존재하지 않아요.",
+   "zh-Hans": "该单元格不存在。",
+   "ja": "そのセルは存在しません。"
   },
   "Choose csv or xlsx.": {
    "fr": "Choisissez csv ou xlsx.",
-   "ar": "اختر csv أو xlsx."
+   "ar": "اختر csv أو xlsx.",
+   "es": "Elige csv o xlsx.",
+   "pt-BR": "Escolha csv ou xlsx.",
+   "de": "Wählen Sie csv oder xlsx.",
+   "tr": "csv veya xlsx seçin.",
+   "ru": "Выберите csv или xlsx.",
+   "hi": "csv या xlsx चुनें।",
+   "ko": "csv 또는 xlsx를 선택하세요.",
+   "zh-Hans": "请选择 csv 或 xlsx。",
+   "ja": "csvまたはxlsxを選択してください。"
   },
   "Choose bibtex or csl.": {
    "fr": "Choisissez bibtex ou csl.",
-   "ar": "اختر bibtex أو csl."
+   "ar": "اختر bibtex أو csl.",
+   "es": "Elige bibtex o csl.",
+   "pt-BR": "Escolha bibtex ou csl.",
+   "de": "Wählen Sie bibtex oder csl.",
+   "tr": "bibtex veya csl seçin.",
+   "ru": "Выберите bibtex или csl.",
+   "hi": "bibtex या csl चुनें।",
+   "ko": "bibtex 또는 csl을 선택하세요.",
+   "zh-Hans": "请选择 bibtex 或 csl。",
+   "ja": "bibtexまたはcslを選択してください。"
   },
   "Say what to change, or choose a quick action.": {
    "fr": "Dites ce qu’il faut changer, ou choisissez une action rapide.",
-   "ar": "اكتب ما تريد تغييره أو اختر إجراءً سريعًا."
+   "ar": "اكتب ما تريد تغييره أو اختر إجراءً سريعًا.",
+   "es": "Indica qué cambiar o elige una acción rápida.",
+   "pt-BR": "Diga o que mudar ou escolha uma ação rápida.",
+   "de": "Sagen Sie, was geändert werden soll, oder wählen Sie eine Schnellaktion.",
+   "tr": "Neyin değişeceğini yazın veya hızlı bir eylem seçin.",
+   "ru": "Укажите, что изменить, или выберите быстрое действие.",
+   "hi": "बताएँ कि क्या बदलना है, या कोई त्वरित कार्रवाई चुनें।",
+   "ko": "바꿀 내용을 입력하거나 빠른 동작을 선택하세요.",
+   "zh-Hans": "请说明要修改什么，或选择一个快捷操作。",
+   "ja": "変更内容を指示するか、クイックアクションを選択してください。"
   },
   "The selected text changed. Select it again and retry.": {
    "fr": "Le texte sélectionné a changé. Sélectionnez-le à nouveau et réessayez.",
-   "ar": "تغيّر النص المحدد. حدده مجددًا وأعد المحاولة."
+   "ar": "تغيّر النص المحدد. حدده مجددًا وأعد المحاولة.",
+   "es": "El texto seleccionado cambió. Selecciónalo de nuevo e inténtalo otra vez.",
+   "pt-BR": "O texto selecionado mudou. Selecione-o de novo e tente outra vez.",
+   "de": "Der markierte Text hat sich geändert. Markieren Sie ihn erneut und versuchen Sie es noch einmal.",
+   "tr": "Seçili metin değişti. Yeniden seçip tekrar deneyin.",
+   "ru": "Выделенный текст изменился. Выделите его снова и повторите попытку.",
+   "hi": "चुना हुआ टेक्स्ट बदल गया है। उसे फिर से चुनें और दोबारा कोशिश करें।",
+   "ko": "선택한 텍스트가 바뀌었어요. 다시 선택한 후 재시도하세요.",
+   "zh-Hans": "所选文本已更改。请重新选择后再试。",
+   "ja": "選択したテキストが変更されました。もう一度選択して、再試行してください。"
   },
   "That part of the document no longer exists.": {
    "fr": "Cette partie du document n’existe plus.",
-   "ar": "هذا الجزء من المستند لم يعد موجودًا."
+   "ar": "هذا الجزء من المستند لم يعد موجودًا.",
+   "es": "Esa parte del documento ya no existe.",
+   "pt-BR": "Essa parte do documento não existe mais.",
+   "de": "Dieser Teil des Dokuments existiert nicht mehr.",
+   "tr": "Belgenin bu bölümü artık yok.",
+   "ru": "Этой части документа больше не существует.",
+   "hi": "दस्तावेज़ का वह हिस्सा अब मौजूद नहीं है।",
+   "ko": "문서의 해당 부분이 더 이상 없어요.",
+   "zh-Hans": "文档中的该部分已不存在。",
+   "ja": "ドキュメントのその部分はすでに存在しません。"
   },
   "A change is outside the selected text, so it was not applied.": {
    "fr": "Un changement est hors du texte sélectionné ; il n’a pas été appliqué.",
-   "ar": "تغيير خارج النص المحدد فلم يُطبَّق."
+   "ar": "تغيير خارج النص المحدد فلم يُطبَّق.",
+   "es": "Un cambio queda fuera del texto seleccionado, así que no se aplicó.",
+   "pt-BR": "Uma alteração está fora do texto selecionado, então não foi aplicada.",
+   "de": "Eine Änderung liegt außerhalb des markierten Textes und wurde daher nicht angewendet.",
+   "tr": "Bir değişiklik seçili metnin dışında kaldığı için uygulanmadı.",
+   "ru": "Изменение выходит за пределы выделенного текста, поэтому оно не применено.",
+   "hi": "एक बदलाव चुने हुए टेक्स्ट से बाहर है, इसलिए लागू नहीं किया गया।",
+   "ko": "선택한 텍스트 밖의 변경이라 적용되지 않았어요.",
+   "zh-Hans": "有一处更改超出了所选文本的范围，因此未应用。",
+   "ja": "変更の1つが選択したテキストの範囲外だったため、適用されませんでした。"
   },
   "The model changed text outside the selection, so it was discarded.": {
    "fr": "Le modèle a modifié du texte hors de la sélection ; le résultat a été écarté.",
-   "ar": "غيّر النموذج نصًا خارج التحديد فاستُبعدت النتيجة."
+   "ar": "غيّر النموذج نصًا خارج التحديد فاستُبعدت النتيجة.",
+   "es": "El modelo modificó texto fuera de la selección, así que se descartó.",
+   "pt-BR": "O modelo alterou texto fora da seleção, então a alteração foi descartada.",
+   "de": "Das Modell hat Text außerhalb der Auswahl geändert, daher wurde das Ergebnis verworfen.",
+   "tr": "Model seçimin dışındaki metni değiştirdiği için sonuç atıldı.",
+   "ru": "Модель изменила текст за пределами выделения, поэтому результат отброшен.",
+   "hi": "मॉडल ने चयन से बाहर का टेक्स्ट बदल दिया, इसलिए उसे छोड़ दिया गया।",
+   "ko": "모델이 선택 영역 밖의 텍스트를 바꿔서 결과를 버렸어요.",
+   "zh-Hans": "模型修改了所选范围之外的文本，因此结果已被丢弃。",
+   "ja": "モデルが選択範囲外のテキストを変更したため、結果は破棄されました。"
   },
   "The model returned nothing for the selected text.": {
    "fr": "Le modèle n’a rien renvoyé pour le texte sélectionné.",
-   "ar": "لم يُرجع النموذج شيئًا للنص المحدد."
+   "ar": "لم يُرجع النموذج شيئًا للنص المحدد.",
+   "es": "El modelo no devolvió nada para el texto seleccionado.",
+   "pt-BR": "O modelo não retornou nada para o texto selecionado.",
+   "de": "Das Modell hat für den markierten Text nichts geliefert.",
+   "tr": "Model, seçili metin için hiçbir şey döndürmedi.",
+   "ru": "Модель ничего не вернула для выделенного текста.",
+   "hi": "मॉडल ने चुने हुए टेक्स्ट के लिए कुछ नहीं लौटाया।",
+   "ko": "모델이 선택한 텍스트에 대해 아무것도 반환하지 않았어요.",
+   "zh-Hans": "模型没有为所选文本返回任何内容。",
+   "ja": "選択したテキストに対して、モデルは何も返しませんでした。"
   },
   "The model returned nothing usable for this section.": {
    "fr": "Le modèle n’a rien renvoyé d’utilisable pour cette section.",
-   "ar": "لم يُرجع النموذج شيئًا صالحًا لهذا القسم."
+   "ar": "لم يُرجع النموذج شيئًا صالحًا لهذا القسم.",
+   "es": "El modelo no devolvió nada utilizable para esta sección.",
+   "pt-BR": "O modelo não retornou nada utilizável para esta seção.",
+   "de": "Das Modell hat für diesen Abschnitt nichts Brauchbares geliefert.",
+   "tr": "Model, bu bölüm için kullanılabilir bir şey döndürmedi.",
+   "ru": "Модель не вернула ничего пригодного для этого раздела.",
+   "hi": "मॉडल ने इस अनुभाग के लिए कुछ उपयोगी नहीं लौटाया।",
+   "ko": "모델이 이 섹션에 쓸 만한 결과를 반환하지 않았어요.",
+   "zh-Hans": "模型没有为此章节返回任何可用的内容。",
+   "ja": "このセクションに対して、モデルは使用できる結果を返しませんでした。"
   },
   "There is no text to check yet.": {
    "fr": "Il n’y a pas encore de texte à vérifier.",
-   "ar": "لا يوجد نص للفحص بعد."
+   "ar": "لا يوجد نص للفحص بعد.",
+   "es": "Aún no hay texto que revisar.",
+   "pt-BR": "Ainda não há texto para verificar.",
+   "de": "Es gibt noch keinen Text zum Prüfen.",
+   "tr": "Denetlenecek metin henüz yok.",
+   "ru": "Пока нет текста для проверки.",
+   "hi": "जाँचने के लिए अभी कोई टेक्स्ट नहीं है।",
+   "ko": "아직 검사할 텍스트가 없어요.",
+   "zh-Hans": "目前还没有可检查的文本。",
+   "ja": "チェックするテキストがまだありません。"
   },
   "Those suggestions no longer match the text, so nothing was changed.": {
    "fr": "Ces suggestions ne correspondent plus au texte ; rien n’a été modifié.",
-   "ar": "لم تعد هذه الاقتراحات تطابق النص فلم يتغير شيء."
+   "ar": "لم تعد هذه الاقتراحات تطابق النص فلم يتغير شيء.",
+   "es": "Esas sugerencias ya no coinciden con el texto, así que no se cambió nada.",
+   "pt-BR": "Essas sugestões não correspondem mais ao texto, então nada foi alterado.",
+   "de": "Diese Vorschläge passen nicht mehr zum Text, daher wurde nichts geändert.",
+   "tr": "Bu öneriler artık metinle eşleşmiyor; bu yüzden hiçbir şey değiştirilmedi.",
+   "ru": "Эти предложения больше не соответствуют тексту, поэтому ничего не изменено.",
+   "hi": "वे सुझाव अब टेक्स्ट से मेल नहीं खाते, इसलिए कुछ नहीं बदला गया।",
+   "ko": "이 제안은 텍스트와 더 이상 맞지 않아 아무것도 변경되지 않았어요.",
+   "zh-Hans": "这些建议已与文本不再匹配，因此未做任何更改。",
+   "ja": "提案がテキストと一致しなくなったため、何も変更されませんでした。"
   },
   "There is nothing left to write. Add sections to the outline first.": {
    "fr": "Il ne reste rien à rédiger. Ajoutez d’abord des sections au plan.",
-   "ar": "لم يتبقَّ شيء للكتابة. أضف أقسامًا إلى المخطط أولًا."
+   "ar": "لم يتبقَّ شيء للكتابة. أضف أقسامًا إلى المخطط أولًا.",
+   "es": "No queda nada por escribir. Primero añade secciones al esquema.",
+   "pt-BR": "Não há mais nada para escrever. Adicione seções ao esboço primeiro.",
+   "de": "Es gibt nichts mehr zu schreiben. Fügen Sie der Gliederung zuerst Abschnitte hinzu.",
+   "tr": "Yazılacak bir şey kalmadı. Önce taslağa bölüm ekleyin.",
+   "ru": "Писать больше нечего. Сначала добавьте разделы в план.",
+   "hi": "लिखने के लिए कुछ बचा नहीं है। पहले रूपरेखा में अनुभाग जोड़ें।",
+   "ko": "더 작성할 내용이 없어요. 먼저 개요에 섹션을 추가하세요.",
+   "zh-Hans": "已没有需要撰写的内容。请先向大纲添加章节。",
+   "ja": "執筆する内容が残っていません。先に構成にセクションを追加してください。"
   },
   "That document no longer exists.": {
    "fr": "Ce document n’existe plus.",
-   "ar": "هذا المستند لم يعد موجودًا."
+   "ar": "هذا المستند لم يعد موجودًا.",
+   "es": "Ese documento ya no existe.",
+   "pt-BR": "Esse documento não existe mais.",
+   "de": "Dieses Dokument existiert nicht mehr.",
+   "tr": "Bu belge artık yok.",
+   "ru": "Этого документа больше не существует.",
+   "hi": "वह दस्तावेज़ अब मौजूद नहीं है।",
+   "ko": "해당 문서가 더 이상 없어요.",
+   "zh-Hans": "该文档已不存在。",
+   "ja": "そのドキュメントはすでに存在しません。"
   },
   "Unknown document": {
    "fr": "Document inconnu",
-   "ar": "مستند غير معروف"
+   "ar": "مستند غير معروف",
+   "es": "Documento desconocido",
+   "pt-BR": "Documento desconhecido",
+   "de": "Unbekanntes Dokument",
+   "tr": "Bilinmeyen belge",
+   "ru": "Неизвестный документ",
+   "hi": "अज्ञात दस्तावेज़",
+   "ko": "알 수 없는 문서",
+   "zh-Hans": "未知文档",
+   "ja": "不明なドキュメント"
   },
   "Unknown project": {
    "fr": "Projet inconnu",
-   "ar": "مشروع غير معروف"
+   "ar": "مشروع غير معروف",
+   "es": "Proyecto desconocido",
+   "pt-BR": "Projeto desconhecido",
+   "de": "Unbekanntes Projekt",
+   "tr": "Bilinmeyen proje",
+   "ru": "Неизвестный проект",
+   "hi": "अज्ञात प्रोजेक्ट",
+   "ko": "알 수 없는 프로젝트",
+   "zh-Hans": "未知项目",
+   "ja": "不明なプロジェクト"
   },
   "Unknown collection": {
    "fr": "Collection inconnue",
-   "ar": "مجموعة غير معروفة"
+   "ar": "مجموعة غير معروفة",
+   "es": "Colección desconocida",
+   "pt-BR": "Coleção desconhecida",
+   "de": "Unbekannte Sammlung",
+   "tr": "Bilinmeyen koleksiyon",
+   "ru": "Неизвестная коллекция",
+   "hi": "अज्ञात कलेक्शन",
+   "ko": "알 수 없는 컬렉션",
+   "zh-Hans": "未知合集",
+   "ja": "不明なコレクション"
   },
   "Unknown model": {
    "fr": "Modèle inconnu",
-   "ar": "نموذج غير معروف"
+   "ar": "نموذج غير معروف",
+   "es": "Modelo desconocido",
+   "pt-BR": "Modelo desconhecido",
+   "de": "Unbekanntes Modell",
+   "tr": "Bilinmeyen model",
+   "ru": "Неизвестная модель",
+   "hi": "अज्ञात मॉडल",
+   "ko": "알 수 없는 모델",
+   "zh-Hans": "未知模型",
+   "ja": "不明なモデル"
   },
   "Unknown template": {
    "fr": "Modèle de document inconnu",
-   "ar": "قالب غير معروف"
+   "ar": "قالب غير معروف",
+   "es": "Plantilla desconocida",
+   "pt-BR": "Modelo de documento desconhecido",
+   "de": "Unbekannte Vorlage",
+   "tr": "Bilinmeyen şablon",
+   "ru": "Неизвестный шаблон",
+   "hi": "अज्ञात टेम्पलेट",
+   "ko": "알 수 없는 템플릿",
+   "zh-Hans": "未知模板",
+   "ja": "不明なテンプレート"
   },
   "Unknown annotation": {
    "fr": "Annotation inconnue",
-   "ar": "تعليق غير معروف"
+   "ar": "تعليق غير معروف",
+   "es": "Anotación desconocida",
+   "pt-BR": "Anotação desconhecida",
+   "de": "Unbekannte Anmerkung",
+   "tr": "Bilinmeyen not",
+   "ru": "Неизвестная аннотация",
+   "hi": "अज्ञात एनोटेशन",
+   "ko": "알 수 없는 주석",
+   "zh-Hans": "未知批注",
+   "ja": "不明な注釈"
   },
   "Unknown attempt": {
    "fr": "Tentative inconnue",
-   "ar": "محاولة غير معروفة"
+   "ar": "محاولة غير معروفة",
+   "es": "Intento desconocido",
+   "pt-BR": "Tentativa desconhecida",
+   "de": "Unbekannter Versuch",
+   "tr": "Bilinmeyen deneme",
+   "ru": "Неизвестная попытка",
+   "hi": "अज्ञात प्रयास",
+   "ko": "알 수 없는 응시",
+   "zh-Hans": "未知作答",
+   "ja": "不明な受験記録"
   },
   "Unknown knowledge pack": {
    "fr": "Pack de connaissances inconnu",
-   "ar": "حزمة معرفة غير معروفة"
+   "ar": "حزمة معرفة غير معروفة",
+   "es": "Paquete de conocimiento desconocido",
+   "pt-BR": "Pacote de conhecimento desconhecido",
+   "de": "Unbekanntes Wissenspaket",
+   "tr": "Bilinmeyen bilgi paketi",
+   "ru": "Неизвестный пакет знаний",
+   "hi": "अज्ञात नॉलेज पैक",
+   "ko": "알 수 없는 지식 팩",
+   "zh-Hans": "未知知识包",
+   "ja": "不明なナレッジパック"
   },
   "Unknown knowledge pack.": {
    "fr": "Pack de connaissances inconnu.",
-   "ar": "حزمة معرفة غير معروفة."
+   "ar": "حزمة معرفة غير معروفة.",
+   "es": "Paquete de conocimiento desconocido.",
+   "pt-BR": "Pacote de conhecimento desconhecido.",
+   "de": "Unbekanntes Wissenspaket.",
+   "tr": "Bilinmeyen bilgi paketi.",
+   "ru": "Неизвестный пакет знаний.",
+   "hi": "अज्ञात नॉलेज पैक।",
+   "ko": "알 수 없는 지식 팩이에요.",
+   "zh-Hans": "未知知识包。",
+   "ja": "不明なナレッジパックです。"
   },
   "That project does not exist.": {
    "fr": "Ce projet n’existe pas.",
-   "ar": "هذا المشروع غير موجود."
+   "ar": "هذا المشروع غير موجود.",
+   "es": "Ese proyecto no existe.",
+   "pt-BR": "Esse projeto não existe.",
+   "de": "Dieses Projekt existiert nicht.",
+   "tr": "Böyle bir proje yok.",
+   "ru": "Такого проекта не существует.",
+   "hi": "वह प्रोजेक्ट मौजूद नहीं है।",
+   "ko": "해당 프로젝트가 존재하지 않아요.",
+   "zh-Hans": "该项目不存在。",
+   "ja": "そのプロジェクトは存在しません。"
   },
   "That model is not installed.": {
    "fr": "Ce modèle n’est pas installé.",
-   "ar": "هذا النموذج غير مثبّت."
+   "ar": "هذا النموذج غير مثبّت.",
+   "es": "Ese modelo no está instalado.",
+   "pt-BR": "Esse modelo não está instalado.",
+   "de": "Dieses Modell ist nicht installiert.",
+   "tr": "Bu model yüklü değil.",
+   "ru": "Эта модель не установлена.",
+   "hi": "वह मॉडल इंस्टॉल नहीं है।",
+   "ko": "해당 모델이 설치되어 있지 않아요.",
+   "zh-Hans": "该模型未安装。",
+   "ja": "そのモデルはインストールされていません。"
   },
   "This model is in use. Choose another model first.": {
    "fr": "Ce modèle est utilisé. Choisissez d’abord un autre modèle.",
-   "ar": "هذا النموذج قيد الاستخدام. اختر نموذجًا آخر أولًا."
+   "ar": "هذا النموذج قيد الاستخدام. اختر نموذجًا آخر أولًا.",
+   "es": "Este modelo está en uso. Primero elige otro modelo.",
+   "pt-BR": "Este modelo está em uso. Escolha outro modelo primeiro.",
+   "de": "Dieses Modell ist in Benutzung. Wählen Sie zuerst ein anderes Modell.",
+   "tr": "Bu model kullanımda. Önce başka bir model seçin.",
+   "ru": "Эта модель используется. Сначала выберите другую модель.",
+   "hi": "यह मॉडल उपयोग में है। पहले कोई दूसरा मॉडल चुनें।",
+   "ko": "이 모델은 사용 중이에요. 먼저 다른 모델을 선택하세요.",
+   "zh-Hans": "此模型正在使用中。请先选择其他模型。",
+   "ja": "このモデルは使用中です。先に別のモデルを選択してください。"
   },
   "This is not a GGUF model file.": {
    "fr": "Ce n’est pas un fichier de modèle GGUF.",
-   "ar": "هذا ليس ملف نموذج GGUF."
+   "ar": "هذا ليس ملف نموذج GGUF.",
+   "es": "Este no es un archivo de modelo GGUF.",
+   "pt-BR": "Este não é um arquivo de modelo GGUF.",
+   "de": "Dies ist keine GGUF-Modelldatei.",
+   "tr": "Bu bir GGUF model dosyası değil.",
+   "ru": "Это не файл модели GGUF.",
+   "hi": "यह GGUF मॉडल फ़ाइल नहीं है।",
+   "ko": "GGUF 모델 파일이 아니에요.",
+   "zh-Hans": "这不是 GGUF 模型文件。",
+   "ja": "GGUFモデルファイルではありません。"
   },
   "The search model could not be loaded, so it was removed. Please download it again.": {
    "fr": "Le modèle de recherche n’a pas pu être chargé et a été supprimé. Téléchargez-le à nouveau.",
-   "ar": "تعذّر تحميل نموذج البحث فحُذف. نزّله مجددًا."
+   "ar": "تعذّر تحميل نموذج البحث فحُذف. نزّله مجددًا.",
+   "es": "No se pudo cargar el modelo de búsqueda, así que se eliminó. Descárgalo de nuevo.",
+   "pt-BR": "Não foi possível carregar o modelo de busca, então ele foi removido. Baixe-o novamente.",
+   "de": "Das Suchmodell konnte nicht geladen werden und wurde entfernt. Bitte laden Sie es erneut herunter.",
+   "tr": "Arama modeli yüklenemedi ve kaldırıldı. Lütfen yeniden indirin.",
+   "ru": "Не удалось загрузить поисковую модель, поэтому она удалена. Скачайте её снова.",
+   "hi": "सर्च मॉडल लोड नहीं हो सका, इसलिए उसे हटा दिया गया। कृपया उसे फिर से डाउनलोड करें।",
+   "ko": "검색 모델을 불러오지 못해 삭제했어요. 다시 다운로드하세요.",
+   "zh-Hans": "无法加载搜索模型，因此已将其删除。请重新下载。",
+   "ja": "検索モデルを読み込めなかったため、削除されました。もう一度ダウンロードしてください。"
   },
   "The model could not write flashcards from this material. Try a different selection or a larger model.": {
    "fr": "Le modèle n’a pas pu écrire de cartes à partir de ce contenu. Essayez une autre sélection ou un modèle plus grand.",
-   "ar": "تعذّر على النموذج كتابة بطاقات من هذه المادة. جرّب تحديدًا آخر أو نموذجًا أكبر."
+   "ar": "تعذّر على النموذج كتابة بطاقات من هذه المادة. جرّب تحديدًا آخر أو نموذجًا أكبر.",
+   "es": "El modelo no pudo crear tarjetas con este material. Prueba con otra selección o con un modelo más grande.",
+   "pt-BR": "O modelo não conseguiu criar flashcards a partir deste material. Tente outra seleção ou um modelo maior.",
+   "de": "Das Modell konnte aus diesem Material keine Lernkarten erstellen. Versuchen Sie eine andere Auswahl oder ein größeres Modell.",
+   "tr": "Model bu materyalden bilgi kartı yazamadı. Farklı bir seçim veya daha büyük bir model deneyin.",
+   "ru": "Модель не смогла создать карточки по этому материалу. Попробуйте другой фрагмент или более крупную модель.",
+   "hi": "मॉडल इस सामग्री से फ़्लैशकार्ड नहीं लिख सका। कोई दूसरा चयन या बड़ा मॉडल आज़माएँ।",
+   "ko": "모델이 이 자료로 플래시카드를 작성하지 못했어요. 다른 선택 영역을 쓰거나 더 큰 모델을 사용해 보세요.",
+   "zh-Hans": "模型无法根据这些材料编写闪卡。请尝试其他选择或更大的模型。",
+   "ja": "モデルはこの教材からフラッシュカードを作成できませんでした。別の範囲を選ぶか、より大きなモデルをお試しください。"
   },
   "The model could not write questions from this material. Try a different selection or a larger model.": {
    "fr": "Le modèle n’a pas pu écrire de questions à partir de ce contenu. Essayez une autre sélection ou un modèle plus grand.",
-   "ar": "تعذّر على النموذج كتابة أسئلة من هذه المادة. جرّب تحديدًا آخر أو نموذجًا أكبر."
+   "ar": "تعذّر على النموذج كتابة أسئلة من هذه المادة. جرّب تحديدًا آخر أو نموذجًا أكبر.",
+   "es": "El modelo no pudo crear preguntas con este material. Prueba con otra selección o con un modelo más grande.",
+   "pt-BR": "O modelo não conseguiu criar questões a partir deste material. Tente outra seleção ou um modelo maior.",
+   "de": "Das Modell konnte aus diesem Material keine Fragen erstellen. Versuchen Sie eine andere Auswahl oder ein größeres Modell.",
+   "tr": "Model bu materyalden soru yazamadı. Farklı bir seçim veya daha büyük bir model deneyin.",
+   "ru": "Модель не смогла составить вопросы по этому материалу. Попробуйте другой фрагмент или более крупную модель.",
+   "hi": "मॉडल इस सामग्री से प्रश्न नहीं लिख सका। कोई दूसरा चयन या बड़ा मॉडल आज़माएँ।",
+   "ko": "모델이 이 자료로 문제를 작성하지 못했어요. 다른 선택 영역을 쓰거나 더 큰 모델을 사용해 보세요.",
+   "zh-Hans": "模型无法根据这些材料编写题目。请尝试其他选择或更大的模型。",
+   "ja": "モデルはこの教材から問題を作成できませんでした。別の範囲を選ぶか、より大きなモデルをお試しください。"
   },
   "There is no indexed text to study from in that selection. Add a document to the Library first.": {
    "fr": "Il n’y a aucun texte indexé à étudier dans cette sélection. Ajoutez d’abord un document à la bibliothèque.",
-   "ar": "لا يوجد نص مفهرس للدراسة في هذا التحديد. أضف مستندًا إلى المكتبة أولًا."
+   "ar": "لا يوجد نص مفهرس للدراسة في هذا التحديد. أضف مستندًا إلى المكتبة أولًا.",
+   "es": "No hay texto indexado para estudiar en esa selección. Primero añade un documento a la Biblioteca.",
+   "pt-BR": "Não há texto indexado para estudar nessa seleção. Adicione um documento à Biblioteca primeiro.",
+   "de": "In dieser Auswahl gibt es keinen indizierten Text zum Lernen. Fügen Sie zuerst ein Dokument zur Bibliothek hinzu.",
+   "tr": "Bu seçimde çalışılacak dizinlenmiş metin yok. Önce Kitaplık'a bir belge ekleyin.",
+   "ru": "В этой выборке нет проиндексированного текста для учёбы. Сначала добавьте документ в библиотеку.",
+   "hi": "उस चयन में अध्ययन के लिए कोई इंडेक्स किया हुआ टेक्स्ट नहीं है। पहले लाइब्रेरी में दस्तावेज़ जोड़ें।",
+   "ko": "선택한 범위에 학습할 색인된 텍스트가 없어요. 먼저 라이브러리에 문서를 추가하세요.",
+   "zh-Hans": "所选内容中没有可供学习的已索引文本。请先向资料库添加文档。",
+   "ja": "選択範囲に、学習に使えるインデックス済みのテキストがありません。先にライブラリにドキュメントを追加してください。"
   },
   "There is no text for that selection yet. Wait for the document to finish indexing.": {
    "fr": "Il n’y a pas encore de texte pour cette sélection. Attendez la fin de l’indexation du document.",
-   "ar": "لا يوجد نص لهذا التحديد بعد. انتظر انتهاء فهرسة المستند."
+   "ar": "لا يوجد نص لهذا التحديد بعد. انتظر انتهاء فهرسة المستند.",
+   "es": "Aún no hay texto para esa selección. Espera a que el documento termine de indexarse.",
+   "pt-BR": "Ainda não há texto para essa seleção. Aguarde o documento terminar de ser indexado.",
+   "de": "Für diese Auswahl gibt es noch keinen Text. Warten Sie, bis die Indizierung des Dokuments abgeschlossen ist.",
+   "tr": "Bu seçim için henüz metin yok. Belgenin dizinlemesinin bitmesini bekleyin.",
+   "ru": "Для этой выборки пока нет текста. Дождитесь окончания индексации документа.",
+   "hi": "उस चयन के लिए अभी कोई टेक्स्ट नहीं है। दस्तावेज़ का इंडेक्स होने तक प्रतीक्षा करें।",
+   "ko": "선택한 범위에 아직 텍스트가 없어요. 문서 색인이 끝날 때까지 기다리세요.",
+   "zh-Hans": "所选内容目前还没有文本。请等待文档索引完成。",
+   "ja": "選択範囲のテキストがまだありません。ドキュメントのインデックス作成が終わるまでお待ちください。"
   },
   "This file type is not supported.": {
    "fr": "Ce type de fichier n’est pas pris en charge.",
-   "ar": "نوع الملف هذا غير مدعوم."
+   "ar": "نوع الملف هذا غير مدعوم.",
+   "es": "Este tipo de archivo no es compatible.",
+   "pt-BR": "Este tipo de arquivo não é compatível.",
+   "de": "Dieser Dateityp wird nicht unterstützt.",
+   "tr": "Bu dosya türü desteklenmiyor.",
+   "ru": "Этот тип файла не поддерживается.",
+   "hi": "यह फ़ाइल प्रकार समर्थित नहीं है।",
+   "ko": "지원하지 않는 파일 형식이에요.",
+   "zh-Hans": "不支持此文件类型。",
+   "ja": "このファイル形式には対応していません。"
   },
   "Only PDF pages can be rendered as images": {
    "fr": "Seules les pages PDF peuvent être affichées comme images",
-   "ar": "يمكن عرض صفحات PDF فقط كصور"
+   "ar": "يمكن عرض صفحات PDF فقط كصور",
+   "es": "Solo las páginas de PDF se pueden mostrar como imágenes",
+   "pt-BR": "Somente páginas de PDF podem ser renderizadas como imagens",
+   "de": "Nur PDF-Seiten können als Bilder dargestellt werden",
+   "tr": "Yalnızca PDF sayfaları görsel olarak işlenebilir",
+   "ru": "В виде изображений можно отобразить только страницы PDF",
+   "hi": "केवल PDF पेज को छवि के रूप में रेंडर किया जा सकता है",
+   "ko": "PDF 페이지만 이미지로 표시할 수 있어요",
+   "zh-Hans": "只有 PDF 页面可以渲染为图片",
+   "ja": "画像として表示できるのはPDFのページのみです"
   },
   "That file does not exist.": {
    "fr": "Ce fichier n’existe pas.",
-   "ar": "هذا الملف غير موجود."
+   "ar": "هذا الملف غير موجود.",
+   "es": "Ese archivo no existe.",
+   "pt-BR": "Esse arquivo não existe.",
+   "de": "Diese Datei existiert nicht.",
+   "tr": "Bu dosya yok.",
+   "ru": "Такого файла не существует.",
+   "hi": "वह फ़ाइल मौजूद नहीं है।",
+   "ko": "해당 파일이 존재하지 않아요.",
+   "zh-Hans": "该文件不存在。",
+   "ja": "そのファイルは存在しません。"
   },
   "Need at least a header row and one data row.": {
    "fr": "Il faut au moins une ligne d’en-tête et une ligne de données.",
-   "ar": "يلزم صف عناوين وصف بيانات واحد على الأقل."
+   "ar": "يلزم صف عناوين وصف بيانات واحد على الأقل.",
+   "es": "Se necesita al menos una fila de encabezado y una fila de datos.",
+   "pt-BR": "São necessárias pelo menos uma linha de cabeçalho e uma linha de dados.",
+   "de": "Es sind mindestens eine Kopfzeile und eine Datenzeile nötig.",
+   "tr": "En az bir başlık satırı ve bir veri satırı gerekir.",
+   "ru": "Нужна как минимум строка заголовков и одна строка данных.",
+   "hi": "कम से कम एक हेडर पंक्ति और एक डेटा पंक्ति चाहिए।",
+   "ko": "머리글 행과 데이터 행이 각각 하나 이상 필요해요.",
+   "zh-Hans": "至少需要一行表头和一行数据。",
+   "ja": "見出し行と、少なくとも1行のデータ行が必要です。"
   },
   "There is no data to read. Paste a table or CSV.": {
    "fr": "Il n’y a aucune donnée à lire. Collez un tableau ou un CSV.",
-   "ar": "لا توجد بيانات للقراءة. الصق جدولًا أو CSV."
+   "ar": "لا توجد بيانات للقراءة. الصق جدولًا أو CSV.",
+   "es": "No hay datos que leer. Pega una tabla o un CSV.",
+   "pt-BR": "Não há dados para ler. Cole uma tabela ou CSV.",
+   "de": "Es gibt keine Daten zum Lesen. Fügen Sie eine Tabelle oder CSV ein.",
+   "tr": "Okunacak veri yok. Bir tablo veya CSV yapıştırın.",
+   "ru": "Нет данных для чтения. Вставьте таблицу или CSV.",
+   "hi": "पढ़ने के लिए कोई डेटा नहीं है। कोई तालिका या CSV पेस्ट करें।",
+   "ko": "읽을 데이터가 없어요. 표나 CSV를 붙여넣으세요.",
+   "zh-Hans": "没有可读取的数据。请粘贴表格或 CSV。",
+   "ja": "読み取るデータがありません。表またはCSVを貼り付けてください。"
   },
   "No numeric columns were found to chart. The first column is used for labels; the others must be numbers.": {
    "fr": "Aucune colonne numérique à représenter. La première colonne sert d’étiquettes ; les autres doivent être des nombres.",
-   "ar": "لم تُوجد أعمدة رقمية للرسم. العمود الأول للتسميات والبقية يجب أن تكون أرقامًا."
+   "ar": "لم تُوجد أعمدة رقمية للرسم. العمود الأول للتسميات والبقية يجب أن تكون أرقامًا.",
+   "es": "No se encontraron columnas numéricas para graficar. La primera columna se usa para las etiquetas; las demás deben ser números.",
+   "pt-BR": "Nenhuma coluna numérica foi encontrada para o gráfico. A primeira coluna é usada como rótulo; as demais devem ser números.",
+   "de": "Es wurden keine numerischen Spalten für das Diagramm gefunden. Die erste Spalte dient als Beschriftung; die anderen müssen Zahlen sein.",
+   "tr": "Grafiğe dökülecek sayısal sütun bulunamadı. İlk sütun etiket olarak kullanılır; diğerleri sayı olmalıdır.",
+   "ru": "Не найдено числовых столбцов для диаграммы. Первый столбец используется для подписей, остальные должны содержать числа.",
+   "hi": "चार्ट के लिए कोई संख्यात्मक कॉलम नहीं मिला। पहला कॉलम लेबल के लिए इस्तेमाल होता है; बाकी संख्याएँ होनी चाहिए।",
+   "ko": "차트로 만들 숫자 열을 찾지 못했어요. 첫 열은 레이블로 쓰이며 나머지 열은 숫자여야 해요.",
+   "zh-Hans": "没有找到可用于绘图的数值列。第一列用作标签，其余列必须是数字。",
+   "ja": "グラフにできる数値の列が見つかりませんでした。1列目はラベルに使われ、それ以外の列は数値である必要があります。"
   },
   "Choose a document or select some text.": {
    "fr": "Choisissez un document ou sélectionnez du texte.",
-   "ar": "اختر مستندًا أو حدّد نصًا."
+   "ar": "اختر مستندًا أو حدّد نصًا.",
+   "es": "Elige un documento o selecciona algo de texto.",
+   "pt-BR": "Escolha um documento ou selecione algum texto.",
+   "de": "Wählen Sie ein Dokument oder markieren Sie Text.",
+   "tr": "Bir belge seçin veya biraz metin seçin.",
+   "ru": "Выберите документ или выделите текст.",
+   "hi": "कोई दस्तावेज़ चुनें या कुछ टेक्स्ट चुनें।",
+   "ko": "문서를 선택하거나 텍스트를 선택하세요.",
+   "zh-Hans": "请选择文档或选中一些文本。",
+   "ja": "ドキュメントを選択するか、テキストを選択してください。"
   },
   "Branch names use letters, numbers, spaces, - and _ (and cannot be 'main').": {
    "fr": "Les noms de branche utilisent lettres, chiffres, espaces, - et _ (et ne peuvent pas être « main »).",
-   "ar": "تستخدم أسماء الفروع حروفًا وأرقامًا ومسافات و- و_ (ولا يمكن أن تكون «main»)."
+   "ar": "تستخدم أسماء الفروع حروفًا وأرقامًا ومسافات و- و_ (ولا يمكن أن تكون «main»).",
+   "es": "Los nombres de rama usan letras, números, espacios, - y _ (y no pueden ser 'main').",
+   "pt-BR": "Nomes de ramificações usam letras, números, espaços, - e _ (e não podem ser 'main').",
+   "de": "Zweignamen bestehen aus Buchstaben, Zahlen, Leerzeichen, - und _ (und dürfen nicht „main“ lauten).",
+   "tr": "Dal adlarında harf, rakam, boşluk, - ve _ kullanılır ('main' olamaz).",
+   "ru": "В названиях веток можно использовать буквы, цифры, пробелы, - и _ (и нельзя использовать «main»).",
+   "hi": "ब्रांच के नाम में अक्षर, संख्याएँ, स्पेस, - और _ इस्तेमाल करें (और वह 'main' नहीं हो सकता)।",
+   "ko": "브랜치 이름에는 글자, 숫자, 공백, - 및 _를 쓸 수 있어요('main'은 사용할 수 없어요).",
+   "zh-Hans": "分支名称可使用字母、数字、空格、- 和 _（且不能是“main”）。",
+   "ja": "ブランチ名には、文字、数字、スペース、- と _ を使用できます（「main」は使用できません）。"
   },
   "The main branch cannot be deleted.": {
    "fr": "La branche principale ne peut pas être supprimée.",
-   "ar": "لا يمكن حذف الفرع الرئيسي."
+   "ar": "لا يمكن حذف الفرع الرئيسي.",
+   "es": "La rama principal no se puede eliminar.",
+   "pt-BR": "A ramificação principal não pode ser excluída.",
+   "de": "Der Hauptzweig kann nicht gelöscht werden.",
+   "tr": "Ana dal silinemez.",
+   "ru": "Основную ветку нельзя удалить.",
+   "hi": "main ब्रांच हटाई नहीं जा सकती।",
+   "ko": "main 브랜치는 삭제할 수 없어요.",
+   "zh-Hans": "主分支无法删除。",
+   "ja": "メインブランチは削除できません。"
   },
   "A replacement does not match the block it should replace.": {
    "fr": "Un remplacement ne correspond pas au bloc qu’il doit remplacer.",
-   "ar": "لا يطابق البديل الكتلة التي يجب أن يستبدلها."
+   "ar": "لا يطابق البديل الكتلة التي يجب أن يستبدلها.",
+   "es": "Un reemplazo no coincide con el bloque que debería sustituir.",
+   "pt-BR": "Uma substituição não corresponde ao bloco que ela deveria substituir.",
+   "de": "Eine Ersetzung passt nicht zu dem Block, den sie ersetzen soll.",
+   "tr": "Bir değişiklik, yerine geçeceği blokla eşleşmiyor.",
+   "ru": "Замена не соответствует блоку, который она должна заменить.",
+   "hi": "कोई बदलाव उस ब्लॉक से मेल नहीं खाता जिसे उसे बदलना है।",
+   "ko": "교체 내용이 대체할 블록과 일치하지 않아요.",
+   "zh-Hans": "某处替换内容与它要替换的内容块不匹配。",
+   "ja": "置換内容が、置き換えるブロックと一致しません。"
   },
   "That knowledge pack is not installed.": {
    "fr": "Ce pack de connaissances n’est pas installé.",
-   "ar": "حزمة المعرفة هذه غير مثبّتة."
+   "ar": "حزمة المعرفة هذه غير مثبّتة.",
+   "es": "Ese paquete de conocimiento no está instalado.",
+   "pt-BR": "Esse pacote de conhecimento não está instalado.",
+   "de": "Dieses Wissenspaket ist nicht installiert.",
+   "tr": "Bu bilgi paketi yüklü değil.",
+   "ru": "Этот пакет знаний не установлен.",
+   "hi": "वह नॉलेज पैक इंस्टॉल नहीं है।",
+   "ko": "해당 지식 팩이 설치되어 있지 않아요.",
+   "zh-Hans": "该知识包未安装。",
+   "ja": "そのナレッジパックはインストールされていません。"
   },
   "That article is not in this pack.": {
    "fr": "Cet article n’est pas dans ce pack.",
-   "ar": "هذه المقالة ليست في هذه الحزمة."
+   "ar": "هذه المقالة ليست في هذه الحزمة.",
+   "es": "Ese artículo no está en este paquete.",
+   "pt-BR": "Esse artigo não está neste pacote.",
+   "de": "Dieser Artikel ist nicht in diesem Paket.",
+   "tr": "Bu madde bu pakette yok.",
+   "ru": "Этой статьи нет в пакете.",
+   "hi": "वह लेख इस पैक में नहीं है।",
+   "ko": "이 팩에는 해당 문서가 없어요.",
+   "zh-Hans": "该文章不在此知识包中。",
+   "ja": "その記事はこのパックにありません。"
   },
   "That entry is not an article.": {
    "fr": "Cette entrée n’est pas un article.",
-   "ar": "هذا الإدخال ليس مقالة."
+   "ar": "هذا الإدخال ليس مقالة.",
+   "es": "Esa entrada no es un artículo.",
+   "pt-BR": "Essa entrada não é um artigo.",
+   "de": "Dieser Eintrag ist kein Artikel.",
+   "tr": "Bu kayıt bir madde değil.",
+   "ru": "Эта запись не является статьёй.",
+   "hi": "वह प्रविष्टि लेख नहीं है।",
+   "ko": "해당 항목은 문서가 아니에요.",
+   "zh-Hans": "该条目不是文章。",
+   "ja": "その項目は記事ではありません。"
   },
   "This file is not a valid knowledge pack (ZIM) file.": {
    "fr": "Ce fichier n’est pas un pack de connaissances (ZIM) valide.",
-   "ar": "هذا الملف ليس ملف حزمة معرفة (ZIM) صالحًا."
+   "ar": "هذا الملف ليس ملف حزمة معرفة (ZIM) صالحًا.",
+   "es": "Este archivo no es un paquete de conocimiento (ZIM) válido.",
+   "pt-BR": "Este arquivo não é um arquivo de pacote de conhecimento (ZIM) válido.",
+   "de": "Diese Datei ist keine gültige Wissenspaket-Datei (ZIM).",
+   "tr": "Bu dosya geçerli bir bilgi paketi (ZIM) dosyası değil.",
+   "ru": "Этот файл не является корректным файлом пакета знаний (ZIM).",
+   "hi": "यह फ़ाइल वैध नॉलेज पैक (ZIM) फ़ाइल नहीं है।",
+   "ko": "올바른 지식 팩(ZIM) 파일이 아니에요.",
+   "zh-Hans": "此文件不是有效的知识包（ZIM）文件。",
+   "ja": "このファイルは有効なナレッジパック（ZIM）ファイルではありません。"
   },
   "Choose a .zim file.": {
    "fr": "Choisissez un fichier .zim.",
-   "ar": "اختر ملف .zim."
+   "ar": "اختر ملف .zim.",
+   "es": "Elige un archivo .zim.",
+   "pt-BR": "Escolha um arquivo .zim.",
+   "de": "Wählen Sie eine .zim-Datei.",
+   "tr": ".zim dosyası seçin.",
+   "ru": "Выберите файл .zim.",
+   "hi": ".zim फ़ाइल चुनें।",
+   "ko": ".zim 파일을 선택하세요.",
+   "zh-Hans": "请选择 .zim 文件。",
+   "ja": ".zimファイルを選択してください。"
   },
   "A pack with this file name is already installed.": {
    "fr": "Un pack portant ce nom de fichier est déjà installé.",
-   "ar": "توجد حزمة بهذا الاسم مثبّتة بالفعل."
+   "ar": "توجد حزمة بهذا الاسم مثبّتة بالفعل.",
+   "es": "Ya hay instalado un paquete con este nombre de archivo.",
+   "pt-BR": "Já existe um pacote instalado com este nome de arquivo.",
+   "de": "Ein Paket mit diesem Dateinamen ist bereits installiert.",
+   "tr": "Bu dosya adıyla bir paket zaten yüklü.",
+   "ru": "Пакет с таким именем файла уже установлен.",
+   "hi": "इस फ़ाइल नाम वाला पैक पहले से इंस्टॉल है।",
+   "ko": "같은 파일 이름의 팩이 이미 설치되어 있어요.",
+   "zh-Hans": "已安装了同名文件的知识包。",
+   "ja": "このファイル名のパックはすでにインストールされています。"
   },
   "Not enough free disk space for this file.": {
    "fr": "Espace disque insuffisant pour ce fichier.",
-   "ar": "مساحة القرص غير كافية لهذا الملف."
+   "ar": "مساحة القرص غير كافية لهذا الملف.",
+   "es": "No hay suficiente espacio libre en el disco para este archivo.",
+   "pt-BR": "Espaço livre em disco insuficiente para este arquivo.",
+   "de": "Nicht genug freier Speicherplatz für diese Datei.",
+   "tr": "Bu dosya için yeterli boş disk alanı yok.",
+   "ru": "Недостаточно свободного места на диске для этого файла.",
+   "hi": "इस फ़ाइल के लिए डिस्क पर पर्याप्त खाली जगह नहीं है।",
+   "ko": "이 파일을 저장할 디스크 여유 공간이 부족해요.",
+   "zh-Hans": "磁盘可用空间不足，无法容纳此文件。",
+   "ja": "このファイルに必要なディスクの空き容量が足りません。"
   },
   "Give the full path of the .zim file.": {
    "fr": "Indiquez le chemin complet du fichier .zim.",
-   "ar": "اكتب المسار الكامل لملف .zim."
+   "ar": "اكتب المسار الكامل لملف .zim.",
+   "es": "Indica la ruta completa del archivo .zim.",
+   "pt-BR": "Informe o caminho completo do arquivo .zim.",
+   "de": "Geben Sie den vollständigen Pfad der .zim-Datei an.",
+   "tr": ".zim dosyasının tam yolunu girin.",
+   "ru": "Укажите полный путь к файлу .zim.",
+   "hi": ".zim फ़ाइल का पूरा पाथ दें।",
+   "ko": ".zim 파일의 전체 경로를 입력하세요.",
+   "zh-Hans": "请提供 .zim 文件的完整路径。",
+   "ja": ".zimファイルのフルパスを入力してください。"
   },
   "Give the full path of the backup file.": {
    "fr": "Indiquez le chemin complet du fichier de sauvegarde.",
-   "ar": "اكتب المسار الكامل لملف النسخة الاحتياطية."
+   "ar": "اكتب المسار الكامل لملف النسخة الاحتياطية.",
+   "es": "Indica la ruta completa del archivo de copia de seguridad.",
+   "pt-BR": "Informe o caminho completo do arquivo de backup.",
+   "de": "Geben Sie den vollständigen Pfad der Backup-Datei an.",
+   "tr": "Yedek dosyasının tam yolunu girin.",
+   "ru": "Укажите полный путь к файлу резервной копии.",
+   "hi": "बैकअप फ़ाइल का पूरा पाथ दें।",
+   "ko": "백업 파일의 전체 경로를 입력하세요.",
+   "zh-Hans": "请提供备份文件的完整路径。",
+   "ja": "バックアップファイルのフルパスを入力してください。"
   },
   "Choose a backup to restore.": {
    "fr": "Choisissez une sauvegarde à restaurer.",
-   "ar": "اختر نسخة احتياطية لاستعادتها."
+   "ar": "اختر نسخة احتياطية لاستعادتها.",
+   "es": "Elige una copia de seguridad para restaurar.",
+   "pt-BR": "Escolha um backup para restaurar.",
+   "de": "Wählen Sie ein Backup zum Wiederherstellen.",
+   "tr": "Geri yüklenecek bir yedek seçin.",
+   "ru": "Выберите копию для восстановления.",
+   "hi": "रिस्टोर करने के लिए कोई बैकअप चुनें।",
+   "ko": "복원할 백업을 선택하세요.",
+   "zh-Hans": "请选择要恢复的备份。",
+   "ja": "復元するバックアップを選択してください。"
   },
   "Choose a file name in an existing folder.": {
    "fr": "Choisissez un nom de fichier dans un dossier existant.",
-   "ar": "اختر اسم ملف في مجلد موجود."
+   "ar": "اختر اسم ملف في مجلد موجود.",
+   "es": "Elige un nombre de archivo en una carpeta existente.",
+   "pt-BR": "Escolha um nome de arquivo em uma pasta existente.",
+   "de": "Wählen Sie einen Dateinamen in einem vorhandenen Ordner.",
+   "tr": "Var olan bir klasörde bir dosya adı seçin.",
+   "ru": "Выберите имя файла в существующей папке.",
+   "hi": "किसी मौजूदा फ़ोल्डर में फ़ाइल का नाम चुनें।",
+   "ko": "기존 폴더 안의 파일 이름을 선택하세요.",
+   "zh-Hans": "请在现有文件夹中选择文件名。",
+   "ja": "既存のフォルダー内のファイル名を指定してください。"
   },
   "That backup file was not found.": {
    "fr": "Ce fichier de sauvegarde est introuvable.",
-   "ar": "لم يُعثر على ملف النسخة الاحتياطية."
+   "ar": "لم يُعثر على ملف النسخة الاحتياطية.",
+   "es": "No se encontró ese archivo de copia de seguridad.",
+   "pt-BR": "Esse arquivo de backup não foi encontrado.",
+   "de": "Diese Backup-Datei wurde nicht gefunden.",
+   "tr": "Bu yedek dosyası bulunamadı.",
+   "ru": "Файл резервной копии не найден.",
+   "hi": "वह बैकअप फ़ाइल नहीं मिली।",
+   "ko": "해당 백업 파일을 찾을 수 없어요.",
+   "zh-Hans": "未找到该备份文件。",
+   "ja": "そのバックアップファイルが見つかりません。"
   },
   "That backup no longer exists": {
    "fr": "Cette sauvegarde n’existe plus",
-   "ar": "هذه النسخة الاحتياطية لم تعد موجودة"
+   "ar": "هذه النسخة الاحتياطية لم تعد موجودة",
+   "es": "Esa copia de seguridad ya no existe",
+   "pt-BR": "Esse backup não existe mais",
+   "de": "Dieses Backup existiert nicht mehr",
+   "tr": "Bu yedek artık yok",
+   "ru": "Этой резервной копии больше нет",
+   "hi": "वह बैकअप अब मौजूद नहीं है",
+   "ko": "해당 백업이 더 이상 없어요",
+   "zh-Hans": "该备份已不存在",
+   "ja": "そのバックアップはすでに存在しません"
   },
   "That export no longer exists": {
    "fr": "Cet export n’existe plus",
-   "ar": "هذا التصدير لم يعد موجودًا"
+   "ar": "هذا التصدير لم يعد موجودًا",
+   "es": "Esa exportación ya no existe",
+   "pt-BR": "Essa exportação não existe mais",
+   "de": "Dieser Export existiert nicht mehr",
+   "tr": "Bu dışa aktarım artık yok",
+   "ru": "Этого экспорта больше нет",
+   "hi": "वह एक्सपोर्ट अब मौजूद नहीं है",
+   "ko": "해당 내보내기 파일이 더 이상 없어요",
+   "zh-Hans": "该导出已不存在",
+   "ja": "そのエクスポートはすでに存在しません"
   },
   "Invalid file name": {
    "fr": "Nom de fichier invalide",
-   "ar": "اسم ملف غير صالح"
+   "ar": "اسم ملف غير صالح",
+   "es": "Nombre de archivo no válido",
+   "pt-BR": "Nome de arquivo inválido",
+   "de": "Ungültiger Dateiname",
+   "tr": "Geçersiz dosya adı",
+   "ru": "Недопустимое имя файла",
+   "hi": "अमान्य फ़ाइल नाम",
+   "ko": "올바르지 않은 파일 이름",
+   "zh-Hans": "文件名无效",
+   "ja": "ファイル名が正しくありません"
   },
   "This is not a ScholarDesk backup file, or it is damaged.": {
    "fr": "Ce n’est pas un fichier de sauvegarde ScholarDesk, ou il est endommagé.",
-   "ar": "هذا ليس ملف نسخة احتياطية من ScholarDesk أو أنه تالف."
+   "ar": "هذا ليس ملف نسخة احتياطية من ScholarDesk أو أنه تالف.",
+   "es": "Este no es un archivo de copia de seguridad de ScholarDesk o está dañado.",
+   "pt-BR": "Este não é um arquivo de backup do ScholarDesk, ou está danificado.",
+   "de": "Dies ist keine ScholarDesk-Backup-Datei, oder sie ist beschädigt.",
+   "tr": "Bu bir ScholarDesk yedek dosyası değil veya bozuk.",
+   "ru": "Это не файл резервной копии ScholarDesk, или он повреждён.",
+   "hi": "यह ScholarDesk बैकअप फ़ाइल नहीं है, या खराब हो गई है।",
+   "ko": "ScholarDesk 백업 파일이 아니거나 손상되었어요.",
+   "zh-Hans": "这不是 ScholarDesk 备份文件，或文件已损坏。",
+   "ja": "ScholarDeskのバックアップファイルではないか、破損しています。"
   },
   "This backup is from a newer version of ScholarDesk. Update the app first.": {
    "fr": "Cette sauvegarde provient d’une version plus récente de ScholarDesk. Mettez d’abord l’application à jour.",
-   "ar": "هذه النسخة الاحتياطية من إصدار أحدث من ScholarDesk. حدّث التطبيق أولًا."
+   "ar": "هذه النسخة الاحتياطية من إصدار أحدث من ScholarDesk. حدّث التطبيق أولًا.",
+   "es": "Esta copia de seguridad es de una versión más reciente de ScholarDesk. Primero actualiza la aplicación.",
+   "pt-BR": "Este backup é de uma versão mais nova do ScholarDesk. Atualize o app primeiro.",
+   "de": "Dieses Backup stammt von einer neueren Version von ScholarDesk. Aktualisieren Sie zuerst die App.",
+   "tr": "Bu yedek ScholarDesk'in daha yeni bir sürümünden. Önce uygulamayı güncelleyin.",
+   "ru": "Эта резервная копия создана в более новой версии ScholarDesk. Сначала обновите приложение.",
+   "hi": "यह बैकअप ScholarDesk के नए वर्शन का है। पहले ऐप अपडेट करें।",
+   "ko": "이 백업은 더 최신 버전의 ScholarDesk에서 만들어졌어요. 먼저 앱을 업데이트하세요.",
+   "zh-Hans": "此备份来自更新版本的 ScholarDesk。请先更新应用。",
+   "ja": "このバックアップは、より新しいバージョンのScholarDeskで作成されたものです。先にアプリを更新してください。"
   },
   "This backup was made by a different version of ScholarDesk and cannot be read.": {
    "fr": "Cette sauvegarde a été faite par une autre version de ScholarDesk et ne peut pas être lue.",
-   "ar": "أُنشئت هذه النسخة بإصدار مختلف من ScholarDesk ولا يمكن قراءتها."
+   "ar": "أُنشئت هذه النسخة بإصدار مختلف من ScholarDesk ولا يمكن قراءتها.",
+   "es": "Esta copia de seguridad se hizo con otra versión de ScholarDesk y no se puede leer.",
+   "pt-BR": "Este backup foi feito por uma versão diferente do ScholarDesk e não pode ser lido.",
+   "de": "Dieses Backup wurde mit einer anderen Version von ScholarDesk erstellt und kann nicht gelesen werden.",
+   "tr": "Bu yedek ScholarDesk'in farklı bir sürümüyle alınmış ve okunamıyor.",
+   "ru": "Эта резервная копия создана другой версией ScholarDesk и не может быть прочитана.",
+   "hi": "यह बैकअप ScholarDesk के किसी दूसरे वर्शन से बना था और पढ़ा नहीं जा सकता।",
+   "ko": "이 백업은 다른 버전의 ScholarDesk에서 만들어져 읽을 수 없어요.",
+   "zh-Hans": "此备份由不同版本的 ScholarDesk 创建，无法读取。",
+   "ja": "このバックアップは別のバージョンのScholarDeskで作成されたため、読み取れません。"
   },
   "Could not reach the update server. Check your connection.": {
    "fr": "Impossible de joindre le serveur de mises à jour. Vérifiez votre connexion.",
-   "ar": "تعذّر الوصول إلى خادم التحديثات. تحقق من اتصالك."
+   "ar": "تعذّر الوصول إلى خادم التحديثات. تحقق من اتصالك.",
+   "es": "No se pudo acceder al servidor de actualizaciones. Comprueba tu conexión.",
+   "pt-BR": "Não foi possível acessar o servidor de atualizações. Confira sua conexão.",
+   "de": "Der Update-Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung.",
+   "tr": "Güncelleme sunucusuna ulaşılamadı. Bağlantınızı kontrol edin.",
+   "ru": "Не удалось связаться с сервером обновлений. Проверьте подключение.",
+   "hi": "अपडेट सर्वर तक पहुँचा नहीं जा सका। अपना कनेक्शन जाँचें।",
+   "ko": "업데이트 서버에 연결할 수 없어요. 연결 상태를 확인하세요.",
+   "zh-Hans": "无法连接到更新服务器。请检查您的网络连接。",
+   "ja": "アップデートサーバーに接続できませんでした。接続を確認してください。"
   },
   "The update server did not answer as expected.": {
    "fr": "Le serveur de mises à jour n’a pas répondu comme prévu.",
-   "ar": "لم يردّ خادم التحديثات كما هو متوقع."
+   "ar": "لم يردّ خادم التحديثات كما هو متوقع.",
+   "es": "El servidor de actualizaciones no respondió como se esperaba.",
+   "pt-BR": "O servidor de atualizações não respondeu como esperado.",
+   "de": "Der Update-Server hat nicht wie erwartet geantwortet.",
+   "tr": "Güncelleme sunucusu beklenen yanıtı vermedi.",
+   "ru": "Сервер обновлений ответил не так, как ожидалось.",
+   "hi": "अपडेट सर्वर ने अपेक्षित जवाब नहीं दिया।",
+   "ko": "업데이트 서버가 예상과 다르게 응답했어요.",
+   "zh-Hans": "更新服务器没有按预期响应。",
+   "ja": "アップデートサーバーから想定どおりの応答がありませんでした。"
   },
   "The update information was not understood.": {
    "fr": "Les informations de mise à jour n’ont pas été comprises.",
-   "ar": "لم تُفهم معلومات التحديث."
+   "ar": "لم تُفهم معلومات التحديث.",
+   "es": "No se entendió la información de actualización.",
+   "pt-BR": "As informações da atualização não foram compreendidas.",
+   "de": "Die Update-Informationen wurden nicht verstanden.",
+   "tr": "Güncelleme bilgisi anlaşılamadı.",
+   "ru": "Не удалось распознать информацию об обновлении.",
+   "hi": "अपडेट की जानकारी समझी नहीं जा सकी।",
+   "ko": "업데이트 정보를 해석할 수 없어요.",
+   "zh-Hans": "无法识别更新信息。",
+   "ja": "アップデート情報を解釈できませんでした。"
   },
   "An encrypted file was changed or damaged.": {
    "fr": "Un fichier chiffré a été modifié ou endommagé.",
-   "ar": "ملف مشفّر تم تغييره أو تلفه."
+   "ar": "ملف مشفّر تم تغييره أو تلفه.",
+   "es": "Un archivo cifrado fue modificado o dañado.",
+   "pt-BR": "Um arquivo criptografado foi alterado ou danificado.",
+   "de": "Eine verschlüsselte Datei wurde verändert oder beschädigt.",
+   "tr": "Şifreli bir dosya değiştirilmiş veya bozulmuş.",
+   "ru": "Зашифрованный файл был изменён или повреждён.",
+   "hi": "एक एन्क्रिप्टेड फ़ाइल बदल गई है या खराब हो गई है।",
+   "ko": "암호화된 파일이 변경되었거나 손상되었어요.",
+   "zh-Hans": "有一个加密文件已被更改或损坏。",
+   "ja": "暗号化されたファイルが変更されたか、破損しています。"
   },
   "Ollama is not running.": {
    "fr": "Ollama n’est pas en cours d’exécution.",
-   "ar": "Ollama لا يعمل."
+   "ar": "Ollama لا يعمل.",
+   "es": "Ollama no se está ejecutando.",
+   "pt-BR": "O Ollama não está em execução.",
+   "de": "Ollama läuft nicht.",
+   "tr": "Ollama çalışmıyor.",
+   "ru": "Ollama не запущена.",
+   "hi": "Ollama नहीं चल रहा है।",
+   "ko": "Ollama가 실행 중이 아니에요.",
+   "zh-Hans": "Ollama 未在运行。",
+   "ja": "Ollamaが実行されていません。"
   },
   "No host address was given.": {
    "fr": "Aucune adresse d’hôte n’a été donnée.",
-   "ar": "لم يُعطَ عنوان مضيف."
+   "ar": "لم يُعطَ عنوان مضيف.",
+   "es": "No se indicó ninguna dirección de anfitrión.",
+   "pt-BR": "Nenhum endereço de host foi informado.",
+   "de": "Es wurde keine Host-Adresse angegeben.",
+   "tr": "Sunucu adresi verilmedi.",
+   "ru": "Адрес хоста не указан.",
+   "hi": "कोई होस्ट पता नहीं दिया गया।",
+   "ko": "호스트 주소가 입력되지 않았어요.",
+   "zh-Hans": "未提供主机地址。",
+   "ja": "ホストのアドレスが指定されていません。"
   },
   "The vault is not set up.": {
    "fr": "Le coffre n’est pas configuré.",
-   "ar": "الخزنة غير مُعدّة."
+   "ar": "الخزنة غير مُعدّة.",
+   "es": "La bóveda no está configurada.",
+   "pt-BR": "O cofre não está configurado.",
+   "de": "Der Tresor ist nicht eingerichtet.",
+   "tr": "Kasa kurulmamış.",
+   "ru": "Хранилище не настроено.",
+   "hi": "वॉल्ट सेट अप नहीं है।",
+   "ko": "보관함이 설정되어 있지 않아요.",
+   "zh-Hans": "保险库尚未设置。",
+   "ja": "保管庫が設定されていません。"
   },
   "That queue item does not exist.": {
    "fr": "Cet élément de la file n’existe pas.",
-   "ar": "عنصر القائمة هذا غير موجود."
+   "ar": "عنصر القائمة هذا غير موجود.",
+   "es": "Ese elemento de la cola no existe.",
+   "pt-BR": "Esse item da fila não existe.",
+   "de": "Dieses Element der Liste existiert nicht.",
+   "tr": "Böyle bir sıra öğesi yok.",
+   "ru": "Такого элемента очереди не существует.",
+   "hi": "वह कतार आइटम मौजूद नहीं है।",
+   "ko": "해당 대기열 항목이 존재하지 않아요.",
+   "zh-Hans": "该队列项目不存在。",
+   "ja": "そのキューの項目は存在しません。"
   },
   "No search model is listed in the catalog.": {
    "fr": "Aucun modèle de recherche n’est listé dans le catalogue.",
-   "ar": "لا يوجد نموذج بحث في الفهرس."
+   "ar": "لا يوجد نموذج بحث في الفهرس.",
+   "es": "No hay ningún modelo de búsqueda en el catálogo.",
+   "pt-BR": "Nenhum modelo de busca está listado no catálogo.",
+   "de": "Im Katalog ist kein Suchmodell aufgeführt.",
+   "tr": "Katalogda listelenmiş bir arama modeli yok.",
+   "ru": "В каталоге нет поисковой модели.",
+   "hi": "कैटलॉग में कोई सर्च मॉडल सूचीबद्ध नहीं है।",
+   "ko": "카탈로그에 검색 모델이 없어요.",
+   "zh-Hans": "目录中没有列出搜索模型。",
+   "ja": "カタログに検索モデルが登録されていません。"
   },
   "This file is not an encrypted ScholarDesk file, or it is damaged.": {
    "fr": "Ce n’est pas un fichier chiffré ScholarDesk, ou il est endommagé.",
-   "ar": "هذا ليس ملفًا مشفّرًا من ScholarDesk أو أنه تالف."
+   "ar": "هذا ليس ملفًا مشفّرًا من ScholarDesk أو أنه تالف.",
+   "es": "Este no es un archivo cifrado de ScholarDesk o está dañado.",
+   "pt-BR": "Este arquivo não é um arquivo criptografado do ScholarDesk, ou está danificado.",
+   "de": "Dies ist keine verschlüsselte ScholarDesk-Datei, oder sie ist beschädigt.",
+   "tr": "Bu dosya şifreli bir ScholarDesk dosyası değil veya bozuk.",
+   "ru": "Это не зашифрованный файл ScholarDesk, или он повреждён.",
+   "hi": "यह ScholarDesk की एन्क्रिप्टेड फ़ाइल नहीं है, या खराब हो गई है।",
+   "ko": "암호화된 ScholarDesk 파일이 아니거나 손상되었어요.",
+   "zh-Hans": "此文件不是 ScholarDesk 加密文件，或文件已损坏。",
+   "ja": "暗号化されたScholarDeskファイルではないか、破損しています。"
   },
   "This encrypted file is empty or cut short.": {
    "fr": "Ce fichier chiffré est vide ou tronqué.",
-   "ar": "هذا الملف المشفّر فارغ أو مقطوع."
+   "ar": "هذا الملف المشفّر فارغ أو مقطوع.",
+   "es": "Este archivo cifrado está vacío o incompleto.",
+   "pt-BR": "Este arquivo criptografado está vazio ou foi cortado.",
+   "de": "Diese verschlüsselte Datei ist leer oder abgeschnitten.",
+   "tr": "Bu şifreli dosya boş veya yarım kalmış.",
+   "ru": "Этот зашифрованный файл пуст или обрезан.",
+   "hi": "यह एन्क्रिप्टेड फ़ाइल खाली है या अधूरी कटी हुई है।",
+   "ko": "이 암호화 파일이 비어 있거나 중간에 끊겼어요.",
+   "zh-Hans": "此加密文件为空或被截断。",
+   "ja": "この暗号化ファイルは空か、途中で途切れています。"
   },
   "A task did not stop in time. Try again in a moment.": {
    "fr": "Une tâche ne s’est pas arrêtée à temps. Réessayez dans un instant.",
-   "ar": "لم تتوقف مهمة في الوقت المناسب. حاول بعد لحظة."
+   "ar": "لم تتوقف مهمة في الوقت المناسب. حاول بعد لحظة.",
+   "es": "Una tarea no se detuvo a tiempo. Inténtalo de nuevo en un momento.",
+   "pt-BR": "Uma tarefa não parou a tempo. Tente de novo em instantes.",
+   "de": "Eine Aufgabe wurde nicht rechtzeitig beendet. Versuchen Sie es gleich noch einmal.",
+   "tr": "Bir görev zamanında durmadı. Biraz sonra tekrar deneyin.",
+   "ru": "Задача не остановилась вовремя. Повторите попытку через мгновение.",
+   "hi": "कोई कार्य समय पर नहीं रुका। थोड़ी देर बाद फिर कोशिश करें।",
+   "ko": "작업이 제때 중지되지 않았어요. 잠시 후 다시 시도하세요.",
+   "zh-Hans": "有一项任务未能及时停止。请稍后再试。",
+   "ja": "タスクが時間内に停止しませんでした。しばらくしてから、もう一度お試しください。"
   },
   "That document does not exist.": {
    "fr": "Ce document n’existe pas.",
-   "ar": "هذا المستند غير موجود."
+   "ar": "هذا المستند غير موجود.",
+   "es": "Ese documento no existe.",
+   "pt-BR": "Esse documento não existe.",
+   "de": "Dieses Dokument existiert nicht.",
+   "tr": "Böyle bir belge yok.",
+   "ru": "Такого документа не существует.",
+   "hi": "वह दस्तावेज़ मौजूद नहीं है।",
+   "ko": "해당 문서가 존재하지 않아요.",
+   "zh-Hans": "该文档不存在。",
+   "ja": "そのドキュメントは存在しません。"
   }
  },
  "patterns": [
   {
    "re": "^This document changed \\(now version (\\d+)\\)\\. Reload and try again\\.$",
    "fr": "Ce document a changé (version {1} maintenant). Rechargez et réessayez.",
-   "ar": "تغيّر هذا المستند (الإصدار {1} الآن). أعد التحميل وحاول مجددًا."
+   "ar": "تغيّر هذا المستند (الإصدار {1} الآن). أعد التحميل وحاول مجددًا.",
+   "es": "Este documento cambió (ahora es la versión {1}). Recarga e inténtalo de nuevo.",
+   "pt-BR": "Este documento mudou (agora na versão {1}). Recarregue e tente de novo.",
+   "de": "Dieses Dokument hat sich geändert (jetzt Version {1}). Laden Sie neu und versuchen Sie es erneut.",
+   "tr": "Bu belge değişti (şimdi {1}. sürüm). Yeniden yükleyip tekrar deneyin.",
+   "ru": "Этот документ изменился (теперь версия {1}). Перезагрузите и повторите попытку.",
+   "hi": "इस दस्तावेज़ में बदलाव हुआ है (अब वर्शन {1})। रीलोड करें और फिर कोशिश करें।",
+   "ko": "이 문서가 변경되었어요(현재 버전: {1}). 새로고침한 후 다시 시도하세요.",
+   "zh-Hans": "该文档已更改（现为版本 {1}）。请重新加载后再试。",
+   "ja": "このドキュメントは変更されました（現在はバージョン{1}）。再読み込みして、もう一度お試しください。"
   },
   {
    "re": "^A branch called (.+) already exists\\.$",
    "fr": "Une branche nommée {1} existe déjà.",
-   "ar": "يوجد فرع باسم {1} بالفعل."
+   "ar": "يوجد فرع باسم {1} بالفعل.",
+   "es": "Ya existe una rama llamada {1}.",
+   "pt-BR": "Já existe uma ramificação chamada {1}.",
+   "de": "Ein Zweig namens {1} existiert bereits.",
+   "tr": "{1} adında bir dal zaten var.",
+   "ru": "Ветка с названием {1} уже существует.",
+   "hi": "{1} नाम की ब्रांच पहले से मौजूद है।",
+   "ko": "브랜치 이름이 이미 있어요: {1}",
+   "zh-Hans": "名为 {1} 的分支已存在。",
+   "ja": "{1}という名前のブランチはすでに存在します。"
   },
   {
    "re": "^Unknown model: (.+)$",
    "fr": "Modèle inconnu : {1}",
-   "ar": "نموذج غير معروف: {1}"
+   "ar": "نموذج غير معروف: {1}",
+   "es": "Modelo desconocido: {1}",
+   "pt-BR": "Modelo desconhecido: {1}",
+   "de": "Unbekanntes Modell: {1}",
+   "tr": "Bilinmeyen model: {1}",
+   "ru": "Неизвестная модель: {1}",
+   "hi": "अज्ञात मॉडल: {1}",
+   "ko": "알 수 없는 모델: {1}",
+   "zh-Hans": "未知模型：{1}",
+   "ja": "不明なモデル：{1}"
   },
   {
    "re": "^Unknown provider (.+)\\.$",
    "fr": "Fournisseur inconnu {1}.",
-   "ar": "مزوّد غير معروف {1}."
+   "ar": "مزوّد غير معروف {1}.",
+   "es": "Proveedor desconocido: {1}.",
+   "pt-BR": "Provedor desconhecido {1}.",
+   "de": "Unbekannter Anbieter {1}.",
+   "tr": "Bilinmeyen sağlayıcı: {1}.",
+   "ru": "Неизвестный провайдер {1}.",
+   "hi": "अज्ञात प्रोवाइडर {1}।",
+   "ko": "알 수 없는 제공자: {1}",
+   "zh-Hans": "未知提供方 {1}。",
+   "ja": "不明なプロバイダー {1}。"
   },
   {
    "re": "^Unknown quick action (.+)\\.$",
    "fr": "Action rapide inconnue {1}.",
-   "ar": "إجراء سريع غير معروف {1}."
+   "ar": "إجراء سريع غير معروف {1}.",
+   "es": "Acción rápida desconocida: {1}.",
+   "pt-BR": "Ação rápida desconhecida {1}.",
+   "de": "Unbekannte Schnellaktion {1}.",
+   "tr": "Bilinmeyen hızlı eylem: {1}.",
+   "ru": "Неизвестное быстрое действие {1}.",
+   "hi": "अज्ञात त्वरित कार्रवाई {1}।",
+   "ko": "알 수 없는 빠른 동작: {1}",
+   "zh-Hans": "未知快捷操作 {1}。",
+   "ja": "不明なクイックアクション {1}。"
   },
   {
    "re": "^Unknown theme (.+)\\. Available: (.+)\\.$",
    "fr": "Thème inconnu {1}. Disponibles : {2}.",
-   "ar": "نمط غير معروف {1}. المتاح: {2}."
+   "ar": "نمط غير معروف {1}. المتاح: {2}.",
+   "es": "Tema desconocido: {1}. Disponibles: {2}.",
+   "pt-BR": "Tema desconhecido {1}. Disponíveis: {2}.",
+   "de": "Unbekanntes Design {1}. Verfügbar: {2}.",
+   "tr": "Bilinmeyen tema: {1}. Kullanılabilir olanlar: {2}.",
+   "ru": "Неизвестная тема {1}. Доступны: {2}.",
+   "hi": "अज्ञात थीम {1}। उपलब्ध: {2}।",
+   "ko": "알 수 없는 테마: {1}. 사용 가능: {2}",
+   "zh-Hans": "未知主题 {1}。可用：{2}。",
+   "ja": "不明なテーマ {1}。利用可能：{2}。"
   },
   {
    "re": "^Unknown export format (.+)\\. Available: (.+)\\.$",
    "fr": "Format d’export inconnu {1}. Disponibles : {2}.",
-   "ar": "صيغة تصدير غير معروفة {1}. المتاح: {2}."
+   "ar": "صيغة تصدير غير معروفة {1}. المتاح: {2}.",
+   "es": "Formato de exportación desconocido: {1}. Disponibles: {2}.",
+   "pt-BR": "Formato de exportação desconhecido {1}. Disponíveis: {2}.",
+   "de": "Unbekanntes Exportformat {1}. Verfügbar: {2}.",
+   "tr": "Bilinmeyen dışa aktarma biçimi: {1}. Kullanılabilir olanlar: {2}.",
+   "ru": "Неизвестный формат экспорта {1}. Доступны: {2}.",
+   "hi": "अज्ञात एक्सपोर्ट फ़ॉर्मैट {1}। उपलब्ध: {2}।",
+   "ko": "알 수 없는 내보내기 형식: {1}. 사용 가능: {2}",
+   "zh-Hans": "未知导出格式 {1}。可用：{2}。",
+   "ja": "不明なエクスポート形式 {1}。利用可能：{2}。"
   },
   {
    "re": "^Use a passphrase of at least (\\d+) characters\\.$",
    "fr": "Utilisez une phrase secrète d’au moins {1} caractères.",
-   "ar": "استخدم عبارة مرور من {1} أحرف على الأقل."
+   "ar": "استخدم عبارة مرور من {1} أحرف على الأقل.",
+   "es": "Usa una frase de contraseña de al menos {1} caracteres.",
+   "pt-BR": "Use uma frase secreta com pelo menos {1} caracteres.",
+   "de": "Verwenden Sie eine Passphrase mit mindestens {1} Zeichen.",
+   "tr": "En az {1} karakterlik bir parola kullanın.",
+   "ru": "Используйте парольную фразу не короче {1} символов.",
+   "hi": "कम से कम {1} अक्षरों का पासफ़्रेज़ इस्तेमाल करें।",
+   "ko": "암호는 {1}자 이상으로 입력하세요.",
+   "zh-Hans": "请使用至少 {1} 个字符的密码短语。",
+   "ja": "{1}文字以上のパスフレーズを使用してください。"
   },
   {
    "re": "^Not enough free disk space: this pack needs about (.+) GB\\.$",
    "fr": "Espace disque insuffisant : ce pack demande environ {1} Go.",
-   "ar": "مساحة القرص غير كافية: تحتاج هذه الحزمة نحو {1} غيغابايت."
+   "ar": "مساحة القرص غير كافية: تحتاج هذه الحزمة نحو {1} غيغابايت.",
+   "es": "No hay suficiente espacio libre en el disco: este paquete necesita unos {1} GB.",
+   "pt-BR": "Espaço livre em disco insuficiente: este pacote precisa de cerca de {1} GB.",
+   "de": "Nicht genug freier Speicherplatz: Dieses Paket benötigt etwa {1} GB.",
+   "tr": "Yeterli boş disk alanı yok: bu paket yaklaşık {1} GB gerektirir.",
+   "ru": "Недостаточно свободного места на диске: этому пакету нужно около {1} ГБ.",
+   "hi": "डिस्क पर पर्याप्त खाली जगह नहीं है: इस पैक को लगभग {1} GB चाहिए।",
+   "ko": "디스크 여유 공간이 부족해요. 이 팩에는 약 {1}GB가 필요해요.",
+   "zh-Hans": "磁盘可用空间不足：此知识包需要约 {1} GB。",
+   "ja": "ディスクの空き容量が足りません。このパックには約{1} GBが必要です。"
   },
   {
    "re": "^The download failed \\(HTTP (\\d+)\\)\\.$",
    "fr": "Le téléchargement a échoué (HTTP {1}).",
-   "ar": "فشل التنزيل (HTTP {1})."
+   "ar": "فشل التنزيل (HTTP {1}).",
+   "es": "La descarga falló (HTTP {1}).",
+   "pt-BR": "O download falhou (HTTP {1}).",
+   "de": "Der Download ist fehlgeschlagen (HTTP {1}).",
+   "tr": "İndirme başarısız oldu (HTTP {1}).",
+   "ru": "Не удалось скачать (HTTP {1}).",
+   "hi": "डाउनलोड विफल रहा (HTTP {1})।",
+   "ko": "다운로드에 실패했어요(HTTP {1}).",
+   "zh-Hans": "下载失败（HTTP {1}）。",
+   "ja": "ダウンロードに失敗しました（HTTP {1}）。"
   },
   {
    "re": "^(\\d+) task\\(s\\) are still running\\. Wait for them to finish, or stop them and lock\\.$",
    "fr": "{1} tâche(s) sont encore en cours. Attendez leur fin, ou arrêtez-les et verrouillez.",
-   "ar": "ما زالت {1} مهمة قيد التنفيذ. انتظر انتهاءها أو أوقفها ثم اقفل."
+   "ar": "ما زالت {1} مهمة قيد التنفيذ. انتظر انتهاءها أو أوقفها ثم اقفل.",
+   "es": "Aún hay {1} tarea(s) en curso. Espera a que terminen o deténlas y bloquea.",
+   "pt-BR": "{1} tarefa(s) ainda estão em andamento. Aguarde o término delas ou pare-as e bloqueie.",
+   "de": "{1} Aufgabe(n) laufen noch. Warten Sie, bis sie fertig sind, oder stoppen Sie sie und sperren Sie dann.",
+   "tr": "{1} görev hâlâ çalışıyor. Bitmelerini bekleyin veya durdurup kilitleyin.",
+   "ru": "Задач, которые ещё выполняются: {1}. Дождитесь их завершения или остановите их и заблокируйте.",
+   "hi": "{1} कार्य अभी चल रहे हैं। उनके पूरे होने तक प्रतीक्षा करें, या उन्हें रोककर लॉक करें।",
+   "ko": "작업 {1}개가 아직 실행 중이에요. 끝날 때까지 기다리거나, 중지한 후 잠그세요.",
+   "zh-Hans": "仍有 {1} 个任务正在运行。请等待它们完成，或停止它们后再锁定。",
+   "ja": "{1}件のタスクがまだ実行中です。完了するまで待つか、停止してからロックしてください。"
   },
   {
    "re": "^Not enough free memory to load this model: (.+)\\. Close other programs or pick a smaller model\\.$",
    "fr": "Mémoire insuffisante pour charger ce modèle : {1}. Fermez d’autres programmes ou choisissez un modèle plus petit.",
-   "ar": "لا توجد ذاكرة كافية لتحميل هذا النموذج: {1}. أغلق برامج أخرى أو اختر نموذجًا أصغر."
+   "ar": "لا توجد ذاكرة كافية لتحميل هذا النموذج: {1}. أغلق برامج أخرى أو اختر نموذجًا أصغر.",
+   "es": "No hay suficiente memoria libre para cargar este modelo: {1}. Cierra otros programas o elige un modelo más pequeño.",
+   "pt-BR": "Memória livre insuficiente para carregar este modelo: {1}. Feche outros programas ou escolha um modelo menor.",
+   "de": "Nicht genug freier Speicher, um dieses Modell zu laden: {1}. Schließen Sie andere Programme oder wählen Sie ein kleineres Modell.",
+   "tr": "Bu modeli yüklemek için yeterli boş bellek yok: {1}. Diğer programları kapatın veya daha küçük bir model seçin.",
+   "ru": "Недостаточно свободной памяти для загрузки этой модели: {1}. Закройте другие программы или выберите модель поменьше.",
+   "hi": "इस मॉडल को लोड करने के लिए पर्याप्त खाली मेमोरी नहीं है: {1}। दूसरे प्रोग्राम बंद करें या छोटा मॉडल चुनें।",
+   "ko": "이 모델을 불러올 메모리가 부족해요: {1}. 다른 프로그램을 닫거나 더 작은 모델을 선택하세요.",
+   "zh-Hans": "可用内存不足，无法加载此模型：{1}。请关闭其他程序或选择更小的模型。",
+   "ja": "このモデルを読み込むための空きメモリが足りません：{1}。他のプログラムを閉じるか、より小さいモデルを選択してください。"
   },
   {
    "re": "^The model could not be loaded: (.+)$",
    "fr": "Le modèle n’a pas pu être chargé : {1}",
-   "ar": "تعذّر تحميل النموذج: {1}"
+   "ar": "تعذّر تحميل النموذج: {1}",
+   "es": "No se pudo cargar el modelo: {1}",
+   "pt-BR": "Não foi possível carregar o modelo: {1}",
+   "de": "Das Modell konnte nicht geladen werden: {1}",
+   "tr": "Model yüklenemedi: {1}",
+   "ru": "Не удалось загрузить модель: {1}",
+   "hi": "मॉडल लोड नहीं हो सका: {1}",
+   "ko": "모델을 불러오지 못했어요: {1}",
+   "zh-Hans": "无法加载模型：{1}",
+   "ja": "モデルを読み込めませんでした：{1}"
   },
   {
    "re": "^Files of type '(.*)' are not supported\\. Supported: (.+)$",
    "fr": "Les fichiers de type « {1} » ne sont pas pris en charge. Pris en charge : {2}",
-   "ar": "ملفات من نوع «{1}» غير مدعومة. المدعوم: {2}"
+   "ar": "ملفات من نوع «{1}» غير مدعومة. المدعوم: {2}",
+   "es": "Los archivos de tipo «{1}» no son compatibles. Compatibles: {2}",
+   "pt-BR": "Arquivos do tipo '{1}' não são compatíveis. Compatíveis: {2}",
+   "de": "Dateien vom Typ „{1}“ werden nicht unterstützt. Unterstützt: {2}",
+   "tr": "'{1}' türündeki dosyalar desteklenmiyor. Desteklenenler: {2}",
+   "ru": "Файлы типа «{1}» не поддерживаются. Поддерживаются: {2}",
+   "hi": "'{1}' प्रकार की फ़ाइलें समर्थित नहीं हैं। समर्थित: {2}",
+   "ko": "'{1}' 형식의 파일은 지원하지 않아요. 지원 형식: {2}",
+   "zh-Hans": "不支持“{1}”类型的文件。支持的类型：{2}",
+   "ja": "「{1}」形式のファイルには対応していません。対応形式：{2}"
   },
   {
    "re": "^This file could not be read \\((.+)\\)\\. It may be damaged or password protected\\.$",
    "fr": "Ce fichier n’a pas pu être lu ({1}). Il est peut-être endommagé ou protégé par mot de passe.",
-   "ar": "تعذّرت قراءة هذا الملف ({1}). قد يكون تالفًا أو محميًا بكلمة مرور."
+   "ar": "تعذّرت قراءة هذا الملف ({1}). قد يكون تالفًا أو محميًا بكلمة مرور.",
+   "es": "No se pudo leer este archivo ({1}). Puede estar dañado o protegido con contraseña.",
+   "pt-BR": "Não foi possível ler este arquivo ({1}). Ele pode estar danificado ou protegido por senha.",
+   "de": "Diese Datei konnte nicht gelesen werden ({1}). Sie ist möglicherweise beschädigt oder passwortgeschützt.",
+   "tr": "Bu dosya okunamadı ({1}). Bozuk veya parola korumalı olabilir.",
+   "ru": "Не удалось прочитать этот файл ({1}). Возможно, он повреждён или защищён паролем.",
+   "hi": "यह फ़ाइल पढ़ी नहीं जा सकी ({1})। यह खराब या पासवर्ड से सुरक्षित हो सकती है।",
+   "ko": "이 파일을 읽을 수 없어요({1}). 손상되었거나 암호로 보호되어 있을 수 있어요.",
+   "zh-Hans": "无法读取此文件（{1}）。它可能已损坏或受密码保护。",
+   "ja": "このファイルを読み取れませんでした（{1}）。破損しているか、パスワードで保護されている可能性があります。"
   },
   {
    "re": "^The PDF could not be produced: (.+)$",
    "fr": "Le PDF n’a pas pu être créé : {1}",
-   "ar": "تعذّر إنشاء ملف PDF: {1}"
+   "ar": "تعذّر إنشاء ملف PDF: {1}",
+   "es": "No se pudo crear el PDF: {1}",
+   "pt-BR": "Não foi possível gerar o PDF: {1}",
+   "de": "Das PDF konnte nicht erstellt werden: {1}",
+   "tr": "PDF oluşturulamadı: {1}",
+   "ru": "Не удалось создать PDF: {1}",
+   "hi": "PDF नहीं बन सकी: {1}",
+   "ko": "PDF를 만들지 못했어요: {1}",
+   "zh-Hans": "无法生成 PDF：{1}",
+   "ja": "PDFを作成できませんでした：{1}"
   },
   {
    "re": "^(.+) export is only available for (.+)\\.$",
    "fr": "L’export {1} n’est disponible que pour {2}.",
-   "ar": "تصدير {1} متاح فقط لـ {2}."
+   "ar": "تصدير {1} متاح فقط لـ {2}.",
+   "es": "La exportación a {1} solo está disponible para {2}.",
+   "pt-BR": "A exportação para {1} só está disponível para {2}.",
+   "de": "Der Export als {1} ist nur für {2} verfügbar.",
+   "tr": "{1} dışa aktarımı yalnızca şunlar için kullanılabilir: {2}.",
+   "ru": "Экспорт в {1} доступен только для {2}.",
+   "hi": "{1} एक्सपोर्ट केवल {2} के लिए उपलब्ध है।",
+   "ko": "{1} 내보내기는 다음 항목에서만 사용할 수 있어요: {2}",
+   "zh-Hans": "{1} 导出仅适用于{2}。",
+   "ja": "{1}のエクスポートは{2}でのみ利用できます。"
   },
   {
    "re": "^could not reach the model: (.+)$",
    "fr": "impossible de joindre le modèle : {1}",
-   "ar": "تعذّر الوصول إلى النموذج: {1}"
+   "ar": "تعذّر الوصول إلى النموذج: {1}",
+   "es": "no se pudo acceder al modelo: {1}",
+   "pt-BR": "não foi possível acessar o modelo: {1}",
+   "de": "Das Modell ist nicht erreichbar: {1}",
+   "tr": "modele ulaşılamadı: {1}",
+   "ru": "не удалось связаться с моделью: {1}",
+   "hi": "मॉडल तक पहुँचा नहीं जा सका: {1}",
+   "ko": "모델에 연결할 수 없어요: {1}",
+   "zh-Hans": "无法连接到模型：{1}",
+   "ja": "モデルに接続できませんでした：{1}"
   },
   {
    "re": "^model server error (\\d+): (.+)$",
    "fr": "erreur du serveur de modèle {1} : {2}",
-   "ar": "خطأ في خادم النموذج {1}: {2}"
+   "ar": "خطأ في خادم النموذج {1}: {2}",
+   "es": "error del servidor del modelo {1}: {2}",
+   "pt-BR": "erro do servidor de modelos {1}: {2}",
+   "de": "Fehler des Modellservers {1}: {2}",
+   "tr": "model sunucusu hatası {1}: {2}",
+   "ru": "ошибка сервера модели {1}: {2}",
+   "hi": "मॉडल सर्वर त्रुटि {1}: {2}",
+   "ko": "모델 서버 오류 {1}: {2}",
+   "zh-Hans": "模型服务器错误 {1}：{2}",
+   "ja": "モデルサーバーのエラー {1}：{2}"
   },
   {
    "re": "^model did not return valid JSON: (.+)$",
    "fr": "le modèle n’a pas renvoyé de JSON valide : {1}",
-   "ar": "لم يُرجع النموذج JSON صالحًا: {1}"
+   "ar": "لم يُرجع النموذج JSON صالحًا: {1}",
+   "es": "el modelo no devolvió un JSON válido: {1}",
+   "pt-BR": "o modelo não retornou um JSON válido: {1}",
+   "de": "Das Modell hat kein gültiges JSON geliefert: {1}",
+   "tr": "model geçerli JSON döndürmedi: {1}",
+   "ru": "модель не вернула корректный JSON: {1}",
+   "hi": "मॉडल ने वैध JSON नहीं लौटाया: {1}",
+   "ko": "모델이 올바른 JSON을 반환하지 않았어요: {1}",
+   "zh-Hans": "模型没有返回有效的 JSON：{1}",
+   "ja": "モデルが有効なJSONを返しませんでした：{1}"
   },
   {
    "re": "^That is too large: up to (\\d+) rows and (\\d+) columns are supported\\.$",
    "fr": "C’est trop grand : jusqu’à {1} lignes et {2} colonnes sont prises en charge.",
-   "ar": "هذا كبير جدًا: يُدعم حتى {1} صفًا و{2} عمودًا."
+   "ar": "هذا كبير جدًا: يُدعم حتى {1} صفًا و{2} عمودًا.",
+   "es": "Es demasiado grande: se admiten hasta {1} filas y {2} columnas.",
+   "pt-BR": "Isso é grande demais: há suporte para até {1} linhas e {2} colunas.",
+   "de": "Das ist zu groß: Unterstützt werden bis zu {1} Zeilen und {2} Spalten.",
+   "tr": "Bu çok büyük: en fazla {1} satır ve {2} sütun desteklenir.",
+   "ru": "Слишком большой объём: поддерживается до {1} строк и {2} столбцов.",
+   "hi": "यह बहुत बड़ा है: अधिकतम {1} पंक्तियाँ और {2} कॉलम समर्थित हैं।",
+   "ko": "너무 커요. 최대 {1}행, {2}열까지 지원해요.",
+   "zh-Hans": "内容过大：最多支持 {1} 行和 {2} 列。",
+   "ja": "サイズが大きすぎます。最大{1}行、{2}列までに対応しています。"
   },
   {
    "re": "^Change (\\d+) could not be applied: (.+)$",
    "fr": "Le changement {1} n’a pas pu être appliqué : {2}",
-   "ar": "تعذّر تطبيق التغيير {1}: {2}"
+   "ar": "تعذّر تطبيق التغيير {1}: {2}",
+   "es": "No se pudo aplicar el cambio {1}: {2}",
+   "pt-BR": "Não foi possível aplicar a alteração {1}: {2}",
+   "de": "Änderung {1} konnte nicht angewendet werden: {2}",
+   "tr": "{1}. değişiklik uygulanamadı: {2}",
+   "ru": "Не удалось применить изменение {1}: {2}",
+   "hi": "बदलाव {1} लागू नहीं हो सका: {2}",
+   "ko": "변경 {1} 적용 실패: {2}",
+   "zh-Hans": "无法应用更改 {1}：{2}",
+   "ja": "変更{1}を適用できませんでした：{2}"
   },
   {
    "re": "^Version (\\d+) does not exist\\.$",
    "fr": "La version {1} n’existe pas.",
-   "ar": "الإصدار {1} غير موجود."
+   "ar": "الإصدار {1} غير موجود.",
+   "es": "La versión {1} no existe.",
+   "pt-BR": "A versão {1} não existe.",
+   "de": "Version {1} existiert nicht.",
+   "tr": "{1}. sürüm yok.",
+   "ru": "Версии {1} не существует.",
+   "hi": "वर्शन {1} मौजूद नहीं है।",
+   "ko": "존재하지 않는 버전이에요: {1}",
+   "zh-Hans": "版本 {1} 不存在。",
+   "ja": "バージョン{1}は存在しません。"
   },
   {
    "re": "^There is no branch called (.+)\\.$",
    "fr": "Il n’y a pas de branche nommée {1}.",
-   "ar": "لا يوجد فرع باسم {1}."
+   "ar": "لا يوجد فرع باسم {1}.",
+   "es": "No existe ninguna rama llamada {1}.",
+   "pt-BR": "Não há ramificação chamada {1}.",
+   "de": "Es gibt keinen Zweig namens {1}.",
+   "tr": "{1} adında bir dal yok.",
+   "ru": "Ветки с названием {1} нет.",
+   "hi": "{1} नाम की कोई ब्रांच नहीं है।",
+   "ko": "해당 이름의 브랜치가 없어요: {1}",
+   "zh-Hans": "没有名为 {1} 的分支。",
+   "ja": "{1}という名前のブランチはありません。"
   }
  ]
 }

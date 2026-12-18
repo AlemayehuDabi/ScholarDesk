@@ -1,0 +1,54 @@
+/* Bookcloth cover, cool paper inside, brass only where it means something.
+   The same palette as the desktop app. Every token is also a Tailwind utility (bg-cloth, text-ink…). */
+@theme static {
+  --color-cloth: #1f3d35;
+  --color-cloth-deep: #183029;
+  --color-cloth-raised: #284a41;
+  --color-cloth-rule: #37594f;
+  --color-cloth-text: #e8efeb;
+  --color-cloth-muted: #a9bdb5;
+
+  --color-paper: #f4f5f2;
+  --color-leaf: #fff;
+  --color-mist: #e8ebe6;
+  --color-rule: #d9ded7;
+  --color-rule-strong: #c3cbc3;
+
+  --color-ink: #16201c;
+  --color-ink-soft: #3a4541;
+  --color-muted: #5f6a65;
+
+  --color-brass: #b48a3a;
+  --color-brass-bright: #d4ad5f;
+  --color-brass-ink: #76591b;
+  --color-brass-wash: #f6eed9;
+  --color-brass-rule: #e3d0a3;
+
+  --color-ok: #2c7650;
+  --color-ok-wash: #e1efe6;
+  --color-bad: #a8322a;
+  --color-bad-wash: #f8e6e3;
+
+  --font-serif: var(--font-newsreader), var(--font-naskh), Georgia, serif;
+  --font-sans:
+    var(--font-plex), var(--font-plex-arabic), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --spacing-gutter: clamp(20px, 4.2vw, 60px);
+  --spacing-section: clamp(84px, 10.5vw, 164px);
+  --spacing-block: clamp(40px, 5vw, 68px);
+
+  --shadow-lift:
+    0 1px 1px rgba(20, 40, 34, 0.05), 0 10px 24px -8px rgba(20, 40, 34, 0.16),
+    0 36px 72px -28px rgba(20, 40, 34, 0.34);
+  --ease-page: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root {
+  --page-max: 1280px;
+}
+
+/* Arabic letters first, so Latin words inside Arabic text still use the Latin faces. */
+:root:lang(ar) {
+  --font-serif: var(--font-naskh), var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-plex-arabic), var(--font-plex), system-ui, sans-serif;
+}

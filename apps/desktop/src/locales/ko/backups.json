@@ -1,0 +1,23 @@
+{
+  "title": "프로젝트 백업",
+  "help": "프로젝트 전체(논문, 문서, 채팅, 플래시카드)를 파일 하나로 저장해 USB 메모리에 보관하고 다른 컴퓨터에서 복원할 수 있어요.",
+  "noProjects": "백업할 프로젝트가 아직 없어요.",
+  "project": "프로젝트",
+  "make": "백업",
+  "working": "작업 중…",
+  "made": "백업 저장됨: {{name}}",
+  "list": "이 컴퓨터의 백업",
+  "restore": "복원",
+  "restoreOne": "{{project}} 복원",
+  "saveCopy": "사본 저장…",
+  "saveCopyOne": "{{project}} 사본 저장",
+  "savedTo": "저장됨: {{where}}",
+  "delete": "삭제",
+  "deleteOne": "{{project}} 백업 삭제",
+  "confirmDelete": "{{name}} 항목을 삭제할까요?",
+  "restored": "“{{name}}”(으)로 복원했어요.",
+  "fromFile": "파일에서 복원",
+  "chooseFile": "백업 파일 선택…",
+  "pathLabel": "백업 파일 경로",
+  "error": "문제가 발생했어요: {{error}}"
+}

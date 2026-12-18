@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 
 from scholardesk.docmodel.blocks import ChartSpec  # noqa: E402
+from scholardesk.render.fonts import script_fonts  # noqa: E402
 from scholardesk.themes import Theme  # noqa: E402
 
 FONT_DIR = Path(__file__).resolve().parent.parent / "fonts"
@@ -51,6 +52,7 @@ class ChartRenderer:
         _register_fonts()
         self.theme = theme
         self.arabic = lang.startswith("ar")
+        self.script_fonts = script_fonts(lang)
 
     def render(
         self,
@@ -66,6 +68,7 @@ class ChartRenderer:
         family = [
             self.theme.fonts.arabicBody if self.arabic else self.theme.fonts.body,
             self.theme.fonts.arabicBody,
+            *self.script_fonts,
             "DejaVu Sans",
         ]
         with plt.rc_context(

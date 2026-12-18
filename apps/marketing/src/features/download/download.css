@@ -1,0 +1,120 @@
+.command-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--color-cloth-deep);
+  color: #dfe9e4;
+  font:
+    400 0.9375rem/1.5 ui-monospace,
+    "DejaVu Sans Mono",
+    monospace;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.platforms > div {
+  padding: 34px clamp(20px, 2.8vw, 40px) 38px;
+  border-inline-start: 1px solid var(--color-cloth-rule);
+}
+.platforms > div:first-child {
+  padding-inline-start: 0;
+  border: 0;
+}
+.platforms > div > .icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 22px;
+}
+.platforms h2 {
+  font: 400 2.25rem/1.1 var(--font-serif);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.platforms p {
+  color: var(--color-cloth-muted);
+  margin-bottom: 24px;
+  min-height: 3.2em;
+}
+.platforms .btn {
+  width: 100%;
+}
+.platforms .platform-alt {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.9375rem;
+}
+.dialog-mock {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(20, 40, 34, 0.1),
+    var(--shadow-lift);
+  background: var(--color-leaf);
+  font-size: 0.9688rem;
+}
+.dialog-mock > div {
+  padding: 26px 28px;
+}
+.dialog-mock .dialog-blue {
+  background: #2a5d8f;
+  color: #fff;
+}
+.dialog-mock .dialog-blue b {
+  font: 500 1.4rem/1.25 var(--font-sans);
+  display: block;
+  margin-bottom: 12px;
+}
+.setting-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 18px;
+  box-shadow: 0 0 0 1px rgba(20, 40, 34, 0.08);
+}
+.setting-row span:last-child {
+  padding: 6px 16px;
+  border-radius: 6px;
+  background: #e3e7e4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dialog-mock .dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.dialog-mock .dialog-actions span {
+  padding: 8px 20px;
+  border-radius: 4px;
+  background: #e9ecea;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.highlight-ring {
+  outline: 2.5px solid var(--color-brass);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+@media (max-width: 860px) {
+  .platforms {
+    grid-template-columns: 1fr;
+  }
+  .platforms > div,
+  .platforms > div:first-child {
+    padding: 30px 0;
+    border: 0;
+    border-top: 1px solid var(--color-cloth-rule);
+  }
+  .platforms p {
+    min-height: 0;
+  }
+}

@@ -112,11 +112,6 @@
           },
           "language": {
             "default": "en",
-            "enum": [
-              "en",
-              "fr",
-              "ar"
-            ],
             "title": "Language",
             "type": "string"
           },

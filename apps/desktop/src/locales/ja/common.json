@@ -1,0 +1,125 @@
+{
+  "app": {
+    "name": "ScholarDesk",
+    "tagline": "プライベートでオフラインの学習・執筆スタジオ"
+  },
+  "nav": {
+    "home": "ホーム",
+    "create": "作成",
+    "study": "学習",
+    "library": "ライブラリ",
+    "research": "リサーチ",
+    "models": "モデル",
+    "packs": "ナレッジパック",
+    "settings": "設定",
+    "chat": "チャット",
+    "recent": "最近使った項目",
+    "system": "このコンピューター"
+  },
+  "actions": {
+    "commandPalette": "操作を検索…",
+    "collapse": "パネルを折りたたむ",
+    "expand": "パネルを展開",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "retry": "再試行",
+    "stop": "停止",
+    "close": "閉じる",
+    "delete": "削除",
+    "undo": "元に戻す",
+    "redo": "やり直し",
+    "send": "送信",
+    "back": "戻る",
+    "next": "次へ"
+  },
+  "status": {
+    "backendOk": "エンジンの準備完了",
+    "backendDown": "エンジンに接続できません",
+    "connecting": "エンジンを起動中…",
+    "offline": "オフラインモード",
+    "online": "オンラインリサーチ オン",
+    "private": "データはこのコンピューターの外に出ません"
+  },
+  "settings": {
+    "title": "設定",
+    "language": "言語",
+    "theme": "テーマ",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "themeSystem": "システム",
+    "textSize": "文字サイズ",
+    "dyslexiaFont": "ディスレクシア対応フォント",
+    "online": "オンラインリサーチ",
+    "onlineHelp": "初期設定ではオフです。送信されるのは検索語のみで、ドキュメントがこのデバイスの外に出ることはありません。",
+    "contactEmail": "連絡先メールアドレス（任意）",
+    "contactEmailHelp": "一部の無料データベースでは、プログラムに問題が起きた際に連絡できるよう連絡先の入力を求められます。オンラインリサーチがオンのときだけ送信されます。"
+  },
+  "home": {
+    "welcome": "今日は何に取り組みますか？",
+    "recentTitle": "前回の続きから",
+    "startTitle": "新しく始める",
+    "todayTitle": "今日",
+    "studyDashboard": "学習ダッシュボード",
+    "cardsDue": "枚のフラッシュカードが復習待ち",
+    "dueHint": "短いセッションで記憶を保てます。",
+    "noneDue": "今日復習するカードはありません。",
+    "startReview": "復習を開始",
+    "streak": "{{count}}日連続で学習中",
+    "greeting": {
+      "morning": "おはようございます。",
+      "afternoon": "こんにちは。",
+      "evening": "こんばんは。"
+    },
+    "askLabel": "ライブラリに質問",
+    "askPlaceholder": "ドキュメントについて何でも質問できます…",
+    "askHint": "回答には出典のページが示されます。",
+    "ask": "質問する",
+    "suggestions": "おすすめの質問",
+    "chatRow": "チャット",
+    "tileDocTitle": "ドキュメントを作成",
+    "tileDocBody": "プロンプトからレポート、エッセイ、論文の章を作成",
+    "tileSlidesTitle": "PDFからスライド",
+    "tileSlidesBody": "章をスピーカーノート付きのスライドに変換",
+    "tileCardsTitle": "フラッシュカードを作成",
+    "tileCardsBody": "ドキュメント、章、ハイライトから作成",
+    "tileMatrixTitle": "論文を比較",
+    "tileMatrixBody": "複数の論文にまたがる文献マトリクスを作成",
+    "weakest": "苦手な分野：{{topic}}",
+    "lastWeek": "過去7日間"
+  },
+  "errors": {
+    "generic": "問題が発生しました。",
+    "notFound": "ページが見つかりません"
+  },
+  "palette": {
+    "title": "コマンドパレット",
+    "placeholder": "コマンドを入力…",
+    "empty": "一致する操作はありません",
+    "groups": {
+      "navigate": "移動",
+      "view": "表示",
+      "chat": "チャット",
+      "language": "言語"
+    },
+    "toggleTheme": "ダークモードを切り替え",
+    "toggleSidebar": "サイドバーを切り替え",
+    "toggleRightPanel": "サイドパネルを切り替え",
+    "newChat": "新しいチャット",
+    "goTo": "{{page}}に移動",
+    "switchTo": "言語を{{language}}に切り替え",
+    "lang": {
+      "en": "Switch language to English",
+      "fr": "Switch language to Français",
+      "ar": "Switch language to العربية",
+      "es": "Switch language to Español",
+      "pt-BR": "Switch language to Português (Brasil)",
+      "de": "Switch language to Deutsch",
+      "tr": "Switch language to Türkçe",
+      "ru": "Switch language to Русский",
+      "hi": "Switch language to हिन्दी",
+      "ko": "Switch language to 한국어",
+      "zh-Hans": "Switch language to 简体中文",
+      "ja": "Switch language to 日本語"
+    }
+  }
+}

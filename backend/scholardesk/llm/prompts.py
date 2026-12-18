@@ -18,8 +18,9 @@ from pathlib import Path
 
 from jinja2 import Environment, StrictUndefined
 
+from scholardesk.languages import english_name
+
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
-LANGUAGE_NAMES = {"en": "English", "fr": "French", "ar": "Arabic"}
 _env = Environment(
     undefined=StrictUndefined, keep_trailing_newline=False, trim_blocks=True, lstrip_blocks=True
 )
@@ -38,10 +39,7 @@ class Prompt:
         missing = [i for i in self.inputs if i not in vars]
         if missing:
             raise KeyError(f"prompt {self.name!r} missing inputs: {missing}")
-        vars.setdefault(
-            "language_name",
-            LANGUAGE_NAMES.get(str(vars.get("language", "en")), str(vars.get("language", "en"))),
-        )
+        vars.setdefault("language_name", english_name(str(vars.get("language", "en"))))
         return _env.from_string(self.body).render(**vars).strip()
 
 

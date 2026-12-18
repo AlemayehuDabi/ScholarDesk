@@ -22,6 +22,12 @@ from scholardesk.render.richtext import parse_inline
 from scholardesk.render.structure import is_slides, section_numbers
 from scholardesk.themes import Theme
 
+# HTML is opened on the reader's computer, so name common system fonts for scripts the theme fonts lack.
+SCRIPT_STACK = (
+    "'Noto Sans Devanagari', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK JP', "
+    "'Yu Gothic', 'Noto Sans CJK KR', 'Malgun Gothic'"
+)
+
 
 def e(s: str) -> str:
     return H.escape(s, quote=True)
@@ -58,9 +64,9 @@ def css(theme: Theme, rtl: bool) -> str:
     return f"""
 :root {{ color-scheme: light dark; }}
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; background: {c.bg}; color: {c.text}; font-family: {body_font}, Georgia, serif; font-size: {s.body}pt; line-height: {s.lineHeight}; }}
+body {{ margin: 0; background: {c.bg}; color: {c.text}; font-family: {body_font}, {SCRIPT_STACK}, Georgia, serif; font-size: {s.body}pt; line-height: {s.lineHeight}; }}
 main {{ max-width: 46rem; margin: 0 auto; padding: {theme.page.margins[0]}mm {theme.page.margins[1]}mm; }}
-h1, h2, h3 {{ font-family: {head_font}, Georgia, serif; color: {c.heading}; line-height: 1.2; }}
+h1, h2, h3 {{ font-family: {head_font}, {SCRIPT_STACK}, Georgia, serif; color: {c.heading}; line-height: 1.2; }}
 header.cover {{ text-align: {d.titleAlign}; margin-bottom: 2.5em; }}
 header.cover h1 {{ font-size: {s.h1 * 1.5}pt; margin: .2em 0; border: 0; padding: 0; }}
 header.cover .subtitle {{ color: {c.muted}; font-size: {s.h2}pt; }}
@@ -81,11 +87,13 @@ pre.equation, pre.mermaid {{ background: {c.codeBg}; padding: .8em; overflow-x: 
 .cite {{ color: {c.accent}; }} nav.toc ol {{ line-height: 1.8; }}
 ol.refs {{ padding-inline-start: 1.4em; }} ol.refs .label {{ color: {c.accent}; }} ol.refs li {{ margin-bottom: .5em; }}
 .notes {{ color: {c.muted}; font-size: {s.small}pt; border-top: 1px dashed {c.rule}; margin-top: 1em; padding-top: .5em; }}
-.slide {{ aspect-ratio: 16 / 9; background: {sl.bg}; color: {sl.text}; padding: 5% 6%; margin: 0 auto 1.5rem; max-width: 60rem; overflow: hidden; position: relative; border: 1px solid {c.rule}; page-break-after: always; break-after: page; }}
-.slide h2 {{ color: {sl.title}; font-size: {sl.titleSize * 0.75}pt; margin: 0 0 .5em; text-align: {sl.titleAlign}; border: 0; padding: 0; }}
+.deck main {{ max-width: 64rem; padding-top: 1.5rem; }}
+.deck header.cover {{ text-align: start; margin-bottom: 1.2rem; }} .deck header.cover h1 {{ font-size: 1.5rem; }}
+.slide {{ container-type: inline-size; aspect-ratio: 16 / 9; background: {sl.bg}; color: {sl.text}; padding: 5% 6%; margin: 0 auto 1.5rem; max-width: 60rem; overflow: hidden; position: relative; border: 1px solid {c.rule}; page-break-after: always; break-after: page; }}
+.slide h2 {{ color: {sl.title}; font-size: {sl.titleSize / 9.6:.2f}cqw; margin: 0 0 .5em; text-align: {sl.titleAlign}; border: 0; padding: 0; }}
 .slide.bar-left {{ border-inline-start: 14px solid {sl.accent}; }} .slide.bar-top {{ border-top: 14px solid {sl.accent}; }}
 .slide.block h2 {{ background: {sl.accent}; color: {sl.title}; margin: -5% -6% .8em; padding: 5% 6%; }}
-.slide .body {{ font-size: {sl.bodySize * 0.6}pt; }} .slide ul {{ line-height: 1.5; }}
+.slide .body {{ font-size: {sl.bodySize / 10.5:.2f}cqw; }} .slide .body table {{ font-size: .9em; }} .slide ul {{ line-height: 1.5; margin: 0; }}
 @page {{ size: {theme.page.size}; margin: {theme.page.margins[0]}mm {theme.page.margins[1]}mm; }}
 @media print {{ body {{ background: #fff; }} .slide {{ border: 0; }} }}
 """
@@ -101,7 +109,7 @@ class HtmlRenderer:
             f'<!doctype html>\n<html lang="{e(doc.language)}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
             f"<title>{e(doc.title)}</title>",
-            f"<style>{css(theme, rtl)}</style></head><body><main>",
+            f"<style>{css(theme, rtl)}</style></head><body{' class=deck' if slides else ''}><main>",
         ]
         parts.append(f'<header class="cover"><h1>{e(doc.title)}</h1>')
         if doc.subtitle:

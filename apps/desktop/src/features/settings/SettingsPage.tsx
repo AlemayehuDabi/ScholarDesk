@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import { LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
+import { LANGUAGE_NAMES, LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
 import { useUi, type ThemeMode } from "@/stores/ui";
 import { ClassroomSection } from "@/features/classroom/ClassroomSection";
 import { useVaultStatus } from "@/features/vault/hooks";
@@ -14,7 +14,6 @@ import { UpdatesSection } from "./UpdatesSection";
 import { BackupsSection } from "./BackupsSection";
 import { Panel, SettingRow, Toggle, fieldClass } from "./parts";
 
-const LANGUAGE_NAMES: Record<Language, string> = { en: "English", fr: "Français", ar: "العربية" };
 const THEMES: { mode: ThemeMode; icon: LucideIcon; key: string }[] = [
   { mode: "light", icon: Sun, key: "settings.themeLight" },
   { mode: "dark", icon: Moon, key: "settings.themeDark" },
@@ -99,7 +98,7 @@ export function SettingsPage() {
           <div id="settings-language" className="scroll-mt-6">
             <Panel title={t("settings.language")}>
               <SettingRow label={t("settings.language")} controlId="language">
-                <Select id="language" className="w-48" value={ui.language} onChange={changeLanguage} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l] }))} />
+                <Select id="language" className="w-48" value={ui.language} onChange={changeLanguage} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l] ?? l }))} />
               </SettingRow>
             </Panel>
           </div>

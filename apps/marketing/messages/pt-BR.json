@@ -1,0 +1,1801 @@
+{
+  "meta": {
+    "home": {
+      "title": "ScholarDesk: estude e escreva com uma IA que roda no seu próprio computador",
+      "description": "Um app de desktop gratuito e offline. Pergunte aos seus próprios documentos e veja a página de onde veio cada resposta. Escreva relatórios e slides. Sem conta, sem internet."
+    },
+    "features": {
+      "title": "Recursos: tudo o que há no ScholarDesk",
+      "description": "Crie, refine, estude, pesquise e ensine, tudo em um só app de desktop offline."
+    },
+    "create": {
+      "title": "Crie relatórios, ensaios e slides offline com o ScholarDesk",
+      "description": "Descreva um documento, aprove o esboço e receba um PDF, um arquivo Word ou uma apresentação prontos."
+    },
+    "refine": {
+      "title": "Refine seu texto, um parágrafo de cada vez",
+      "description": "Selecione um trecho, diga o que mudar e aceite ou recuse. Toda alteração pode ser desfeita."
+    },
+    "study": {
+      "title": "Estude seus próprios arquivos com respostas citadas, flashcards e provas",
+      "description": "Faça perguntas, crie flashcards e quizzes, faça provas cronometradas e aprenda com um tutor, tudo a partir dos seus documentos e offline."
+    },
+    "research": {
+      "title": "Ferramentas de pesquisa que mostram a página por trás de cada afirmação",
+      "description": "Compare artigos, extraia tabelas e referências, busque em bases abertas quando você quiser e mantenha a Wikipédia offline."
+    },
+    "themes": {
+      "title": "Dez temas de documento para relatórios, ensaios e slides",
+      "description": "Veja todos os temas do ScholarDesk, mostrados com exportações reais do mesmo relatório e da mesma apresentação."
+    },
+    "classroom": {
+      "title": "Sala de aula: um computador roda a IA para a turma inteira",
+      "description": "Compartilhe um único modelo com cada aluno pelo Wi-Fi da sala. Sem internet."
+    },
+    "download": {
+      "title": "Baixe o ScholarDesk para Windows, macOS e Linux",
+      "description": "Instaladores gratuitos para Windows, macOS e Linux, com ajuda para avisos de segurança e para escolher um modelo."
+    },
+    "privacy": {
+      "title": "Privacidade: o que fica no seu computador e o que não fica",
+      "description": "O ScholarDesk não tem conta nem rastreamento. Veja exatamente o que pode ir para a internet e quando."
+    },
+    "docs": {
+      "title": "Documentação do ScholarDesk",
+      "description": "Guias curtos para configurar e usar o ScholarDesk."
+    },
+    "firstSteps": {
+      "title": "Primeiros passos com o ScholarDesk",
+      "description": "Instale o ScholarDesk, obtenha um modelo e faça sua primeira pergunta."
+    },
+    "changelog": {
+      "title": "Histórico de alterações",
+      "description": "O que há de novo em cada versão do ScholarDesk."
+    },
+    "about": {
+      "title": "Sobre o ScholarDesk e como ajudar",
+      "description": "Por que o ScholarDesk existe, o que ele sempre será e como você pode contribuir."
+    },
+    "compare": {
+      "title": "O ScholarDesk é para você?",
+      "description": "Uma comparação honesta com sites de IA e apps de notas, inclusive quando é melhor usar outra coisa."
+    },
+    "blog": {
+      "title": "Blog: notas sobre a construção do ScholarDesk",
+      "description": "Como o ScholarDesk é feito e o que aprendemos pelo caminho."
+    },
+    "pageNumbers": {
+      "title": "Por que toda resposta traz um número de página",
+      "description": "Uma citação que você não pode conferir é mera decoração. Como o ScholarDesk faz suas citações caírem na página exata."
+    },
+    "legal": {
+      "title": "Licença e avisos",
+      "description": "O ScholarDesk é licenciado sob a AGPL. Veja os projetos de código aberto em que ele se baseia."
+    },
+    "notFound": {
+      "title": "Página não encontrada",
+      "description": "Esta página não está no livro."
+    }
+  },
+  "header": {
+    "skip": "Ir para o conteúdo",
+    "mainNav": "Principal",
+    "mobileNav": "Celular",
+    "language": "Idioma",
+    "menu": "Menu"
+  },
+  "nav": {
+    "features": "Recursos",
+    "themes": "Temas",
+    "classroom": "Sala de aula",
+    "privacy": "Privacidade",
+    "docs": "Documentação",
+    "create": "Criar",
+    "refine": "Refinar",
+    "study": "Estudar",
+    "research": "Pesquisar",
+    "download": "Baixar",
+    "firstSteps": "Primeiros passos",
+    "changelog": "Histórico de alterações",
+    "about": "Sobre e como contribuir",
+    "blog": "Blog",
+    "compare": "Comparar",
+    "legal": "Licença e avisos"
+  },
+  "footer": {
+    "about": "Um estúdio privado e offline para estudar e escrever. Gratuito e de código aberto.",
+    "columns": {
+      "product": "Produto",
+      "start": "Primeiros passos",
+      "project": "Projeto",
+      "trust": "Confiança"
+    },
+    "license": "Licenciado sob a AGPL, versão 3 ou posterior",
+    "tracking": "Este site não tem cookies nem rastreadores",
+    "docs": "Documentação"
+  },
+  "backCover": {
+    "title": [
+      "Baixe uma vez.",
+      "Fica com você."
+    ],
+    "lead": "Gratuito para Windows, macOS e Linux. Depois da instalação, funciona sem internet, pelo tempo que você quiser.",
+    "windows": "Baixar para Windows"
+  },
+  "themes": {
+    "academic": {
+      "name": "Acadêmico",
+      "best": "relatórios, teses e artigos",
+      "about": "Texto com serifa, títulos numerados e cabeçalho corrente. O que uma banca espera ver."
+    },
+    "editorial": {
+      "name": "Editorial",
+      "best": "ensaios e leituras longas",
+      "about": "Papel quente, grandes títulos com serifa e um filete vermelho. Feito para ler do começo ao fim."
+    },
+    "classic-report": {
+      "name": "Relatório Clássico",
+      "best": "relatórios formais com capa e sumário",
+      "about": "Abre com uma capa e um sumário e depois compõe tudo em uma serifa formal."
+    },
+    "modern": {
+      "name": "Moderno",
+      "best": "propostas e planos de negócios",
+      "about": "Barras azuis ao lado de títulos em negrito. Claro à primeira vista em uma reunião."
+    },
+    "minimal": {
+      "name": "Minimalista",
+      "best": "anotações e ensaios curtos",
+      "about": "Uma sans-serif simples e margens largas. Nada na página que não seja seu."
+    },
+    "bold-pitch": {
+      "name": "Pitch Ousado",
+      "best": "apresentações que precisam convencer",
+      "about": "Tipografia pesada e blocos de cor fortes, que ainda se leem lá do fundo da sala."
+    },
+    "obsidian": {
+      "name": "Obsidiana",
+      "best": "documentos e palestras em modo escuro",
+      "about": "Páginas cor de carvão com dourado e verde suave. Títulos com serifa, texto sem serifa."
+    },
+    "dark-slides": {
+      "name": "Slides Escuros",
+      "best": "aulas em sala de luz baixa",
+      "about": "Azul-marinho profundo com detalhes em azul vivo, para aulas com as luzes apagadas."
+    },
+    "teacher": {
+      "name": "Professor",
+      "best": "planos de aula e material para distribuir",
+      "about": "Texto maior, espaçamento aberto e títulos verdes e amigáveis para materiais de sala de aula."
+    },
+    "resume": {
+      "name": "Currículo",
+      "best": "currículos e cartas de apresentação",
+      "about": "Duas colunas compactas que mantêm uma carreira em uma só página."
+    }
+  },
+  "demos": {
+    "studio": {
+      "label": "Temas de documento",
+      "bestFor": "Ideal para:",
+      "altBehind": "Tema {theme}, primeira página",
+      "altFront": "Tema {theme}, página de resultados",
+      "altTitle": "Tema {theme}, slide de título",
+      "altSlide": "Tema {theme}, slide"
+    },
+    "refine": {
+      "label": "Ações rápidas",
+      "foreignLang": "fr",
+      "actions": {
+        "simplify": "Simplificar",
+        "shorten": "Encurtar",
+        "formalize": "Tornar formal",
+        "translate": "Traduzir",
+        "expand": "Expandir"
+      },
+      "accept": "Aceitar alteração",
+      "reject": "Recusar",
+      "pending": "Nada muda até você aceitar.",
+      "accepted": "Aceito e salvo como versão 6. Você pode desfazer.",
+      "rejected": "Recusado. Seu parágrafo não mudou.",
+      "lab": {
+        "simplify": "A RuBisCO<del>, a enzima que fixa o carbono no ciclo de Calvin, também se liga ao oxigênio.</del><ins> é a enzima que captura o carbono para a planta, mas às vezes pega oxigênio por engano.</ins> <del>Em condições quentes e secas, essa oxigenação desperdiça carbono já fixado em um processo chamado</del> <ins>Quando está quente e seco, isso acontece mais, e a planta perde carbono que já havia capturado. Isso se chama</ins> fotorrespiração <chip>Okafor, 2023</chip>",
+        "shorten": "A RuBisCO<del>, a enzima que fixa o carbono no ciclo de Calvin,</del> também se liga ao oxigênio. Em condições quentes e secas, <del>essa oxigenação</del><ins>isso</ins> desperdiça carbono já fixado<del> em um processo chamado</del><ins>: é a</ins> fotorrespiração <chip>Okafor, 2023</chip>",
+        "formalize": "A RuBisCO, a enzima <del>que fixa o</del><ins>responsável pela fixação do</ins> carbono no ciclo de Calvin, <del>também se liga ao oxigênio. Em condições quentes e secas, essa oxigenação desperdiça</del><ins>também apresenta afinidade pelo oxigênio. Sob condições quentes e áridas, a oxigenação resultante dissipa</ins> carbono já fixado em um processo <del>chamado</del><ins>denominado</ins> fotorrespiração <chip>Okafor, 2023</chip>",
+        "translate": "<del>A RuBisCO, a enzima que fixa o carbono no ciclo de Calvin, também se liga ao oxigênio. Em condições quentes e secas, essa oxigenação desperdiça carbono já fixado em um processo chamado fotorrespiração</del> <foreign>La RuBisCO, l’enzyme qui fixe le carbone dans le cycle de Calvin, se lie aussi à l’oxygène. Par temps chaud et sec, cette oxygénation gaspille du carbone déjà fixé : c’est la photorespiration</foreign> <chip>Okafor, 2023</chip>"
+      },
+      "discussion": {
+        "formalize": "Os valores do nosso milho <del>caíram levemente</del><ins>apresentaram um declínio marginal</ins> a 35 °C, o que pode <del>refletir</del><ins>ser atribuível ao</ins> fechamento estomático e não à fotorrespiração. Uma <del>repetição com umidade controlada separaria os dois efeitos</del><ins>replicação sob umidade controlada seria necessária para distinguir entre os dois efeitos</ins>.",
+        "simplify": "Os valores do nosso milho <del>caíram levemente</del><ins>caíram um pouco</ins> a 35 °C<del>, o que pode refletir o fechamento estomático e não a fotorrespiração</del>. <ins>As folhas podem ter fechado os poros para economizar água.</ins> <del>Uma repetição com umidade controlada separaria os dois efeitos</del><ins>Refazer o teste com umidade constante nos diria com certeza</ins>.",
+        "expand": "Os valores do nosso milho caíram levemente a 35 °C, o que pode refletir o fechamento estomático e não a fotorrespiração. <ins>Quando os estômatos se fecham, entra menos dióxido de carbono na folha, então a absorção cai mesmo que a via C4 esteja funcionando normalmente.</ins> Uma repetição com umidade controlada separaria os dois efeitos.",
+        "shorten": "Os valores do nosso milho caíram levemente a 35 °C, <del>o que pode refletir</del><ins>talvez por causa do</ins> fechamento estomático<del> e não a fotorrespiração</del>. Uma repetição com umidade controlada <del>separaria os dois efeitos</del><ins>confirmaria isso</ins>."
+      }
+    },
+    "flashcard": {
+      "flip": "Selecione o cartão para virá-lo",
+      "flipBack": "Selecione de novo para ver a pergunta",
+      "answerLabel": "Resposta",
+      "rateLabel": "O quanto você sabia?",
+      "ratings": [
+        {
+          "label": "De novo",
+          "interval": "1 minuto"
+        },
+        {
+          "label": "Difícil",
+          "interval": "2 dias"
+        },
+        {
+          "label": "Bom",
+          "interval": "6 dias"
+        },
+        {
+          "label": "Fácil",
+          "interval": "2 semanas"
+        }
+      ],
+      "cards": {
+        "calvin": {
+          "deck": "Ciclo de Calvin",
+          "due": "4 cartões para hoje",
+          "question": "Quais são as duas moléculas formadas quando a RuBP recebe um dióxido de carbono?",
+          "answer": "Duas moléculas de 3-fosfoglicerato (3-PGA). O produto de seis carbonos é instável, então se divide imediatamente.",
+          "source": "Biologia Vegetal, capítulo 3",
+          "page": "página 3"
+        },
+        "photosynthesis": {
+          "deck": "Fotossíntese",
+          "due": "11 cartões para hoje",
+          "question": "Por que a fotorrespiração desperdiça energia?",
+          "answer": "Ela consome ATP e libera dióxido de carbono que a planta já havia fixado, sem produzir nenhum açúcar.",
+          "source": "Biologia Vegetal, capítulo 3",
+          "page": "página 4"
+        }
+      }
+    },
+    "exam": {
+      "title": "Simulado da prova intermediária",
+      "clockLabel": "Faltam 18 minutos e 42 segundos",
+      "progress": "Questão 7 de 20",
+      "question": "Em dias quentes e secos, por que a fotorrespiração aumenta nas plantas C3?",
+      "optionsLabel": "Respostas",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "options": [
+        "A folha fica sem clorofila",
+        "Os estômatos fechados deixam o oxigênio se acumular dentro da folha",
+        "A água deixa de chegar ao fotossistema II",
+        "A ATP sintase trabalha rápido demais"
+      ],
+      "why": "Depois da prova: a B está certa. Quando os estômatos se fecham, o dióxido de carbono diminui e o oxigênio aumenta, então a rubisco se liga ao oxigênio com mais frequência. <chip>página 4</chip>"
+    },
+    "tutor": {
+      "opening": "O fotossistema II perde elétrons toda vez que a luz o atinge. De onde ele poderia tirar novos?",
+      "wrong": "Da clorofila?",
+      "hint": "É a clorofila que os perde. Pense no que a planta absorve pelas raízes.",
+      "right": "Da água?",
+      "closing": "Isso. A água é dividida, o que devolve os elétrons. Essa etapa também libera um gás que nós respiramos. Qual? <chip>slide 3</chip>"
+    },
+    "matrix": {
+      "label": "Matriz de literatura, rola para os lados",
+      "columns": [
+        "Artigo",
+        "Pergunta",
+        "Amostra",
+        "Principais resultados",
+        "Limitações",
+        "Eficiência no uso da água"
+      ],
+      "rows": [
+        {
+          "title": "A evolução da fotossíntese C4: uma síntese",
+          "author": "Sandoval, 2004",
+          "cells": [
+            "Por que e como a via C4 evoluiu tantas vezes de forma independente? <chip>p. 1</chip>",
+            "45 linhagens independentes em 19 famílias de plantas <chip>p. 2</chip>",
+            "Pouco CO₂ somado a calor e aridez favoreceu a origem da C4 <chip>p. 3</chip>",
+            "As datas dependem de relógios moleculares com grandes margens de erro <chip>p. 3</chip>",
+            "Cerca de 1,5 a 2 vezes a das C3 <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Fotossíntese C4 e estresse hídrico",
+          "author": "Lindqvist, 2009",
+          "cells": [
+            "A C4 é mais ou menos sensível à seca do que a C3? <chip>p. 1</chip>",
+            "31 estudos, principalmente gramíneas C4 e milho <chip>p. 2</chip>",
+            "Mantém a vantagem em seca leve, não em estresse severo <chip>p. 3</chip>",
+            "Principalmente experimentos em vasos com ciclos de seca curtos <chip>p. 3</chip>",
+            "Cerca de 1,5 a 2 vezes a das C3 <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Restrições da seca dentro de uma única espécie de gramínea",
+          "author": "Achebe, 2007",
+          "cells": [
+            "A vantagem da C4 sobrevive à seca em uma única espécie? <chip>p. 1</chip>",
+            "Subespécies C3 e C4, 8 plantas por tratamento <chip>p. 2</chip>",
+            "A subespécie C4 perdeu a vantagem em seca severa <chip>p. 3</chip>",
+            "Uma só espécie, apenas em estufa <chip>p. 3</chip>",
+            "Maior somente quando bem irrigada <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Aumento da eficiência no uso da água ao longo da via C3 para C4",
+          "author": "Whitfield, 2014",
+          "cells": [
+            "Como o comportamento estomático muda entre espécies C3 e C4? <chip>p. 1</chip>",
+            "11 espécies de <i>Flaveria</i>, de C3 a C4 <chip>p. 2</chip>",
+            "A eficiência aumenta passo a passo, não apenas na C4 completa <chip>p. 3</chip>",
+            "Presume temperatura foliar constante <chip>p. 3</chip>",
+            "Espécies intermediárias já obtêm parte dela <chip>p. 3</chip>"
+          ]
+        },
+        {
+          "title": "Diversidade de características estomáticas entre gramíneas",
+          "author": "Nakamura, 2011",
+          "cells": [
+            "A via e o habitat explicam as características estomáticas? <chip>p. 1</chip>",
+            "62 espécies de gramíneas <chip>p. 2</chip>",
+            "As gramíneas C4 tinham estômatos menores e mais densos <chip>p. 3</chip>",
+            "Cultivadas durante uma única estação <chip>p. 3</chip>",
+            "Não informado"
+          ]
+        }
+      ]
+    },
+    "ram": {
+      "label": "Memória do computador",
+      "unit": "{size} GB",
+      "model": "Modelo sugerido",
+      "disk": "Tamanho em disco",
+      "goodFor": "Bom para",
+      "once": "{size} GB, baixados uma só vez",
+      "advice": {
+        "4": "Perguntas rápidas e flashcards. Mais fraco em textos longos e em árabe.",
+        "8": "Perguntas, resumos, flashcards e documentos mais curtos.",
+        "16": "Tudo no app, inclusive relatórios mais longos.",
+        "32": "A melhor qualidade de escrita e os documentos mais longos."
+      }
+    },
+    "board": {
+      "codeLabel": "Código da turma K 7 M, 2 Q X",
+      "names": [
+        "Amina",
+        "Yonas",
+        "Claire",
+        "Omar",
+        "Leïla",
+        "Mateo"
+      ],
+      "answering": "Recebendo uma resposta",
+      "next": "Próximo da fila",
+      "second": "Segundo da fila",
+      "reading": "Lendo"
+    },
+    "privacyLine": {
+      "insideItems": [
+        "Seus arquivos e sua biblioteca",
+        "Cada pergunta e cada resposta",
+        "O próprio modelo de IA",
+        "Documentos e seu histórico",
+        "Flashcards, quizzes, pontuações",
+        "Destaques e anotações",
+        "Busca em tudo",
+        "Exportações e backups"
+      ]
+    }
+  },
+  "landing": {
+    "hero": {
+      "title": [
+        "Pergunte ao seu livro.",
+        "Veja a página."
+      ],
+      "lead": "O ScholarDesk é um app de estudo e escrita com a IA embutida. Ele roda no seu próprio computador, então funciona sem internet e seus arquivos ficam com você.",
+      "download": "Baixar para Windows",
+      "see": "Veja o que ele faz",
+      "note": "Gratuito. Também para <link>macOS e Linux</link>.",
+      "demo": {
+        "chat": "Plantas C3 e C4 comparadas",
+        "offline": "Trabalhando offline",
+        "question": "Qual é a diferença entre as plantas C3 e C4?",
+        "answer": "Ambas produzem açúcar pelo ciclo de Calvin, mas capturam o dióxido de carbono de maneiras diferentes. Nas plantas C3, a rubisco o fixa diretamente em um composto de três carbonos [1]. As plantas C4 primeiro o fixam em um composto de quatro carbonos com a PEP carboxilase [2] e depois o liberam ao redor da rubisco. Elas usam a água cerca de duas vezes melhor à mesma temperatura [3], e é por isso que o milho prospera no calor.",
+        "citation": "Citação {number}, {page}",
+        "sources": "Fontes",
+        "pages": [
+          {
+            "source": "Biologia Vegetal, capítulo 3",
+            "page": "página 3",
+            "running": [
+              "Biologia Vegetal",
+              "Capítulo 3"
+            ],
+            "heading": "3.3 O ciclo de Calvin",
+            "before": "O ciclo de Calvin tem três fases. Na fixação do carbono, a enzima rubisco liga o dióxido de carbono ao açúcar de cinco carbonos ribulose bifosfato (RuBP). <mark>O produto instável de seis carbonos se divide imediatamente em duas moléculas de 3-fosfoglicerato (3-PGA).</mark>",
+            "caption": "Figura 3.4. As três fases do ciclo de Calvin.",
+            "after": "Como o primeiro produto estável é um composto de três carbonos, as plantas que dependem apenas dessa via são chamadas de plantas C3. Arroz, trigo e soja são plantas C3.",
+            "number": "3"
+          },
+          {
+            "source": "Biologia Vegetal, capítulo 3",
+            "page": "página 5",
+            "running": [
+              "Biologia Vegetal",
+              "Capítulo 3"
+            ],
+            "heading": "3.5 Plantas C4",
+            "before": "As plantas C4 reduzem a fotorrespiração separando no espaço a captura de carbono do ciclo de Calvin. <mark>Nas células do mesofilo, a enzima PEP carboxilase fixa o dióxido de carbono em um composto de quatro carbonos, o oxaloacetato.</mark>",
+            "caption": "Figura 3.7. Corte transversal de uma folha de milho. As células da bainha do feixe formam um anel ao redor de cada nervura.",
+            "after": "O composto de quatro carbonos é transportado para as células da bainha do feixe, onde libera dióxido de carbono ao redor da rubisco. Como o dióxido de carbono fica concentrado ali, a rubisco raramente se liga ao oxigênio.",
+            "number": "5"
+          },
+          {
+            "source": "A evolução da fotossíntese C4",
+            "page": "página 3",
+            "running": [
+              "M. Sandoval",
+              "Plant Evolution Review, 2004"
+            ],
+            "heading": "Resultados e discussão",
+            "before": "O baixo nível de dióxido de carbono atmosférico, combinado com calor e aridez, favoreceu a origem da fotossíntese C4. A maioria das linhagens surgiu nos últimos 30 milhões de anos, depois que os níveis de dióxido de carbono caíram.",
+            "caption": "Figura 2. Linhagens C4 por idade estimada, em milhões de anos.",
+            "after": "<mark>À mesma temperatura foliar, as plantas C4 alcançam uma eficiência no uso da água de cerca de 1,5 a 2 vezes a das plantas C3,</mark> porque perdem menos água para cada unidade de carbono obtida.",
+            "number": "3"
+          }
+        ],
+        "figures": {
+          "calvin": {
+            "alt": "O ciclo de Calvin em três fases",
+            "name": [
+              "Ciclo de",
+              "Calvin"
+            ],
+            "fixation": [
+              "Fixação do carbono",
+              "produz 3-PGA"
+            ],
+            "reduction": [
+              "Redução",
+              "usa ATP"
+            ],
+            "regeneration": [
+              "Regeneração",
+              "o ATP refaz a RuBP"
+            ]
+          },
+          "leaf": {
+            "alt": "Corte transversal de uma folha de milho: células da bainha do feixe formam um anel ao redor de cada nervura, cercadas por células do mesofilo",
+            "mesophyll": "Célula do mesofilo",
+            "sheath": "Célula da bainha do feixe",
+            "vein": "Nervura",
+            "stoma": "Estômato"
+          },
+          "lineages": "Gráfico de pontos das linhagens C4 por idade em milhões de anos"
+        }
+      }
+    },
+    "facts": [
+      {
+        "title": "Sem precisar de internet",
+        "body": "Baixe uma vez. Depois disso, tudo o que você estuda e escreve funciona offline."
+      },
+      {
+        "title": "Sem conta",
+        "body": "Abra o app e comece. Não há nada para se cadastrar."
+      },
+      {
+        "title": "Sem custo",
+        "body": "Sem assinatura, sem créditos, sem recursos bloqueados."
+      },
+      {
+        "title": "Sem computador especial",
+        "body": "Roda em um notebook com 8 GB de memória e sem placa de vídeo."
+      }
+    ],
+    "problem": {
+      "title": "Boas ferramentas de IA não deveriam depender de boa internet.",
+      "lead": "A maioria exige uma conexão rápida, um pagamento mensal e uma cópia dos seus arquivos. Isso deixa de fora muitos estudantes, professores e pesquisadores.",
+      "columns": [
+        "O quê",
+        "Um site de IA comum",
+        "ScholarDesk"
+      ],
+      "rows": [
+        {
+          "label": "Conexão",
+          "other": "Necessária a cada pergunta",
+          "ours": "Necessária uma vez, para configurar"
+        },
+        {
+          "label": "Preço",
+          "other": "Uso gratuito limitado e depois mensalidade",
+          "ours": "Gratuito"
+        },
+        {
+          "label": "Seus arquivos",
+          "other": "Enviados aos servidores de uma empresa",
+          "ours": "Ficam no seu computador"
+        },
+        {
+          "label": "Respostas",
+          "other": "Muitas vezes difíceis de conferir",
+          "ours": "Ligadas à página de onde vieram"
+        },
+        {
+          "label": "Trabalho final",
+          "other": "Texto que você ainda precisa formatar",
+          "ours": "Um PDF, arquivo Word ou apresentação com design pronto"
+        }
+      ]
+    },
+    "create": {
+      "title": "Escreva uma vez. Vista de dez jeitos.",
+      "lead": "Descreva o que você precisa e aprove o esboço. O ScholarDesk escreve seção por seção e depois você escolhe um tema. Trocar o tema nunca muda suas palavras.",
+      "link": "Como funciona a criação",
+      "formats": [
+        {
+          "name": "PDF",
+          "note": "Pronto para entregar"
+        },
+        {
+          "name": "Word",
+          "note": "Continue editando em qualquer lugar"
+        },
+        {
+          "name": "PowerPoint",
+          "note": "Os gráficos continuam editáveis"
+        },
+        {
+          "name": "Página web",
+          "note": "Um só arquivo, abre em qualquer lugar"
+        },
+        {
+          "name": "Markdown",
+          "note": "Simples e portátil"
+        }
+      ]
+    },
+    "refine": {
+      "title": "Mude um parágrafo, não a página inteira.",
+      "lead": "Selecione um trecho e diga o que você quer. Você vê exatamente o que mudaria, e nada é salvo até você aceitar.",
+      "link": "Mais sobre refinar"
+    },
+    "ask": {
+      "title": "Traga os arquivos que você já tem.",
+      "lead": "Adicione um arquivo e pergunte sobre ele. O ScholarDesk mantém os trechos que usou ao lado da resposta.",
+      "shotAlt": "Uma conversa no ScholarDesk com os trechos citados listados ao lado da resposta",
+      "files": [
+        {
+          "name": "Livros didáticos e artigos",
+          "note": "Abre na página citada"
+        },
+        {
+          "name": "Slides de aula",
+          "note": "Lê também as notas do apresentador"
+        },
+        {
+          "name": "Documentos Word e anotações",
+          "note": "Também EPUB, texto e Markdown"
+        },
+        {
+          "name": "Fotos e digitalizações",
+          "note": "Com o leitor de texto opcional"
+        }
+      ]
+    },
+    "practice": {
+      "title": "Depois feche o livro e teste a si mesmo.",
+      "lead": "Flashcards, quizzes e provas cronometradas são feitos a partir do seu próprio material, e cada um deles leva de volta à sua fonte.",
+      "link": "Todas as ferramentas de estudo",
+      "tutorTitle": "Ou deixe o tutor fazer as perguntas.",
+      "tutorLead": "Ele dá dicas primeiro e a resposta por último, para que você faça o raciocínio."
+    },
+    "research": {
+      "title": "Cinco artigos, uma tabela, cada célula com sua página.",
+      "lead": "Escolha os artigos que você reuniu. O ScholarDesk lê cada um e preenche a comparação. Se um artigo não diz, a tabela avisa.",
+      "link": "Ferramentas de pesquisa"
+    },
+    "privacy": {
+      "title": "Seu trabalho fica deste lado da linha.",
+      "inside": "No seu computador",
+      "outside": "Online, só quando você pede",
+      "outsideItems": [
+        {
+          "title": "Obter um modelo",
+          "body": "Um único download, ou copie de um pen drive."
+        },
+        {
+          "title": "Encontrar novos artigos",
+          "body": "Só as suas palavras de busca são enviadas."
+        },
+        {
+          "title": "Verificar atualizações",
+          "body": "Só quando você aperta o botão."
+        }
+      ],
+      "switch": "A pesquisa online fica desligada até você ativá-la",
+      "link": "Leia a página de privacidade"
+    },
+    "classroom": {
+      "board": "Passe este código para a sua turma",
+      "title": "Um bom computador pode atender a turma inteira.",
+      "lead": "O computador do professor roda o modelo. Os alunos se conectam pelo Wi-Fi da sala com um código de seis caracteres. A escola não precisa de internet.",
+      "note": "Os arquivos dos alunos ficam nos próprios dispositivos. As perguntas deles, e os trechos curtos necessários para respondê-las, vão para o computador do professor.",
+      "link": "Configurar uma sala de aula"
+    },
+    "people": {
+      "title": "Para quem é",
+      "items": [
+        {
+          "title": "Estudantes",
+          "body": "Pergunte sobre os slides da aula, transforme um capítulo em vinte flashcards, faça um simulado cronometrado na véspera e entregue um relatório de laboratório com cara de pronto."
+        },
+        {
+          "title": "Pesquisadores",
+          "body": "Compare vinte artigos em uma só tabela, extraia os números dos PDFs e redija uma revisão de literatura que cita apenas o que está na sua biblioteca."
+        },
+        {
+          "title": "Professores",
+          "body": "Monte um plano de aula e slides com notas do apresentador, crie um quiz com o capítulo de amanhã e compartilhe um único modelo com a sala."
+        },
+        {
+          "title": "Quem tem documentos privados",
+          "body": "Escreva propostas, relatórios e atas a partir de arquivos que não podem sair do prédio."
+        }
+      ]
+    },
+    "laptop": {
+      "title": "Vai rodar no meu notebook?",
+      "lead": "Provavelmente. Escolha quanta memória ele tem.",
+      "note": "O ScholarDesk verifica o seu computador na primeira abertura e sugere um modelo para você."
+    },
+    "start": {
+      "title": "Três passos, e depois você pode desconectar.",
+      "steps": [
+        {
+          "title": "Instale o app",
+          "body": "No Windows, macOS ou Linux. No Windows, você não precisa de direitos de administrador."
+        },
+        {
+          "title": "Obtenha um modelo",
+          "body": "Baixe o sugerido, importe um arquivo de um pen drive ou conecte-se ao computador do seu professor."
+        },
+        {
+          "title": "Adicione seu primeiro arquivo",
+          "body": "Solte um capítulo e pergunte alguma coisa. A partir daí, você pode desligar a internet."
+        }
+      ]
+    },
+    "languages": {
+      "title": "English, français, العربية.",
+      "lead": "O app inteiro está traduzido. Em árabe, cada tela é organizada da direita para a esquerda.",
+      "shots": {
+        "fr": "A tela inicial do ScholarDesk em francês",
+        "en": "A tela inicial do ScholarDesk em inglês",
+        "ar": "A tela inicial do ScholarDesk em árabe, organizada da direita para a esquerda"
+      },
+      "comforts": [
+        {
+          "title": "Texto maior",
+          "body": "Ajuste tudo de 90 a 150 por cento."
+        },
+        {
+          "title": "Fonte para dislexia",
+          "body": "Um único botão, em todo o app."
+        },
+        {
+          "title": "Só com o teclado",
+          "body": "Pressione <kbd>Ctrl</kbd> <kbd>K</kbd> e todas as ações estão ali."
+        },
+        {
+          "title": "Claro e escuro",
+          "body": "Segue o seu sistema, ou escolha um."
+        }
+      ]
+    },
+    "openSource": {
+      "title": "Código aberto, para você poder conferir tudo isso.",
+      "lead": "Você não precisa acreditar na nossa palavra sobre o que o app faz com seus arquivos. O código é público sob a licença AGPL. Qualquer pessoa pode lê-lo, melhorá-lo e compartilhá-lo, e as versões compartilhadas também precisam continuar abertas.",
+      "code": "Ver o código",
+      "help": "Ajude a construir"
+    },
+    "faq": {
+      "title": "Perguntas que as pessoas fazem primeiro",
+      "items": [
+        {
+          "question": "É gratuito mesmo?",
+          "answer": "Sim. Não há créditos, períodos de teste nem recursos pagos. Nada roda nos nossos servidores, então não há custos de operação para repassar a você."
+        },
+        {
+          "question": "Funciona sem nenhuma internet?",
+          "answer": "Sim, depois de configurado. Você precisa do app e de um modelo. Se o computador nunca fica online, copie os dois de um pen drive."
+        },
+        {
+          "question": "As respostas podem estar erradas?",
+          "answer": "Sim. Um modelo que cabe em um notebook comete erros. Por isso as respostas dos seus documentos levam à página de onde vieram. Leia a página quando for importante."
+        },
+        {
+          "question": "Ele vai inventar referências?",
+          "answer": "As citações só podem apontar para documentos da sua biblioteca. Se um detalhe não está na fonte, ele fica de fora."
+        },
+        {
+          "question": "Por que meu computador me avisa ao instalar?",
+          "answer": "Os instaladores ainda não são assinados pela Microsoft nem pela Apple, o que custa dinheiro. A página de download mostra como verificar o arquivo e abri-lo com segurança."
+        },
+        {
+          "question": "Existe um app para celular?",
+          "answer": "Não. O ScholarDesk é para notebooks e computadores de mesa."
+        }
+      ]
+    }
+  },
+  "features": {
+    "title": "Sumário",
+    "lead": "Um app, cinco tarefas. Cada uma funciona offline e compartilha a mesma biblioteca, então o capítulo que você estudou na segunda pode ser fonte para o ensaio de sexta.",
+    "index": {
+      "create": "Relatórios, ensaios e slides a partir de uma descrição ou dos seus arquivos",
+      "refine": "Melhore uma parte de cada vez e desfaça qualquer coisa",
+      "study": "Respostas citadas, flashcards, quizzes, provas e um tutor",
+      "research": "Compare artigos, extraia tabelas, reúna referências",
+      "classroom": "Um computador roda a IA para todos na sala"
+    },
+    "shotAlt": "O painel de estudo do ScholarDesk com cartões para hoje, sequência de dias e tópicos fracos",
+    "listTitle": "A lista completa",
+    "list": [
+      {
+        "title": "Criar",
+        "items": [
+          "Primeiro o esboço, depois a escrita seção por seção",
+          "Relatórios, ensaios e apresentações",
+          "11 modelos",
+          "Documentos feitos a partir dos seus próprios arquivos",
+          "Tabelas e gráficos a partir de dados colados ou CSV",
+          "Notas do apresentador em todos os slides",
+          "10 temas",
+          "PDF, Word, PowerPoint, página web, Markdown"
+        ]
+      },
+      {
+        "title": "Refinar",
+        "items": [
+          "Reescreva uma frase, parágrafo, seção ou slide",
+          "Encurte, expanda, simplifique, formalize, traduza",
+          "Tom, extensão e nível de leitura",
+          "Revisão de texto, uma sugestão de cada vez",
+          "Histórico completo de versões",
+          "Ramificações para testar outra versão"
+        ]
+      },
+      {
+        "title": "Estudar",
+        "items": [
+          "Perguntas respondidas com citações de página",
+          "Leitor integrado com destaques e anotações",
+          "Resumos e glossários",
+          "Flashcards com repetição espaçada",
+          "Quizzes e provas cronometradas",
+          "Um tutor que dá dicas primeiro",
+          "Sequência de dias, cartões para hoje e tópicos fracos"
+        ]
+      },
+      {
+        "title": "Pesquisar",
+        "items": [
+          "Matriz de literatura com uma página para cada célula",
+          "Tabelas de PDFs para CSV",
+          "Listas de referências para BibTeX",
+          "Resumos de vários artigos",
+          "Busca opcional em cinco bases abertas",
+          "Pacotes de conhecimento offline, inclusive a Wikipédia"
+        ]
+      },
+      {
+        "title": "Sala de aula",
+        "items": [
+          "Hospede um modelo para a sala",
+          "Código de acesso de seis caracteres",
+          "Fila justa para cada aluno",
+          "Funciona sem internet"
+        ]
+      },
+      {
+        "title": "Cuidando do seu trabalho",
+        "items": [
+          "Cofre criptografado com senha",
+          "Backups do projeto em um único arquivo",
+          "Claro, escuro e com fonte para dislexia",
+          "12 idiomas, incluindo a escrita da direita para a esquerda",
+          "Todas as ações pelo teclado"
+        ]
+      }
+    ]
+  },
+  "create": {
+    "title": "De uma frase a algo que você pode entregar.",
+    "lead": "Você continua no comando da estrutura. O ScholarDesk mostra o esboço primeiro e só escreve depois que você concorda com ele.",
+    "download": "Baixar o ScholarDesk",
+    "prompt": {
+      "label": "Você escreve",
+      "text": "Um relatório de laboratório comparando a fixação de carbono no milho e no trigo à medida que a temperatura sobe. Use o PDF do meu capítulo 3 e o artigo de Sandoval.",
+      "sources": [
+        "Biologia Vegetal, capítulo 3",
+        "A evolução da fotossíntese C4"
+      ]
+    },
+    "outline": {
+      "label": "O ScholarDesk propõe",
+      "items": [
+        {
+          "title": "Resumo",
+          "note": "80 palavras"
+        },
+        {
+          "title": "Introdução",
+          "note": "2 fontes"
+        },
+        {
+          "title": "Materiais e método",
+          "note": "120 palavras"
+        },
+        {
+          "title": "Resultados",
+          "note": "1 tabela, 1 gráfico"
+        },
+        {
+          "title": "Discussão",
+          "note": "1 fonte"
+        },
+        {
+          "title": "Conclusão",
+          "note": "60 palavras"
+        }
+      ],
+      "edit": "Editar esboço",
+      "write": "Escrever o documento"
+    },
+    "studio": {
+      "title": "O mesmo relatório, no tema que você escolher",
+      "lead": "Estas são exportações reais, não maquetes. As palavras são idênticas nos dez temas.",
+      "link": "Veja todos os temas por inteiro"
+    },
+    "templates": {
+      "title": "Comece por um modelo",
+      "lead": "Cada um já sabe quais seções pertencem a ele.",
+      "items": [
+        {
+          "name": "Relatório de laboratório",
+          "note": "Objetivo, método, resultados, discussão"
+        },
+        {
+          "name": "Ensaio",
+          "note": "Introdução, argumentação, conclusão"
+        },
+        {
+          "name": "Capítulo de tese",
+          "note": "Texto longo, com citações"
+        },
+        {
+          "name": "Projeto de pesquisa",
+          "note": "Pergunta, método, cronograma"
+        },
+        {
+          "name": "Slides de aula",
+          "note": "Com notas do apresentador"
+        },
+        {
+          "name": "Plano de aula",
+          "note": "Objetivos, atividades, avaliação"
+        },
+        {
+          "name": "Anotações de estudo",
+          "note": "Curtas e fáceis de percorrer"
+        },
+        {
+          "name": "Currículo",
+          "note": "Uma página compacta"
+        },
+        {
+          "name": "Carta de apresentação",
+          "note": "Uma página para uma vaga"
+        },
+        {
+          "name": "Plano de negócios",
+          "note": "Problema, mercado, finanças"
+        },
+        {
+          "name": "Ata de reunião",
+          "note": "Decisões e ações"
+        },
+        {
+          "name": "Em branco",
+          "note": "Descreva, ou escreva você mesmo"
+        }
+      ]
+    },
+    "citations": {
+      "title": "Citações no estilo que pediram a você.",
+      "lead": "Elas vêm somente de documentos da sua biblioteca. Troque o estilo e a bibliografia inteira acompanha.",
+      "label": "Estilo de citação"
+    },
+    "slides": {
+      "shotAlt": "O editor de slides com miniaturas, o slide atual e suas notas do apresentador",
+      "items": [
+        {
+          "title": "Notas do apresentador incluídas",
+          "body": "Cada slide vem com notas que você pode ler em voz alta ou reescrever."
+        },
+        {
+          "title": "Gráficos que você ainda pode editar",
+          "body": "No PowerPoint, gráficos e tabelas são nativos, então você pode mudar um número depois."
+        },
+        {
+          "title": "Seus dados, seus gráficos",
+          "body": "Cole uma tabela ou um CSV e transforme em um gráfico no documento."
+        }
+      ]
+    }
+  },
+  "refine": {
+    "title": "Você tem a palavra final sobre cada palavra.",
+    "lead": "O ScholarDesk sugere. Você vê a diferença exata e decide. Os parágrafos que você não selecionou não podem mudar.",
+    "controls": {
+      "title": "Defina o tom e depois peça.",
+      "lead": "Mova um controle deslizante em vez de se explicar. O nível de leitura vai do ensino médio ao doutorado.",
+      "label": "Exemplos de ajustes",
+      "items": [
+        {
+          "name": "Tom",
+          "value": "Mais formal"
+        },
+        {
+          "name": "Extensão",
+          "value": "Um pouco mais curto"
+        },
+        {
+          "name": "Nível de leitura",
+          "value": "Graduação"
+        }
+      ]
+    },
+    "proofread": {
+      "title": "Revise sem surpresas.",
+      "lead": "Gramática, ortografia, clareza e repetição. Cada sugestão é separada, então você pode aceitar duas e deixar uma.",
+      "items": [
+        {
+          "text": "Os resultados <del>apoia</del> <ins>apoiam</ins> a ideia",
+          "reason": "Gramática: sujeito no plural"
+        },
+        {
+          "text": "ficou <del>em torno de aproximadamente</del> <ins>em torno de</ins> 55 %",
+          "reason": "Clareza"
+        },
+        {
+          "text": "Nós <del>portanto, então</del> <ins>portanto</ins> esperávamos o milho",
+          "reason": "Repetição"
+        }
+      ]
+    },
+    "branches": {
+      "title": "Experimente uma versão mais ousada. Guarde a segura.",
+      "lead": "Cada alteração é uma versão à qual você pode voltar. Abra uma ramificação para explorar outro caminho, depois compare as duas lado a lado e mescle o que gostar.",
+      "alt": "Histórico de versões com uma ramificação que é mesclada de volta",
+      "versions": [
+        "Primeiro rascunho",
+        "Escrita da IA",
+        "Suas edições",
+        "Revisão",
+        "Mesclado",
+        "Atual"
+      ],
+      "branch": "Introdução mais curta, testada em uma ramificação"
+    },
+    "shotAlt": "O editor de documentos com o painel de refinamento aberto"
+  },
+  "study": {
+    "title": "Leia. Pergunte. Memorize.",
+    "lead": "Tudo parte dos arquivos que o seu curso já lhe deu.",
+    "shotAlt": "Uma página de livro didático aberta no leitor, com destaques e anotações ao lado",
+    "basics": [
+      {
+        "title": "Pergunte e confira",
+        "body": "Questione um arquivo, um curso inteiro ou tudo o que você tem. Selecione uma citação e o leitor abre naquela página."
+      },
+      {
+        "title": "Destaque e reúna",
+        "body": "Seus destaques se juntam em anotações sozinhos. Selecione um trecho difícil para que ele seja explicado de forma mais simples."
+      },
+      {
+        "title": "Resuma e defina",
+        "body": "Receba um resumo curto, detalhado ou em tópicos, e um glossário dos termos principais de um documento."
+      }
+    ],
+    "cards": {
+      "title": "Flashcards que voltam um pouco antes de você esquecer.",
+      "lead": "Diga o quanto você sabia cada cartão. Os difíceis voltam amanhã, os fáceis em umas duas semanas. Uma sessão curta por dia basta.",
+      "week": "Revisões desta semana",
+      "chartAlt": "Revisões por dia nesta semana, com o pico na quinta-feira, com 22",
+      "days": [
+        "Qui",
+        "Sex",
+        "Sáb",
+        "Dom",
+        "Seg",
+        "Ter",
+        "Hoje"
+      ],
+      "streak": "Uma sequência de 11 dias e dois tópicos que precisam de reforço: fotorrespiração e ciclo de Calvin."
+    },
+    "exam": {
+      "title": "Faça a prova antes da prova.",
+      "lead": "Escolha os capítulos, o número de questões e o tempo. Depois você vê sua pontuação, a explicação de cada resposta e a página para reler."
+    },
+    "tutor": {
+      "title": "Um tutor que não vai simplesmente contar.",
+      "lead": "Ele pergunta, espera e dá uma dica melhor se você travar. Peça a resposta duas vezes e ele cede."
+    }
+  },
+  "research": {
+    "title": "Leia vinte artigos. Acompanhe todos eles.",
+    "lead": "Coloque os artigos lado a lado, extraia o que precisa e saiba sempre de qual página veio.",
+    "shotAlt": "Uma matriz de literatura comparando cinco artigos, com números de página em cada célula",
+    "matrix": [
+      {
+        "title": "Escolha suas colunas",
+        "body": "Comece com pergunta, método, amostra, resultados e limitações, depois adicione as suas."
+      },
+      {
+        "title": "Corrija qualquer coisa",
+        "body": "Abra a página, confira a afirmação, edite a célula. Suas edições ficam marcadas."
+      },
+      {
+        "title": "Leve com você",
+        "body": "Exporte a tabela para Excel ou CSV."
+      }
+    ],
+    "tables": {
+      "title": "Tire os números do PDF.",
+      "lead": "O ScholarDesk encontra as tabelas de um artigo e as transforma em linhas que você pode abrir em uma planilha.",
+      "columns": [
+        "Temperatura",
+        "Milho (C4)",
+        "Trigo (C3)",
+        "Diferença"
+      ],
+      "unit": "{value} °C",
+      "found": "Encontrada na página 2",
+      "save": "Salvar como CSV"
+    },
+    "references": {
+      "title": "Referências em que você pode confiar.",
+      "lead": "A bibliografia de um artigo vira entradas na sua biblioteca. Cada detalhe é conferido com o texto original, e o que não estiver lá é descartado. Exporte para BibTeX quando precisar.",
+      "fields": {
+        "author": "Autor",
+        "year": "Ano",
+        "title": "Título",
+        "journal": "Periódico"
+      },
+      "missing": "Não consta no texto, por isso fica vazio"
+    },
+    "online": {
+      "title": "Fique online só para encontrar algo novo.",
+      "lead": "Ative a pesquisa online e busque em cinco bases abertas de uma só vez. PDFs gratuitos vão direto para a sua biblioteca. Suas palavras de busca são enviadas, seus documentos não.",
+      "databases": {
+        "openalex": "Trabalhos de todas as áreas",
+        "semanticScholar": "Artigos e seus resumos",
+        "arxiv": "Preprints de física, matemática e computação",
+        "crossref": "Dados de citação a partir de um DOI ou de um título",
+        "pubmed": "Medicina e ciências da vida"
+      },
+      "queue": "Sem conexão agora? Coloque suas buscas e downloads na fila e execute-os quando tiver uma."
+    },
+    "packs": {
+      "title": "Uma biblioteca para quando não há biblioteca.",
+      "lead": "Os pacotes de conhecimento são coleções de referência offline do projeto Kiwix. Instale um, depois faça perguntas e receba respostas que citam o artigo.",
+      "size": "Os pacotes têm de 14 a 300 MB. Você também pode trazer os seus de um pen drive.",
+      "items": [
+        {
+          "title": "O essencial da Wikipédia",
+          "note": "As introduções dos artigos mais importantes"
+        },
+        {
+          "title": "Pacotes por matéria",
+          "note": "Medicina, matemática, física e química"
+        },
+        {
+          "title": "Em três idiomas",
+          "note": "Edições em inglês, francês e árabe"
+        },
+        {
+          "title": "De um pen drive",
+          "note": "Qualquer arquivo .zim funciona"
+        }
+      ]
+    }
+  },
+  "themesPage": {
+    "title": "Um relatório, dez jeitos de vesti-lo.",
+    "lead": "Cada página abaixo foi exportada do ScholarDesk. O texto nunca muda, só o design. Cada tema cobre documentos e slides, então um projeto inteiro pode combinar.",
+    "jump": "Temas",
+    "colors": "Cores"
+  },
+  "classroom": {
+    "title": "Um computador para a turma inteira.",
+    "lead": "O computador mais potente da sala roda o modelo. Todos os outros se conectam a ele por Wi-Fi ou cabo. A escola não precisa de internet.",
+    "board": {
+      "name": "Sala 12, biologia",
+      "join": "Entre com este código"
+    },
+    "teacher": {
+      "title": "Para o professor",
+      "steps": [
+        {
+          "title": "Inicie a aula",
+          "body": "Abra Configurações, escolha Sala de aula e aperte Iniciar a aula."
+        },
+        {
+          "title": "Escreva o código na lousa",
+          "body": "Seis caracteres, fáceis de ler lá do fundo."
+        },
+        {
+          "title": "Ensine",
+          "body": "Veja quem está conectado e o quanto o modelo está ocupado. Remova alguém, mude o código ou encerre a qualquer momento."
+        }
+      ]
+    },
+    "student": {
+      "title": "Para o aluno",
+      "steps": [
+        {
+          "title": "Abra o ScholarDesk",
+          "body": "Um notebook mais antigo serve, porque o modelo roda em outro lugar."
+        },
+        {
+          "title": "Escolha a turma",
+          "body": "Ela aparece sozinha. Se não aparecer, digite o endereço do professor."
+        },
+        {
+          "title": "Digite o código e o seu nome",
+          "body": "Tudo no app passa a funcionar, usando o computador do professor."
+        }
+      ]
+    },
+    "travels": {
+      "title": "O que viaja pela sala",
+      "lead": "Preferimos que você saiba exatamente, então aqui está.",
+      "columns": [
+        "O quê",
+        "Dispositivo do aluno",
+        "Computador do professor"
+      ],
+      "rows": [
+        [
+          "Arquivos e biblioteca",
+          "Ficam aqui",
+          "Nunca enviados"
+        ],
+        [
+          "Documentos, flashcards e pontuações",
+          "Ficam aqui",
+          "Nunca enviados"
+        ],
+        [
+          "Perguntas",
+          "Escritas aqui",
+          "Enviadas, para serem respondidas"
+        ],
+        [
+          "Trechos curtos de um arquivo",
+          "Escolhidos aqui",
+          "Enviados com a pergunta que precisa deles"
+        ],
+        [
+          "Nome do aluno",
+          "Digitado aqui",
+          "Exibido na lista da turma"
+        ]
+      ],
+      "note": "O tráfego da sala de aula não é criptografado na rede, e qualquer pessoa com o código pode entrar. Compartilhe o código somente com a sua turma."
+    },
+    "setup": {
+      "title": "Configure antes do sinal.",
+      "lead": "Escolha quantos alunos são atendidos ao mesmo tempo. Menos é mais rápido para cada um em um computador lento, e todos os outros esperam em uma fila justa.",
+      "link": "Leia o guia da Sala de aula",
+      "shotAlt": "As configurações da Sala de aula, com opções para iniciar uma aula ou entrar em uma"
+    }
+  },
+  "download": {
+    "title": "Baixe o ScholarDesk",
+    "lead": "Gratuito, sem nada para se cadastrar. Escolha o seu computador.",
+    "windows": {
+      "body": "Windows 10 ou 11, 64 bits. Não exige direitos de administrador.",
+      "button": "Baixar para Windows",
+      "file": "Instalador, .exe"
+    },
+    "mac": {
+      "body": "Para Macs com Apple silicon.",
+      "button": "Baixar para macOS",
+      "file": "Imagem de disco, .dmg"
+    },
+    "linux": {
+      "body": "Roda na maioria das distribuições de 64 bits.",
+      "button": "Baixar AppImage",
+      "file": "Ou obtenha o <link>.deb para Ubuntu e Debian</link>"
+    },
+    "warnings": {
+      "title": "Seu computador provavelmente vai avisar você. Veja por quê.",
+      "lead": "A Microsoft e a Apple mostram um aviso para apps que não verificaram, e o ScholarDesk ainda não foi verificado. Confirme que você o baixou daqui e continue assim.",
+      "windows": {
+        "alt": "Ilustração do aviso do Windows com Mais informações destacado",
+        "title": "O Windows protegeu o seu PC",
+        "body": "O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido.",
+        "more": "Mais informações",
+        "stop": "Não executar",
+        "heading": "No Windows",
+        "steps": "Selecione <b>Mais informações</b> e depois <b>Executar assim mesmo</b>."
+      },
+      "mac": {
+        "alt": "Ilustração das configurações de Privacidade e Segurança do macOS com Abrir Mesmo Assim destacado",
+        "title": "Privacidade e Segurança",
+        "section": "Segurança",
+        "body": "“ScholarDesk” foi bloqueado para proteger o seu Mac.",
+        "open": "Abrir Mesmo Assim",
+        "heading": "No macOS",
+        "steps": "Abra o app uma vez e feche o aviso. Depois vá em <b>Ajustes do Sistema</b>, <b>Privacidade e Segurança</b> e escolha <b>Abrir Mesmo Assim</b>."
+      },
+      "checksum": {
+        "title": "Verifique o arquivo antes, se quiser",
+        "body": "Cada versão lista uma soma de verificação SHA-256. Execute isto e compare o resultado com o da página da versão."
+      }
+    },
+    "model": {
+      "title": "Depois escolha um modelo.",
+      "lead": "O app sugere um para você. Para se planejar, escolha quanta memória você tem."
+    },
+    "needs": {
+      "title": "O que você precisa",
+      "rows": [
+        [
+          "Memória",
+          "8 GB recomendados"
+        ],
+        [
+          "Placa de vídeo",
+          "Não é necessária; é usada se você tiver uma"
+        ],
+        [
+          "Espaço livre",
+          "Cerca de 1 GB, mais 1 a 9 GB para um modelo"
+        ],
+        [
+          "Internet",
+          "Somente para os downloads"
+        ]
+      ]
+    },
+    "offline": {
+      "title": "Sem internet onde você está?",
+      "lead": "Baixe o instalador e um arquivo de modelo em outro computador, copie os dois para um pen drive e importe o modelo na primeira abertura.",
+      "link": "Como instalar a partir de um pen drive"
+    }
+  },
+  "privacy": {
+    "title": "Não conseguimos ver o seu trabalho. Não há para onde ele ir.",
+    "lead": "O ScholarDesk não tem servidor. O app, o modelo de IA e a sua biblioteca ficam todos no seu computador.",
+    "inside": "Nunca sai daqui",
+    "outside": "Pode ir para a internet, se você pedir",
+    "outsideItems": [
+      {
+        "title": "Suas palavras de busca",
+        "body": "Quando a pesquisa online está ativada e você busca artigos."
+      },
+      {
+        "title": "Um pedido de download",
+        "body": "Quando você obtém um modelo, um pacote de conhecimento ou um PDF gratuito."
+      },
+      {
+        "title": "Uma verificação de versão",
+        "body": "Quando você aperta Verificar atualizações."
+      }
+    ],
+    "detail": "Em detalhes",
+    "sections": [
+      {
+        "title": "Pesquisa online",
+        "body": "Ela vem desativada quando você instala o app. Quando você a ativa, suas palavras de busca vão para as bases que você pesquisa: OpenAlex, Semantic Scholar, arXiv, Crossref e PubMed. Seus documentos nunca fazem parte de uma busca. Você pode informar um e-mail de contato para esses serviços, mas não é obrigatório."
+      },
+      {
+        "title": "Sala de aula",
+        "body": "Se você entrar em uma turma, suas perguntas e os trechos curtos necessários para respondê-las são enviados ao computador do professor pela rede local. Seus arquivos ficam no seu dispositivo. Esse tráfego não é criptografado, então entre somente em turmas que você conhece."
+      },
+      {
+        "title": "Bloquear sua biblioteca",
+        "body": "O cofre criptografado protege sua biblioteca, seus documentos e suas conversas com uma senha. Enquanto está bloqueado, nada legível fica armazenado no disco. Exportações e backups não são criptografados."
+      },
+      {
+        "title": "Dados de uso",
+        "body": "O app não coleta nenhum. Não há análises de uso nem relatórios de falhas enviados em segundo plano."
+      },
+      {
+        "title": "Este site",
+        "body": "Sem cookies, sem análises e sem fontes ou scripts carregados de outras empresas. Os instaladores ficam hospedados no GitHub, que cuida do download sob a própria política de privacidade."
+      },
+      {
+        "title": "Confira você mesmo",
+        "body": "O código é público. Toda requisição de rede passa por um único portão no app, e testes automatizados falham se algo tentar contorná-lo."
+      }
+    ],
+    "passphrase": "Uma senha esquecida não pode ser recuperada, nem por você nem por nós. Guarde um backup em um lugar seguro.",
+    "code": "Ver o código"
+  },
+  "docs": {
+    "title": "Como podemos ajudar?",
+    "search": "Buscar nos guias",
+    "groups": [
+      {
+        "title": "Comece aqui",
+        "guides": [
+          {
+            "title": "Primeiros passos",
+            "body": "Da instalação do app à sua primeira resposta citada."
+          },
+          {
+            "title": "Instalar a partir de um pen drive",
+            "body": "Para computadores que nunca ficam online."
+          },
+          {
+            "title": "Escolher um modelo",
+            "body": "O que cabe na sua memória e o que você ganha com um modelo maior."
+          }
+        ]
+      },
+      {
+        "title": "Use",
+        "guides": [
+          {
+            "title": "Pergunte aos seus documentos",
+            "body": "Adicione arquivos, faça perguntas e siga as citações."
+          },
+          {
+            "title": "Flashcards e provas",
+            "body": "Crie cartões, planeje revisões e faça uma prova cronometrada."
+          },
+          {
+            "title": "Escrever e refinar",
+            "body": "Esboços, temas, exportações e histórico de versões."
+          },
+          {
+            "title": "Pesquisa e pacotes de conhecimento",
+            "body": "Compare artigos, encontre novos e mantenha a Wikipédia offline."
+          }
+        ]
+      },
+      {
+        "title": "Na escola",
+        "guides": [
+          {
+            "title": "Configurar uma sala de aula",
+            "body": "Compartilhe um modelo com a sala e saiba o que fazer se uma turma não for encontrada."
+          }
+        ]
+      }
+    ],
+    "help": {
+      "title": "Algo deu errado",
+      "items": [
+        {
+          "question": "As respostas estão lentas",
+          "answer": "Escolha um modelo menor na página Modelos, feche outros programas ou conecte-se a um anfitrião de Sala de aula."
+        },
+        {
+          "question": "Um PDF digitalizado não tem texto",
+          "answer": "Instale o leitor de texto opcional para digitalizações e indexe o documento de novo."
+        },
+        {
+          "question": "“Nenhum modelo está ativo”",
+          "answer": "Abra Modelos e escolha ou baixe um."
+        },
+        {
+          "question": "O texto em árabe de um PDF não pode ser copiado",
+          "answer": "Ele aparece corretamente, mas a cópia sai embaralhada. Exporte para Word se as pessoas precisarem selecionar o texto."
+        },
+        {
+          "question": "Esqueci a senha do meu cofre",
+          "answer": "Ela não pode ser recuperada. Restaure um backup feito antes ou comece de novo."
+        }
+      ]
+    }
+  },
+  "firstSteps": {
+    "title": "Primeiros passos",
+    "lead": "Você precisa do app, de um modelo e de um arquivo para estudar. Depois disso, pode trabalhar sem internet.",
+    "guides": "Guias",
+    "onThisPage": "Nesta página",
+    "menu": [
+      {
+        "title": "Comece aqui",
+        "items": [
+          "Primeiros passos",
+          "Instalar a partir de um pen drive",
+          "Escolher um modelo"
+        ]
+      },
+      {
+        "title": "Use",
+        "items": [
+          "Pergunte aos seus documentos",
+          "Flashcards e provas",
+          "Escrever e refinar",
+          "Pesquisa e pacotes"
+        ]
+      },
+      {
+        "title": "Na escola",
+        "items": [
+          "Sala de aula"
+        ]
+      },
+      {
+        "title": "Ajuda",
+        "items": [
+          "Solução de problemas",
+          "Backups e o cofre"
+        ]
+      }
+    ],
+    "setup": {
+      "title": "Configure o app",
+      "steps": [
+        "<b>Escolha seu idioma.</b> Um entre 12, do inglês ao 日本語. O aplicativo inteiro acompanha, inclusive o layout da direita para a esquerda.",
+        "<b>Deixe-o olhar o seu computador.</b> O ScholarDesk verifica a sua memória e sugere um modelo que vai funcionar bem.",
+        "<b>Obtenha o modelo.</b> Baixe o sugerido, importe um arquivo <kbd>.gguf</kbd> de um pen drive ou conecte-se ao computador de um professor.",
+        "<b>Crie seu primeiro projeto.</b> Você pode mudar tudo depois, em Configurações."
+      ],
+      "shotAlt": "A tela de boas-vindas, onde você escolhe um idioma"
+    },
+    "ask": {
+      "title": "Faça sua primeira pergunta",
+      "steps": [
+        "Abra a <b>Biblioteca</b> e adicione um PDF, um arquivo Word, uma apresentação ou um e-book.",
+        "Espere até aparecer <b>Pronto</b>. Enquanto isso, você pode continuar usando o app.",
+        "Abra o <b>Chat</b>, escolha <b>Pergunte aos seus documentos</b> e digite uma pergunta.",
+        "Selecione uma citação para abrir a página de onde ela veio."
+      ],
+      "note": "Um modelo pequeno pode errar. Prefira respostas com citações e leia a página citada quando for importante. Modelos de 4B ou mais são visivelmente melhores para reescrever."
+    },
+    "next": {
+      "title": "O que fazer a seguir",
+      "columns": [
+        "Quero",
+        "Abrir"
+      ],
+      "rows": [
+        [
+          "Revisar para uma prova",
+          "Estudar, depois Flashcards ou Quizzes"
+        ],
+        [
+          "Escrever um relatório, ensaio ou slides",
+          "Criar, depois descrever ou escolher um modelo"
+        ],
+        [
+          "Melhorar um parágrafo",
+          "Criar, selecionar o texto e depois Refinar"
+        ],
+        [
+          "Comparar artigos",
+          "Pesquisar, depois Matriz de literatura"
+        ]
+      ]
+    },
+    "keys": {
+      "title": "Trabalhe pelo teclado",
+      "body": "Pressione <kbd>Ctrl</kbd> <kbd>K</kbd> no Windows e no Linux, ou <kbd>⌘</kbd> <kbd>K</kbd> em um Mac, para encontrar qualquer ação. <kbd>Esc</kbd> fecha o que estiver aberto."
+    },
+    "missing": "Falta alguma coisa?",
+    "suggest": "Sugerir uma edição",
+    "nextGuide": "Próximo: Escolher um modelo"
+  },
+  "changelog": {
+    "title": "Novidades",
+    "lead": "O ScholarDesk só verifica atualizações quando você pede, então este é o lugar para consultar.",
+    "releases": [
+      {
+        "version": "1.0",
+        "date": "Ainda não lançada",
+        "summary": "A primeira versão pública: estude, escreva e pesquise no seu próprio computador, sem internet.",
+        "groups": [
+          {
+            "title": "Estudar",
+            "items": [
+              "Perguntas respondidas a partir dos seus arquivos, com citações de página",
+              "Flashcards com repetição espaçada, quizzes, provas cronometradas e um tutor"
+            ]
+          },
+          {
+            "title": "Escrever",
+            "items": [
+              "Relatórios, ensaios e slides, a partir de um esboço que você aprova",
+              "Reescrita, revisão de texto, comparação de versões e ramificações",
+              "Exportação para PDF, Word, PowerPoint, Markdown e página web em 10 temas"
+            ]
+          },
+          {
+            "title": "Pesquisar",
+            "items": [
+              "Matriz de literatura, tabelas, referências e resumos de vários artigos",
+              "Busca online opcional e pacotes de conhecimento offline",
+              "Backup e restauração do projeto"
+            ]
+          },
+          {
+            "title": "Ensinar",
+            "items": [
+              "Modo Sala de aula com código de acesso e fila justa"
+            ]
+          },
+          {
+            "title": "Em todo lugar",
+            "items": [
+              "Cofre criptografado com bloqueio do app",
+              "Inglês, francês e árabe, com layout da direita para a esquerda"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "Feito para as pessoas que a internet deixa esperando.",
+    "story": [
+      "Um estudante com um notebook compartilhado e uma conexão lenta faz a mesma prova que todo mundo. Um pesquisador com resultados inéditos não pode colá-los em um site. Um professor com trinta alunos não pode comprar trinta assinaturas.",
+      "Os modelos de IA ficaram pequenos o bastante para rodar em um computador comum. O ScholarDesk coloca um deles dentro de um app de estudo e escrita cuidadoso e o oferece de graça."
+    ],
+    "promises": {
+      "title": "O que não vai mudar",
+      "items": [
+        {
+          "title": "Funciona offline",
+          "body": "Tudo o que precisa de conexão é opcional, identificado e desativado no início."
+        },
+        {
+          "title": "É gratuito",
+          "body": "Não há servidores para pagar, então não há nada para cobrar."
+        },
+        {
+          "title": "Mostra suas fontes",
+          "body": "As respostas dos seus documentos apontam para a página. As referências nunca são inventadas."
+        },
+        {
+          "title": "Roda em computadores comuns",
+          "body": "Um notebook de 8 GB sem placa de vídeo é a máquina para a qual projetamos."
+        }
+      ]
+    },
+    "help": {
+      "title": "Ajude a construir.",
+      "lead": "Você não precisa escrever código. Parte do trabalho mais útil é testar e traduzir.",
+      "button": "Abrir o projeto no GitHub",
+      "items": [
+        {
+          "title": "Traduza",
+          "body": "Adicione um idioma ou melhore os guias em francês e árabe."
+        },
+        {
+          "title": "Teste",
+          "body": "Experimente em um notebook antigo e conte-nos o que ficou lento."
+        },
+        {
+          "title": "Desenhe um tema",
+          "body": "Um tema é um pequeno arquivo de cores, fontes e tamanhos."
+        },
+        {
+          "title": "Escreva código",
+          "body": "Tipos de arquivo, exportações e bancos de dados são módulos separados, então você pode adicionar um sem mexer no resto."
+        },
+        {
+          "title": "Relate um problema",
+          "body": "Diga o que você fez e o que aconteceu. Uma captura de tela ajuda."
+        }
+      ]
+    }
+  },
+  "compare": {
+    "title": "O ScholarDesk é para você?",
+    "lead": "Ele é muito bom em algumas coisas e pior em outras. Veja como ele se compara aos dois tipos de ferramenta em que as pessoas costumam pensar.",
+    "columns": [
+      "O quê",
+      "ScholarDesk",
+      "Sites de IA",
+      "Apps de notas com IA"
+    ],
+    "rows": [
+      [
+        "Funciona offline",
+        "<b>Sim, tudo</b>",
+        "Não",
+        "As notas muitas vezes sim, a IA geralmente não"
+      ],
+      [
+        "Custo",
+        "<b>Gratuito</b>",
+        "Gratuito com limites, ou mensal",
+        "A IA costuma ser um extra pago"
+      ],
+      [
+        "Para onde vão seus arquivos",
+        "<b>Para lugar nenhum</b>",
+        "Os servidores da empresa",
+        "Geralmente os servidores da empresa"
+      ],
+      [
+        "Cita a página",
+        "<b>Sim, e a abre</b>",
+        "Alguns citam",
+        "Alguns apontam para a nota"
+      ],
+      [
+        "PDF, Word ou slides prontos",
+        "<b>Sim, em 10 temas</b>",
+        "Varia",
+        "Exportação básica"
+      ],
+      [
+        "Flashcards e provas cronometradas",
+        "<b>Integrados</b>",
+        "É preciso pedir a cada vez",
+        "Às vezes"
+      ],
+      [
+        "Conhecimento geral",
+        "Limitado por um modelo pequeno",
+        "<b>Muito mais amplo</b>",
+        "<b>Mais amplo</b>"
+      ],
+      [
+        "Velocidade",
+        "Depende do seu computador",
+        "<b>Rápido</b>",
+        "<b>Rápido</b>"
+      ],
+      [
+        "No seu celular",
+        "Não",
+        "<b>Sim</b>",
+        "<b>Sim</b>"
+      ]
+    ],
+    "yes": {
+      "title": "Escolha o ScholarDesk se",
+      "items": [
+        "sua conexão é lenta, cara ou inexistente",
+        "seus arquivos são privados",
+        "você estuda a partir do material do seu próprio curso",
+        "você precisa mostrar de onde veio uma afirmação"
+      ]
+    },
+    "no": {
+      "title": "Escolha outra coisa se",
+      "items": [
+        "você precisa das últimas notícias ou de um conhecimento muito amplo",
+        "você trabalha principalmente no celular ou no tablet",
+        "várias pessoas editam o mesmo documento ao mesmo tempo",
+        "seu computador tem menos de 4 GB de memória"
+      ]
+    }
+  },
+  "blog": {
+    "title": "Notas da oficina",
+    "lead": "Como o ScholarDesk é feito, o que medimos e no que erramos primeiro.",
+    "posts": [
+      {
+        "title": "Por que toda resposta traz um número de página",
+        "summary": "Uma citação que você não pode conferir é mera decoração. Como fizemos as nossas cair na página exata."
+      },
+      {
+        "title": "Ensinando um modelo pequeno a deixar em branco",
+        "summary": "O nosso uma vez inventou um DOI. Agora cada campo é conferido com o texto original."
+      },
+      {
+        "title": "Trinta alunos, um notebook, nenhuma internet",
+        "summary": "Construindo uma fila justa para a Sala de aula e decidindo o que pode atravessar a sala."
+      },
+      {
+        "title": "Fazendo um app que se vira para o árabe",
+        "summary": "Da direita para a esquerda é mais do que inverter a barra lateral."
+      },
+      {
+        "title": "Para onde foram 290 megabytes",
+        "summary": "O que tiramos do instalador para que as pessoas pudessem de fato baixá-lo."
+      }
+    ]
+  },
+  "pageNumbers": {
+    "back": "Todas as notas",
+    "title": "Por que toda resposta traz um número de página",
+    "time": "Dois minutos de leitura",
+    "intro": [
+      "Modelos pequenos cometem erros. Não podemos impedir isso, então decidimos facilitar a descoberta dos erros. Quando o ScholarDesk responde a partir dos seus documentos, cada afirmação leva à página de onde veio.",
+      "Parece simples. O difícil está na palavra “página”."
+    ],
+    "cut": {
+      "title": "Corte na página, não através dela",
+      "body": [
+        "Para pesquisar em um livro didático, o app primeiro o divide em trechos. A maioria das ferramentas divide por tamanho, então um trecho pode começar na página 41 e terminar na 42. Cite-o e você manda o leitor para o lugar errado metade das vezes.",
+        "Nossos trechos nunca cruzam uma página nem um slide. Alguns ficam curtos, e a busca precisa trabalhar um pouco mais. Em troca, uma citação sempre cai em uma página exata."
+      ]
+    },
+    "figure": {
+      "alt": "Duas formas de dividir um texto: por tamanho, cruzando uma quebra de página, e por página, parando nela",
+      "length": "Dividido por tamanho",
+      "page": "Dividido na página",
+      "break": "Quebra de página"
+    },
+    "refuse": {
+      "title": "Recuse quando não há nada a citar",
+      "body": [
+        "Se nenhum trecho está perto o bastante da pergunta, o app diz que seus documentos não cobrem o assunto. Isso impressiona menos do que um parágrafo confiante, e é muito mais útil na véspera de uma prova."
+      ]
+    },
+    "measured": {
+      "title": "O que medimos",
+      "body": [
+        "Em um pequeno conjunto de teste com 26 perguntas, o trecho certo foi o primeiro resultado em 96 por cento das vezes, e ficou entre os três primeiros todas as vezes. É um teste pequeno com documentos organizados, então encare-o como um bom começo e não como uma promessa.",
+        "O número da página está lá para os demais casos. Selecione-o, leia o parágrafo e decida por si mesmo."
+      ]
+    }
+  },
+  "legal": {
+    "title": "Licença e avisos",
+    "lead": "O ScholarDesk é software livre sob a GNU Affero General Public License, versão 3 ou posterior.",
+    "plain": {
+      "title": "Em palavras simples",
+      "body": [
+        "Você pode usar o ScholarDesk para qualquer finalidade, estudar como ele funciona, modificá-lo e compartilhá-lo. Se você compartilhar uma versão modificada, ou deixar pessoas usarem uma pela rede, precisa oferecer a elas o código-fonte sob a mesma licença.",
+        "Ele vem sem garantia. Este resumo não substitui a própria licença."
+      ],
+      "link": "Leia a licença completa"
+    },
+    "yours": {
+      "title": "O que você cria",
+      "body": "Seus documentos, flashcards e exportações são seus. A licença cobre o app, não o que você cria com ele."
+    },
+    "models": {
+      "title": "Modelos de IA",
+      "body": "Os modelos são downloads separados, com licenças próprias. O app mostra a licença antes de você baixar um."
+    },
+    "built": {
+      "title": "Construído com",
+      "columns": [
+        "Projeto",
+        "Usado para",
+        "Licença"
+      ],
+      "uses": {
+        "llama": "Executar o modelo de IA",
+        "typst": "Gerar PDFs",
+        "pymupdf": "Ler PDFs",
+        "sqliteVec": "Busca",
+        "e5": "Busca em vários idiomas",
+        "libzim": "Pacotes de conhecimento",
+        "noto": "Documentos exportados",
+        "csl": "Bibliografias"
+      },
+      "noto": "Fontes Noto",
+      "csl": "Estilos de citação",
+      "mitOrApache": "MIT ou Apache 2.0",
+      "gplLater": "GPL 2.0 ou posterior"
+    }
+  },
+  "notFound": {
+    "title": "Esta página não está no livro.",
+    "lead": "O link pode ser antigo, ou o endereço pode ter um erro de digitação.",
+    "home": "Ir para a página inicial",
+    "docs": "Buscar nos guias",
+    "missing": "Páginas ausentes"
+  }
+}

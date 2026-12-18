@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from scholardesk.llm.prompts import LANGUAGE_NAMES
+from scholardesk.languages import english_name
 from scholardesk.refine.actions import QUICK_ACTIONS
 
 
@@ -8,7 +8,7 @@ from scholardesk.refine.actions import QUICK_ACTIONS
 class Translate:
     def instruction(self, params: dict[str, str]) -> str:
         code = params.get("language", "en")
-        return f"Translate into {LANGUAGE_NAMES.get(code, code)}. Keep the meaning, the formatting marks and any [@cite:...] markers exactly."
+        return f"Translate into {english_name(code)}. Keep the meaning, the formatting marks and any [@cite:...] markers exactly."
 
 
 @QUICK_ACTIONS.register("fix_grammar", label="Fix grammar", priority=45)

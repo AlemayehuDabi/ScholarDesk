@@ -2,6 +2,7 @@ import { Select } from "@/components/Select";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LANGUAGE_NAMES, LANGUAGES } from "@/lib/i18n";
 import { Button, ProgressBar } from "@/components/ui";
 import { ControlsEditor } from "./ControlsEditor";
 import { ReviewChanges } from "./ReviewChanges";
@@ -9,7 +10,6 @@ import { NO_CONTROLS, controlsActive, type Controls, type RefineRequest } from "
 import type { RefineTarget } from "./target";
 import { useQuickActions, type useRefine } from "./useRefine";
 
-const LANGS = ["en", "fr", "ar"] as const;
 
 /** Refine what is selected: quick actions, a free instruction, and tone/length/level controls. The result is
  *  a diff to review; the document only changes when the user accepts. */
@@ -55,7 +55,7 @@ export function RefinePanel({ target, sectionTarget, rf, disabled }: {
               {a.needs.includes("language") && (
                 <Select
                   aria-label={t("refine.language")} size="sm" value={language} disabled={busy} onChange={setLanguage}
-                  options={LANGS.map((l) => ({ value: l as string, label: t(`refine.lang.${l}`) }))}
+                  options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l] ?? l }))}
                 />
               )}
               <Button size="sm" variant="secondary" className={a.needs.includes("language") ? "flex-1 justify-start" : "justify-start"} disabled={!can} onClick={() => go({ action: a.key, params: a.needs.includes("language") ? { language } : {}, instruction: instruction || undefined })}>{t(`refine.actions.${a.key}`, { defaultValue: a.label })}</Button>
