@@ -650,3 +650,13 @@ def test_golden_structure_does_not_regress(name: str, make: Any, formats: list[s
         assert got == json.loads(path.read_text()), (
             f"{name}.{fmt} changed (UPDATE_GOLDEN=1 to accept)"
         )
+
+
+def test_html_slides_are_a_wide_deck_with_slides_that_scale() -> None:
+    doc = report().model_copy(update={"kind": "slides"})
+    html = render_document(doc, "html").data.decode()
+    assert "<body class=deck>" in html
+    assert (
+        "container-type: inline-size" in html and "cqw" in html
+    )  # text scales with the slide, so it never overflows
+    assert "<body class=deck>" not in render_document(report(), "html").data.decode()

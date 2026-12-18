@@ -140,7 +140,8 @@
     "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
     "readOnlyWhileWriting": "El documento es de solo lectura mientras se escribe.",
     "properties": "Ajustes",
-    "dataLabel": "Datos"
+    "dataLabel": "Datos",
+    "slideOf": "Diapositiva {{n}} de {{total}}"
   },
   "outline": {
     "title": "Esquema",
@@ -308,7 +309,9 @@
     "new": "Nuevo",
     "themesCount": "{{count}} temas",
     "themeNote": "Cambiar de tema es instantáneo y nunca reescribe tu texto.",
-    "privacy": "Creado en este equipo. No se sube nada."
+    "privacy": "Creado en este equipo. No se sube nada.",
+    "suggested": "Sugerido",
+    "previewNote": "La vista previa se muestra como página web. El archivo usa el mismo tema y contenido."
   },
   "refine": {
     "button": "Refinar",
@@ -443,5 +446,14 @@
     "drop": "Eliminar la rama {{name}}",
     "dropShort": "Eliminar",
     "help": "Una rama es una copia de prueba. Tu original se queda como está hasta que fusiones."
+  },
+  "ribbon": {
+    "label": "Cinta de opciones",
+    "home": "Inicio",
+    "insert": "Insertar",
+    "design": "Diseño",
+    "newSlide": "Nueva diapositiva",
+    "duplicate": "Duplicar diapositiva",
+    "delete": "Eliminar diapositiva"
   }
 }

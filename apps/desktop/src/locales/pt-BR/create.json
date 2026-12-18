@@ -140,7 +140,8 @@
     "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
     "readOnlyWhileWriting": "O documento fica somente leitura enquanto está sendo escrito.",
     "properties": "Configurações",
-    "dataLabel": "Dados"
+    "dataLabel": "Dados",
+    "slideOf": "Slide {{n}} de {{total}}"
   },
   "outline": {
     "title": "Esboço",
@@ -308,7 +309,9 @@
     "new": "Novo",
     "themesCount": "{{count}} temas",
     "themeNote": "Trocar o tema é instantâneo e nunca reescreve seu texto.",
-    "privacy": "Criado neste computador. Nada é enviado."
+    "privacy": "Criado neste computador. Nada é enviado.",
+    "suggested": "Sugerido",
+    "previewNote": "A prévia é mostrada como página da web. O arquivo usa o mesmo tema e conteúdo."
   },
   "refine": {
     "button": "Refinar",
@@ -443,5 +446,14 @@
     "drop": "Excluir a ramificação {{name}}",
     "dropShort": "Excluir",
     "help": "Uma ramificação é uma cópia de teste. O original continua como está até você mesclar."
+  },
+  "ribbon": {
+    "label": "Faixa de opções",
+    "home": "Página Inicial",
+    "insert": "Inserir",
+    "design": "Design",
+    "newSlide": "Novo slide",
+    "duplicate": "Duplicar slide",
+    "delete": "Excluir slide"
   }
 }

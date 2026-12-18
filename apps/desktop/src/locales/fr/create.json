@@ -140,7 +140,8 @@
     "dataPlaceholder": "Mois,Ventes\nJanv,120\nFévr,150",
     "readOnlyWhileWriting": "Le document est en lecture seule pendant la rédaction.",
     "properties": "Réglages",
-    "dataLabel": "Données"
+    "dataLabel": "Données",
+    "slideOf": "Diapositive {{n}} sur {{total}}"
   },
   "outline": {
     "title": "Plan",
@@ -308,7 +309,9 @@
     "new": "Nouveau",
     "themesCount": "{{count}} thèmes",
     "themeNote": "Changer de thème est instantané et ne réécrit jamais votre texte.",
-    "privacy": "Créé sur cet ordinateur. Rien n’est envoyé."
+    "privacy": "Créé sur cet ordinateur. Rien n’est envoyé.",
+    "suggested": "Conseillé",
+    "previewNote": "Aperçu affiché comme une page web. Le fichier utilise le même thème et le même contenu."
   },
   "refine": {
     "button": "Retoucher",
@@ -443,5 +446,14 @@
     "drop": "Supprimer la branche {{name}}",
     "dropShort": "Supprimer",
     "help": "Une branche est une copie d’essai. Votre original reste intact jusqu’à la fusion."
+  },
+  "ribbon": {
+    "label": "Ruban",
+    "home": "Accueil",
+    "insert": "Insertion",
+    "design": "Création",
+    "newSlide": "Nouvelle diapositive",
+    "duplicate": "Dupliquer la diapositive",
+    "delete": "Supprimer la diapositive"
   }
 }

@@ -140,7 +140,8 @@
     "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
     "readOnlyWhileWriting": "Belge yazılırken salt okunurdur.",
     "properties": "Ayarlar",
-    "dataLabel": "Veri"
+    "dataLabel": "Veri",
+    "slideOf": "Slayt {{n}} / {{total}}"
   },
   "outline": {
     "title": "Taslak",
@@ -308,7 +309,9 @@
     "new": "Yeni",
     "themesCount": "{{count}} tema",
     "themeNote": "Tema değiştirmek anında olur ve metninizi asla yeniden yazmaz.",
-    "privacy": "Bu bilgisayarda oluşturuldu. Hiçbir şey yüklenmez."
+    "privacy": "Bu bilgisayarda oluşturuldu. Hiçbir şey yüklenmez.",
+    "suggested": "Önerilen",
+    "previewNote": "Önizleme bir web sayfası olarak gösterilir. Dosya aynı temayı ve içeriği kullanır."
   },
   "refine": {
     "button": "İyileştir",
@@ -443,5 +446,14 @@
     "drop": "{{name}} dalını sil",
     "dropShort": "Sil",
     "help": "Dal, deneme amaçlı bir kopyadır. Birleştirene kadar özgün belgeniz olduğu gibi kalır."
+  },
+  "ribbon": {
+    "label": "Şerit",
+    "home": "Giriş",
+    "insert": "Ekle",
+    "design": "Tasarım",
+    "newSlide": "Yeni slayt",
+    "duplicate": "Slaydı çoğalt",
+    "delete": "Slaydı sil"
   }
 }

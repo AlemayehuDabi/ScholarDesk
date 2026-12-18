@@ -1,5 +1,5 @@
 import type { Editor } from "@tiptap/core";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, BarChart3, Check, Download, GitCompare, Redo2, Sparkles, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,7 +22,9 @@ import { useProofread, useRefine } from "@/features/refine/useRefine";
 import { SaveError, fetchDocument, postOps } from "./hooks";
 import { OutlineEditor } from "./OutlineEditor";
 import { PropertiesPanel } from "./PropertiesPanel";
-import { newSlide, SlideView } from "./SlideView";
+import { SlideRibbon } from "./SlideRibbon";
+import { copySlide, newSlide, SlideView } from "./SlideView";
+import type { ThemeInfo } from "./ThemeThumb";
 import { VersionsPanel } from "./VersionsPanel";
 
 type SaveState = "saved" | "saving" | "error" | "conflict";
@@ -48,6 +50,7 @@ export function EditorPage() {
   const [dataOpen, setDataOpen] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const themes = useQuery({ queryKey: ["themes"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/themes")) as unknown as ThemeInfo[] });
   const scroller = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const jobId = useRef<string | null>(null);
@@ -183,6 +186,30 @@ export function EditorPage() {
     setLocal((cur) => (cur ? { ...cur, settings: saved.settings, version: saved.version } : cur));
   };
 
+  const applyTheme = async (themeId: string) => {
+    if (!(await flush()) || !serverRef.current) return;
+    const saved = await postOps(docId, [{ op: "set_meta", patch: { themeId } }], serverRef.current.version, false);
+    setServer(saved);
+    setLocal((cur) => (cur ? { ...cur, themeId: saved.themeId, version: saved.version } : cur));
+    void qc.invalidateQueries({ queryKey: ["versions", docId] });
+  };
+  const duplicateSlide = () => {
+    const d = localRef.current;
+    if (!d) return;
+    const i = Math.min(slideIndex, d.sections.length - 1);
+    const src = d.sections[i];
+    if (!src) return;
+    edit({ ...d, sections: [...d.sections.slice(0, i + 1), copySlide(src), ...d.sections.slice(i + 1)] });
+    setSlideIndex(i + 1);
+  };
+  const deleteSlide = () => {
+    const d = localRef.current;
+    if (!d || d.sections.length < 2) return;
+    const i = Math.min(slideIndex, d.sections.length - 1);
+    edit({ ...d, sections: d.sections.filter((_, k) => k !== i) });
+    setSlideIndex(Math.max(0, i - 1));
+  };
+
   const insertData = async (kind: "table" | "chart", text: string, chartType: "bar" | "line" | "pie" | "scatter") => {
     if (!(await flush()) || !serverRef.current) return;
     const d = serverRef.current;
@@ -208,11 +235,21 @@ export function EditorPage() {
   const wholeSection = target ? (() => { const sec = local.sections.find((x) => x.id === target.sectionId); return sec ? sectionTarget(sec) : null; })() : null;
   const written = local.sections.filter((s) => s.status === "done").length;
 
+  const ribbon = slides && !planned; // a deck that has been planned gets the ribbon; the outline step keeps the plain toolbar
+  const slidePos = Math.min(slideIndex, local.sections.length - 1);
+  const themeList = themes.data ?? [];
+  const themeInfo = themeList.find((x) => x.id === local.themeId);
+  const mainActions = (
+    <span className="flex items-center gap-1.5">
+      {!planned && written < local.sections.length && <Button size="sm" variant="secondary" disabled={locked} onClick={() => void startWrite()}>{t("outline.write")}</Button>}
+      <Button size="sm" disabled={locked || planned} onClick={() => void flush().then((ok) => ok && setExportOpen(true))}><Download aria-hidden />{t("export.button")}</Button>
+    </span>
+  );
   const target_words = local.settings.targetWords ?? null;
   const total_words = wordCount(local);
   return (
     <div className="flex h-full flex-col">
-      <header className="space-y-2 border-b border-border bg-bg px-5 pb-2.5 pt-3">
+      <header className={`space-y-2 border-b border-border bg-bg px-5 pt-3 ${ribbon ? "pb-0" : "pb-2.5"}`}>
         <div className="flex items-center gap-3">
           <Link to="/create" className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm text-muted hover:bg-surface-2 hover:text-text"><ArrowLeft className="size-4 rtl:scale-x-[-1]" aria-hidden />{t("editor.back")}</Link>
           <input aria-label={t("editor.title")} disabled={locked} value={local.title} onChange={(e) => edit({ ...local, title: e.target.value })} dir="auto" className="title-serif min-w-0 flex-1 rounded-md border-transparent bg-transparent px-2 py-1 text-[1.3rem] outline-none hover:bg-surface-2 focus:bg-surface" />
@@ -225,7 +262,16 @@ export function EditorPage() {
             {t("editor.words", { count: total_words })}
             {target_words ? <span aria-hidden className="h-1 w-14 overflow-hidden rounded-full bg-surface-2"><span className="block h-full rounded-full bg-brass" style={{ width: `${Math.min(100, Math.round((total_words / target_words) * 100))}%` }} /></span> : null}
           </span>
+          {ribbon && mainActions}
         </div>
+        {ribbon ? (
+          <SlideRibbon disabled={locked} slide={local.sections[slidePos]} themes={themeList} themeId={local.themeId} canDelete={local.sections.length > 1}
+            onUndo={() => void historyCall("undo")} onRedo={() => void historyCall("redo")}
+            onNewSlide={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }}
+            onDuplicate={duplicateSlide} onDelete={deleteSlide}
+            onLayout={(layout) => { const sec = local.sections[slidePos]; if (sec) patchSection(sec.id, { layout }); }}
+            onTheme={(id) => void applyTheme(id)} onData={() => setDataOpen(true)} onRefine={openRefine} onCompare={() => setCompare({})} />
+        ) : (
         <div className="flex flex-wrap items-center gap-1.5">
           <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.undo")} disabled={locked} onClick={() => void historyCall("undo")}><Undo2 /></Button>
           <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.redo")} disabled={locked} onClick={() => void historyCall("redo")}><Redo2 /></Button>
@@ -234,11 +280,9 @@ export function EditorPage() {
           <Button size="sm" variant="secondary" disabled={locked || planned} onClick={openRefine}><Sparkles aria-hidden />{t("refine.button")}</Button>
           <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => setCompare({})}><GitCompare aria-hidden />{t("compare.button")}</Button>
           <Button size="sm" variant="ghost" onClick={() => { useUi.getState().openRightPanel(); setPanel(panel === "history" ? "properties" : "history"); }}>{panel === "history" ? t("editor.properties") : t("history.title")}</Button>
-          <span className="ms-auto flex items-center gap-1.5">
-            {!planned && written < local.sections.length && <Button size="sm" variant="secondary" disabled={locked} onClick={() => void startWrite()}>{t("outline.write")}</Button>}
-            <Button size="sm" disabled={locked || planned} onClick={() => void flush().then((ok) => ok && setExportOpen(true))}><Download aria-hidden />{t("export.button")}</Button>
-          </span>
+          <span className="ms-auto">{mainActions}</span>
         </div>
+        )}
       </header>
 
       {busy && (
@@ -260,7 +304,7 @@ export function EditorPage() {
             <Button size="lg" disabled={locked || local.sections.length === 0 || local.sections.some((s) => !s.title.trim())} onClick={() => void startWrite()}>{busy ? t("outline.writing") : t("outline.write")}</Button>
           </div>
         ) : slides ? (
-          <SlideView sections={local.sections} index={slideIndex} editable={!locked} onSelect={setSlideIndex} onChange={patchSection}
+          <SlideView sections={local.sections} index={slideIndex} editable={!locked} theme={themeInfo} onSelect={setSlideIndex} onChange={patchSection}
             onAdd={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }} />
         ) : (
           <div className="mx-auto flex max-w-[1060px] items-start gap-8 px-6 py-8">
@@ -286,6 +330,13 @@ export function EditorPage() {
         )}
       </div>
 
+      {ribbon && (
+        <div className="flex h-7 shrink-0 items-center gap-5 border-t border-border bg-surface-3 px-4 text-[12px] text-muted">
+          <span>{t("editor.slideOf", { n: slidePos + 1, total: local.sections.length })}</span>
+          {themeInfo && <span>{t(`export.themes.${themeInfo.id}`, { defaultValue: themeInfo.name })}</span>}
+          <span className="tabular-nums">{t("editor.words", { count: total_words })}</span>
+        </div>
+      )}
       {dataOpen && <DataDialog error={dataError} onClose={() => { setDataOpen(false); setDataError(null); }} onInsert={(k, text, ct) => void insertData(k, text, ct)} />}
       {compare && <CompareDialog docId={docId} current={server?.version ?? local.version} initialFrom={compare.from} initialTo={compare.to} onClose={() => setCompare(null)} />}
       {exportOpen && <ExportDialog doc={server ?? local} onClose={() => setExportOpen(false)} />}

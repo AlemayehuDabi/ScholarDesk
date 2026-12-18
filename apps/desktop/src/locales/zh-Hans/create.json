@@ -140,7 +140,8 @@
     "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
     "readOnlyWhileWriting": "文档在撰写过程中为只读状态。",
     "properties": "设置",
-    "dataLabel": "数据"
+    "dataLabel": "数据",
+    "slideOf": "第 {{n}} 张，共 {{total}} 张"
   },
   "outline": {
     "title": "大纲",
@@ -308,7 +309,9 @@
     "new": "新",
     "themesCount": "{{count}} 个主题",
     "themeNote": "切换主题立即生效，且不会改写您的文字。",
-    "privacy": "在本机上生成。不会上传任何内容。"
+    "privacy": "在本机上生成。不会上传任何内容。",
+    "suggested": "推荐",
+    "previewNote": "预览以网页形式显示。导出的文件使用相同的主题和内容。"
   },
   "refine": {
     "button": "润色",
@@ -443,5 +446,14 @@
     "drop": "删除分支{{name}}",
     "dropShort": "删除",
     "help": "分支是试验用的副本。在您合并之前，原文保持不变。"
+  },
+  "ribbon": {
+    "label": "功能区",
+    "home": "开始",
+    "insert": "插入",
+    "design": "设计",
+    "newSlide": "新建幻灯片",
+    "duplicate": "复制幻灯片",
+    "delete": "删除幻灯片"
   }
 }

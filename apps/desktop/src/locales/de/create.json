@@ -140,7 +140,8 @@
     "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
     "readOnlyWhileWriting": "Das Dokument ist schreibgeschützt, solange es geschrieben wird.",
     "properties": "Einstellungen",
-    "dataLabel": "Daten"
+    "dataLabel": "Daten",
+    "slideOf": "Folie {{n}} von {{total}}"
   },
   "outline": {
     "title": "Gliederung",
@@ -308,7 +309,9 @@
     "new": "Neu",
     "themesCount": "{{count}} Designs",
     "themeNote": "Das Design lässt sich sofort wechseln, ohne Ihren Text neu zu schreiben.",
-    "privacy": "Auf diesem Computer erstellt. Nichts wird hochgeladen."
+    "privacy": "Auf diesem Computer erstellt. Nichts wird hochgeladen.",
+    "suggested": "Empfohlen",
+    "previewNote": "Die Vorschau wird als Webseite angezeigt. Die Datei verwendet dasselbe Design und denselben Inhalt."
   },
   "refine": {
     "button": "Verfeinern",
@@ -443,5 +446,14 @@
     "drop": "Zweig {{name}} löschen",
     "dropShort": "Löschen",
     "help": "Ein Zweig ist eine Probekopie. Ihr Original bleibt unverändert, bis Sie zusammenführen."
+  },
+  "ribbon": {
+    "label": "Menüband",
+    "home": "Start",
+    "insert": "Einfügen",
+    "design": "Entwurf",
+    "newSlide": "Neue Folie",
+    "duplicate": "Folie duplizieren",
+    "delete": "Folie löschen"
   }
 }

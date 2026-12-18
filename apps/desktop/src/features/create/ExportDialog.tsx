@@ -1,8 +1,9 @@
 import { RichSelect, type RichOption } from "@/components/RichSelect";
+import { cn } from "@/lib/cn";
 import { Dialog } from "@/components/Dialog";
 import { useQuery } from "@tanstack/react-query";
 import { Check, Download, FileText, Lock, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, ProgressBar } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
@@ -21,23 +22,15 @@ const STYLE_SAMPLE: Record<Style | "", string> = {
   ieee: "[1] L. Taiz and E. Zeiger, Plant Physiology…", harvard: "Taiz, L. and Zeiger, E. (2015) Plant physiology…",
 };
 const FILE_COLOR: Record<string, string> = { pdf: "#c0392b", docx: "#2b579a", pptx: "#c2512a", md: "#5b6b66", html: "#d9730d" };
-const NEW_THEMES = new Set(["editorial", "obsidian"]); // shipped most recently: flagged once so they are easy to find
 
 // The exported page is a narrow reading column (46rem). In the preview it is enlarged to fill the stage; the file itself is untouched.
 const PREVIEW_FIT = "<style>html{zoom:1.25}main{max-width:min(62rem,100%)!important}</style>";
-const fitPreview = (html: string) => (html.includes("</head>") ? html.replace("</head>", `${PREVIEW_FIT}</head>`) : PREVIEW_FIT + html);
+// A slide deck is already laid out as a wide column of 16:9 slides, so only documents are enlarged.
+const fitPreview = (html: string, slides: boolean) => (slides ? html : html.includes("</head>") ? html.replace("</head>", `${PREVIEW_FIT}</head>`) : PREVIEW_FIT + html);
 
-/** A small file icon with its extension on a coloured band. */
-function FileThumb({ ext, color }: { ext: string; color: string }) {
-  return (
-    <span className="grid size-[46px] place-items-center rounded-[11px] bg-surface-3">
-      <span className="flex h-[38px] w-[30px] flex-col overflow-hidden rounded-[5px] border border-border-strong bg-surface shadow-sm">
-        <span className="flex-1" style={{ background: "repeating-linear-gradient(var(--border) 0 2px, transparent 2px 5px) 5px 6px / calc(100% - 10px) 66% no-repeat" }} />
-        <span className="py-[1.5px] text-center text-[7.5px] font-bold leading-[10px] tracking-[.04em] text-white" style={{ background: color }}>{ext.toUpperCase()}</span>
-      </span>
-    </span>
-  );
-}
+/** The format the document is most likely to want: a deck goes to PowerPoint, anything else to Word. */
+const suggestedFormat = (kind: string, keys: string[]) => keys.find((k) => k === (kind === "slides" ? "pptx" : "docx")) ?? null;
+
 const CiteThumb = ({ text }: { text: string }) => (
   <span className="grid size-[46px] w-[66px] place-items-center rounded-[11px] bg-surface-3 font-serif text-[12px] font-medium whitespace-nowrap text-text" dir="ltr">{text}</span>
 );
@@ -59,7 +52,8 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
     queryKey: ["export-formats", doc.kind],
     queryFn: async () => unwrap(await (await api()).GET("/api/v1/export/formats", { params: { query: { kind: doc.kind } } })) as unknown as FormatInfo[],
   });
-  const chosen = format ?? formats.data?.[0]?.key ?? null;
+  const suggested = suggestedFormat(doc.kind, (formats.data ?? []).map((f) => f.key));
+  const chosen = format ?? suggested ?? formats.data?.[0]?.key ?? null;
   const themeList = (themes.data ?? []).filter((x) => x.kinds.length === 0 || x.kinds.includes(doc.kind) || x.id === doc.themeId);
 
   // Live preview: fetched with the auth header (an iframe src can't send one) and shown sandboxed.
@@ -103,17 +97,6 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
     }
   };
 
-  const formatOptions: RichOption[] = (formats.data ?? []).map((f) => {
-    const ext = f.ext.replace(/^\./, "");
-    const thumb = <FileThumb ext={ext} color={FILE_COLOR[f.key] ?? "#5b6b66"} />;
-    return { value: f.key, label: t(`export.formats.${f.key}`, { defaultValue: f.label }), hint: t(`export.formatHints.${f.key}`, { defaultValue: "" }) || undefined, thumb };
-  });
-  const themeOptions: RichOption[] = themeList.map((x) => ({
-    value: x.id, label: t(`export.themes.${x.id}`, { defaultValue: x.name }), hint: t(`export.themeHints.${x.id}`, { defaultValue: x.bestFor }),
-    badge: NEW_THEMES.has(x.id) ? t("export.new") : undefined,
-    thumb: <ThemeThumb theme={x} slides={slides} />,
-    triggerThumb: <span className="block w-[58px]"><ThemeThumb theme={x} slides={slides} /></span>,
-  }));
   const styleOptions: RichOption[] = (["", ...STYLES] as const).map((s) => ({
     value: s, label: s === "" ? t("export.styleDefault") : t(`export.styles.${s}`), hint: t(`export.styleHints.${s === "" ? "default" : s}`),
     sample: STYLE_SAMPLE[s], thumb: <CiteThumb text={STYLE_SHORT[s]} />,
@@ -130,28 +113,48 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
         <button type="button" onClick={onClose} aria-label={t("export.close")} className="ms-auto grid size-9 place-items-center rounded-[11px] text-muted hover:bg-surface-2 hover:text-text"><X aria-hidden className="size-[18px]" /></button>
       </header>
 
-      <div className="flex flex-wrap items-end gap-x-[18px] gap-y-3.5 border-b border-border px-6 pb-4 pt-3.5">
-        <Field n="01" label={t("export.format")}>
-          <RichSelect label={t("export.format")} value={chosen ?? ""} onChange={setFormat} options={formatOptions} disabled={running || formatOptions.length === 0} />
-        </Field>
-        <Field n="02" label={t("export.theme")}>
-          <RichSelect
-            label={t("export.theme")} value={themeId} onChange={setThemeId} options={themeOptions} layout="grid" columns={5} disabled={running || themeOptions.length === 0}
-            head={<><b className="me-2 text-[11px] font-semibold uppercase tracking-[.14em] text-text-2">{t("export.themesCount", { count: themeOptions.length })}</b>{t("export.themeNote")}</>}
-          />
-        </Field>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border bg-bg px-6 py-3">
+        <div role="radiogroup" aria-label={t("export.format")} className="flex gap-1 rounded-[11px] bg-surface-3 p-1">
+          {(formats.data ?? []).map((f) => {
+            const on = f.key === chosen;
+            return (
+              <button key={f.key} type="button" role="radio" aria-checked={on} disabled={running} onClick={() => setFormat(f.key)}
+                className={cn("flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm disabled:opacity-60", on ? "bg-surface font-medium shadow-raised" : "text-text-2 hover:text-text")}>
+                <span aria-hidden className="size-2.5 rounded-[3px]" style={{ background: FILE_COLOR[f.key] ?? "#5b6b66" }} />
+                {t(`export.formats.${f.key}`, { defaultValue: f.label })}
+                {f.key === suggested && <span className="rounded-full bg-ok-wash px-2 py-px text-[10.5px] font-semibold text-ok">{t("export.suggested")}</span>}
+              </button>
+            );
+          })}
+        </div>
+        {chosen !== "md" && themeList.length > 0 && (
+          <div role="radiogroup" aria-label={t("export.theme")} className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-0.5">
+            {themeList.map((x) => {
+              const on = x.id === themeId;
+              const name = t(`export.themes.${x.id}`, { defaultValue: x.name });
+              return (
+                <button key={x.id} type="button" role="radio" aria-checked={on} aria-label={name} title={t(`export.themeHints.${x.id}`, { defaultValue: x.bestFor })} disabled={running} onClick={() => setThemeId(x.id)}
+                  className={cn("w-[88px] shrink-0 rounded-lg border-2 p-0.5 text-center disabled:opacity-60", on ? "border-brass" : "border-transparent hover:border-border-strong")}>
+                  <ThemeThumb theme={x} slides={slides} />
+                  <span className="mt-0.5 block truncate text-[11.5px] text-text-2" aria-hidden>{name}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
         {!slides && (
-          <Field n="03" label={t("export.citationStyle")}>
+          <div className="ms-auto min-w-[15rem] max-w-[22rem] flex-[0_1_20rem]">
             <RichSelect label={t("export.citationStyle")} value={style} onChange={(v) => setStyle(v as Style | "")} options={styleOptions} disabled={running} />
-          </Field>
+          </div>
         )}
       </div>
 
       <div className="relative min-h-0 flex-1 bg-surface-3">
         {previewError ? <p role="alert" className="p-4 text-sm text-danger">{t("export.previewError")}</p>
-          : <iframe title={t("export.preview")} sandbox="" srcDoc={fitPreview(preview ?? "")} className="size-full bg-white" />}
+          : <iframe title={t("export.preview")} sandbox="" srcDoc={fitPreview(preview ?? "", slides)} className="size-full bg-white" />}
       </div>
 
+      {chosen && chosen !== "html" && chosen !== "md" && <p className="border-t border-border bg-surface-2 px-6 py-1.5 text-[12.5px] text-muted">{t("export.previewNote")}</p>}
       <footer className="flex min-h-[72px] flex-wrap items-center gap-x-5 gap-y-2 border-t border-border bg-surface px-6 py-3">
         {running ? (
           <div role="status" aria-live="polite" className="min-w-[min(27rem,40vw)] space-y-1.5 text-sm"><p>{job.state.message || t("export.working")}</p><ProgressBar value={job.state.progress} label={t("export.working")} /></div>
@@ -176,14 +179,5 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
         </div>
       </footer>
     </Dialog>
-  );
-}
-
-function Field({ n, label, children }: { n: string; label: string; children: ReactNode }) {
-  return (
-    <div className="min-w-0 flex-[1_1_300px]">
-      <div className="mb-2 flex items-baseline gap-2 text-[11px] font-semibold uppercase tracking-[.14em] text-muted"><i className="font-serif text-[13px] font-medium not-italic normal-case tracking-normal text-brass">{n}</i>{label}</div>
-      {children}
-    </div>
   );
 }

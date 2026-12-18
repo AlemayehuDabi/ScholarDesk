@@ -140,7 +140,8 @@
     "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
     "readOnlyWhileWriting": "작성 중에는 문서를 읽기 전용으로만 볼 수 있어요.",
     "properties": "설정",
-    "dataLabel": "데이터"
+    "dataLabel": "데이터",
+    "slideOf": "슬라이드 {{n}} / {{total}}"
   },
   "outline": {
     "title": "개요",
@@ -308,7 +309,9 @@
     "new": "신규",
     "themesCount": "테마 {{count}}개",
     "themeNote": "테마는 즉시 바뀌며 텍스트는 다시 쓰이지 않아요.",
-    "privacy": "이 컴퓨터에서 만들어요. 업로드되는 정보는 없어요."
+    "privacy": "이 컴퓨터에서 만들어요. 업로드되는 정보는 없어요.",
+    "suggested": "추천",
+    "previewNote": "미리보기는 웹 페이지로 표시됩니다. 파일에는 같은 테마와 내용이 사용됩니다."
   },
   "refine": {
     "button": "다듬기",
@@ -443,5 +446,14 @@
     "drop": "{{name}} 브랜치 삭제",
     "dropShort": "삭제",
     "help": "브랜치는 시험용 사본이에요. 병합하기 전까지 원본은 그대로 유지돼요."
+  },
+  "ribbon": {
+    "label": "리본",
+    "home": "홈",
+    "insert": "삽입",
+    "design": "디자인",
+    "newSlide": "새 슬라이드",
+    "duplicate": "슬라이드 복제",
+    "delete": "슬라이드 삭제"
   }
 }

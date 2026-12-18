@@ -140,7 +140,8 @@
     "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
     "readOnlyWhileWriting": "The document is read-only while it is being written.",
     "properties": "Settings",
-    "dataLabel": "Data"
+    "dataLabel": "Data",
+    "slideOf": "Slide {{n}} of {{total}}"
   },
   "outline": {
     "title": "Outline",
@@ -308,7 +309,9 @@
     "new": "New",
     "themesCount": "{{count}} themes",
     "themeNote": "Switching theme is instant and never rewrites your text.",
-    "privacy": "Created on this computer. Nothing is uploaded."
+    "privacy": "Created on this computer. Nothing is uploaded.",
+    "suggested": "Suggested",
+    "previewNote": "Preview shown as a web page. The file uses the same theme and content."
   },
   "refine": {
     "button": "Refine",
@@ -443,5 +446,14 @@
     "drop": "Delete the branch {{name}}",
     "dropShort": "Delete",
     "help": "A branch is a trial copy. Your original stays as it is until you merge."
+  },
+  "ribbon": {
+    "label": "Ribbon",
+    "home": "Home",
+    "insert": "Insert",
+    "design": "Design",
+    "newSlide": "New slide",
+    "duplicate": "Duplicate slide",
+    "delete": "Delete slide"
   }
 }

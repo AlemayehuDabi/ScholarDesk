@@ -140,7 +140,8 @@
     "dataPlaceholder": "Month,Sales\nJan,120\nFeb,150",
     "readOnlyWhileWriting": "執筆中は、ドキュメントは読み取り専用です。",
     "properties": "設定",
-    "dataLabel": "データ"
+    "dataLabel": "データ",
+    "slideOf": "スライド {{n}} / {{total}}"
   },
   "outline": {
     "title": "構成",
@@ -308,7 +309,9 @@
     "new": "新規",
     "themesCount": "{{count}}個のテーマ",
     "themeNote": "テーマはすぐに切り替えられ、文章が書き換えられることはありません。",
-    "privacy": "このコンピューター上で作成されます。何もアップロードされません。"
+    "privacy": "このコンピューター上で作成されます。何もアップロードされません。",
+    "suggested": "おすすめ",
+    "previewNote": "プレビューはウェブページとして表示されます。ファイルには同じテーマと内容が使われます。"
   },
   "refine": {
     "button": "推敲",
@@ -443,5 +446,14 @@
     "drop": "ブランチ{{name}}を削除",
     "dropShort": "削除",
     "help": "ブランチは試用のコピーです。マージするまで、元のドキュメントはそのまま残ります。"
+  },
+  "ribbon": {
+    "label": "リボン",
+    "home": "ホーム",
+    "insert": "挿入",
+    "design": "デザイン",
+    "newSlide": "新しいスライド",
+    "duplicate": "スライドを複製",
+    "delete": "スライドを削除"
   }
 }
