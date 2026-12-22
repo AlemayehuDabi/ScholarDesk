@@ -5,6 +5,7 @@ import pytest
 from scholardesk.config import Settings
 from scholardesk.llm.backends import (
     LLM_BACKENDS,
+    BackendError,
     BackendStatus,
     ModelSpec,
     OllamaBackend,
@@ -12,7 +13,7 @@ from scholardesk.llm.backends import (
 )
 from scholardesk.llm.prompts import all_prompt_names, load_prompt, render
 from scholardesk.llm.testing import ScriptedLLM
-from scholardesk.models.manager import ModelManager
+from scholardesk.models.manager import ModelError, ModelManager
 from scholardesk.net import OnlineGate
 from scholardesk.registry import RegistryError
 
@@ -59,6 +60,52 @@ def test_a_new_backend_is_one_class_and_a_decorator(tmp_path) -> None:  # type: 
         assert llm.model_id == "acme:acme-large" and llm.ctx_size == 2048
         assert llm.chat([{"role": "user", "content": "hi"}]).strip() == "hello from acme"
     assert "acme" not in LLM_BACKENDS
+
+
+def test_the_status_says_which_model_is_still_loading(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """The last model starts by itself with the app: until it is ready, nobody should be told to choose one."""
+    from scholardesk.llm.handle import LLMHandle
+
+    seen: list[tuple[str | None, str | None]] = []
+    with LLM_BACKENDS.temporary():
+
+        @LLM_BACKENDS.register("slow", label="Slow", loads_files=False, priority=-20)
+        class SlowBackend:
+            key = "slow"
+            running = False
+            fails = False
+
+            def __init__(self, settings: Settings) -> None: ...
+
+            def detect(self) -> BackendStatus:
+                return BackendStatus(True, "ok")
+
+            def models(self) -> list[str]:
+                return ["m"]
+
+            def start(self, spec: ModelSpec, hw):  # type: ignore[no-untyped-def]
+                st = mm.engine_status()
+                seen.append((st.loading, st.model_id))
+                if SlowBackend.fails:
+                    raise BackendError("broken file")
+                return StartResult(ScriptedLLM(), 2048)
+
+            def stop(self) -> None: ...
+
+            def log_tail(self) -> str:
+                return ""
+
+        s = Settings(data_dir=tmp_path)
+        s.ensure_dirs()
+        mm = ModelManager(s, OnlineGate(lambda: False), LLMHandle(), hardware=lambda: hardware())
+        assert mm.engine_status().loading is None
+        mm.activate("slow:m")
+        assert seen == [("slow:m", None)]
+        assert (mm.engine_status().loading, mm.engine_status().model_id) == (None, "slow:m")
+        SlowBackend.fails = True
+        with pytest.raises(ModelError, match="broken file"):
+            mm.activate("slow:m")
+        assert (mm.engine_status().loading, mm.engine_status().model_id) == (None, None)
 
 
 def test_backend_protocol_is_enforced() -> None:

@@ -11,7 +11,14 @@ import { SaveError, fetchDocument, postOps } from "./hooks";
 export type SaveState = "saved" | "saving" | "error" | "conflict";
 /** What the running job is doing. `step` is in the interface language, `sectionId` the part being written. */
 export interface Busy { label: string; progress: number; step: string | null; sectionId: string | null }
+/** Something done to the whole document that did not work, and the way to try it again. */
+export interface Trouble { text: string; again: () => void }
+export type DataKind = "table" | "chart";
+export type ChartKind = "bar" | "line" | "pie" | "scatter";
 const AUTOSAVE_MS = 1200;
+
+/** Why something failed, for people: a server that does not answer has no words of its own. */
+export const reason = (e: unknown, t: (key: string) => string): string => (e instanceof TypeError ? t("trouble.noAnswer") : e instanceof Error ? e.message : String(e));
 
 /** An open document: its text, saving, undo and versions, the AI jobs that write it, and proposals to change it.
  *  The page for documents and the slide editor share it; how it looks is theirs. */
@@ -26,6 +33,7 @@ export function useDocumentSession(docId: string, sources: string[]) {
   const [busy, setBusy] = useState<Busy | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [lost, setLost] = useState(false); // the document could not be opened
+  const [trouble, setTrouble] = useState<Trouble | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const jobId = useRef<string | null>(null);
   const serverRef = useRef<Document | null>(null);
@@ -160,17 +168,27 @@ export function useDocumentSession(docId: string, sources: string[]) {
     runJob(t("outline.writing"), async () => unwrap(await (await api()).POST("/api/v1/documents/{doc_id}/generate", { params: { path: { doc_id: docId } }, body: { section_ids: sectionIds ?? null, doc_ids: sources.length ? sources : null, collection_id: null } })).jobId);
   const stop = async () => { if (jobId.current) await (await api()).POST("/api/v1/jobs/{job_id}/cancel", { params: { path: { job_id: jobId.current } } }); };
 
+  /** Do something to the whole document. When it fails the document stays as it was, and the screen says so. */
+  const attempt = async (what: "undo" | "redo" | "restore" | "theme" | "settings", act: () => Promise<void>): Promise<boolean> => {
+    setTrouble(null);
+    try { await act(); return true; } catch (e) {
+      if (e instanceof SaveError && e.status === 409) setSave("conflict");
+      else setTrouble({ text: `${t(`trouble.${what}`)} ${reason(e, t)}`, again: () => void attempt(what, act) });
+      return false;
+    }
+  };
+
   // -- history ------------------------------------------------------------------------------------------
-  const history = async (kind: "undo" | "redo") => {
+  const history = (kind: "undo" | "redo") => attempt(kind, async () => {
     if (!(await flush())) return;
     const res = unwrap(await (await api()).POST(kind === "undo" ? "/api/v1/documents/{doc_id}/undo" : "/api/v1/documents/{doc_id}/redo", { params: { path: { doc_id: docId } } })) as { changed: boolean; document: Document };
     if (res.changed) adopt(res.document);
     void qc.invalidateQueries({ queryKey: ["versions", docId] });
-  };
-  const restore = async (version: number) => {
+  });
+  const restore = (version: number) => attempt("restore", async () => {
     if (!(await flush())) return;
     adopt(unwrap(await (await api()).POST("/api/v1/documents/{doc_id}/revert", { params: { path: { doc_id: docId } }, body: { version } })) as unknown as Document);
-  };
+  });
 
   // -- refine and proofread: AI proposals that are reviewed, then accepted as one undoable version -------------
   const takeDocument = useCallback((d: Document) => { adopt(d); void qc.invalidateQueries({ queryKey: ["versions", docId] }); }, [adopt, qc, docId]);
@@ -183,31 +201,40 @@ export function useDocumentSession(docId: string, sources: string[]) {
     putServer(saved);
     if (localRef.current) putLocal({ ...localRef.current, ...take(saved), version: saved.version });
   };
-  const applySettings = (patch: Partial<DocSettings>) => setMeta({ settings: patch }, (d) => ({ settings: d.settings }));
-  const applyTheme = async (themeId: string) => {
+  const applySettings = (patch: Partial<DocSettings>) => attempt("settings", () => setMeta({ settings: patch }, (d) => ({ settings: d.settings })));
+  const applyTheme = (themeId: string) => attempt("theme", async () => {
     await setMeta({ themeId }, (d) => ({ themeId: d.themeId }));
     void qc.invalidateQueries({ queryKey: ["versions", docId] });
-  };
+  });
 
-  /** A table or chart from pasted rows, at the end of a section. Resolves to a problem to show, or null when it is in. */
-  const insertData = async (sectionId: string | null, kind: "table" | "chart", text: string, chartType: "bar" | "line" | "pie" | "scatter"): Promise<string | null> => {
+  /** The document with pasted rows as a table or chart at the end of a section, or what is wrong with them. */
+  const withData = async (sectionId: string | null, kind: DataKind, text: string, chartType: ChartKind, dryRun: boolean): Promise<Document | string> => {
     if (!(await flush()) || !serverRef.current) return t("editor.saveError");
     const d = serverRef.current;
     const sec = d.sections.find((s) => s.id === sectionId) ?? d.sections[d.sections.length - 1];
     if (!sec) return "";
-    const res = await (await api()).POST("/api/v1/documents/{doc_id}/blocks/from-data", {
-      params: { path: { doc_id: docId } },
-      body: { section_id: sec.id, after_block_id: sec.blocks[sec.blocks.length - 1]?.id ?? null, kind, text, chart_type: chartType, caption: null, base_version: d.version },
-    });
-    if (res.error !== undefined || !res.data) return String((res.error as { detail?: unknown } | undefined)?.detail ?? "");
-    adopt(res.data as unknown as Document);
+    try {
+      return unwrap(await (await api()).POST("/api/v1/documents/{doc_id}/blocks/from-data", {
+        params: { path: { doc_id: docId } },
+        body: { section_id: sec.id, after_block_id: sec.blocks[sec.blocks.length - 1]?.id ?? null, kind, text, chart_type: chartType, caption: null, base_version: d.version, dry_run: dryRun },
+      })) as unknown as Document;
+    } catch (e) { return reason(e, t); }
+  };
+  /** How it would look. Nothing is saved. */
+  const tryData = (sectionId: string | null, kind: DataKind, text: string, chartType: ChartKind) => withData(sectionId, kind, text, chartType, true);
+  /** Resolves to a problem to show, or null when it is in. */
+  const insertData = async (sectionId: string | null, kind: DataKind, text: string, chartType: ChartKind): Promise<string | null> => {
+    const done = await withData(sectionId, kind, text, chartType, false);
+    if (typeof done === "string") return done;
+    adopt(done);
     return null;
   };
 
   return {
     server, local, localRef, resetKey, save, saveMsg, busy, failed, lost, clearFailed: () => setFailed(null),
     locked: busy !== null || save === "conflict" || refine.running || proof.running,
-    adopt, reload, flush, edit, step, patchSection, startOutline, startWrite, stop, history, restore, refine, proof, applySettings, applyTheme, insertData,
+    adopt, reload, flush, edit, step, patchSection, startOutline, startWrite, stop, history, restore, refine, proof, applySettings, applyTheme, tryData, insertData,
+    trouble, clearTrouble: () => setTrouble(null),
   };
 }
 export type DocumentSession = ReturnType<typeof useDocumentSession>;

@@ -48,7 +48,7 @@ const base = (d: Document, extra: Record<string, unknown> = {}) => ({
 const calls = (m: Mock, path: string) => m.calls.filter((c) => c.method === "POST" && c.path === path);
 const proposal = (sel: object, over: object = {}) => ({
   baseVersion: 3, selection: sel, instruction: "Shorten",
-  changes: [{ blockId: "p1a", before: para("p1a", "A long introduction to the topic."), after: [para("p1a", "A short introduction.")], droppedCitations: [], inline: [{ op: "equal", text: "A" }, { op: "delete", text: "long" }, { op: "equal", text: "introduction" }, { op: "insert", text: "short" }] }],
+  changes: [{ blockId: "p1a", before: para("p1a", "A long introduction to the topic."), after: [para("p1a", "A short introduction to the topic.")], droppedCitations: [], inline: [{ op: "equal", text: "A" }, { op: "delete", text: "long" }, { op: "equal", text: "introduction" }, { op: "insert", text: "short" }] }],
   skipped: [], ...over,
 });
 const SEL = { sectionId: "p1", blockIds: ["p1a"], snippet: null };
@@ -141,12 +141,12 @@ describe("refine panel", () => {
     await user.click(await screen.findByRole("button", { name: "Shorten" }));
     expect(await screen.findByText(/Here is the new version/)).toBeInTheDocument();
     expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ selection: SEL, action: "shorten", controls: { formality: 0, length: 0, level: null }, branch: "main" });
-    expect(screen.getByText("long").tagName).toBe("DEL");
+    expect(screen.getByText("long").closest("del")).not.toBeNull();
     expect(screen.getByText("short").closest("ins")).not.toBeNull();
     expect(calls(mock, "/api/v1/documents/doc1/refine/apply").length).toBe(0); // nothing is written by a proposal
     await user.click(screen.getByRole("button", { name: "Accept" }));
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine/apply").length).toBe(1));
-    expect(calls(mock, "/api/v1/documents/doc1/refine/apply")[0]!.body).toMatchObject({ selection: SEL, base_version: 3, changes: [{ blockId: "p1a", after: [{ id: "p1a", type: "paragraph", text: "A short introduction." }] }] });
+    expect(calls(mock, "/api/v1/documents/doc1/refine/apply")[0]!.body).toMatchObject({ selection: SEL, base_version: 3, changes: [{ blockId: "p1a", after: [{ id: "p1a", type: "paragraph", text: "A short introduction to the topic." }] }] });
     const applied = await screen.findByText("Applied. You can undo it.");
     expect(screen.queryByText(/Here is the new version/)).not.toBeInTheDocument();
     const undo = screen.getAllByRole("button", { name: "Undo" }).find((b) => b.compareDocumentPosition(applied) & Node.DOCUMENT_POSITION_PRECEDING);
@@ -229,13 +229,18 @@ describe("refine panel", () => {
     renderAt("/create/doc1");
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Check spelling" }));
-    expect(await screen.findByText("I found 3 thing(s) to fix.")).toBeInTheDocument();
+    expect(await screen.findByText("Suggestions found: 3")).toBeInTheDocument();
     await user.click(screen.getAllByRole("button", { name: "Fix" })[0]!);
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/proofread/apply").length).toBe(1));
     expect(calls(mock, "/api/v1/documents/doc1/proofread/apply")[0]!.body).toEqual({ accept: [{ blockId: "p1a", index: null, original: "introdution", suggestion: "introduction" }], base_version: 3, branch: "main" });
-    expect(await screen.findByText("I found 2 thing(s) to fix.")).toBeInTheDocument();
-    await user.click(screen.getAllByRole("button", { name: "Skip" })[1]!);
-    expect(await screen.findByText("I found 1 thing(s) to fix.")).toBeInTheDocument();
+    expect(await screen.findByText("Suggestions found: 2")).toBeInTheDocument();
+    // mistakes come first, wording ideas after them; the next fix builds on the version the first one made
+    expect(within(screen.getByRole("region", { name: "Wording ideas" })).getByRole("button", { name: "Slide 2, show “the the”" })).toBeInTheDocument();
+    await user.click(within(screen.getByRole("region", { name: "Spelling and grammar" })).getByRole("button", { name: "Fix" }));
+    await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/proofread/apply").length).toBe(2));
+    expect(calls(mock, "/api/v1/documents/doc1/proofread/apply")[1]!.body).toMatchObject({ accept: [{ blockId: "p2a" }], base_version: 4 });
+    await user.click(await screen.findByRole("button", { name: "Skip" }));
+    expect(await screen.findByText("No problems found.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Fix all/ })).not.toBeInTheDocument();
   });
 

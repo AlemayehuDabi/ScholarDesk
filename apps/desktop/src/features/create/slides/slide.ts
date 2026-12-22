@@ -1,3 +1,4 @@
+import type { Proposal } from "@/features/refine/types";
 import type { TFunction } from "i18next";
 import { newId, type Block, type Section } from "@/lib/document";
 import type { TextKind } from "./text";
@@ -34,3 +35,9 @@ export const typed = (before: Section, next: Section): Section =>
 
 /** Planned or named, but still empty: what "Write" writes. */
 export const unwritten = (s: Section): boolean => s.status === "outline" && (!!s.intent || !!s.title.trim());
+
+/** The slides with a suggested change on them, before it is accepted. */
+export function withChanges(sections: Section[], p: Proposal): Section[] {
+  const after = new Map(p.changes.map((c) => [c.blockId, c.after]));
+  return sections.map((s) => (s.id === p.selection.sectionId ? { ...s, blocks: s.blocks.flatMap((b) => after.get(b.id) ?? [b]) } : s));
+}

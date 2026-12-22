@@ -532,3 +532,67 @@ def test_committed_json_schema_matches_the_models() -> None:
         "move_section",
         "set_meta",
     }
+
+
+def test_history_says_what_each_version_changed(store: DocumentStore) -> None:
+    """The history list reads "Slide 2 edited", not "Edited" twenty times."""
+    store.create(sample())
+    ids = [s.id for s in store.get("d1").sections]
+
+    def did(*ops: dict[str, Any], author: str = "user") -> tuple[str, list[int], str | None]:
+        store.apply("d1", list(ops), author=author)
+        c = store.versions("d1")[0]["change"]
+        return c["what"], c["at"], c["name"]
+
+    def section(sid: str, **patch: Any) -> dict[str, Any]:
+        s = store.get("d1").section(sid)
+        assert s is not None
+        return {"op": "replace_section", "section": {**s.model_dump(), **patch}}
+
+    chart = {
+        "type": "chart",
+        "chart": {"type": "bar", "categories": ["a"], "series": [{"name": "s", "values": [1]}]},
+    }
+    new = {"id": "n1", "title": "New", "level": 1, "blocks": []}
+    assert store.versions("d1")[0]["change"]["what"] == "nothing"
+    assert did(section(ids[0], title="Renamed")) == ("edited", [1], None)
+    assert did(section(ids[1], notes="Say this")) == ("notes", [2], None)
+    assert did(section(ids[1], layout="quote")) == ("layout", [2], "quote")
+    assert did(section(ids[1], layout="table", notes="And this")) == ("edited", [2], None)
+    assert did({"op": "insert_block", "sectionId": ids[0], "block": {"id": "c1", **chart}}) == (
+        "chart",
+        [1],
+        None,
+    )
+    assert did({"op": "insert_section", "afterSectionId": ids[0], "section": new}) == (
+        "added",
+        [2],
+        None,
+    )
+    assert did({"op": "move_section", "sectionId": "n1", "toIndex": 0}) == ("moved", [1], None)
+    assert did({"op": "delete_section", "sectionId": "n1"}) == ("removed", [1], "New")
+    assert did({"op": "set_meta", "patch": {"themeId": "atlas"}}) == ("theme", [], "atlas")
+    assert did({"op": "set_meta", "patch": {"title": "T2"}}) == ("title", [], None)
+    assert did({"op": "set_meta", "patch": {"settings": {"tone": "formal"}}}) == (
+        "settings",
+        [],
+        None,
+    )
+    store.undo("d1")
+    last = store.versions("d1")
+    assert (last[0]["kind"], last[0]["change"]["what"], last[0]["back_to"]) == (
+        "undo",
+        "settings",
+        last[2]["version"],
+    )
+    store.revert("d1", 1)
+    assert store.versions("d1")[0]["back_to"] == 1
+
+
+def test_moving_one_part_names_only_that_part() -> None:
+    from scholardesk.docmodel.diff import _moved
+
+    assert _moved([0, 1, 2, 3]) == []
+    assert _moved([3, 0, 1, 2]) == [0]
+    assert _moved([1, 2, 3, 0]) == [3]
+    assert len(_moved([3, 2, 1, 0])) == 3

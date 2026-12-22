@@ -44,12 +44,12 @@ const KEEP = 400;
 
 /** The deck's slides as the export draws them (D-027). Slides are asked for in turn: the open one first, then the rest;
  *  while one request runs, newer typing waits for it, so fast typing never queues up work. */
-export function useDrawnSlides(doc: Document | null, sections: Section[], current: number): Drawing {
+export function useDrawnSlides(doc: Document | null, sections: Section[], current: number, /** Only the open slide is needed. */ alone = false): Drawing {
   const keys = useMemo(() => (doc ? slideKeys(doc, sections) : []), [doc, sections]);
   const done = useRef(new Map<string, DrawnSlide>());
   const last = useRef(new Map<string, DrawnSlide>());
-  const want = useRef({ doc, sections, keys, current });
-  want.current = { doc, sections, keys, current };
+  const want = useRef({ doc, sections, keys, current, alone });
+  want.current = { doc, sections, keys, current, alone };
   const busy = useRef(false), alive = useRef(true);
   const [sheet, setSheet] = useState({ css: "", rtl: false });
   const [failed, setFailed] = useState(false);
@@ -61,7 +61,7 @@ export function useDrawnSlides(doc: Document | null, sections: Section[], curren
     try {
       while (alive.current) {
         const w = want.current;
-        const missing = w.keys.flatMap((k, i) => (done.current.has(k) ? [] : [i]));
+        const missing = w.keys.flatMap((k, i) => (done.current.has(k) || (w.alone && i !== w.current) ? [] : [i]));
         if (!w.doc || missing.length === 0) { setFailed(false); break; }
         const now = missing.includes(w.current) ? [w.current] : missing;
         const got = unwrap(await (await api()).POST("/api/v1/documents/{doc_id}/slides", {
@@ -89,7 +89,8 @@ export function useDrawnSlides(doc: Document | null, sections: Section[], curren
   }, []);
 
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
-  useEffect(() => { void pump(); }, [keys, pump]);
+  const wanted = alone ? current : null;
+  useEffect(() => { void pump(); }, [keys, pump, wanted]);
 
   return {
     ...sheet, failed, retry: () => void pump(),

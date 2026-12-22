@@ -11,7 +11,7 @@ export const useInstalled = () =>
   useQuery({ queryKey: ["models", "installed"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/models/installed")) });
 
 export const useEngine = () =>
-  useQuery({ queryKey: ["models", "engine"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/models/engine")), refetchInterval: 8000 });
+  useQuery({ queryKey: ["models", "engine"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/models/engine")), /* a loading model is ready within seconds */ refetchInterval: (q) => (q.state.data?.loading ? 1500 : 8000) });
 
 export function useRefreshModels() {
   const qc = useQueryClient();

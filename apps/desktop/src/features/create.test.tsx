@@ -367,11 +367,11 @@ describe("editing a written document", () => {
     await user.click(await screen.findByRole("button", { name: "Insert from data" }));
     const dialog = await screen.findByRole("dialog");
     await user.type(within(dialog).getByLabelText("Data"), "x,y{Enter}a,b");
-    await user.click(within(dialog).getByRole("radio", { name: "Chart" }));
-    await user.click(within(dialog).getByRole("button", { name: "Insert" }));
+    await user.click(within(dialog).getByRole("radio", { name: "Bar" }));
+    await user.click(within(dialog).getByRole("button", { name: "Insert chart" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("No numeric columns");
     await user.click(within(dialog).getByRole("radio", { name: "Table" }));
-    await user.click(within(dialog).getByRole("button", { name: "Insert" }));
+    await user.click(within(dialog).getByRole("button", { name: "Insert table" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(mock.calls.filter((c) => c.path.endsWith("/from-data")).at(-1)?.body).toMatchObject({ section_id: "s2", after_block_id: "b2", kind: "table", base_version: 3 });
     expect(await screen.findByRole("textbox", { name: "Header 1" })).toHaveValue("A");
@@ -519,6 +519,27 @@ describe("export", () => {
     expect(closers).toHaveLength(2);
     await user.click(closers[1]!);
     expect(screen.queryByRole("dialog", { name: "Export" })).not.toBeInTheDocument();
+  });
+
+  it("remembers the format of the last export, counts slides without text, and tries a failed preview again", async () => {
+    const FORMATS_ = [{ key: "html", label: "Web page", ext: ".html" }, { key: "pdf", label: "PDF", ext: ".pdf" }, { key: "pptx", label: "PowerPoint", ext: ".pptx" }];
+    const deck = document({ kind: "slides", themeId: "dark-slides", version: 3, sections: [sec("p1", "Photosynthesis", { layout: "title", status: "done", blocks: [para("a", "Intro")] }), sec("p2", "Cycle"), sec("p3", "Light")] as never });
+    const mock = mockApi(base(deck, { "GET /api/v1/themes": THEMES, "GET /api/v1/export/formats": FORMATS_, "GET /api/v1/documents/doc1/preview": () => new Response("{}", { status: 500 }),
+      "POST /api/v1/documents/doc1/export": { jobId: "ex2" }, "GET /api/v1/jobs/ex2/events": () => sseResponse([["error", { error: "No space left." }]]) }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Export" }));
+    let dialog = await screen.findByRole("dialog", { name: "Export" });
+    expect(within(dialog).getByText("Slides not written yet: 2. Only their titles are exported.")).toBeInTheDocument();
+    mock.routes["GET /api/v1/documents/doc1/preview"] = () => html("drawn");
+    await user.click(await within(dialog).findByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(within(dialog).getByTitle("Preview")).toHaveAttribute("srcdoc", expect.stringContaining("drawn")));
+    await user.click(within(dialog).getByRole("radio", { name: /PDF/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Create file" }));
+    await user.click(within(dialog).getAllByRole("button", { name: "Close" })[0]!);
+    await user.click(screen.getByRole("button", { name: "Export" }));
+    dialog = await screen.findByRole("dialog", { name: "Export" });
+    expect(await within(dialog).findByRole("radio", { name: /PDF/ })).toHaveAttribute("aria-checked", "true");
   });
 
   it("is not offered until the document has been written", async () => {

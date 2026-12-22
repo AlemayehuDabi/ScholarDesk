@@ -78,7 +78,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, d
       {options.map((o) => (
         <button
           key={o.value} type="button" role="radio" aria-checked={o.value === value} tabIndex={o.value === value ? 0 : -1} disabled={disabled} onClick={() => onChange(o.value)}
-          className={cn("min-w-0 flex-1 truncate rounded-[calc(var(--radius-tool)-1px)] px-2.5 text-[13px] font-medium transition-colors disabled:opacity-50", o.value === value ? "bg-surface text-text shadow-raised" : "text-muted hover:text-text")}
+          className={cn("min-w-0 grow basis-auto truncate rounded-[calc(var(--radius-tool)-1px)] px-2.5 text-[13px] font-medium transition-colors disabled:opacity-50", o.value === value ? "bg-surface text-text shadow-raised" : "text-muted hover:text-text")}
         >
           {o.label}
         </button>

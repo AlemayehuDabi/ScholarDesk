@@ -52,6 +52,8 @@ export function CompareDialog({ docId, current, initialFrom, initialTo, onClose 
   ];
   const d = diff.data;
   const changed = d?.sections.filter((s) => s.status !== "unchanged") ?? [];
+  // what is counted is what is listed: a new title, new notes and another layout are changes too
+  const besides = changed.reduce((n, s) => n + (s.status !== "changed" ? 0 : (s.titleDiff ? 1 : 0) + (s.notesDiff ? 1 : 0) || (s.blocks.every((x) => x.status === "unchanged") ? 1 : 0)), 0);
   const badge = (s: string) => <Badge tone={s === "added" ? "ok" : s === "removed" ? "danger" : "brass"}>{t(`compare.status.${s}`)}</Badge>;
   return (
     <Dialog label={t("compare.title")} onClose={onClose} className="sd-rise flex max-h-full w-full max-w-4xl flex-col gap-4 overflow-hidden rounded-2xl bg-surface p-7 shadow-float">
@@ -61,11 +63,12 @@ export function CompareDialog({ docId, current, initialFrom, initialTo, onClose 
           <label className="text-sm"><span className="mb-1 block text-xs text-muted">{t("compare.to")}</span><Select size="sm" className="h-8 text-sm" value={b} onChange={setB} options={options} /></label>
           <Button variant="ghost" onClick={onClose}>{t("export.close")}</Button>
         </div>
-        {diff.isError && <p role="alert" className="text-sm text-danger">{t("compare.error")}</p>}
+        {diff.isError && <p role="alert" className="flex items-center gap-3 text-sm text-danger">{t("compare.error")}<Button size="sm" variant="secondary" onClick={() => void diff.refetch()}>{t("slide.tryAgain")}</Button></p>}
+        {diff.isLoading && <p role="status" className="text-sm text-muted">{t("compare.loading")}</p>}
         {d && (
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto">
             <p role="status" className="text-sm text-muted">
-              {changed.length === 0 && Object.keys(d.meta).length === 0 ? t("compare.same") : t("compare.summary", { added: d.summary.added ?? 0, removed: d.summary.removed ?? 0, changed: d.summary.changed ?? 0 })}
+              {changed.length === 0 && Object.keys(d.meta).length === 0 ? t("compare.same") : t("compare.summary", { added: d.summary.added ?? 0, removed: d.summary.removed ?? 0, changed: (d.summary.changed ?? 0) + besides })}
               {" · "}{t("compare.words", { before: d.wordsBefore, after: d.wordsAfter })}
             </p>
             {changed.map((s) => (

@@ -920,6 +920,11 @@
             "title": "Chart Type",
             "type": "string"
           },
+          "dry_run": {
+            "default": false,
+            "title": "Dry Run",
+            "type": "boolean"
+          },
           "kind": {
             "enum": [
               "table",
@@ -1293,6 +1298,17 @@
           "found": {
             "title": "Found",
             "type": "boolean"
+          },
+          "loading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loading"
           },
           "log_tail": {
             "default": "",
@@ -3199,6 +3215,129 @@
           "version"
         ],
         "title": "VersionBody",
+        "type": "object"
+      },
+      "VersionChange": {
+        "description": "The main thing a version changed. Only places and names, never the text itself.",
+        "properties": {
+          "at": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "At",
+            "type": "array"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "what": {
+            "default": "nothing",
+            "enum": [
+              "nothing",
+              "added",
+              "removed",
+              "moved",
+              "layout",
+              "notes",
+              "title",
+              "edited",
+              "chart",
+              "table",
+              "picture",
+              "theme",
+              "settings",
+              "details"
+            ],
+            "title": "What",
+            "type": "string"
+          }
+        },
+        "title": "VersionChange",
+        "type": "object"
+      },
+      "VersionInfo": {
+        "description": "One entry of a document's history.",
+        "properties": {
+          "author": {
+            "title": "Author",
+            "type": "string"
+          },
+          "back_to": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Back To"
+          },
+          "branch": {
+            "title": "Branch",
+            "type": "string"
+          },
+          "change": {
+            "$ref": "#/components/schemas/VersionChange",
+            "default": {
+              "at": [],
+              "what": "nothing"
+            }
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "default": "",
+            "title": "Label",
+            "type": "string"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent"
+          },
+          "summary": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "default": {},
+            "title": "Summary",
+            "type": "object"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "author",
+          "created_at",
+          "kind",
+          "branch"
+        ],
+        "title": "VersionInfo",
         "type": "object"
       },
       "scholardesk__api__routes__backups__CopyBody": {
@@ -7514,8 +7653,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "additionalProperties": true,
-                    "type": "object"
+                    "$ref": "#/components/schemas/VersionInfo"
                   },
                   "title": "Response Versions Api V1 Documents  Doc Id  Versions Get",
                   "type": "array"

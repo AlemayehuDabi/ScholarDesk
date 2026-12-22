@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 import difflib
-from typing import Any
+import json
+from bisect import bisect_left
+from dataclasses import dataclass
+from typing import Any, Literal
+
+from pydantic import BaseModel
 
 from scholardesk.docmodel.model import Document, Section
 
@@ -108,3 +113,110 @@ def diff_documents(a: Document, b: Document) -> dict[str, Any]:
         "wordsBefore": a.word_count(),
         "wordsAfter": b.word_count(),
     }
+
+
+# -- what one version did, for the history list -----------------------------------------------------------------
+What = Literal[
+    "nothing", "added", "removed", "moved", "layout", "notes", "title", "edited",
+    "chart", "table", "picture", "theme", "settings", "details",
+]  # fmt: skip
+_THINGS: dict[str, What] = {"chart": "chart", "table": "table", "image": "picture"}
+
+
+class VersionChange(BaseModel):
+    """The main thing a version changed. Only places and names, never the text itself."""
+
+    what: What = "nothing"
+    at: list[int] = []  # which sections or slides, from 1 (removed ones: where they were)
+    name: str | None = None  # the theme or layout chosen, or the title of the one part removed
+
+
+@dataclass(frozen=True)
+class Outline:
+    """What is needed of a stored version to tell what the next one changed."""
+
+    ids: list[str]
+    titles: list[str]
+    layouts: list[str | None]
+    notes: list[int]
+    texts: list[int]
+    things: list[dict[str, str]]  # id -> kind, of charts, tables and pictures
+    meta: list[Any]
+
+    @classmethod
+    def of(cls, raw: dict[str, Any]) -> Outline:
+        secs = raw["sections"]
+        return cls(
+            ids=[s["id"] for s in secs],
+            titles=[s["title"] for s in secs],
+            layouts=[s.get("layout") for s in secs],
+            notes=[hash(s.get("notes") or "") for s in secs],
+            texts=[hash(json.dumps(s["blocks"])) for s in secs],
+            things=[
+                {b["id"]: b["type"] for b in s["blocks"] if b["type"] in _THINGS} for s in secs
+            ],
+            meta=[
+                raw.get("themeId"),
+                raw.get("title"),
+                raw.get("settings"),
+                [raw.get("subtitle"), raw.get("authors"), raw.get("language")],
+            ],
+        )
+
+
+def _moved(order: list[int]) -> list[int]:
+    """Positions outside the longest run that kept its order: the fewest parts that were moved."""
+    tails: list[int] = []
+    ends: list[int] = []
+    back: list[int] = []
+    for i, x in enumerate(order):
+        k = bisect_left(tails, x)
+        tails[k : k + 1], ends[k : k + 1] = [x], [i]
+        back.append(ends[k - 1] if k else -1)
+    kept, i = set(), ends[-1] if ends else -1
+    while i >= 0:
+        kept.add(i)
+        i = back[i]
+    return [i for i in range(len(order)) if i not in kept]
+
+
+def what_changed(a: Outline, b: Outline) -> VersionChange:
+    """One line's worth of the difference: slides that came or went first, then order, text, and the look."""
+    was, now = {x: i for i, x in enumerate(a.ids)}, {x: i for i, x in enumerate(b.ids)}
+    added = [i + 1 for i, x in enumerate(b.ids) if x not in was]
+    removed = [i + 1 for i, x in enumerate(a.ids) if x not in now]
+    if added:
+        return VersionChange(what="added", at=added)
+    if removed:
+        return VersionChange(
+            what="removed", at=removed, name=a.titles[removed[0] - 1] if len(removed) == 1 else None
+        )
+    if a.ids != b.ids:
+        return VersionChange(what="moved", at=[i + 1 for i in _moved([was[x] for x in b.ids])])
+    kinds: dict[int, set[What]] = {}
+    for i in range(len(b.ids)):
+        did: set[What] = set()
+        if a.texts[i] != b.texts[i]:
+            new = [k for x, k in b.things[i].items() if x not in a.things[i]]
+            did.add(_THINGS[new[0]] if new else "edited")
+        if a.titles[i] != b.titles[i]:
+            did.add("edited")
+        if a.layouts[i] != b.layouts[i]:
+            did.add("layout")
+        if a.notes[i] != b.notes[i]:
+            did.add("notes")
+        if did:
+            kinds[i + 1] = did
+    if kinds:
+        every = set().union(*kinds.values())
+        what: What = next(iter(every)) if len(every) == 1 else "edited"
+        at = list(kinds)
+        return VersionChange(
+            what=what, at=at, name=b.layouts[at[0] - 1] if what == "layout" else None
+        )
+    if a.meta[0] != b.meta[0]:
+        return VersionChange(what="theme", name=b.meta[0])
+    rest: tuple[What, ...] = ("title", "settings", "details")
+    return VersionChange(
+        what=next((w for i, w in enumerate(rest, 1) if a.meta[i] != b.meta[i]), "nothing")
+    )

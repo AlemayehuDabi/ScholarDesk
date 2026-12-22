@@ -2916,6 +2916,11 @@ export interface components {
              */
             chart_type: "bar" | "line" | "pie" | "scatter";
             /**
+             * Dry Run
+             * @default false
+             */
+            dry_run: boolean;
+            /**
              * Kind
              * @enum {string}
              */
@@ -3052,6 +3057,8 @@ export interface components {
             backends: components["schemas"]["BackendView"][];
             /** Found */
             found: boolean;
+            /** Loading */
+            loading?: string | null;
             /**
              * Log Tail
              * @default
@@ -3695,6 +3702,64 @@ export interface components {
         };
         /** VersionBody */
         VersionBody: {
+            /** Version */
+            version: number;
+        };
+        /**
+         * VersionChange
+         * @description The main thing a version changed. Only places and names, never the text itself.
+         */
+        VersionChange: {
+            /**
+             * At
+             * @default []
+             */
+            at: number[];
+            /** Name */
+            name?: string | null;
+            /**
+             * What
+             * @default nothing
+             * @enum {string}
+             */
+            what: "nothing" | "added" | "removed" | "moved" | "layout" | "notes" | "title" | "edited" | "chart" | "table" | "picture" | "theme" | "settings" | "details";
+        };
+        /**
+         * VersionInfo
+         * @description One entry of a document's history.
+         */
+        VersionInfo: {
+            /** Author */
+            author: string;
+            /** Back To */
+            back_to?: number | null;
+            /** Branch */
+            branch: string;
+            /**
+             * @default {
+             *       "at": [],
+             *       "what": "nothing"
+             *     }
+             */
+            change: components["schemas"]["VersionChange"];
+            /** Created At */
+            created_at: string;
+            /** Kind */
+            kind: string;
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+            /** Parent */
+            parent?: number | null;
+            /**
+             * Summary
+             * @default {}
+             */
+            summary: {
+                [key: string]: number;
+            };
             /** Version */
             version: number;
         };
@@ -6055,9 +6120,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[];
+                    "application/json": components["schemas"]["VersionInfo"][];
                 };
             };
             /** @description Validation Error */

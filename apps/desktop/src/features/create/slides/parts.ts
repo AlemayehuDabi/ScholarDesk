@@ -87,3 +87,31 @@ export function findParts(root: ParentNode, s: Section): Part[] {
   }
   return out;
 }
+
+/** Words to point at on the slide: in which block (and which of its items). */
+export interface Mark { block: string; index: number | null; text: string }
+
+/** Where those words are drawn: one box per line they run over. */
+export function findMarks(root: ParentNode, marks: Mark[]): Rect[] {
+  const slide = root.querySelector<HTMLElement>(".slide");
+  if (!slide || !marks.length || !("getClientRects" in Range.prototype)) return [];
+  const frame = slide.getBoundingClientRect();
+  return marks.flatMap((m) => {
+    const ref = m.index === null ? m.block : `${m.block}.${m.index}`, want = m.text.replace(/\*\*|\*|`/g, "");
+    for (const el of slide.querySelectorAll<HTMLElement>("[data-ref]")) {
+      if (el.dataset.ref !== ref && !el.dataset.ref?.startsWith(`${ref}.`)) continue;
+      const at = (el.textContent ?? "").indexOf(want);
+      if (at < 0 || !want) continue;
+      const range = document.createRange(), walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let seen = 0, begun = false;
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        const len = n.textContent?.length ?? 0;
+        if (!begun && at < seen + len) { range.setStart(n, at - seen); begun = true; }
+        if (begun && at + want.length <= seen + len) { range.setEnd(n, at + want.length - seen); break; }
+        seen += len;
+      }
+      return [...range.getClientRects()].filter((r) => r.width > 0).map((r) => rectIn(frame, r));
+    }
+    return [];
+  });
+}

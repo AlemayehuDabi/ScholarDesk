@@ -16,7 +16,7 @@ from scholardesk.create.templates import TEMPLATES, describe, template_to_docume
 from scholardesk.docmodel.diff import diff_documents
 from scholardesk.docmodel.model import DocKind, DocSettings, Document
 from scholardesk.docmodel.ops import apply_ops, parse_ops
-from scholardesk.docmodel.store import DocumentStore
+from scholardesk.docmodel.store import DocumentStore, VersionInfo
 from scholardesk.rag.retrieve import Scope
 from scholardesk.settings_store import load_app_settings
 
@@ -71,6 +71,7 @@ class DataBlockBody(BaseModel):
     chart_type: Literal["bar", "line", "pie", "scatter"] = "bar"
     caption: str | None = None
     base_version: int | None = None
+    dry_run: bool = False  # answer with the document as it would become, and save nothing
 
 
 def _store(ctx: Ctx) -> DocumentStore:
@@ -186,6 +187,8 @@ def block_from_data(doc_id: str, body: DataBlockBody, ctx: Ctx) -> Document:
         filled = apply_ops(doc, parse_ops([op])).section(body.section_id)
         assert filled is not None
         op = {"op": "replace_section", "section": {**filled.model_dump(), "status": "done"}}
+    if body.dry_run:
+        return apply_ops(doc, parse_ops([op]))
     return store.apply(doc_id, [op], author="user", base_version=body.base_version)
 
 
@@ -212,7 +215,7 @@ def revert(doc_id: str, body: VersionBody, ctx: Ctx) -> Document:
     return _store(ctx).revert(doc_id, body.version)
 
 
-@router.get("/documents/{doc_id}/versions")
+@router.get("/documents/{doc_id}/versions", response_model=list[VersionInfo])
 def versions(doc_id: str, ctx: Ctx) -> list[dict[str, Any]]:
     return _store(ctx).versions(doc_id)
 

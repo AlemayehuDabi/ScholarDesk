@@ -395,6 +395,13 @@ def test_blocks_from_pasted_data(api: TestClient) -> None:
         json={"section_id": sid, "kind": "chart", "text": "a,b\nx,y"},
     )
     assert bad.status_code == 422 and "No numeric columns" in bad.json()["detail"]
+    tried = api.post(
+        f"{A}/documents/{d['id']}/blocks/from-data",
+        json={"section_id": sid, "kind": "table", "text": "A;B\n1;2", "dry_run": True},
+    ).json()
+    assert len(tried["sections"][0]["blocks"]) == 3  # what it would become
+    now = api.get(f"{A}/documents/{d['id']}").json()
+    assert now["version"] == 3 and len(now["sections"][0]["blocks"]) == 2  # nothing was saved
 
 
 # -- outline generation -----------------------------------------------------------------------------------

@@ -1,35 +1,37 @@
 import type { Editor } from "@tiptap/core";
 import { useQuery } from "@tanstack/react-query";
-import { Check, ChevronDown, ChevronUp, Download, GitCompare, History, ListChecks, MessageSquareText, Palette, PenLine, Plus, Redo2, SlidersHorizontal, Undo2, X } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Check, ChevronDown, ChevronUp, Download, GitCompare, History, ListChecks, MessageSquareText, Palette, PenLine, Plus, Redo2, RotateCcw, Undo2, X } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Notice, PanelHead, ToolButton, ToolSeparator } from "@/components/tools";
+import { Notice, PanelHead, Segmented, ToolButton, ToolSeparator } from "@/components/tools";
 import { Button } from "@/components/ui";
-import { CompareDialog } from "@/features/refine/CompareDialog";
 import { sectionTarget } from "@/features/refine/target";
 import { api, unwrap } from "@/lib/api";
 import { dropAssetUrls, uploadAsset } from "@/lib/assets";
 import { cn } from "@/lib/cn";
 import { newId, wordCount, type Block, type Document, type Section, type SlideLayout } from "@/lib/document";
 import { useUi, type SlidePanel } from "@/stores/ui";
-import { AssistantChat, type Ask, type JobOutcome } from "../AssistantChat";
+import { AssistantChat, type Ask, type AssistantHandle, type JobOutcome } from "../AssistantChat";
 import { DataDialog } from "../DataDialog";
 import { ExportDialog } from "../ExportDialog";
+import { fetchDocument } from "../hooks";
 import { OutlineEditor } from "../OutlineEditor";
-import { PropertiesPanel } from "../PropertiesPanel";
 import { requestedSlides } from "../slideCount";
 import { ThemeGallery, TitleField } from "../Studio";
 import type { ThemeInfo } from "../ThemeThumb";
 import type { DocumentSession } from "../useDocumentSession";
-import { VersionsPanel } from "../VersionsPanel";
 import { Canvas, type CanvasHandle, type Editing } from "./Canvas";
 import { ChartPanel } from "./ChartPanel";
+import { CompareSlides } from "./CompareSlides";
 import { useDrawnSlides } from "./drawing";
 import { blockOf, changeTable, isRich, tidy, type Field, type TableChange } from "./fields";
+import { moment } from "./history";
+import { HistoryPanel } from "./HistoryPanel";
 import { LayoutPicker } from "./LayoutPicker";
 import type { Start } from "./LiveText";
 import { Notes } from "./Notes";
-import { copySlide, newChart, newSlide, newTable, typed, unwritten } from "./slide";
+import type { Mark } from "./parts";
+import { copySlide, newChart, newSlide, newTable, typed, unwritten, withChanges } from "./slide";
 import { SlideList, type ListView } from "./SlideList";
 import type { InsertKind } from "./SlideSlashMenu";
 import { Bar, ChartTools, InsertTools, PICTURE_TYPES, PictureTools, TableTools, TextTools, WritingTools } from "./SlideTools";
@@ -77,14 +79,25 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
   /** What the deck should be about, brought from the setup screen. */
   request: string | null; onRequestUsed: () => void;
 }) {
-  const { t } = useTranslation("create");
+  const { t, i18n } = useTranslation("create");
   const { server, localRef, resetKey, save, saveMsg, busy, failed, locked, refine, proof } = session;
-  const { sections } = doc;
   const { slidePanel, setSlidePanel } = useUi();
   const width = useWidth();
   const themes = useQuery({ queryKey: ["themes"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/themes")) as unknown as ThemeInfo[] });
-  const theme = (themes.data ?? []).find((x) => x.id === doc.themeId);
   useEffect(() => () => dropAssetUrls(doc.id), [doc.id]);
+
+  // -- what the canvas shows: the deck, an older version of it, or a suggestion on its slide -----------------------
+  const [past, setPast] = useState<{ version: number; at: string } | null>(null);
+  const older = useQuery({ queryKey: ["document-version", doc.id, `v:${past?.version}`, server?.version], enabled: !!past, queryFn: () => fetchDocument(doc.id, { version: past!.version }) });
+  const old = past ? older.data ?? null : null;
+  const proposal = refine.running ? null : refine.proposal;
+  const suggested = useMemo(() => (proposal?.changes.length ? withChanges(doc.sections, proposal) : null), [proposal, doc.sections]);
+  const [side, setSide] = useState<"before" | "after">("after");
+  useEffect(() => setSide("after"), [proposal]);
+  const sections = old?.sections ?? (suggested && side === "after" ? suggested : doc.sections);
+  const shown = useRef(sections);
+  shown.current = sections;
+  const frozen = locked || !!old;
 
   // -- which slide is open: by id, so it stays open when others move, and its place if it is gone ------------------
   const [at, setAt] = useState<{ id: string | null; pos: number }>({ id: null, pos: 0 });
@@ -114,31 +127,33 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
   const edit = useCallback((field: Field, start: Start) => { count.current += 1; setChosen(null); setEditing({ id: count.current, field, start }); }, []);
   const follow = useRef(true); // the slide being written is shown until the user picks another
   const select = useCallback((i: number) => {
-    const s = localRef.current?.sections[i];
+    const s = shown.current[i];
     if (s?.id !== openId.current) { leave(); setChosen(null); }
     follow.current = false;
     setAt({ id: s?.id ?? null, pos: i });
     setReview(false);
-  }, [leave, localRef]);
-  useEffect(() => { editingRef.current = null; setEditing(null); }, [resetKey]); // the text under the caret was replaced
+  }, [leave]);
+  useEffect(() => { editingRef.current = null; setEditing(null); setPast(null); }, [resetKey]); // the text under the caret was replaced
   useEffect(() => { if (!busy) follow.current = true; }, [busy]);
   const writingId = busy?.sectionId;
   useEffect(() => { if (writingId && follow.current) setAt({ id: writingId, pos: 0 }); }, [writingId]);
-  useEffect(() => { if (locked) { leave(); setChosen(null); } }, [locked, leave]);
+  const still = frozen || (!!suggested && openId.current === proposal?.selection.sectionId); // the open slide is only to look at
+  useEffect(() => { if (still) { leave(); setChosen(null); } }, [still, leave]);
 
   // -- the outline a new deck starts with ---------------------------------------------------------------------------
-  const planned = sections.length > 0 && sections.every((s) => s.status === "outline") && sections.some((s) => s.intent);
+  const work = doc.sections;
+  const planned = work.length > 0 && work.every((s) => s.status === "outline") && work.some((s) => s.intent);
   const [review, setReview] = useState(true);
-  const rest = sections.filter(unwritten);
-  const none = sections.length === 0 || sections.every((s) => s.status === "outline");
+  const rest = work.filter(unwritten);
+  const none = work.length === 0 || work.every((s) => s.status === "outline");
 
   // -- panels ---------------------------------------------------------------------------------------------------------
   const opened = useRef(false);
   useLayoutEffect(() => { // a deck with nothing in it starts with the assistant
     if (opened.current) return;
     opened.current = true;
-    if (request || sections.length === 0) setSlidePanel("assistant");
-  }, [request, sections.length, setSlidePanel]);
+    if (request || work.length === 0) setSlidePanel("assistant");
+  }, [request, work.length, setSlidePanel]);
   const picked = open?.blocks.find((b) => b.id === chosen);
   const chart = picked?.type === "chart" && dataFor === picked.id ? picked : null;
   const panel: SlidePanel | "chart" | null = chart ? "chart" : slidePanel;
@@ -193,6 +208,7 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
   const put = (b: Block) => { leave(); const s = current(); if (s) change({ ...s, blocks: [...s.blocks, b] }, "step"); };
   const removeBlock = (id: string) => { const s = current(); editingRef.current = null; setEditing(null); setChosen(null); if (s) change({ ...s, blocks: s.blocks.filter((b) => b.id !== id) }, "step"); };
   const [dataOpen, setDataOpen] = useState(false);
+  const [dataProblem, setDataProblem] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const file = useRef<HTMLInputElement>(null), replace = useRef<string | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -223,14 +239,15 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
   };
 
   // -- the AI -------------------------------------------------------------------------------------------------------------
+  const chat = useRef<AssistantHandle>(null);
+  const [inChat, setInChat] = useState(false); // the last job was asked for in the conversation, which tells how it ended
+  const writeRest = () => session.startWrite(planned ? undefined : rest.map((s) => s.id));
+  const fromBar = (ids?: string[]) => { setInChat(false); void (ids ? session.startWrite(ids) : writeRest()); };
   /** "Make 6 slides about…" typed here sets the deck's slide count. A request from the setup screen already has it. */
   const plan = async (text: string): Promise<JobOutcome> => {
     const n = text === request ? null : requestedSlides(text);
-    try {
-      if (n !== null && n !== doc.settings.slideCount) await session.applySettings({ slideCount: n });
-    } catch (e) {
-      return { status: "error", error: e instanceof Error ? e.message : String(e), failedParts: 0, doc: null };
-    }
+    setInChat(true);
+    if (n !== null && n !== doc.settings.slideCount && !(await session.applySettings({ slideCount: n }))) return { status: "error", error: t("trouble.settings"), failedParts: 0, doc: null };
     const done = await session.startOutline(text, sources);
     if (done.status === "done") { setReview(true); setAt({ id: null, pos: 0 }); }
     return done;
@@ -244,13 +261,14 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
     count.current += 1;
     setAsk({ n: count.current, action, target: { sectionId: s.id, blockIds: ids.filter((id) => s.blocks.some((b) => b.id === id)), snippet: null, sectionTitle: s.title } });
   };
-  const running = busy ? busy.step ?? (sections.length === 0 ? t("outline.planning") : t("outline.writing")) : refine.running ? t("refine.working") : proof.running ? t("proofread.running") : null;
+  const running = busy ? busy.step ?? (work.length === 0 ? t("outline.planning") : t("outline.writing")) : refine.running ? t("refine.working") : proof.running ? t("proofread.running") : null;
   const stop = () => { if (busy) void session.stop(); else if (refine.running) void refine.cancel(); else void proof.cancel(); };
 
   // -- dialogs, keys --------------------------------------------------------------------------------------------------------
   const [exportOpen, setExportOpen] = useState(false);
   const [compare, setCompare] = useState<{ from?: number; to?: string } | null>(null);
-  const history = (kind: "undo" | "redo") => { leave(); void session.history(kind); };
+  const history = (kind: "undo" | "redo") => { leave(); setPast(null); void session.history(kind); };
+  const show = (id: string) => { setPast(null); if (id !== openId.current) { leave(); setChosen(null); setAt({ id, pos: 0 }); } setReview(false); };
   const keys = useRef<(e: KeyboardEvent) => void>(() => undefined);
   keys.current = (e) => {
     if (e.defaultPrevented || covered()) return;
@@ -260,15 +278,19 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
     if (mod && !inField && !locked && (key === "z" || key === "y")) { e.preventDefault(); history(key === "y" || e.shiftKey ? "redo" : "undo"); return; }
     if (mod || e.altKey || inField) return;
     if (e.key === "PageDown" || e.key === "PageUp") { e.preventDefault(); const i = pos + (e.key === "PageDown" ? 1 : -1); if (sections[i]) select(i); }
-    else if (e.key === "Escape" && chosen) setChosen(null);
-    else if ((e.key === "Delete" || e.key === "Backspace") && chosen && !locked && (el === document.body || el === null)) { e.preventDefault(); removeBlock(chosen); }
+    else if (e.key === "Escape" && (chosen || past)) { if (chosen) setChosen(null); else setPast(null); }
+    else if ((e.key === "Delete" || e.key === "Backspace") && chosen && !frozen && (el === document.body || el === null)) { e.preventDefault(); removeBlock(chosen); }
   };
   useEffect(() => { const on = (e: KeyboardEvent) => keys.current(e); window.addEventListener("keydown", on); return () => window.removeEventListener("keydown", on); }, []);
 
-  const drawn = useDrawnSlides(doc, sections, pos);
+  const drawn = useDrawnSlides(old ?? doc, sections, pos);
   const drawing = open ? drawn.slide(pos) : undefined;
+  const theme = (themes.data ?? []).find((x) => x.id === (old ?? doc).themeId);
   const sheet = { background: theme?.slides.bg ?? "#fff", color: theme?.slides.text ?? "#5d6863" };
-  const reviewing = planned && review && !busy;
+  const reviewing = planned && review && !busy && !old;
+  const onSuggestion = !!suggested && !old && open?.id === proposal?.selection.sectionId;
+  const issues = proof.running || old ? undefined : proof.result?.suggestions;
+  const marks = useMemo<Mark[]>(() => (issues ?? []).filter((x) => x.sectionId === open?.id).map((x) => ({ block: x.blockId, index: x.index, text: x.original })), [issues, open?.id]);
 
   // -- the bar above the slide: it follows what is chosen -------------------------------------------------------------------
   const cell = editing?.field.kind === "cell" ? editing.field : null;
@@ -282,7 +304,21 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
   // a title is plain text: while it is edited the bar keeps offering what can be put under it
   const canRewrite = !!editing && !!open && open.status !== "outline" && !["title", "authors", "number"].includes(editing.field.kind);
   const tools = running ? <WritingTools label={running} progress={busy ? busy.progress : null} onStop={stop} key={busy ? "job" : "ask"} />
-    : reviewing || !open ? null
+    : past && old ? (
+      <Bar label={t("history.looking")}>
+        <span className="whitespace-nowrap px-2.5 text-[13px]">{t("history.asOf", { when: moment(past.at, i18n.language) })}</span><ToolSeparator />
+        <ToolButton icon={GitCompare} label={t("compare.button")} showLabel="wide" onClick={() => setCompare({ from: past.version })} />
+        <ToolButton icon={RotateCcw} label={t("history.restore")} showLabel disabled={locked} onClick={() => void session.restore(past.version)} /><ToolSeparator />
+        <ToolButton icon={X} label={t("history.backToNow")} keys="Escape" onClick={() => setPast(null)} />
+      </Bar>
+    ) : reviewing || !open ? null
+    : onSuggestion ? (
+      <Bar label={t("suggest.title")}>
+        <span className="whitespace-nowrap ps-2.5 pe-2 text-[13px]">{t("suggest.title")}</span>
+        <Segmented label={t("suggest.view")} value={side} onChange={setSide} className="h-7 self-center" options={[{ value: "before", label: t("suggest.before") }, { value: "after", label: t("suggest.after") }]} />
+        {panel !== "assistant" && <><ToolSeparator /><ToolButton icon={Check} label={t("assistant.accept")} showLabel onClick={() => chat.current?.accept()} /><ToolButton icon={X} label={t("refine.discard")} showLabel onClick={() => chat.current?.discard()} /></>}
+      </Bar>
+    )
     : table?.type === "table" ? <TableTools rows={table.rows.length} columns={Math.max(table.header.length, ...table.rows.map((r) => r.length))} header={!!cell && cell.row < 0} onChange={onTable} onDelete={() => removeBlock(table.id)} />
     : editing && editor && !editor.isDestroyed && (editing.field.kind === "blocks" || isRich(editing.field) || canRewrite) ? <TextTools editor={editor} blocks={editing.field.kind === "blocks"} rich={editing.field.kind === "blocks" || isRich(editing.field)} onRewrite={canRewrite ? rewrite : null} />
     : picked?.type === "chart" ? <ChartTools chart={picked.chart} dataOpen={!!chart} onType={(type) => setBlock({ ...picked, chart: { ...picked.chart, type } }, "step")} onData={() => setDataFor(chart ? null : picked.id)} onDelete={() => removeBlock(picked.id)} />
@@ -292,15 +328,15 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
         {rest.length > 0 && !locked && (
           <Bar label={t("slide.writeTools")}>
             {planned && <ToolButton icon={ListChecks} label={t("studio.reviewOutline")} showLabel="wide" onClick={() => { leave(); setReview(true); }} />}
-            {unwritten(open) && open.blocks.length === 0 && <ToolButton icon={PenLine} label={t("slide.writeThis")} showLabel="wide" onClick={() => void session.startWrite([open.id])} />}
-            {(rest.length > 1 || !unwritten(open)) && <ToolButton icon={PenLine} label={planned ? t("studio.writeSlides") : t("studio.writeRest")} showLabel onClick={() => void session.startWrite(planned ? undefined : rest.map((s) => s.id))} />}
+            {unwritten(open) && open.blocks.length === 0 && <ToolButton icon={PenLine} label={t("slide.writeThis")} showLabel="wide" onClick={() => fromBar([open.id])} />}
+            {(rest.length > 1 || !unwritten(open)) && <ToolButton icon={PenLine} label={planned ? t("studio.writeSlides") : t("studio.writeRest")} showLabel onClick={() => fromBar()} />}
           </Bar>
         )}
         {!locked && <InsertTools layout={open.layout ?? "title_bullets"} onLayout={(layout) => session.patchSection(open.id, { layout }, "step")} onText={(k) => canvas.current?.addText(k)} onInsert={insert} onPicture={() => insert("picture")} />}
       </div>
     );
 
-  const canWrite = !locked && sections.length > 0 && sections.every((s) => s.title.trim());
+  const canWrite = !locked && work.length > 0 && work.every((s) => s.title.trim());
   const start = (icon: typeof Plus, title: string, body: string, go: () => void) => {
     const Icon = icon;
     return (
@@ -309,8 +345,8 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
       </button>
     );
   };
-  const title: Record<SlidePanel | "chart", string> = { assistant: t("studio.assistant"), design: t("studio.design"), history: t("history.title"), settings: t("editor.properties"), chart: t("slide.chartData") };
-  const close = () => { if (panel === "chart") setDataFor(null); else setSlidePanel(panel === "settings" ? "assistant" : null); };
+  const title: Record<SlidePanel | "chart", string> = { assistant: t("studio.assistant"), design: t("studio.design"), history: t("history.title"), chart: t("slide.chartData") };
+  const close = () => { if (panel === "chart") setDataFor(null); else setSlidePanel(null); };
 
   return (
     <div className="flex h-full flex-col bg-surface">
@@ -324,21 +360,23 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
         <ToolButton icon={Redo2} label={t("editor.redo")} keys="mod+shift+z" disabled={locked} onClick={() => history("redo")} />
         <ToolSeparator />
         {([["assistant", MessageSquareText], ["design", Palette], ["history", History]] as const).map(([p, icon]) => (
-          <ToolButton key={p} icon={icon} label={title[p]} showLabel={!tight} pressed={panel === p || (p === "assistant" && panel === "settings")} aria-expanded={panel === p} onClick={() => toggle(p)} />
+          <ToolButton key={p} icon={icon} label={title[p]} showLabel={!tight} pressed={panel === p} aria-expanded={panel === p} onClick={() => toggle(p)} />
         ))}
         <Button size="sm" className="ms-1.5 h-tool" disabled={locked || none} onClick={() => { leave(); void session.flush().then((ok) => ok && setExportOpen(true)); }}><Download aria-hidden />{t("export.button")}</Button>
       </TopBar>
       {save === "error" && <Notice tone="danger" action={<Button size="sm" variant="secondary" onClick={() => void session.flush()}>{t("slide.tryAgain")}</Button>}>{t("slide.saveFailed")} {saveMsg}</Notice>}
       {save === "conflict" && <Notice tone="danger" action={<Button size="sm" onClick={() => void session.reload()}>{t("editor.reload")}</Button>}>{t("editor.conflict")}</Notice>}
-      {failed && !busy && <Notice tone="danger" action={<>
-        {rest.length > 0 && <Button size="sm" variant="secondary" disabled={locked} onClick={() => void session.startWrite(planned ? undefined : rest.map((s) => s.id))}>{t("slide.tryAgain")}</Button>}
+      {session.trouble && <Notice tone="danger" action={<><Button size="sm" variant="secondary" onClick={session.trouble.again}>{t("slide.tryAgain")}</Button><ToolButton icon={X} label={t("export.close")} onClick={session.clearTrouble} /></>}>{session.trouble.text}</Notice>}
+      {past && older.isError && <Notice tone="danger" action={<><Button size="sm" variant="secondary" onClick={() => void older.refetch()}>{t("slide.tryAgain")}</Button><ToolButton icon={X} label={t("export.close")} onClick={() => setPast(null)} /></>}>{t("trouble.open")}</Notice>}
+      {failed && !busy && !(inChat && panel === "assistant") && <Notice tone="danger" action={<>
+        {rest.length > 0 && <Button size="sm" variant="secondary" disabled={locked} onClick={() => fromBar()}>{t("slide.tryAgain")}</Button>}
         <ToolButton icon={X} label={t("export.close")} onClick={session.clearFailed} /></>}>{failed}</Notice>}
       {drawn.failed && <Notice tone="danger" action={<Button size="sm" variant="secondary" onClick={drawn.retry}>{t("slide.tryAgain")}</Button>}>{t("slide.notDrawn")}</Notice>}
       {problem && <Notice tone="danger" action={<ToolButton icon={X} label={t("export.close")} onClick={() => setProblem(null)} />}>{problem}</Notice>}
 
       <div className="flex min-h-0 flex-1">
         {listShown && <SlideList
-          docId={doc.id} sections={sections} current={pos} view={view} onView={setView} drawn={drawn} editable={!locked} narrow={!!panel && width < 1500}
+          docId={doc.id} sections={sections} current={pos} view={view} onView={setView} drawn={drawn} editable={!frozen} narrow={!!panel && width < 1500}
           writing={busy ? busy.sectionId ?? "" : null}
           onSelect={select} onAdd={addSlide} onDuplicate={duplicate} onDelete={remove}
           onReorder={(next, i) => { session.step({ ...deck(), sections: next }); setAt({ id: next[i]?.id ?? null, pos: i }); }}
@@ -351,9 +389,9 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
               <div className="mx-auto max-w-[720px] px-6 pb-6 pt-8">
                 <div className="mb-5 flex flex-wrap items-end gap-4">
                   <div className="min-w-0 flex-1 basis-[300px]"><h2 className="title-serif text-[26px] leading-tight">{t("outline.title")}</h2><p className="mt-1 text-[14px] text-muted">{t("slide.outlineHint")}</p></div>
-                  <Button disabled={!canWrite} onClick={() => void session.startWrite()}>{t("studio.writeSlides")}</Button>
+                  <Button disabled={!canWrite} onClick={() => fromBar()}>{t("studio.writeSlides")}</Button>
                 </div>
-                <OutlineEditor sections={sections} slides editable={!locked} onChange={(next) => session.edit({ ...deck(), sections: next })} />
+                <OutlineEditor sections={work} slides editable={!locked} onChange={(next) => session.edit({ ...deck(), sections: next })} />
               </div>
             </div>
           ) : (
@@ -362,8 +400,8 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
               {open ? (
                 <Desk onBlank={() => { leave(); setChosen(null); }}>
                   <Canvas
-                    key={open.id} ref={canvas} doc={doc} section={open} label={t("editor.slide", { n: pos + 1 })} sheet={sheet} busy={busy?.sectionId === open.id}
-                    drawing={drawing && drawn.css ? { html: drawing.html, css: drawn.css, rtl: drawn.rtl } : null} editable={!locked}
+                    key={open.id} ref={canvas} doc={old ?? doc} section={open} label={t("editor.slide", { n: pos + 1 })} sheet={sheet} busy={busy?.sectionId === open.id}
+                    drawing={drawing && drawn.css ? { html: drawing.html, css: drawn.css, rtl: drawn.rtl } : null} editable={!frozen && !onSuggestion} marks={marks}
                     editing={editing} chosen={chosen} onOpen={edit} onField={(field) => setEditing((e) => (e ? { ...e, field } : e))} onLeave={leave}
                     onChoose={(id) => { leave(); setChosen(id); }} onChange={(s) => change(s)} onAuthors={(authors) => session.edit({ ...deck(), authors })}
                     onDelete={removeBlock} onPicture={() => insert("picture")} onInsert={insert} onEditor={setEditor}
@@ -371,6 +409,8 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
                 </Desk>
               ) : busy ? (
                 <Desk><div className="relative aspect-video [container-type:inline-size]" style={sheet}><span className="sd-lines" aria-hidden><i style={{ width: "72%" }} /><i style={{ width: "58%" }} /><i style={{ width: "64%" }} /></span></div></Desk>
+              ) : old ? (
+                <p className="grid min-h-0 flex-1 place-items-center px-6 pb-10 text-[14px] text-muted">{t("history.noSlides")}</p>
               ) : (
                 <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto px-6 pb-10">
                   <div className="w-full max-w-[420px]">
@@ -383,7 +423,7 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
                   </div>
                 </div>
               )}
-              {open && <Notes key={open.id} value={open.notes ?? ""} editable={!locked} crowded={!!drawing?.crowded} position={t("editor.slideOf", { n: pos + 1, total: sections.length })} words={t("editor.words", { count: wordCount(doc) })}
+              {open && <Notes key={open.id} value={open.notes ?? ""} editable={!frozen} crowded={!!drawing?.crowded} position={t("editor.slideOf", { n: pos + 1, total: sections.length })} words={t("editor.words", { count: wordCount(doc) })}
                 onChange={(notes) => { const s = current(); if (s) change({ ...s, notes: notes || null }); }}>
                 {!listShown && <>
                   <ToolButton icon={ChevronUp} label={t("slide.previous")} keys="PageUp" side="top" className="size-7" disabled={pos === 0} onClick={() => select(pos - 1)} />
@@ -396,28 +436,29 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
 
         <aside id="slide-panel" aria-label={panel ? title[panel] : undefined} className={cn("min-h-0 w-panel shrink-0 flex-col border-s border-border bg-surface", panel ? "flex" : "hidden")}>
           {panel && <PanelHead title={title[panel]}>
-            {panel === "assistant" && <ToolButton icon={SlidersHorizontal} label={t("editor.properties")} onClick={() => setSlidePanel("settings")} />}
             {panel === "history" && <ToolButton icon={GitCompare} label={t("compare.button")} showLabel onClick={() => setCompare({})} />}
             <ToolButton icon={X} label={t("slide.closePanel")} onClick={close} />
           </PanelHead>}
           {/* Kept mounted so the conversation survives a visit to another panel. */}
           <div className={panel === "assistant" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
             <AssistantChat
-              doc={doc} target={open ? sectionTarget(open) : null} slideNumber={pos + 1} ask={ask} reviewing={reviewing}
-              activity={busy ? running : null} locked={locked} rf={refine} pf={proof} autoRequest={request} onAutoRequestUsed={onRequestUsed}
-              onOutline={plan} onWrite={() => session.startWrite()} onStop={() => void session.stop()} onRestore={session.restore} onReviewOutline={() => { leave(); setReview(true); }}
+              ref={chat} doc={doc} target={!old && open ? sectionTarget(work.find((s) => s.id === open.id) ?? open) : null} slideNumber={pos + 1} ask={ask} reviewing={reviewing}
+              activity={busy ? running : null} locked={frozen} rf={refine} pf={proof} autoRequest={request} onAutoRequestUsed={onRequestUsed}
+              onOutline={plan} onWrite={() => { setInChat(true); return writeRest(); }} onStop={() => void session.stop()} onRestore={session.restore} onReviewOutline={() => { leave(); setReview(true); }}
+              onSettings={(p) => void session.applySettings(p)} onShow={show}
             />
           </div>
           {panel === "design" && (
             <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-4 pt-1">
               {open && <section><h3 className="mb-2.5 font-sans text-[13px] font-semibold">{t("slide.layoutOf", { n: pos + 1 })}</h3>
-                <LayoutPicker value={(open.layout ?? "title_bullets") as SlideLayout} disabled={locked} onPick={(layout) => session.patchSection(open.id, { layout }, "step")} /></section>}
+                <LayoutPicker value={(open.layout ?? "title_bullets") as SlideLayout} disabled={frozen} onPick={(layout) => session.patchSection(open.id, { layout }, "step")} /></section>}
               <section><h3 className="mb-1 font-sans text-[13px] font-semibold">{t("slide.themeOfAll")}</h3><p className="mb-2.5 text-[12.5px] leading-[18px] text-muted">{t("export.themeNote")}</p>
-                <ThemeGallery themes={themes.data ?? []} value={doc.themeId} onPick={(id) => void session.applyTheme(id)} slides disabled={locked} /></section>
+                <ThemeGallery themes={themes.data ?? []} value={doc.themeId} onPick={(id) => void session.applyTheme(id)} slides disabled={frozen} /></section>
             </div>
           )}
-          {panel === "history" && <div className="min-h-0 flex-1 overflow-y-auto"><VersionsPanel docId={doc.id} current={server?.version ?? doc.version} disabled={locked} onRestore={(v) => void session.restore(v)} onCompare={(v) => setCompare({ from: v })} onCompareBranch={(b) => setCompare({ to: b })} onMerged={() => void session.reload()} /></div>}
-          {panel === "settings" && <div className="min-h-0 flex-1 overflow-y-auto"><PropertiesPanel doc={doc} disabled={locked} onChange={(p) => void session.applySettings(p)} /></div>}
+          {panel === "history" && <div className="min-h-0 flex-1 overflow-y-auto"><HistoryPanel
+            docId={doc.id} current={server?.version ?? doc.version} stamp={server?.updatedAt ?? ""} viewing={past?.version ?? null} disabled={locked}
+            onView={(v) => { leave(); setPast(v && { version: v.version, at: v.created_at }); }} onRestore={(v) => void session.restore(v)} onCompareBranch={(b) => setCompare({ to: b })} onMerged={() => void session.reload()} /></div>}
           {chart && <ChartPanel key={chart.id} block={chart} disabled={locked} onChange={(b) => setBlock(b)} />}
         </aside>
       </div>
@@ -429,8 +470,11 @@ export function SlideEditor({ session, doc, sources, request, onRequestUsed }: {
         </div>
       )}
       <input ref={file} type="file" accept={PICTURE_TYPES} hidden aria-label={t("block.chooseImage")} onChange={(e) => { void addPicture(e.target.files?.[0]); e.target.value = ""; }} />
-      {dataOpen && <DataDialog error={problem} onClose={() => { setDataOpen(false); setProblem(null); }} onInsert={(k, text, type) => void session.insertData(open?.id ?? null, k, text, type).then((x) => { if (x === null) setDataOpen(false); setProblem(x); })} />}
-      {compare && <CompareDialog docId={doc.id} current={server?.version ?? doc.version} initialFrom={compare.from} initialTo={compare.to} onClose={() => setCompare(null)} />}
+      {dataOpen && <DataDialog
+        error={dataProblem} onClose={() => { setDataOpen(false); setDataProblem(null); }}
+        slide={open && { index: pos, doc, sheet, attempt: (k, text, type) => session.tryData(open.id, k, text, type) }}
+        onInsert={(k, text, type) => void session.insertData(open?.id ?? null, k, text, type).then((x) => { if (x === null) setDataOpen(false); setDataProblem(x); })} />}
+      {compare && <CompareSlides docId={doc.id} current={server?.version ?? doc.version} themes={themes.data ?? []} initialFrom={compare.from} initialTo={compare.to} onClose={() => setCompare(null)} />}
       {exportOpen && <ExportDialog doc={server ?? doc} onClose={() => setExportOpen(false)} />}
     </div>
   );

@@ -12,6 +12,9 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any
 
+from pydantic import BaseModel
+
+from scholardesk.docmodel.diff import Outline, VersionChange, what_changed
 from scholardesk.docmodel.model import Document, now_iso
 from scholardesk.docmodel.ops import apply_ops, parse_ops, summarize_ops
 from scholardesk.errors import UserError
@@ -27,6 +30,21 @@ class ConflictError(UserError):
 
 class NotFound(UserError):
     pass
+
+
+class VersionInfo(BaseModel):
+    """One entry of a document's history."""
+
+    version: int
+    author: str
+    created_at: str
+    kind: str
+    branch: str
+    parent: int | None = None
+    summary: dict[str, int] = {}  # operations by name
+    label: str = ""
+    change: VersionChange = VersionChange()  # against its parent
+    back_to: int | None = None  # the version this one went back to (restore, undo, redo)
 
 
 class DocumentStore:
@@ -206,26 +224,32 @@ class DocumentStore:
 
     # -- history ----------------------------------------------------------------------------------
     def versions(self, doc_id: str) -> list[dict[str, Any]]:
+        """The whole history, newest first, each entry with the main thing it changed."""
         self._row(doc_id)
         out = []
+        seen: dict[int, Outline] = {}
         for r in self.db.query(
-            "SELECT version, ops_json, author, created_at FROM doc_versions WHERE doc_id=? ORDER BY version DESC",
+            "SELECT version, json, ops_json, author, created_at FROM doc_versions WHERE doc_id=? ORDER BY version",
             (doc_id,),
         ):
             m = json.loads(r["ops_json"] or "{}")
+            now = seen[r["version"]] = Outline.of(json.loads(r["json"]))
+            before = seen.get(m.get("parent") or 0)
             out.append(
-                {
-                    "version": r["version"],
-                    "author": r["author"],
-                    "created_at": r["created_at"],
-                    "kind": m.get("kind", "edit"),
-                    "branch": m.get("branch", "main"),
-                    "parent": m.get("parent"),
-                    "summary": m.get("summary", {}),
-                    "label": m.get("label", ""),
-                }
+                VersionInfo(
+                    version=r["version"],
+                    author=r["author"],
+                    created_at=r["created_at"],
+                    kind=m.get("kind", "edit"),
+                    branch=m.get("branch", "main"),
+                    parent=m.get("parent"),
+                    summary=m.get("summary", {}),
+                    label=m.get("label", ""),
+                    change=what_changed(before, now) if before else VersionChange(),
+                    back_to=m.get("revert_to") or m.get("content_of"),
+                ).model_dump()
             )
-        return out
+        return out[::-1]
 
     def revert(
         self,

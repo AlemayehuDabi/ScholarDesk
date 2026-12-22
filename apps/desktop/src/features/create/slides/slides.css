@@ -30,6 +30,9 @@
 .sd-part:hover > i { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--brass) 65%, transparent); }
 .sd-part:focus-visible > i, .sd-part[aria-pressed="true"] > i { box-shadow: 0 0 0 2px var(--brass); }
 
+/* Words the assistant points at. Brass with a thin light edge shows on any slide colour. */
+.sd-mark { position: absolute; pointer-events: none; border-radius: 2px; background: rgb(180 138 58 / 22%); box-shadow: 0 2px 0 var(--brass), 0 3px 0 rgb(255 255 255 / 45%); }
+
 /* A slide's shape while it is loading or being written. */
 .sd-lines { position: absolute; inset-inline: 4.8%; top: 36%; display: grid; gap: 4.4cqw; animation: sd-breathe 1.8s ease-in-out infinite alternate; }
 .sd-lines i { height: 2.2cqw; border-radius: 1cqw; background: currentColor; opacity: 0.14; }

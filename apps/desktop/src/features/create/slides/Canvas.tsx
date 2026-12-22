@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { Block, Document, Section } from "@/lib/document";
 import { addItem, isRich, nextCell, readBlocks, readLine, refsOf, removeItem, sameField, writeBlocks, writeLine, changeTable, tidy, type Field, type LineField, type Written } from "./fields";
 import { LiveBlocks, LiveLine, type Start } from "./LiveText";
-import { findParts, lookOf, rectIn, type Look, type Part, type Rect } from "./parts";
+import { findMarks, findParts, lookOf, rectIn, type Look, type Mark, type Part, type Rect } from "./parts";
 import { blankText } from "./slide";
 import { SlideFrame } from "./SlideFrame";
 import type { InsertKind } from "./SlideSlashMenu";
@@ -31,7 +31,7 @@ const clean = (s: string) => s.replace(/\u200b/g, "");
 
 /** The open slide, drawn exactly as it is exported. A click on any text edits it where it stands; a click on a chart,
  *  table or picture chooses it. Every part is also a button, so the slide can be edited with the keyboard alone. */
-export function Canvas({ ref, doc, section, label, drawing, editable, editing, chosen, busy, sheet, onOpen, onField, onLeave, onChoose, onChange, onAuthors, onDelete, onPicture, onInsert, onEditor }: {
+export function Canvas({ ref, doc, section, label, drawing, editable, editing, chosen, busy, sheet, marks, onOpen, onField, onLeave, onChoose, onChange, onAuthors, onDelete, onPicture, onInsert, onEditor }: {
   ref?: Ref<CanvasHandle>;
   doc: Document;
   section: Section;
@@ -45,6 +45,8 @@ export function Canvas({ ref, doc, section, label, drawing, editable, editing, c
   busy: boolean;
   /** The theme's sheet, shown until the slide is drawn. */
   sheet: { background: string; color: string };
+  /** Words to point at, such as spelling mistakes. */
+  marks: Mark[];
   onOpen: (field: Field, start: Start) => void;
   /** The same text, whose place in the document changed (a list was made, a paragraph was split). */
   onField: (field: Field) => void;
@@ -63,8 +65,9 @@ export function Canvas({ ref, doc, section, label, drawing, editable, editing, c
   const area = useRef<HTMLDivElement>(null);
   const [parts, setParts] = useState<Part[]>([]);
   const [place, setPlace] = useState<Place | null>(null);
-  const now = useRef({ section, editing, parts, rtl: false });
-  now.current = { section, editing, parts, rtl: drawing?.rtl ?? false };
+  const [marked, setMarked] = useState<Rect[]>([]);
+  const now = useRef({ section, editing, parts, marks, rtl: false });
+  now.current = { section, editing, parts, marks, rtl: drawing?.rtl ?? false };
   const waiting = useRef<string | null>(null);
   const ahead = useRef(""); // typed between asking for a new line and its place being known
   const openNow = useRef(onOpen);
@@ -77,6 +80,7 @@ export function Canvas({ ref, doc, section, label, drawing, editable, editing, c
     if (!box || !slide) return;
     const list = findParts(box, s), wait = waiting.current;
     setParts(list);
+    setMarked((old) => { const next = findMarks(box, now.current.marks); return old.length || next.length ? next : old; });
     const part = wait ? list.find((p) => p.field && (p.field.kind === "blocks" ? p.field.ids.includes(wait) : p.block === wait)) : undefined;
     if (part?.field) { waiting.current = null; openNow.current(part.field, "end"); }
     const show = () => { for (const el of hidden.current) { el.style.visibility = ""; el.style.webkitTextFillColor = ""; } hidden.current = []; };
@@ -106,7 +110,7 @@ export function Canvas({ ref, doc, section, label, drawing, editable, editing, c
   }, []);
 
   const painted = useCallback((r: ShadowRoot) => { root.current = r; hidden.current = []; measure(); }, [measure]);
-  useLayoutEffect(measure, [measure, editing, section.layout]);
+  useLayoutEffect(measure, [measure, editing, section.layout, marks]);
   useEffect(() => { // the slide's fonts arrive after its first drawing and can move every line
     const fonts = document.fonts as FontFaceSet | undefined;
     fonts?.addEventListener?.("loadingdone", measure);
@@ -256,6 +260,7 @@ export function Canvas({ ref, doc, section, label, drawing, editable, editing, c
     <div ref={area} role="group" aria-label={label} className="sd-canvas group/slide relative aspect-video w-full select-none [container-type:inline-size]" style={sheet}>
       {drawing && <div aria-hidden={editable && parts.length > 0}><SlideFrame html={drawing.html} css={drawing.css} rtl={drawing.rtl} docId={doc.id} onPaint={painted} /></div>}
       {(!drawing || (busy && section.blocks.length === 0)) && <span className="sd-lines" aria-hidden><i style={{ width: "72%" }} /><i style={{ width: "58%" }} /><i style={{ width: "64%" }} /></span>}
+      {!editing && marked.map((r, i) => <i key={i} aria-hidden className="sd-mark" style={pct(r)} />)}
       {editable && parts.map((p) => {
         if (editingPart(p)) return null;
         const place = { left: `${p.box.w ? ((p.hull.x - p.box.x) / p.box.w) * 100 : 0}%`, top: `${p.box.h ? ((p.hull.y - p.box.y) / p.box.h) * 100 : 0}%`, width: `${p.box.w ? (p.hull.w / p.box.w) * 100 : 100}%`, height: `${p.box.h ? (p.hull.h / p.box.h) * 100 : 100}%` };

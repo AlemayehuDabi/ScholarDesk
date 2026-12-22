@@ -1,9 +1,10 @@
 import type { Editor } from "@tiptap/core";
-import { ArrowLeft, BarChart3, Check, Download, GitCompare, Redo2, Sparkles, Undo2 } from "lucide-react";
+import { ArrowLeft, BarChart3, Check, Download, GitCompare, Redo2, Sparkles, Undo2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { RightPanel } from "@/components/RightPanel";
+import { Notice, ToolButton } from "@/components/tools";
 import { Button, ProgressBar } from "@/components/ui";
 import { DocumentEditor } from "@/editor/DocumentEditor";
 import { DocumentIdContext } from "@/lib/assets";
@@ -121,6 +122,7 @@ function DocumentWorkspace({ session, local }: { session: DocumentSession; local
         </div>
       )}
       {failed && <div role="alert" className="border-b border-danger/30 bg-danger-wash px-5 py-2 text-sm text-danger">{failed}</div>}
+      {session.trouble && <Notice tone="danger" action={<><Button size="sm" variant="secondary" onClick={session.trouble.again}>{t("slide.tryAgain")}</Button><ToolButton icon={X} label={t("export.close")} onClick={session.clearTrouble} /></>}>{session.trouble.text}</Notice>}
     </>
   );
   const saveStatus = (
