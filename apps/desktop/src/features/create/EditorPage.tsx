@@ -383,7 +383,7 @@ export function EditorPage() {
               </div>
             )}
           </section>
-          <SlideView sections={local.sections} index={slideIndex} resetKey={resetKey} editable={!locked} canEditStructure={!locked} theme={themeInfo} wordsLabel={t("editor.words", { count: total_words })}
+          <SlideView doc={local} index={slideIndex} resetKey={resetKey} editable={!locked} canEditStructure={!locked} theme={themeInfo} wordsLabel={t("editor.words", { count: total_words })}
             onSelect={setSlideIndex} onChange={patchSection}
             onAdd={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }}
             onDuplicate={duplicateSlide} onDelete={deleteSlide} onData={() => setDataOpen(true)} onCompare={() => setCompare({})} />

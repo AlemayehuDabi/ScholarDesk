@@ -39,10 +39,37 @@ export function useAssetUrl(docId: string | null, assetId: string): string | nul
   return url;
 }
 
-/** Authenticated HTML from the backend (for sandboxed previews). */
-export async function fetchHtml(path: string): Promise<string> {
+async function get(path: string): Promise<Response> {
   const { baseUrl, token } = await getBackendInfo();
   const res = await fetch(`${baseUrl}${path}`, { headers: { Authorization: `Bearer ${token}` } });
   if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`);
-  return res.text();
+  return res;
 }
+
+/** A file served by the backend, such as a bundled font. */
+export const loadBytes = async (path: string): Promise<ArrayBuffer> => (await get(path)).arrayBuffer();
+
+const pictures = new Map<string, Promise<string>>();
+/** A document's picture as an object URL. Each picture is fetched once and shared by every drawing of its slides. */
+export function assetUrl(docId: string, assetId: string): Promise<string> {
+  const path = `/api/v1/documents/${encodeURIComponent(docId)}/assets/${encodeURIComponent(assetId)}`;
+  let url = pictures.get(path);
+  if (!url) {
+    url = get(path).then(async (res) => URL.createObjectURL(await res.blob()));
+    url.catch(() => pictures.delete(path)); // ask again next time
+    pictures.set(path, url);
+  }
+  return url;
+}
+/** Free a document's pictures when it closes. */
+export function dropAssetUrls(docId: string): void {
+  const start = `/api/v1/documents/${encodeURIComponent(docId)}/`;
+  for (const [path, url] of pictures) {
+    if (!path.startsWith(start)) continue;
+    pictures.delete(path);
+    void url.then((u) => URL.revokeObjectURL(u), () => undefined);
+  }
+}
+
+/** Authenticated HTML from the backend (for sandboxed previews). */
+export const fetchHtml = async (path: string): Promise<string> => (await get(path)).text();

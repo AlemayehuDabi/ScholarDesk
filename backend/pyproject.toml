@@ -93,7 +93,7 @@ override-dependencies = ["opencv-python; sys_platform == 'never'"]
 # PyMuPDF, python-pptx and python-docx ship no type information; calls into them are inherently untyped.
 module = [
   "scholardesk.ingest.parsers.pdf",
-  "scholardesk.render.formats.pptx",
+  "scholardesk.render.pptx_slides",
   "scholardesk.render.formats.docx",
   "scholardesk.devdata.samplefiles",
   "scholardesk.devdata.seed",

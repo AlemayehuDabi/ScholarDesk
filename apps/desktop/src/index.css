@@ -32,6 +32,8 @@
   --bg: #ffffff;
   --surface: #ffffff;
   --surface-2: #eceeea;
+  /* The desk a slide or page lies on: a neutral step below the surface, so the sheet is the brightest thing. */
+  --desk: #eceeea;
   --border: #dde1db;
   --border-strong: #c6cdc6;
 
@@ -76,6 +78,7 @@
   --bg: #121a17;
   --surface: #18221e;
   --surface-2: #0f1613;
+  --desk: #0b110f;
   --border: #27342f;
   --border-strong: #35453f;
 
@@ -116,6 +119,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-desk: var(--desk);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-text: var(--text);
@@ -149,6 +153,14 @@
   --color-fill: var(--color-overlay-hover, rgb(0 0 0 / 5%));
   --color-fill-strong: var(--color-overlay-pressed, rgb(0 0 0 / 10%));
   --color-quiet: var(--color-background-muted, var(--surface-2));
+  /* The working screens (components/tools.tsx, D-027): h-tool, h-bar, h-head, h-status, w-list, w-panel, rounded-tool. */
+  --spacing-tool: 2rem;
+  --spacing-bar: 3rem;
+  --spacing-head: 2.75rem;
+  --spacing-status: 2.25rem;
+  --spacing-list: 11rem;
+  --spacing-panel: 20rem;
+  --radius-tool: 6px;
   --radius-control: var(--radius-element, 10px);
   --radius-card: var(--radius-container, 12px);
 }

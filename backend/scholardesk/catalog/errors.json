@@ -1377,6 +1377,32 @@
    "ko": "그 사진이 없어요",
    "zh-Hans": "该图片不存在",
    "ja": "その画像はありません"
+  },
+  "Only presentations have slides": {
+   "fr": "Seules les présentations ont des diapositives",
+   "ar": "العروض التقديمية فقط تحتوي على شرائح",
+   "es": "Solo las presentaciones tienen diapositivas",
+   "pt-BR": "Só as apresentações têm slides",
+   "de": "Nur Präsentationen haben Folien",
+   "tr": "Yalnızca sunuların slaytları vardır",
+   "ru": "Слайды есть только у презентаций",
+   "hi": "केवल प्रस्तुतियों में स्लाइड होती हैं",
+   "ko": "슬라이드는 프레젠테이션에만 있습니다",
+   "zh-Hans": "只有演示文稿才有幻灯片",
+   "ja": "スライドがあるのはプレゼンテーションだけです"
+  },
+  "That font does not exist": {
+   "fr": "Cette police n’existe pas",
+   "ar": "هذا الخط غير موجود",
+   "es": "Esa fuente no existe",
+   "pt-BR": "Essa fonte não existe",
+   "de": "Diese Schriftart gibt es nicht",
+   "tr": "Bu yazı tipi yok",
+   "ru": "Такого шрифта нет",
+   "hi": "यह फ़ॉन्ट मौजूद नहीं है",
+   "ko": "해당 글꼴이 없습니다",
+   "zh-Hans": "该字体不存在",
+   "ja": "そのフォントはありません"
   }
  },
  "patterns": [

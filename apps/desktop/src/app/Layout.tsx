@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { CommandPalette } from "@/components/CommandPalette";
 import { StatusPill } from "@/components/StatusPill";
+import { TipProvider } from "@/components/tools";
 import { useUi } from "@/stores/ui";
 import { AstryxProviders } from "./AstryxProviders";
 import { Sidebar } from "./Sidebar";
@@ -15,7 +16,7 @@ export function Layout() {
   // Inside a Create workspace (a new piece of work or an open one) the sidebar folds to icons.
   const workspace = /^\/create\/.+/.test(useLocation().pathname);
   return (
-    <AstryxProviders>
+    <AstryxProviders><TipProvider>
     <div className="flex h-screen bg-bg text-text">
       {sidebarOpen && <Sidebar slim={workspace} />}
       <div className="flex min-w-0 flex-1 flex-col">
@@ -52,6 +53,6 @@ export function Layout() {
       </div>
       <CommandPalette />
     </div>
-    </AstryxProviders>
+    </TipProvider></AstryxProviders>
   );
 }

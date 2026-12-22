@@ -1138,6 +1138,87 @@
         "title": "Document",
         "type": "object"
       },
+      "DrawnSlide": {
+        "properties": {
+          "crowded": {
+            "default": false,
+            "title": "Crowded",
+            "type": "boolean"
+          },
+          "html": {
+            "title": "Html",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          }
+        },
+        "required": [
+          "id",
+          "html"
+        ],
+        "title": "DrawnSlide",
+        "type": "object"
+      },
+      "DrawnSlides": {
+        "properties": {
+          "css": {
+            "title": "Css",
+            "type": "string"
+          },
+          "fonts": {
+            "items": {
+              "$ref": "#/components/schemas/SlideFont"
+            },
+            "title": "Fonts",
+            "type": "array"
+          },
+          "rtl": {
+            "title": "Rtl",
+            "type": "boolean"
+          },
+          "slides": {
+            "items": {
+              "$ref": "#/components/schemas/DrawnSlide"
+            },
+            "title": "Slides",
+            "type": "array"
+          },
+          "theme_id": {
+            "title": "Theme Id",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "theme_id",
+          "rtl",
+          "css",
+          "fonts",
+          "slides",
+          "warnings"
+        ],
+        "title": "DrawnSlides",
+        "type": "object"
+      },
       "EmbeddingStatus": {
         "properties": {
           "active_model": {
@@ -2846,6 +2927,91 @@
           "blockIds"
         ],
         "title": "Selection",
+        "type": "object"
+      },
+      "SlideFont": {
+        "properties": {
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "italic": {
+            "default": false,
+            "title": "Italic",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "family",
+          "file"
+        ],
+        "title": "SlideFont",
+        "type": "object"
+      },
+      "SlidesBody": {
+        "properties": {
+          "branch": {
+            "default": "main",
+            "title": "Branch",
+            "type": "string"
+          },
+          "ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ids"
+          },
+          "sections": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Section"
+                },
+                "maxItems": 500,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sections"
+          },
+          "theme_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theme Id"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "title": "SlidesBody",
         "type": "object"
       },
       "StartBody": {
@@ -7183,6 +7349,75 @@
         ]
       }
     },
+    "/api/v1/documents/{doc_id}/slides": {
+      "post": {
+        "description": "Draw a deck's slides as HTML exactly as they are exported, with `data-ref` on every part that can be edited:\n`title`, `body`, a block id, `<block id>.<item>` (cards: `.head`, `.body`), `<table id>.<row>.<column>` (row -1\nis the header) or `<block id>.caption`. Pictures come as `<img data-asset=\"...\">` without a source.",
+        "operationId": "draw_slides_api_v1_documents__doc_id__slides_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "title": "Doc Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlidesBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DrawnSlides"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Draw Slides",
+        "tags": [
+          "export"
+        ]
+      }
+    },
     "/api/v1/documents/{doc_id}/undo": {
       "post": {
         "operationId": "undo_api_v1_documents__doc_id__undo_post",
@@ -7494,6 +7729,63 @@
           }
         },
         "summary": "Copy",
+        "tags": [
+          "export"
+        ]
+      }
+    },
+    "/api/v1/fonts/{name}": {
+      "get": {
+        "description": "A bundled slide font.",
+        "operationId": "font_api_v1_fonts__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Font",
         "tags": [
           "export"
         ]

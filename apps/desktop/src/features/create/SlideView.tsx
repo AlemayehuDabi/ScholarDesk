@@ -1,12 +1,16 @@
 import type { JSONContent } from "@tiptap/core";
-import { BarChart3, Copy, GitCompare, PenLine, Plus, Trash2, type LucideIcon } from "lucide-react";
-import { useMemo, useState, type CSSProperties } from "react";
+import { BarChart3, Copy, GitCompare, PenLine, Plus, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { ToolButton, ToolSeparator } from "@/components/tools";
 import { Button } from "@/components/ui";
 import { SlideBlocksEditor } from "@/editor/DocumentEditor";
 import { contentToBlocks, sectionToContent } from "@/editor/convert";
+import { dropAssetUrls } from "@/lib/assets";
 import { cn } from "@/lib/cn";
-import { newId, type Block, type Section } from "@/lib/document";
+import { newId, type Block, type Document, type Section } from "@/lib/document";
+import { useDrawnSlides } from "./slides/drawing";
+import { SlideFrame } from "./slides/SlideFrame";
 import type { ThemeInfo } from "./ThemeThumb";
 
 function miniText(b: Block): string {
@@ -34,35 +38,29 @@ function sheetStyle(theme: ThemeInfo | undefined): CSSProperties {
   };
 }
 
-/** One slide in the strip under the canvas, drawn in the deck's theme, with its number in the corner. */
-export function Thumb({ s, active, n, onClick, theme }: { s: Section; active: boolean; n: number; onClick: () => void; theme?: ThemeInfo }) {
+/** One slide in the strip under the canvas, with its number in the corner: `drawing` is the slide as it will be exported;
+ *  until it has been drawn, its text stands in on the theme's colours. */
+export function Thumb({ s, active, n, onClick, theme, drawing }: { s: Section; active: boolean; n: number; onClick: () => void; theme?: ThemeInfo; drawing?: ReactNode }) {
   const { t } = useTranslation("create");
   const sl = theme?.slides;
   const block = !!sl?.titleBlock;
   return (
     <button type="button" onClick={onClick} aria-current={active} aria-label={`${t("editor.slide", { n })}: ${s.title}`} className="relative w-[128px] shrink-0 text-start">
       <span className={cn("block aspect-video overflow-hidden rounded-md border-2 text-[7px] leading-tight shadow-raised transition-colors", active ? "border-brass" : "border-transparent hover:border-border-strong", !sl && "bg-white text-neutral-800")} style={sl ? { background: sl.bg, color: sl.text } : undefined}>
-        <span className="block truncate px-1.5 py-[3px] text-[8px] font-bold" style={sl ? (block ? { background: sl.accent, color: sl.bg } : { color: sl.title }) : undefined}>{s.title || "…"}</span>
-        <span className="line-clamp-4 block whitespace-pre-wrap px-1.5 opacity-80">{s.blocks.map(miniText).join("\n")}</span>
+        {drawing ?? <><span className="block truncate px-1.5 py-[3px] text-[8px] font-bold" style={sl ? (block ? { background: sl.accent, color: sl.bg } : { color: sl.title }) : undefined}>{s.title || "…"}</span>
+        <span className="line-clamp-4 block whitespace-pre-wrap px-1.5 opacity-80">{s.blocks.map(miniText).join("\n")}</span></>}
       </span>
-      <b className="absolute bottom-1.5 start-2 rounded bg-black/55 px-1.5 text-[11px] font-medium text-white" aria-hidden>{n}</b>
+      {/* over the slide's own page number, the one corner that every layout leaves free */}
+      <b className="absolute bottom-1 end-1 rounded bg-black/55 px-1 text-[10px] font-medium leading-4 text-white" aria-hidden>{n}</b>
       {s.status !== "done" && <span className="absolute end-1.5 top-1.5 rounded bg-surface/90 px-1 text-[10px] text-muted">{t(`outline.status.${s.status}`)}</span>}
-    </button>
-  );
-}
-
-function ToolButton({ icon: Icon, label, onClick, disabled }: { icon: LucideIcon; label: string; onClick: () => void; disabled?: boolean }) {
-  return (
-    <button type="button" onClick={onClick} disabled={disabled} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] text-text-2 hover:bg-surface disabled:cursor-not-allowed disabled:opacity-45 [&_svg]:size-4">
-      <Icon aria-hidden />{label}
     </button>
   );
 }
 
 /** The canvas: slide actions above, the selected slide at full size in the deck's theme, speaker notes, the strip of
  *  every slide, and a status line. Layout and theme are chosen in the Design tab on the left. */
-export function SlideView({ sections, index, resetKey, editable, canEditStructure, theme, wordsLabel, onSelect, onChange, onAdd, onDuplicate, onDelete, onData, onCompare }: {
-  sections: Section[];
+export function SlideView({ doc, index, resetKey, editable, canEditStructure, theme, wordsLabel, onSelect, onChange, onAdd, onDuplicate, onDelete, onData, onCompare }: {
+  doc: Document;
   index: number;
   /** Changes whenever the slides were replaced from outside the canvas (undo, restore, an AI change). */
   resetKey: number;
@@ -80,7 +78,10 @@ export function SlideView({ sections, index, resetKey, editable, canEditStructur
 }) {
   const { t } = useTranslation("create");
   const [notes, setNotes] = useState(true);
+  const { sections } = doc;
   const pos = Math.min(index, sections.length - 1);
+  const drawn = useDrawnSlides(doc, sections, pos);
+  useEffect(() => () => dropAssetUrls(doc.id), [doc.id]);
   const s = sections[pos];
   const content = useMemo<JSONContent>(() => (s ? sectionToContent(s) : { type: "doc", content: [{ type: "paragraph" }] }), [s?.id, resetKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // A slide with no brief is the user's own: what they type on it is the slide, so it counts as written. A planned slide
@@ -91,12 +92,12 @@ export function SlideView({ sections, index, resetKey, editable, canEditStructur
   return (
     <section aria-label={t("studio.canvas")} className="flex min-h-0 min-w-0 flex-col bg-surface-2">
       <div className="flex shrink-0 flex-wrap items-center gap-0.5 px-4 pt-2.5">
-        <ToolButton icon={Plus} label={t("ribbon.newSlide")} disabled={!canEditStructure} onClick={onAdd} />
-        <ToolButton icon={Copy} label={t("ribbon.duplicate")} disabled={!canEditStructure || !s} onClick={onDuplicate} />
-        <ToolButton icon={Trash2} label={t("ribbon.delete")} disabled={!canEditStructure || !s || sections.length < 2} onClick={onDelete} />
-        <span className="mx-1.5 h-5 w-px bg-border" aria-hidden />
-        <ToolButton icon={BarChart3} label={t("editor.insertData")} disabled={!editable || !s} onClick={onData} />
-        <ToolButton icon={GitCompare} label={t("compare.button")} onClick={onCompare} />
+        <ToolButton showLabel icon={Plus} label={t("ribbon.newSlide")} disabled={!canEditStructure} onClick={onAdd} />
+        <ToolButton showLabel icon={Copy} label={t("ribbon.duplicate")} disabled={!canEditStructure || !s} onClick={onDuplicate} />
+        <ToolButton showLabel icon={Trash2} label={t("ribbon.delete")} disabled={!canEditStructure || !s || sections.length < 2} onClick={onDelete} />
+        <ToolSeparator />
+        <ToolButton showLabel icon={BarChart3} label={t("editor.insertData")} disabled={!editable || !s} onClick={onData} />
+        <ToolButton showLabel icon={GitCompare} label={t("compare.button")} onClick={onCompare} />
       </div>
       <div className="grid min-h-0 flex-1 place-items-center overflow-auto px-7 py-5">
         {s ? (
@@ -125,7 +126,10 @@ export function SlideView({ sections, index, resetKey, editable, canEditStructur
         </label>
       )}
       <nav aria-label={t("studio.slideStrip")} className="sd-film flex shrink-0 gap-2.5 overflow-x-auto px-5 pb-3 pt-2.5 [justify-content:safe_center]">
-        {sections.map((x, i) => <Thumb key={x.id} s={x} n={i + 1} theme={theme} active={i === pos} onClick={() => onSelect(i)} />)}
+        {sections.map((x, i) => {
+          const html = x.status === "outline" ? undefined : drawn.slide(i)?.html; // a planned slide shows its plan
+          return <Thumb key={x.id} s={x} n={i + 1} theme={theme} active={i === pos} onClick={() => onSelect(i)} drawing={html && <SlideFrame html={html} css={drawn.css} rtl={drawn.rtl} docId={doc.id} />} />;
+        })}
         <button type="button" aria-label={t("editor.addSlide")} disabled={!canEditStructure} onClick={onAdd}
           className="grid aspect-video w-[90px] shrink-0 place-items-center rounded-md border border-dashed border-border-strong bg-surface text-muted hover:bg-surface-2 disabled:opacity-50"><Plus className="size-4" aria-hidden /></button>
       </nav>

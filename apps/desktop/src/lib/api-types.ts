@@ -865,6 +865,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/{doc_id}/slides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draw Slides
+         * @description Draw a deck's slides as HTML exactly as they are exported, with `data-ref` on every part that can be edited:
+         *     `title`, `body`, a block id, `<block id>.<item>` (cards: `.head`, `.body`), `<table id>.<row>.<column>` (row -1
+         *     is the header) or `<block id>.caption`. Pictures come as `<img data-asset="...">` without a source.
+         */
+        post: operations["draw_slides_api_v1_documents__doc_id__slides_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documents/{doc_id}/undo": {
         parameters: {
             query?: never;
@@ -947,6 +969,26 @@ export interface paths {
          * @description Save a finished export where the user chose (the desktop app's Save-as dialog supplies the path).
          */
         post: operations["copy_api_v1_exports__name__copy_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fonts/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Font
+         * @description A bundled slide font.
+         */
+        get: operations["font_api_v1_fonts__name__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2943,6 +2985,35 @@ export interface components {
              */
             version: number;
         };
+        /** DrawnSlide */
+        DrawnSlide: {
+            /**
+             * Crowded
+             * @default false
+             */
+            crowded: boolean;
+            /** Html */
+            html: string;
+            /** Id */
+            id: string;
+            /** Size */
+            size?: number | null;
+        };
+        /** DrawnSlides */
+        DrawnSlides: {
+            /** Css */
+            css: string;
+            /** Fonts */
+            fonts: components["schemas"]["SlideFont"][];
+            /** Rtl */
+            rtl: boolean;
+            /** Slides */
+            slides: components["schemas"]["DrawnSlide"][];
+            /** Theme Id */
+            theme_id: string;
+            /** Warnings */
+            warnings: string[];
+        };
         /** EmbeddingStatus */
         EmbeddingStatus: {
             /** Active Model */
@@ -3539,6 +3610,34 @@ export interface components {
             sectionId: string;
             /** Snippet */
             snippet?: string | null;
+        };
+        /** SlideFont */
+        SlideFont: {
+            /** Family */
+            family: string;
+            /** File */
+            file: string;
+            /**
+             * Italic
+             * @default false
+             */
+            italic: boolean;
+        };
+        /** SlidesBody */
+        SlidesBody: {
+            /**
+             * Branch
+             * @default main
+             */
+            branch: string;
+            /** Ids */
+            ids?: string[] | null;
+            /** Sections */
+            sections?: components["schemas"]["Section"][] | null;
+            /** Theme Id */
+            theme_id?: string | null;
+            /** Version */
+            version?: number | null;
         };
         /** StartBody */
         StartBody: {
@@ -5865,6 +5964,43 @@ export interface operations {
             };
         };
     };
+    draw_slides_api_v1_documents__doc_id__slides_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SlidesBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrawnSlides"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     undo_api_v1_documents__doc_id__undo_post: {
         parameters: {
             query?: never;
@@ -6029,6 +6165,39 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    font_api_v1_fonts__name__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

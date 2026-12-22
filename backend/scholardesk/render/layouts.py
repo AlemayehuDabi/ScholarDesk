@@ -11,7 +11,7 @@ Anything a layout cannot place is kept in `text`, so no content is ever dropped.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from scholardesk.docmodel.blocks import (
@@ -43,6 +43,7 @@ _NUMBER = re.compile(r"[-+±~≈]?[$€£¥]?\d[\d.,\s]*(?:%|[kKmMbB]n?|x|×)?")
 class Item:
     head: str
     body: str
+    ref: str = ""  # "<block id>.<position>": what this item edits (D-027)
 
 
 @dataclass
@@ -52,8 +53,11 @@ class SlideContent:
     kicker: str = ""
     items: list[Item] = field(default_factory=list)
     ordered: bool = False
+    start: int = 0  # position of the first item, when items continue on another slide
     number: str = ""
+    number_ref: str = ""
     caption: str = ""
+    caption_ref: str = ""
     images: list[ImageBlock] = field(default_factory=list)
     chart: ChartBlock | None = None
     table: TableBlock | None = None
@@ -111,15 +115,20 @@ def read_slide(sec: Section, index: int = 1) -> SlideContent:
         elif isinstance(b, QuoteBlock) and sc.quote is None and layout in ("quote", "statement"):
             sc.quote = b
         elif isinstance(b, HeadingBlock) and layout == "big_number" and not sc.number:
-            num, rest = split_number(b.text)
-            sc.number, extra = (num, rest) if num else (b.text.strip(), "")
+            num, extra = split_number(b.text)
+            if (
+                not num or len(b.text.strip()) <= 12
+            ):  # "120 Gt" is one number, not a number and a caption
+                num, extra = b.text.strip(), ""
+            sc.number, sc.number_ref = num, b.id
             if extra:
-                sc.caption = extra
+                sc.caption, sc.caption_ref = extra, b.id
         elif isinstance(b, BulletsBlock) and limit is not None and not sc.items:
             sc.ordered = b.ordered or layout in ("agenda", "steps")
-            items = [split_item(x) for x in b.items if x.strip()]
-            if layout == "kpis":
-                items = [Item(*split_number(x)) for x in b.items if x.strip()]
+            split = split_item if layout != "kpis" else lambda x: Item(*split_number(x))
+            items = [
+                replace(split(x), ref=f"{b.id}.{i}") for i, x in enumerate(b.items) if x.strip()
+            ]
             sc.items, sc.overflow = items[:limit], items[limit:]
         else:
             sc.text.append(b)
@@ -130,12 +139,13 @@ def read_slide(sec: Section, index: int = 1) -> SlideContent:
                     num, rest = split_number(b.text)
                     if num:
                         sc.number, sc.caption = num, rest
+                        sc.number_ref = sc.caption_ref = b.id
                         sc.text.remove(b)
                     break
         if not sc.caption:
             for b in list(sc.text):
                 if isinstance(b, ParagraphBlock):
-                    sc.caption = b.text
+                    sc.caption, sc.caption_ref = b.text, b.id
                     sc.text.remove(b)
                     break
     return sc

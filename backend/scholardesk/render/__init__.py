@@ -17,7 +17,14 @@ from scholardesk.themes import Theme, ensure_themes, get_theme
 if TYPE_CHECKING:
     from scholardesk.create.assets import AssetResolver
 
-__all__ = ["RENDERERS", "RenderResult", "formats_for", "render_document", "available_formats"]
+__all__ = [
+    "RENDERERS",
+    "RenderResult",
+    "available_formats",
+    "formats_for",
+    "render_context",
+    "render_document",
+]
 
 
 class RenderError(UserError):
@@ -27,6 +34,25 @@ class RenderError(UserError):
 def available_formats() -> list[str]:
     RENDERERS.autodiscover("scholardesk.render.formats")
     return RENDERERS.keys()
+
+
+def render_context(
+    doc: Document,
+    theme: Theme,
+    workdir: Path,
+    citation_style: str | None = None,
+    assets: AssetResolver | None = None,
+) -> RenderContext:
+    return RenderContext(
+        doc=doc,
+        theme=theme,
+        citations=CitationProcessor(doc, citation_style or doc.settings.citationStyle),
+        strings=strings_for(doc.language),
+        charts=ChartRenderer(theme, doc.language),
+        workdir=workdir,
+        rtl=is_rtl(doc.language),
+        assets=assets,
+    )
 
 
 def render_document(
@@ -52,16 +78,7 @@ def render_document(
     ensure_themes(user_themes)
     theme = theme or get_theme(theme_id or doc.themeId, user_themes)
     with tempfile.TemporaryDirectory(prefix="scholardesk-render-") as tmp:
-        ctx = RenderContext(
-            doc=doc,
-            theme=theme,
-            citations=CitationProcessor(doc, citation_style or doc.settings.citationStyle),
-            strings=strings_for(doc.language),
-            charts=ChartRenderer(theme, doc.language),
-            workdir=Path(tmp),
-            rtl=is_rtl(doc.language),
-            assets=assets,
-        )
+        ctx = render_context(doc, theme, Path(tmp), citation_style, assets)
         for ref in ctx.citations.missing:
             ctx.warn(f"A citation refers to an unknown source ({ref}).")
         data = entry.obj().render(doc, theme, ctx)

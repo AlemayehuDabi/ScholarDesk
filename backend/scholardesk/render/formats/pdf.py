@@ -22,7 +22,7 @@ from scholardesk.docmodel.blocks import (
     QuoteBlock,
     TableBlock,
 )
-from scholardesk.docmodel.model import Document, Section
+from scholardesk.docmodel.model import Document
 from scholardesk.errors import UserError
 from scholardesk.render.fonts import script_fonts
 from scholardesk.render.latex import LatexError, convert
@@ -203,7 +203,7 @@ class TypstWriter:
         m = t.page.margins
         direction = "rtl" if rtl else "ltr"
         if slides:
-            page = f"#set page(width: 33.867cm, height: 19.05cm, margin: (x: 1.6cm, y: 1.3cm), fill: {rgb(t.slides.bg)})\n"
+            page = f"#set page(width: 33.867cm, height: 19.05cm, margin: 0pt, fill: {rgb(t.slides.bg)})\n"
             text = f'#set text(font: {body}, size: {t.slides.bodySize}pt, fill: {rgb(t.slides.text)}, lang: "{lang}", dir: {direction})\n'
         else:
             footer = ""
@@ -215,9 +215,7 @@ class TypstWriter:
             page = f'#set page(paper: "{PAPER[t.page.size]}", margin: (top: {m[0]}mm, right: {m[1]}mm, bottom: {m[2]}mm, left: {m[3]}mm), fill: {rgb(c.bg)}{footer})\n'
             text = f'#set text(font: {body}, size: {s.body}pt, fill: {rgb(c.text)}, lang: "{lang}", dir: {direction})\n'
         out = page + text
-        if slides:  # large text needs generous spacing; sizes are in em so they scale with the shrink-to-fit
-            out += "#set par(leading: 0.55em, spacing: 0.9em, justify: false)\n#set list(spacing: 0.75em)\n#set enum(spacing: 0.75em)\n"
-        else:
+        if not slides:
             out += f"#set par(leading: {round((s.lineHeight - 1) * s.body * 0.9, 2)}pt, spacing: {s.paragraphSpacing * 1.6}pt, justify: false)\n"
         out += f"#show raw: set text(font: ({S(f.mono)}, {S(f.body)}), size: 1em)\n"
         out += f"#show figure.caption: set text(size: {s.caption}pt, fill: {rgb(c.muted)})\n"
@@ -292,60 +290,7 @@ def _document(w: TypstWriter) -> str:
     return "".join(out)
 
 
-def _slide(w: TypstWriter, sec: Section, n: int, total: int) -> str:
-    sl, c = w.theme.slides, w.theme.colors
-    ctx = w.ctx
-    layout = sec.layout or "title_bullets"
-    chars = sum(len(b.plain_text()) for b in sec.blocks)
-    scale = 1.0 if chars < 380 else max(0.6, 380 / chars) ** 0.8
-    if chars > 900:
-        ctx.warn(f"Slide {n} has a lot of text and was shrunk to fit.")
-    body = "".join(w.block(b) for b in sec.blocks)
-    title_color = rgb(sl.title)
-    size = sl.titleSize
-    bar = ""
-    if sl.accentBar == "left":
-        bar = f"#place(left + top, dx: -1.6cm, dy: -1.3cm, rect(width: 0.5cm, height: 19.05cm, fill: {rgb(sl.accent)}))\n"
-    elif sl.accentBar == "top":
-        bar = f"#place(left + top, dx: -1.6cm, dy: -1.3cm, rect(width: 100% + 3.2cm, height: 0.45cm, fill: {rgb(sl.accent)}))\n"
-    footer = f"#place(right + bottom, dx: 1.2cm, dy: 0.9cm, text(size: 11pt, fill: {rgb(c.muted)})[{n} / {total}])\n"
-    if layout in ("title", "section_header"):
-        return (
-            f"{bar}#align(horizon + {'center' if sl.titleAlign == 'center' or layout == 'title' else 'start'})[\n"
-            f'  #text(size: {size * 1.5}pt, weight: "bold", fill: {rgb(sl.accent if sl.titleBlock else sl.title) if False else title_color if not sl.titleBlock else rgb(sl.accent)})[{w.inline(sec.title)}]\n'
-            f"  #v(0.6cm)\n  #text(size: {sl.bodySize}pt, fill: {rgb(c.muted)})[{body}]\n]\n{footer}"
-        )
-    head = (
-        f'#block(width: 100%, fill: {rgb(sl.accent)}, inset: (x: 1.6cm, y: 0.5cm), outset: (x: 1.6cm), above: 0pt)[#text(size: {size}pt, weight: "bold", fill: {title_color})[{w.inline(sec.title)}]]\n#v(0.5cm)\n'
-        if sl.titleBlock
-        else f'#text(size: {size}pt, weight: "bold", fill: {title_color})[{w.inline(sec.title)}]\n#v(0.35cm)\n'
-    )
-    inner = body
-    if layout == "two_column":
-        inner = f"#columns(2, gutter: 1cm)[{body}]"
-    elif layout == "quote":
-        inner = f'#align(horizon)[#set text(size: {sl.bodySize * 1.15}pt, style: "italic")\n{body}]'
-    return f"{bar}{head}#block(width: 100%, height: 1fr, clip: true)[#set text(size: {sl.bodySize * scale}pt)\n{inner}]\n{footer}"
-
-
 def _slides(w: TypstWriter) -> str:
     from scholardesk.render.typst_slides import TypstSlides
 
-    doc = w.doc
-    out = [w.preamble(True)]
-    total = len(doc.sections)
-    layouts = TypstSlides(w)
-    for i, sec in enumerate(doc.sections, 1):
-        if i > 1:
-            out.append("#pagebreak()\n")
-        out.append(layouts.render(sec, i, total) or _slide(w, sec, i, total))
-    refs = w.ctx.citations.bibliography
-    if refs:
-        out.append(
-            f'#pagebreak()\n#text(size: {w.theme.slides.titleSize}pt, weight: "bold", fill: {rgb(w.theme.slides.title)})[{T(w.ctx.strings["references"])}]\n#v(0.4cm)\n'
-        )
-        out.append(
-            f"#set text(size: {w.theme.slides.bodySize * 0.55}pt)\n"
-            + "".join(f"#par(hanging-indent: 1.2em)[{T(r)}]\n\n" for r in refs)
-        )
-    return "".join(out)
+    return w.preamble(True) + TypstSlides(w).deck()

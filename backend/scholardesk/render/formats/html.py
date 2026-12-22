@@ -19,7 +19,7 @@ from scholardesk.docmodel.blocks import (
 )
 from scholardesk.docmodel.model import Document, Section
 from scholardesk.render.charts import ChartRenderer
-from scholardesk.render.html_slides import SlideHtml, slide_css
+from scholardesk.render.html_slides import SLIDE_CSS, SlideHtml, slide_fonts
 from scholardesk.render.registry import RENDERERS, RenderContext
 from scholardesk.render.richtext import parse_inline
 from scholardesk.render.structure import is_slides, section_numbers
@@ -63,14 +63,6 @@ def image_src(b: ImageBlock, ctx: RenderContext) -> str | None:
     return f"data:{asset.mime};base64,{base64.b64encode(asset.data()).decode('ascii')}"
 
 
-def photo_html(b: ImageBlock | None, ctx: RenderContext, cls: str = "photo") -> str:
-    src = image_src(b, ctx) if b is not None else None
-    if src is None:
-        label = e(b.alt) if b is not None and b.alt else e(ctx.strings["image"])
-        return f'<div class="{cls} ph" role="img" aria-label="{label}"><span>▣ {label}</span></div>'
-    return f'<div class="{cls}"><img src="{src}" alt="{e(b.alt) if b else ""}"></div>'
-
-
 def figure_html(b: ImageBlock, ctx: RenderContext) -> str:
     src = image_src(b, ctx)
     cap = f"<figcaption>{inline(b.caption, ctx)}</figcaption>" if b.caption else ""
@@ -80,7 +72,7 @@ def figure_html(b: ImageBlock, ctx: RenderContext) -> str:
 
 
 def css(theme: Theme, rtl: bool) -> str:
-    c, f, s, d, sl = theme.colors, theme.fonts, theme.sizes, theme.doc, theme.slides
+    c, f, s, d = theme.colors, theme.fonts, theme.sizes, theme.doc
     body_font = f"'{f.arabicBody}', '{f.body}'" if rtl else f"'{f.body}', '{f.arabicBody}'"
     head_font = (
         f"'{f.arabicHeading}', '{f.heading}'" if rtl else f"'{f.heading}', '{f.arabicHeading}'"
@@ -119,13 +111,9 @@ ol.refs {{ padding-inline-start: 1.4em; }} ol.refs .label {{ color: {c.accent}; 
 .notes {{ color: {c.muted}; font-size: {s.small}pt; border-top: 1px dashed {c.rule}; margin-top: 1em; padding-top: .5em; }}
 .deck main {{ max-width: 64rem; padding-top: 1.5rem; }}
 .deck header.cover {{ text-align: start; margin-bottom: 1.2rem; }} .deck header.cover h1 {{ font-size: 1.5rem; }}
-.slide {{ container-type: inline-size; aspect-ratio: 16 / 9; background: {sl.bg}; color: {sl.text}; padding: 5% 6%; margin: 0 auto 1.5rem; max-width: 60rem; overflow: hidden; position: relative; border: 1px solid {c.rule}; page-break-after: always; break-after: page; }}
-.slide h2 {{ color: {sl.title}; font-size: {sl.titleSize / 9.6:.2f}cqw; margin: 0 0 .5em; text-align: {sl.titleAlign}; border: 0; padding: 0; }}
-.slide.bar-left {{ border-inline-start: 14px solid {sl.accent}; }} .slide.bar-top {{ border-top: 14px solid {sl.accent}; }}
-.slide.block h2 {{ background: {sl.accent}; color: {sl.title}; margin: -5% -6% .8em; padding: 5% 6%; }}
-.slide .body {{ font-size: {sl.bodySize / 10.5:.2f}cqw; }} .slide .body table {{ font-size: .9em; }} .slide ul {{ line-height: 1.5; margin: 0; }}
+.deck .slide {{ margin: 0 auto 1.5rem; max-width: 60rem; page-break-after: always; break-after: page; }}
 @page {{ size: {theme.page.size}; margin: {theme.page.margins[0]}mm {theme.page.margins[1]}mm; }}
-@media print {{ body {{ background: #fff; }} .slide {{ border: 0; }} }}
+@media print {{ body {{ background: #fff; }} }}
 """
 
 
@@ -199,7 +187,7 @@ class HtmlRenderer:
             f'<!doctype html>\n<html lang="{e(doc.language)}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
             f"<title>{e(doc.title)}</title>",
-            f"<style>{css(theme, rtl)}{slide_css(theme) if slides else ''}</style></head><body{' class=deck' if slides else ''}><main>",
+            f"<style>{css(theme, rtl)}{SLIDE_CSS if slides else ''}</style></head><body{' class=deck' if slides else ''}><main>",
         ]
         parts.append(f'<header class="cover"><h1>{e(doc.title)}</h1>')
         if doc.subtitle:
@@ -219,12 +207,17 @@ class HtmlRenderer:
             ]
             parts.append("</ol></nav>")
         charts = ctx.charts
-        layouts = SlideHtml(
-            theme, ctx, inline, photo_html, lambda bl: blocks_html(bl, 2, ctx, charts)
-        )
-        for i, s in enumerate(doc.sections):
-            drawn = layouts.render(s, i + 1) if slides else None
-            parts.append(drawn or self._section(s, i, nums, slides, theme, ctx, charts))
+        if slides:
+            painter = SlideHtml(
+                theme, ctx, inline, image_src, slide_fonts(theme, rtl, SCRIPT_STACK)
+            )
+            n = 1
+            for i, s in enumerate(doc.sections):
+                pages = painter.composer.section(s, n, i + 1)
+                parts += [painter.slide(p, k) + painter.notes(p) for k, p in enumerate(pages)]
+                n += len(pages)
+        else:
+            parts += [self._section(s, i, nums, ctx, charts) for i, s in enumerate(doc.sections)]
         refs = ctx.citations.bibliography_html
         if refs:
             parts.append(
@@ -244,8 +237,6 @@ class HtmlRenderer:
         s: Section,
         i: int,
         nums: list[str] | None,
-        slides: bool,
-        theme: Theme,
         ctx: RenderContext,
         charts: ChartRenderer,
     ) -> str:
@@ -257,10 +248,5 @@ class HtmlRenderer:
             if s.notes
             else ""
         )
-        if slides:
-            cls = "slide " + (
-                "block" if theme.slides.titleBlock else f"bar-{theme.slides.accentBar}"
-            )
-            return f'<section class="{cls}" id="s-{e(s.id)}"><h2>{inline(s.title, ctx)}</h2><div class="body">{"".join(body)}</div>{notes}</section>'
         tag = f"h{lvl}"
         return f'<section id="s-{e(s.id)}"><{tag} class="sec">{e(title)}{inline(s.title, ctx)}</{tag}>{"".join(body)}{notes}</section>'
