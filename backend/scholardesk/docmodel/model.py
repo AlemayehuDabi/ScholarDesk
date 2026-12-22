@@ -45,6 +45,17 @@ SlideLayout = Literal[
     "quote",
     "section_header",
     "table",
+    # D-024: layouts that templates use; renderers read their content from the blocks (render/layouts.py)
+    "agenda",
+    "statement",
+    "big_number",
+    "kpis",
+    "steps",
+    "cards",
+    "timeline",
+    "image_full",
+    "gallery",
+    "closing",
 ]
 SectionStatus = Literal["outline", "generating", "done"]
 

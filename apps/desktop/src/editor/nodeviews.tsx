@@ -2,6 +2,8 @@ import { Select } from "@/components/Select";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ImagePlus } from "lucide-react";
+import { uploadAsset, useAssetUrl, useDocumentId } from "@/lib/assets";
 import { cn } from "@/lib/cn";
 import type { ChartSpec } from "@/lib/document";
 import { ChartPreview, chartToCsv, csvToChart } from "./charts";
@@ -109,13 +111,39 @@ export function DiagramView({ node, updateAttributes, editor }: NodeViewProps) {
 
 export function ImageView({ node, updateAttributes, editor }: NodeViewProps) {
   const { t } = useTranslation("create");
+  const docId = useDocumentId();
+  const assetId: string = node.attrs.assetId ?? "";
+  const url = useAssetUrl(docId, assetId);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const pick = async (file: File | undefined) => {
+    if (!file || !docId) return;
+    setBusy(true); setError(null);
+    try {
+      const a = await uploadAsset(docId, file);
+      updateAttributes({ assetId: a.id, alt: node.attrs.alt || file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
-    <NodeViewWrapper className="my-3 rounded-lg border border-dashed border-border p-3 text-sm" data-block="image">
-      <div className="mb-2 text-muted">{node.attrs.alt || t("block.image")}</div>
+    <NodeViewWrapper className={cn("my-3 rounded-lg p-3 text-sm", url ? "border border-border" : "border border-dashed border-border")} data-block="image">
+      {url
+        ? <figure className="m-0"><img src={url} alt={node.attrs.alt ?? ""} className="mx-auto max-h-[420px] max-w-full rounded-md object-contain" />{node.attrs.caption && <figcaption className="mt-1.5 text-center text-xs text-muted" dir="auto">{node.attrs.caption}</figcaption>}</figure>
+        : <div className="mb-2 text-muted" dir="auto">{node.attrs.alt || t("block.image")}</div>}
       {editor.isEditable && (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {docId && (
+            <label className={cn("inline-flex cursor-pointer items-center gap-1.5 justify-self-start rounded-md border border-border-strong bg-surface px-2.5 py-1 text-sm hover:bg-surface-2 sm:col-span-2", busy && "pointer-events-none opacity-60")}>
+              <ImagePlus className="size-4" aria-hidden />{busy ? t("block.uploading") : t(assetId ? "block.replaceImage" : "block.chooseImage")}
+              <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" className="sr-only" disabled={busy} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
+            </label>
+          )}
           <input aria-label={t("block.alt")} placeholder={t("block.alt")} value={node.attrs.alt ?? ""} onChange={(e) => updateAttributes({ alt: e.target.value })} className={field} />
           <input aria-label={t("block.caption")} placeholder={t("block.caption")} value={node.attrs.caption ?? ""} onChange={(e) => updateAttributes({ caption: e.target.value || null })} className={field} />
+          {error && <p role="alert" className="text-xs text-danger sm:col-span-2">{error}</p>}
         </div>
       )}
     </NodeViewWrapper>

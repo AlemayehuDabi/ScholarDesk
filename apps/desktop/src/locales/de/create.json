@@ -1,6 +1,87 @@
 {
-  "title": "Dokument erstellen",
-  "subtitle": "Beschreiben Sie, was Sie brauchen. Sie prüfen die Gliederung, bevor etwas geschrieben wird.",
+  "hub": {
+    "title": "Was möchtest du erstellen?",
+    "subtitle": "ScholarDesk schreibt zwei Arten von Arbeiten. Wähle eine, beschreibe sie, wähle eine Vorlage und bearbeite das Ergebnis.",
+    "carousel": "Arten von Arbeiten",
+    "slideLabel": "{{name}}, {{n}} von {{total}}",
+    "templatesCount": "{{count}} Vorlagen",
+    "savedHere": "Auf diesem Computer gespeichert",
+    "noDocs": "Noch nichts da. Wähle Präsentation oder Dokument, um zu beginnen.",
+    "edited": "{{kind}}, bearbeitet am {{date}}",
+    "more": "Weitere Aktionen für {{title}}",
+    "presentation": {
+      "body": "Folien für eine Unterrichtsstunde, einen Vortrag oder einen Pitch, mit Diagrammen, Sprechernotizen und einem jederzeit wechselbaren Design.",
+      "cta": "Neue Präsentation"
+    },
+    "document": {
+      "body": "Berichte, Aufsätze, Lebensläufe, Briefe und mehr, mit Überschriften, Tabellen, Diagrammen und Zitaten aus deinen eigenen Dateien.",
+      "cta": "Neues Dokument"
+    },
+    "sample": {
+      "howTitle": "So funktioniert es",
+      "how1": "Licht wird absorbiert",
+      "how2": "Wasser wird gespalten",
+      "how3": "Zucker entsteht",
+      "numberTitle": "Eine Zahl zum Merken",
+      "numberCap": "Lernende, die sich nach einem Lösungsbeispiel mehr merkten",
+      "pitchTitle": "Solarkioske für ländliche Orte",
+      "pitchSub": "Pitch, März 2027",
+      "lessonTitle": "Fotosynthese",
+      "lessonSub": "Biologie 101, Woche 3",
+      "reportTitle": "Wasserqualität im Fluss"
+    }
+  },
+  "studio": {
+    "back": "Erstellen",
+    "panel": "Assistent und Gestaltung",
+    "assistant": "Assistent",
+    "outline": "Gliederung",
+    "design": "Design",
+    "template": "Vorlage",
+    "blankDeck": "Mit einer leeren Gliederung beginnen.",
+    "privacy": "Auf diesem Computer geschrieben. Deine Dokumente verlassen ihn nie.",
+    "untitledDeck": "Unbenannte Präsentation",
+    "untitledDoc": "Unbenanntes Dokument",
+    "notSaved": "Noch nicht gespeichert",
+    "helloDeck": "Worum geht es in deiner Präsentation?",
+    "helloDoc": "Was musst du schreiben?",
+    "helloBody": "Beschreibe es in einem Satz. Du kannst eine Vorlage wählen, eigene Dokumente als Quellen hinzufügen und später alles ändern.",
+    "startBlank": "Oder leer beginnen und selbst schreiben",
+    "startWith": "Mit einer Vorlage beginnen",
+    "seeAll": "Alle ansehen",
+    "slides": "{{count}} Folien",
+    "words": "Etwa {{count}} Wörter",
+    "remove": "Entfernen",
+    "noOutline": "Noch keine Gliederung",
+    "noOutlineDeck": "Beschreibe deine Idee im Tab Assistent, dann erscheint die Gliederung hier.",
+    "noOutlineDoc": "Beschreibe im Tab Assistent, was du brauchst, dann erscheinen die Abschnitte hier.",
+    "canvas": "Arbeitsfläche",
+    "slideStrip": "Folien",
+    "emptyDeck": "Hier erscheinen deine Folien",
+    "emptyDeckBody": "Beschreibe deine Idee und wähle ein Design, um zu beginnen.",
+    "emptyDeckPlanning": "Zuerst erscheint die Gliederung. Dann werden die Folien geschrieben.",
+    "emptyDoc": "Hier erscheinen deine Seiten",
+    "emptyDocBody": "Wähle links eine Vorlage oder beschreibe einfach, was du brauchst.",
+    "describeOnLeft": "Beschreibe links, worum es geht.",
+    "describeDeck": "Beschreibe deine Idee",
+    "describeDoc": "Beschreibe, was du brauchst, zum Beispiel „ein Laborbericht über Enzymaktivität“",
+    "working": "Wird bearbeitet",
+    "outlineReady": "Deine Gliederung hat {{count}} Folien",
+    "outlineReadyBody": "Prüfe sie unter Gliederung: Folien umbenennen, umsortieren oder entfernen. Dann schreiben lassen.",
+    "reviewOutline": "Gliederung prüfen",
+    "writeSlides": "Folien schreiben",
+    "outlineJump": "Klicke auf eine Folie, um zu ihr zu springen. Bearbeite sie auf der Arbeitsfläche.",
+    "notes": "Notizen",
+    "suggest": {
+      "presentation1": "Einführung in die Fotosynthese für das erste Biologiesemester",
+      "presentation2": "Pitch für ein Recyclingprogramm an der Schule",
+      "presentation3": "Ursachen der Französischen Revolution, mit Quellen",
+      "document1": "Ein Laborbericht über Enzymaktivität und Temperatur",
+      "document2": "Ein Aufsatz darüber, ob soziale Medien der Demokratie helfen",
+      "document3": "Ein einseitiger Lebenslauf für eine Stelle als Junior-Datenanalyst"
+    },
+    "templatePreviewNote": "{{name}}: {{count}} Folien, jede mit Layout, Look und Bildern. Beschreiben Sie links Ihr Thema, dann werden sie dafür geschrieben."
+  },
   "kinds": {
     "document": "Dokument",
     "presentation": "Präsentation"
@@ -18,11 +99,8 @@
     "custom": "Dokument"
   },
   "gallery": {
-    "templates": "Mit einer Vorlage beginnen",
     "blank": "Leer",
-    "blankDesc": "Eine leere Seite. Beschreiben Sie unten, was Sie möchten, oder schreiben Sie selbst.",
     "describe": "Beschreiben Sie, was Sie möchten",
-    "promptPlaceholder": "z. B. Einführung in die Fotosynthese für das erste Biologiesemester, 12 Folien",
     "sources": "Meine Dokumente als Quellen verwenden",
     "noSources": "Noch keine Dokumente in Ihrer Bibliothek.",
     "slideCount": "Anzahl der Folien",
@@ -30,26 +108,22 @@
     "tone": "Tonfall",
     "level": "Leseniveau",
     "create": "Gliederung entwerfen",
-    "creating": "Wird erstellt…",
     "yourDocs": "Ihre Dokumente",
-    "noDocs": "Noch nichts da. Wählen Sie eine Vorlage, um zu beginnen.",
     "open": "Öffnen",
     "confirmDelete": "„{{title}}“ löschen? Das lässt sich nicht rückgängig machen.",
     "delete": "Löschen",
-    "stepsLabel": "Fortschritt",
-    "steps": {
-      "describe": "Beschreiben",
-      "outline": "Gliederung prüfen",
-      "write": "Abschnitte schreiben",
-      "export": "Design und Export"
-    },
-    "type": "Dokumenttyp",
     "sourcesHelp": "Fakten und Quellenangaben stammen nur aus diesen Dateien.",
-    "pages": "{{count}} S.",
-    "writtenWith": "Auf diesem Computer mit {{model}} geschrieben.",
-    "noModelYet": "Noch kein Modell aktiv. Wählen Sie eines unter Modelle.",
-    "theme": "Design",
-    "themeNote": "Das Design lässt sich später sofort wechseln, ohne Ihren Text neu zu schreiben."
+    "collections": {
+      "core": "Grundlagen",
+      "studio": "Studio",
+      "classic": "Klassisch"
+    },
+    "collectionsHelp": {
+      "core": "Die alltäglichen akademischen Präsentationen, jede mit eigenem Look.",
+      "studio": "Zehn Designsprachen mit Fotos und kräftigen Layouts.",
+      "classic": "Nur Strukturen: Wählen Sie unten einen Look."
+    },
+    "previewOf": "Vorschau von {{name}}"
   },
   "tones": {
     "neutral": "Neutral",
@@ -105,8 +179,68 @@
       "description": "Klare Notizen zu einem Thema mit Schlüsselbegriffen und Beispielen."
     },
     "lecture_slides": {
-      "label": "Vorlesungsfolien",
-      "description": "Eine Lehrpräsentation mit Sprechernotizen."
+      "label": "Tafel-Vorlesung",
+      "description": "Eine dunkle Tafel mit hellen Schlüsselbegriffen, für den Beamer gemacht, mit Sprechernotizen."
+    },
+    "thesis_defense": {
+      "label": "Disputation",
+      "description": "Ruhige Serifen-Folien für eine Disputation: eine Idee pro Folie."
+    },
+    "conference_talk": {
+      "label": "Konferenzvortrag",
+      "description": "Große Schrift und ein roter Akzent, lesbar bis zur letzten Reihe. Für 10–15 Minuten."
+    },
+    "classroom_lesson": {
+      "label": "Unterrichtsstunde",
+      "description": "Warm, rund und verspielt, mit klarem Ablauf vom Einstieg bis zum Abschlussticket."
+    },
+    "project_pitch": {
+      "label": "Projekt-Pitch",
+      "description": "Dunkle Karten auf sanftem Leuchten, um ein Förder-Gremium oder einen Demo Day zu überzeugen."
+    },
+    "journal_club": {
+      "label": "Journal Club",
+      "description": "Zeitungspapier, Serifen-Schlagzeilen und Spaltenlinien, um ein Paper vorzustellen und zu kritisieren."
+    },
+    "visual_story": {
+      "label": "Visuelle Reportage",
+      "description": "Eine Magazinstrecke: große Fotos, Serifen-Schlagzeilen und Bildunterschriften."
+    },
+    "architecture_project": {
+      "label": "Moderne Architektur",
+      "description": "Betongrau auf einem Planraster mit Messingdetails. Präzise und ruhig."
+    },
+    "documentary": {
+      "label": "Filmische Geschichte",
+      "description": "Vollflächige Fotos unter dunkler Farbkorrektur und bernsteinfarbenen Titeln. Jede Folie eine Szene."
+    },
+    "swiss_report": {
+      "label": "Schweizer Bericht",
+      "description": "Ein strenges Raster, linksbündiger Satz, riesige Ziffern und drei flächige Farben."
+    },
+    "field_report": {
+      "label": "Feldbericht",
+      "description": "Moos, Lehm und Sand, mit Fotos in sanft gerundeten Rahmen."
+    },
+    "luxury_brand": {
+      "label": "Minimaler Luxus",
+      "description": "Elfenbein, Tinte und goldene Haarlinien, Fotos im Bogen und viel Luft."
+    },
+    "creative_pitch": {
+      "label": "Kreativstudio",
+      "description": "Elektrisches Blau, Neongrün und pinke Sticker. Absichtlich laut."
+    },
+    "data_story": {
+      "label": "Datengeschichte",
+      "description": "Informationsdesign: Zahlenkacheln, Diagramme und eine ruhige Farbpalette."
+    },
+    "travel_journal": {
+      "label": "Reise und Feldarbeit",
+      "description": "Landschaftsfotos, Koordinaten und Bildunterschriften wie im Feldtagebuch."
+    },
+    "lab_meeting": {
+      "label": "Laborbesprechung",
+      "description": "Forschungsbilder mit Abbildungsnummern, Methodenschritten und feinen Linien."
     }
   },
   "editor": {
@@ -176,7 +310,17 @@
     "chart": "Diagramm",
     "quote": "Zitat",
     "section_header": "Abschnittsüberschrift",
-    "table": "Tabelle"
+    "table": "Tabelle",
+    "agenda": "Agenda",
+    "statement": "Kernaussage",
+    "big_number": "Große Zahl",
+    "kpis": "Kennzahlen",
+    "steps": "Schritte",
+    "cards": "Karten",
+    "timeline": "Zeitleiste",
+    "image_full": "Vollflächiges Bild",
+    "gallery": "Galerie",
+    "closing": "Abschluss"
   },
   "history": {
     "title": "Verlauf",
@@ -222,7 +366,10 @@
     "diagramRendering": "Diagramm wird gezeichnet…",
     "image": "Bild",
     "alt": "Beschreibung",
-    "pageBreak": "Seitenumbruch"
+    "pageBreak": "Seitenumbruch",
+    "chooseImage": "Bild auswählen",
+    "replaceImage": "Bild ersetzen",
+    "uploading": "Wird hinzugefügt…"
   },
   "slash": {
     "title": "Block einfügen",
@@ -278,7 +425,24 @@
       "teacher": "Lehrkraft",
       "resume": "Lebenslauf",
       "editorial": "Editorial",
-      "obsidian": "Obsidian"
+      "obsidian": "Obsidian",
+      "ivory": "Elfenbein",
+      "chalk": "Kreide",
+      "signal": "Signal",
+      "meadow": "Wiese",
+      "aurora": "Polarlicht",
+      "broadsheet": "Zeitung",
+      "lab": "Labor",
+      "folio": "Folio",
+      "plan": "Plan",
+      "reel": "Filmrolle",
+      "raster": "Raster",
+      "terra": "Erde",
+      "atelier": "Atelier",
+      "riot": "Krawall",
+      "metric": "Metrik",
+      "atlas": "Atlas",
+      "lumen": "Lumen"
     },
     "formatHints": {
       "pdf": "Festes Layout mit eingebetteten Schriften. Ideal zum Drucken.",
@@ -448,12 +612,36 @@
     "help": "Ein Zweig ist eine Probekopie. Ihr Original bleibt unverändert, bis Sie zusammenführen."
   },
   "ribbon": {
-    "label": "Menüband",
-    "home": "Start",
-    "insert": "Einfügen",
-    "design": "Entwurf",
     "newSlide": "Neue Folie",
     "duplicate": "Folie duplizieren",
     "delete": "Folie löschen"
+  },
+  "assistant": {
+    "writingSlide": "Folie {{n}} von {{total}} wird geschrieben · {{title}}",
+    "writingSection": "Abschnitt {{n}} von {{total}} wird geschrieben · {{title}}",
+    "stepsDone": "{{first}}, dann {{count}} weitere",
+    "seconds": "{{count}} s",
+    "doneIn": "Fertig in {{count}} s",
+    "slideChip": "Folie {{n}} · {{title}}",
+    "on": "auf {{context}}",
+    "outlineReady": "Die Gliederung hat {{count}} Folien. Prüfen Sie sie oder schreiben Sie die Folien jetzt.",
+    "written": "Ihre {{count}} Folien sind fertig. Klicken Sie auf eine Folie, um sie zu bearbeiten, oder sagen Sie mir, was sich ändern soll.",
+    "stopped": "Angehalten. Was bisher geschrieben wurde, bleibt erhalten.",
+    "proposal": "Hier ist die neue Fassung. Nichts ändert sich, bis Sie sie übernehmen.",
+    "accept": "Übernehmen",
+    "applied": "Übernommen. Sie können es rückgängig machen.",
+    "discarded": "Verworfen. Nichts wurde geändert.",
+    "checkSpelling": "Rechtschreibung prüfen",
+    "proofFound": "Ich habe {{count}} Stelle(n) zum Korrigieren gefunden.",
+    "fix": "Korrigieren",
+    "skip": "Überspringen",
+    "fixAll": "Alle {{count}} korrigieren",
+    "translateTo": "Übersetzen ins {{language}}",
+    "adjust": "Ton, Länge und Niveau",
+    "applyAdjust": "Anwenden",
+    "placeholderSlide": "Bitten Sie um eine Änderung an dieser Folie",
+    "helloWritten": "Was soll sich ändern?",
+    "helloWrittenBody": "Wählen Sie eine Folie und sagen Sie, was sich ändern soll, oder nutzen Sie eine Schnellaktion. Sie prüfen jede Änderung, bevor sie übernommen wird.",
+    "rewriting": "Wird umgeschrieben: {{context}}"
   }
 }

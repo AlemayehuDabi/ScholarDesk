@@ -184,7 +184,14 @@ def test_slide_writer_schema_is_restricted_and_requires_notes() -> None:
     s = writer_schema(slide=True)
     assert "notes" in s["required"] and {
         b["properties"]["type"]["const"] for b in s["properties"]["blocks"]["items"]["anyOf"]
-    } == {"bullets", "paragraph", "table", "chart", "quote"}
+    } == {
+        "bullets",
+        "paragraph",
+        "heading",
+        "table",
+        "chart",
+        "quote",
+    }  # heading: big numbers (D-024)
 
 
 def test_outline_schema_bounds() -> None:

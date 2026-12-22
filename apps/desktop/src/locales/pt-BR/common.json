@@ -13,8 +13,11 @@
     "packs": "Pacotes de conhecimento",
     "settings": "Configurações",
     "chat": "Chat",
-    "recent": "Recentes",
-    "system": "Neste computador"
+    "system": "Neste computador",
+    "search": "Pesquisar",
+    "workspace": "Espaço de trabalho",
+    "newChat": "Novo chat",
+    "recentIn": "Recentes em {{area}}"
   },
   "actions": {
     "commandPalette": "Buscar ações…",
@@ -38,7 +41,8 @@
     "connecting": "Iniciando o mecanismo…",
     "offline": "Modo offline",
     "online": "Pesquisa online ativada",
-    "private": "Nada sai deste computador"
+    "private": "Nada sai deste computador",
+    "onlineShort": "Online"
   },
   "settings": {
     "title": "Configurações",
@@ -50,7 +54,7 @@
     "textSize": "Tamanho do texto",
     "dyslexiaFont": "Fonte para dislexia",
     "online": "Pesquisa online",
-    "onlineHelp": "Desativada por padrão. Só as buscas saem do computador; seus documentos nunca saem deste dispositivo.",
+    "onlineHelp": "Ativada por padrão. Só as buscas saem do computador; seus documentos nunca saem deste dispositivo. Sem internet, todo o resto continua funcionando offline.",
     "contactEmail": "E-mail de contato (opcional)",
     "contactEmailHelp": "Alguns bancos de dados gratuitos pedem um e-mail de contato para falar com você caso um programa se comporte mal. Ele só é enviado quando a pesquisa online está ativada."
   },

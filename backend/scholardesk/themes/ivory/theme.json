@@ -1,0 +1,88 @@
+{
+  "id": "ivory",
+  "name": "Ivory",
+  "description": "Warm paper, serif titles and fine rules.",
+  "bestFor": "Thesis defences and vivas",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#f6f1e6",
+    "text": "#1f1d1a",
+    "muted": "#6b665b",
+    "accent": "#1f5c4a",
+    "accent2": "#9a6b35",
+    "heading": "#163a2f",
+    "rule": "#c7c2b9",
+    "tableHeader": "#1f5c4a",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#e9e4da",
+    "codeBg": "#e7e2d8",
+    "callout": {
+      "info": "#dde0e7",
+      "warning": "#f3d9cf",
+      "tip": "#dbe8d3"
+    },
+    "chart": [
+      "#1f5c4a",
+      "#9a6b35",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "rule",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#f6f1e6",
+    "text": "#1f1d1a",
+    "title": "#163a2f",
+    "accent": "#1f5c4a",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#ece4d2",
+    "decorColor": "#9a6b35",
+    "decor": "rules",
+    "kicker": true,
+    "titleRule": true,
+    "radius": 2,
+    "cardStyle": "line"
+  }
+}

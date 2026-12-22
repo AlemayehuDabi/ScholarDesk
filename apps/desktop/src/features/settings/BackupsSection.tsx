@@ -71,7 +71,7 @@ export function BackupsSection() {
       {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{t("error", { error: job.state.error ?? "" })}</p>}
       {msg && <p role="status" className="text-sm text-muted">{msg}</p>}
       {(backups.data?.length ?? 0) > 0 && (
-        <ul aria-label={t("list")} className="overflow-hidden rounded-lg border border-border">
+        <ul aria-label={t("list")} className="overflow-hidden rounded-card bg-quiet">
           {backups.data!.map((b) => (
             <li key={b.name} className="flex flex-wrap items-center gap-2 border-t border-border px-3.5 py-2.5 text-sm first:border-t-0">
               <div className="min-w-0 flex-1"><div className="truncate font-medium">{b.project}</div><div className="flex gap-x-3 text-[13px] text-muted"><span>{when(b.createdAt)}</span><span className="tabular-nums" dir="auto">{Math.max(1, Math.round(b.bytes / 1e6))} MB</span></div></div>

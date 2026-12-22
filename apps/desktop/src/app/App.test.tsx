@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -52,11 +52,39 @@ describe("app shell", () => {
     }
   });
 
-  it("shows engine status and the offline badge", async () => {
-    mockApi();
+  it("shows engine status and the offline badge when the online switch is off", async () => {
+    mockApi({ "GET /api/v1/settings": { ...SETTINGS, online_enabled: false } });
     renderAt("/");
     await waitFor(() => expect(screen.getByText("Engine ready")).toBeInTheDocument());
     expect(screen.getByText("Offline mode")).toBeInTheDocument();
+  });
+
+  it("the sidebar search opens the command palette and its groups fold away", async () => {
+    mockApi();
+    renderAt("/");
+    const nav = await screen.findByRole("navigation", { name: "Main" });
+    await userEvent.click(screen.getByRole("button", { name: /^Search/ }));
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+    const settings = nav.querySelector('a[href="/settings"]');
+    expect(settings).not.toBeNull();
+    const group = screen.getByRole("button", { name: "On this computer" });
+    await userEvent.click(group);
+    expect(group).toHaveAttribute("aria-expanded", "false");
+    expect(nav.querySelector('a[href="/settings"]')).toBeNull();
+    expect(screen.getByRole("link", { name: "New chat" })).toHaveAttribute("href", "/chat");
+  });
+
+  it("the current tab opens its recent work beneath it, and only that tab", async () => {
+    mockApi({
+      "GET /api/v1/chats": [{ id: "c1", title: "Krebs cycle questions", created_at: "2026-12-01T10:00:00Z" }],
+      "GET /api/v1/documents": [{ id: "d1", project_id: "p", kind: "slides", title: "Photosynthesis deck", head_version: 1, updated_at: "2026-12-02T10:00:00Z" }],
+    });
+    renderAt("/chat");
+    const list = await screen.findByRole("list", { name: "Recent in Chat" });
+    expect(within(list).getByRole("link", { name: "Krebs cycle questions" })).toHaveAttribute("href", "/chat/c1");
+    expect(screen.queryByRole("list", { name: "Recent in Create" })).toBeNull();
+    expect(screen.queryByText("Photosynthesis deck")).toBeNull();
   });
 
   it("shows a persistent indicator when online research is on", async () => {

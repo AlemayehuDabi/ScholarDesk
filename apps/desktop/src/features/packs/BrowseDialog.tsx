@@ -26,7 +26,7 @@ export function BrowseDialog({ pack, initialPath, onClose }: { pack: InstalledPa
     <Dialog label={t("browseTitle", { name: pack.title })} onClose={onClose} className="flex max-h-full w-full max-w-3xl flex-col gap-3 overflow-hidden rounded-2xl bg-surface p-6 shadow-float">
         <div className="flex items-center gap-2"><h2 className="title-serif me-auto text-xl">{pack.title}</h2><Button variant="ghost" onClick={onClose}>{t("close")}</Button></div>
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); setPath(null); setSubmitted(q.trim()); }}>
-          <input aria-label={t("search")} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} className="h-9 flex-1 rounded-lg border border-border-strong bg-surface px-3" />
+          <input aria-label={t("search")} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} className="h-9 flex-1 rounded-control border border-border-strong bg-surface px-3" />
           <Button type="submit" disabled={q.trim().length < 2}>{t("searchRun")}</Button>
         </form>
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto">

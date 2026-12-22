@@ -137,6 +137,8 @@ def search(
     return {
         "papers": [{**p.model_dump(), "csl": to_csl(p)} for p in merge(found)],
         "errors": errors,
+        # True when no provider could be reached (no internet): the UI keeps working and offers the fetch queue.
+        "offline": bool(keys) and unreachable == len(keys),
     }
 
 

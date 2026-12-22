@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from scholardesk.docmodel.model import Document
 from scholardesk.errors import UserError
@@ -12,6 +13,9 @@ from scholardesk.render.citations import CitationProcessor
 from scholardesk.render.registry import RENDERERS, RenderContext, RenderResult, formats_for, slugify
 from scholardesk.render.strings import is_rtl, strings_for
 from scholardesk.themes import Theme, ensure_themes, get_theme
+
+if TYPE_CHECKING:
+    from scholardesk.create.assets import AssetResolver
 
 __all__ = ["RENDERERS", "RenderResult", "formats_for", "render_document", "available_formats"]
 
@@ -33,6 +37,7 @@ def render_document(
     theme: Theme | None = None,
     user_themes: Path | None = None,
     citation_style: str | None = None,
+    assets: AssetResolver | None = None,
 ) -> RenderResult:
     """Pure function of (document, theme, format): never calls the model, so switching theme is instant and free."""
     RENDERERS.autodiscover("scholardesk.render.formats")
@@ -55,6 +60,7 @@ def render_document(
             charts=ChartRenderer(theme, doc.language),
             workdir=Path(tmp),
             rtl=is_rtl(doc.language),
+            assets=assets,
         )
         for ref in ctx.citations.missing:
             ctx.warn(f"A citation refers to an unknown source ({ref}).")

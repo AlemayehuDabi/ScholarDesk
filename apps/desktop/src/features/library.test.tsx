@@ -47,13 +47,13 @@ describe("library", () => {
       ],
     });
     renderAt("/library");
-    expect(await screen.findByRole("link", { name: "Biology" })).toHaveAttribute("href", "/reader/d1");
+    expect(await within(await screen.findByRole("main")).findByRole("link", { name: "Biology" })).toHaveAttribute("href", "/reader/d1");
     expect(screen.getByText(/needs OCR/)).toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent("This file could not be read.");
     expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Indexing" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Slides" })).not.toBeInTheDocument(); // not ready: cannot open yet
-    const row = screen.getByRole("link", { name: "Biology" }).closest("li")!;
+    const row = within(screen.getByRole("main")).getByRole("link", { name: "Biology" }).closest("li")!;
     await userEvent.setup().click(within(row).getByRole("button", { name: "Ask" }));
     expect(screen.getByTestId("where")).toHaveTextContent("/chat?mode=qa&doc=d1");
   });

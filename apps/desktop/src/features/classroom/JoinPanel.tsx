@@ -59,7 +59,7 @@ export function JoinPanel({ onJoined }: { onJoined?: () => void }) {
         {found && (found.length === 0 ? <p role="status" className="text-sm text-muted">{t("noneFound")}</p> : (
           <ul aria-label={t("found")} className="space-y-1">
             {found.map((h) => (
-              <li key={`${h.host}:${h.port}`}><button type="button" onClick={() => { setHost(h.host); setPort(String(h.port)); }} className="w-full rounded-lg border border-border px-3 py-2 text-start hover:bg-surface-2">
+              <li key={`${h.host}:${h.port}`}><button type="button" onClick={() => { setHost(h.host); setPort(String(h.port)); }} className="w-full rounded-control bg-quiet px-3 py-2 text-start hover:bg-surface-2">
                 <span className="font-medium">{h.name}</span> <span className="text-xs text-muted">{h.host}:{h.port}{h.model ? ` · ${h.model}` : ""}</span></button></li>
             ))}
           </ul>

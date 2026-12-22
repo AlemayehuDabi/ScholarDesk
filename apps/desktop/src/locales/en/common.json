@@ -13,8 +13,11 @@
     "packs": "Knowledge packs",
     "settings": "Settings",
     "chat": "Chat",
-    "recent": "Recent",
-    "system": "On this computer"
+    "system": "On this computer",
+    "search": "Search",
+    "workspace": "Workspace",
+    "newChat": "New chat",
+    "recentIn": "Recent in {{area}}"
   },
   "actions": {
     "commandPalette": "Search actions…",
@@ -38,7 +41,8 @@
     "connecting": "Starting engine…",
     "offline": "Offline mode",
     "online": "Online research on",
-    "private": "Nothing leaves this computer"
+    "private": "Nothing leaves this computer",
+    "onlineShort": "Online"
   },
   "settings": {
     "title": "Settings",
@@ -50,7 +54,7 @@
     "textSize": "Text size",
     "dyslexiaFont": "Dyslexia-friendly font",
     "online": "Online research",
-    "onlineHelp": "Off by default. Only search queries go out; your documents never leave this device.",
+    "onlineHelp": "On by default. Only search queries go out; your documents never leave this device. With no internet, everything else keeps working offline.",
     "contactEmail": "Contact email (optional)",
     "contactEmailHelp": "Some free databases ask for a contact address so they can reach you if a program misbehaves. It is only sent when online research is on."
   },

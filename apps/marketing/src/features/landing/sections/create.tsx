@@ -1,6 +1,7 @@
 import { SectionHead } from "@/components/ui/section-head";
 import { TextLink } from "@/components/ui/links";
 import { Studio } from "@/features/product/studio";
+import { ChapterEyebrow } from "@/features/landing/chapters";
 import type { PageContext } from "@/lib/page";
 
 export function Create({ locale, t }: PageContext) {
@@ -8,7 +9,7 @@ export function Create({ locale, t }: PageContext) {
   return (
     <section className="section section-leaf" id="create">
       <div className="wrap">
-        <SectionHead title={title} lead={lead}>
+        <SectionHead title={title} lead={lead} eyebrow={<ChapterEyebrow anchor="create" t={t} />}>
           <TextLink locale={locale} to="create">
             {link}
           </TextLink>

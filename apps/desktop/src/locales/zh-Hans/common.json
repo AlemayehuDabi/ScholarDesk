@@ -13,8 +13,11 @@
     "packs": "知识包",
     "settings": "设置",
     "chat": "对话",
-    "recent": "最近",
-    "system": "本机"
+    "system": "本机",
+    "search": "搜索",
+    "workspace": "工作区",
+    "newChat": "新对话",
+    "recentIn": "{{area}}中的最近项目"
   },
   "actions": {
     "commandPalette": "搜索操作…",
@@ -38,7 +41,8 @@
     "connecting": "正在启动引擎…",
     "offline": "离线模式",
     "online": "在线研究已开启",
-    "private": "数据不会离开本机"
+    "private": "数据不会离开本机",
+    "onlineShort": "在线"
   },
   "settings": {
     "title": "设置",
@@ -50,7 +54,7 @@
     "textSize": "文字大小",
     "dyslexiaFont": "阅读障碍友好字体",
     "online": "在线研究",
-    "onlineHelp": "默认关闭。只会发送搜索关键词，您的文档绝不会离开本设备。",
+    "onlineHelp": "默认开启。只会发送搜索关键词，您的文档绝不会离开本设备。没有网络时，其他一切功能仍可离线使用。",
     "contactEmail": "联系邮箱（可选）",
     "contactEmailHelp": "部分免费数据库会要求提供联系地址，以便在程序行为异常时联系您。仅在开启在线研究时才会发送。"
   },

@@ -1338,6 +1338,45 @@
    "ko": "해당 문서가 존재하지 않아요.",
    "zh-Hans": "该文档不存在。",
    "ja": "そのドキュメントは存在しません。"
+  },
+  "That picture is larger than 25 MB.": {
+   "fr": "Cette image dépasse 25 Mo.",
+   "ar": "حجم هذه الصورة أكبر من 25 ميغابايت.",
+   "es": "Esa imagen ocupa más de 25 MB.",
+   "pt-BR": "Essa imagem tem mais de 25 MB.",
+   "de": "Dieses Bild ist größer als 25 MB.",
+   "tr": "Bu resim 25 MB'tan büyük.",
+   "ru": "Это изображение больше 25 МБ.",
+   "hi": "यह चित्र 25 MB से बड़ा है।",
+   "ko": "이 사진은 25MB보다 커요.",
+   "zh-Hans": "这张图片大于 25 MB。",
+   "ja": "この画像は 25 MB を超えています。"
+  },
+  "That file is not a picture ScholarDesk can use (PNG, JPEG, GIF or WebP).": {
+   "fr": "Ce fichier n’est pas une image que ScholarDesk peut utiliser (PNG, JPEG, GIF ou WebP).",
+   "ar": "هذا الملف ليس صورة يمكن لـ ScholarDesk استخدامها (PNG أو JPEG أو GIF أو WebP).",
+   "es": "Ese archivo no es una imagen que ScholarDesk pueda usar (PNG, JPEG, GIF o WebP).",
+   "pt-BR": "Esse arquivo não é uma imagem que o ScholarDesk possa usar (PNG, JPEG, GIF ou WebP).",
+   "de": "Diese Datei ist kein Bild, das ScholarDesk verwenden kann (PNG, JPEG, GIF oder WebP).",
+   "tr": "Bu dosya ScholarDesk'in kullanabileceği bir resim değil (PNG, JPEG, GIF veya WebP).",
+   "ru": "Этот файл не является изображением, которое может использовать ScholarDesk (PNG, JPEG, GIF или WebP).",
+   "hi": "यह फ़ाइल ऐसा चित्र नहीं है जिसे ScholarDesk उपयोग कर सके (PNG, JPEG, GIF या WebP)।",
+   "ko": "ScholarDesk에서 쓸 수 있는 사진 파일이 아니에요(PNG, JPEG, GIF, WebP).",
+   "zh-Hans": "该文件不是 ScholarDesk 可用的图片（PNG、JPEG、GIF 或 WebP）。",
+   "ja": "このファイルは ScholarDesk で使える画像（PNG、JPEG、GIF、WebP）ではありません。"
+  },
+  "That picture does not exist": {
+   "fr": "Cette image n’existe pas",
+   "ar": "هذه الصورة غير موجودة",
+   "es": "Esa imagen no existe",
+   "pt-BR": "Essa imagem não existe",
+   "de": "Dieses Bild gibt es nicht",
+   "tr": "Bu resim yok",
+   "ru": "Такого изображения нет",
+   "hi": "यह चित्र मौजूद नहीं है",
+   "ko": "그 사진이 없어요",
+   "zh-Hans": "该图片不存在",
+   "ja": "その画像はありません"
   }
  },
  "patterns": [

@@ -1,8 +1,7 @@
-import { pickOption } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Editor } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -107,100 +106,89 @@ describe("refine panel", () => {
     expect(await within(panel).findByRole("button", { name: "Shorten" })).toBeDisabled();
   });
 
-  it("a quick action starts a dry run, shows the diff, and applies only the accepted changes", async () => {
+  it("tells what it is doing in one small line, with no progress bar, and Stop cancels the job", async () => {
+    let finish: () => void = () => undefined;
+    const events = new ReadableStream<Uint8Array>({ start(c) { finish = () => { c.enqueue(new TextEncoder().encode(`event: error\ndata: ${JSON.stringify({ error: "cancelled", cancelled: true })}\n\n`)); c.close(); }; } });
+    const mock = mockApi(base(deck(), {
+      "POST /api/v1/documents/doc1/refine": { jobId: "rf1" },
+      "GET /api/v1/jobs/rf1/events": () => new Response(events, { status: 200, headers: { "content-type": "text/event-stream" } }),
+      "POST /api/v1/jobs/rf1/cancel": () => { finish(); return { ok: true }; },
+    }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Shorten" }));
+    expect(await screen.findByText("Rewriting Slide 1 · Photosynthesis")).toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+    expect(screen.getByText("on Slide 1 · Photosynthesis")).toBeInTheDocument(); // the request remembers what it was about
+    await user.click(screen.getByRole("button", { name: /stop/i }));
+    await waitFor(() => expect(calls(mock, "/api/v1/jobs/rf1/cancel").length).toBe(1));
+  });
+
+  it("a quick action proposes a diff in the chat; accepting applies it and can be undone from the message", async () => {
     const mock = mockApi(base(deck(), {
       "POST /api/v1/documents/doc1/refine": { jobId: "rf1" },
       "GET /api/v1/jobs/rf1/events": sseResponse([["progress", { progress: 0.5, message: "Refining 1 of 1" }], ["done", { result: proposal(SEL) }]]),
       "POST /api/v1/documents/doc1/refine/apply": { ...deck(), version: 4 },
+      "POST /api/v1/documents/doc1/revert": { ...deck(), version: 5 },
     }));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    const panel = await openRefine(user);
-    expect(within(panel).getByRole("status")).toHaveTextContent("1 block(s) in “Photosynthesis”");
-    await user.click(within(panel).getByRole("button", { name: "Shorten" }));
-    const review = await screen.findByRole("region", { name: "Review the changes" });
+    expect(await screen.findByText("Slide 1 · Photosynthesis")).toBeInTheDocument(); // the slide is the context, inside the input
+    await user.click(await screen.findByRole("button", { name: "Shorten" }));
+    expect(await screen.findByText(/Here is the new version/)).toBeInTheDocument();
     expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ selection: SEL, action: "shorten", controls: { formality: 0, length: 0, level: null }, branch: "main" });
-    expect(within(review).getByText("long").tagName).toBe("DEL");
-    expect(within(review).getByText("short").closest("ins")).not.toBeNull();
+    expect(screen.getByText("long").tagName).toBe("DEL");
+    expect(screen.getByText("short").closest("ins")).not.toBeNull();
     expect(calls(mock, "/api/v1/documents/doc1/refine/apply").length).toBe(0); // nothing is written by a proposal
-    await user.click(within(review).getByRole("button", { name: "Apply 1 selected" }));
+    await user.click(screen.getByRole("button", { name: "Accept" }));
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine/apply").length).toBe(1));
     expect(calls(mock, "/api/v1/documents/doc1/refine/apply")[0]!.body).toMatchObject({ selection: SEL, base_version: 3, changes: [{ blockId: "p1a", after: [{ id: "p1a", type: "paragraph", text: "A short introduction." }] }] });
-    await waitFor(() => expect(screen.queryByRole("region", { name: "Review the changes" })).not.toBeInTheDocument());
+    const applied = await screen.findByText("Applied. You can undo it.");
+    expect(screen.queryByText(/Here is the new version/)).not.toBeInTheDocument();
+    const undo = screen.getAllByRole("button", { name: "Undo" }).find((b) => b.compareDocumentPosition(applied) & Node.DOCUMENT_POSITION_PRECEDING);
+    await user.click(undo!);
+    await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/revert")[0]?.body).toEqual({ version: 3 }));
   });
 
-  it("a rejected change is not sent, and discarding changes nothing", async () => {
-    const two = proposal(SEL, { changes: [proposal(SEL).changes[0], { ...proposal(SEL).changes[0], blockId: "p1b" }] });
-    const mock = mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["done", { result: two }]]), "POST /api/v1/documents/doc1/refine/apply": { ...deck(), version: 4 } }));
-    renderAt("/create/doc1");
-    const user = userEvent.setup();
-    await user.click(await within(await openRefine(user)).findByRole("button", { name: "Expand" }));
-    const review = await screen.findByRole("region", { name: "Review the changes" });
-    await user.click(within(review).getByRole("checkbox", { name: "Accept change 2" }));
-    await user.click(within(review).getByRole("button", { name: "Apply 1 selected" }));
-    await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine/apply").length).toBe(1));
-    expect((calls(mock, "/api/v1/documents/doc1/refine/apply")[0]!.body as { changes: { blockId: string }[] }).changes.map((c) => c.blockId)).toEqual(["p1a"]);
-  });
-
-  it("discard closes the review without writing anything", async () => {
+  it("discard writes nothing", async () => {
     const mock = mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["done", { result: proposal(SEL) }]]) }));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    await user.click(await within(await openRefine(user)).findByRole("button", { name: "Shorten" }));
-    await user.click(within(await screen.findByRole("region", { name: "Review the changes" })).getByRole("button", { name: "Discard" }));
-    expect(screen.queryByRole("region", { name: "Review the changes" })).not.toBeInTheDocument();
+    await user.click(await screen.findByRole("button", { name: "Shorten" }));
+    await user.click(await screen.findByRole("button", { name: "Discard" }));
+    expect(await screen.findByText("Discarded. Nothing was changed.")).toBeInTheDocument();
     expect(calls(mock, "/api/v1/documents/doc1/refine/apply").length + calls(mock, "/api/v1/documents/doc1/ops").length).toBe(0);
   });
 
-  it("sends a typed instruction and the tone, length and level controls", async () => {
-    const mock = mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["done", { result: proposal(SEL) }]]) }));
+  it("a typed request refines the current slide, and translate sends its language", async () => {
+    const mock = mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": () => sseResponse([["done", { result: proposal(SEL) }]]) }));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    const panel = await openRefine(user);
-    const run = within(panel).getByRole("button", { name: "Refine" });
-    expect(run).toBeDisabled(); // nothing to do yet
-    await user.type(within(panel).getByLabelText("Or say what to change"), "Make it punchier");
-    const tone = within(panel).getByLabelText("Tone") as HTMLInputElement;
-    fireEvent.change(tone, { target: { value: "2" } });
-    expect(tone).toHaveValue("2");
-    expect(tone).toHaveAttribute("aria-valuetext", "Very formal");
-    await pickOption(user, within(panel).getByLabelText("Reading level"), "school");
-    await user.click(run);
+    await user.type(await screen.findByLabelText("Ask for a change to this slide"), "Make it punchier{Enter}");
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine").length).toBe(1));
-    expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ instruction: "Make it punchier", action: null, controls: { formality: 2, length: 0, level: "school" } });
+    expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ selection: SEL, instruction: "Make it punchier", action: null });
+    expect(screen.getByText("Make it punchier")).toBeInTheDocument();
+    await user.click(await screen.findByRole("button", { name: "Discard" }));
+    await user.click(screen.getByRole("button", { name: "Translate" }));
+    await user.click(await screen.findByRole("menuitem", { name: "العربية" }));
+    await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine").length).toBe(2));
+    expect(calls(mock, "/api/v1/documents/doc1/refine")[1]!.body).toMatchObject({ action: "translate", params: { language: "ar" } });
   });
 
-  it("changing only the controls is a valid request, and translate sends its language", async () => {
-    const mock = mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["done", { result: proposal(SEL) }]]) }));
+  it("warns about dropped citations and drift, and says when nothing changed", async () => {
+    const dropped = proposal(SEL, { changes: [{ ...proposal(SEL).changes[0], droppedCitations: ["r1"], drift: true }] });
+    const mock = mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["done", { result: dropped }]]) }));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    const panel = await openRefine(user);
-    await pickOption(user, within(panel).getByLabelText("Language"), "ar");
-    await user.click(within(panel).getByRole("button", { name: "Translate" }));
-    await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine").length).toBe(1));
-    expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ action: "translate", params: { language: "ar" } });
-  });
-
-  it("explains skipped blocks, dropped citations and an unchanged result", async () => {
-    const dropped = proposal(SEL, { changes: [{ ...proposal(SEL).changes[0], droppedCitations: ["r1"], drift: true }], skipped: [{ blockId: "x", reason: "not_text" }, { blockId: "y", reason: "failed", error: "boom" }] });
-    mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["done", { result: dropped }]]) }));
-    renderAt("/create/doc1");
-    const user = userEvent.setup();
-    await user.click(await within(await openRefine(user)).findByRole("button", { name: "Shorten" }));
-    const review = await screen.findByRole("region", { name: "Review the changes" });
-    expect(within(review).getAllByRole("note").map((n) => n.textContent).join(" ")).toMatch(/removes 1 citation\(s\).*drifted from the original meaning/);
-    expect(within(review).getByText(/not text was left as it is/)).toBeInTheDocument();
-    expect(within(review).getByText(/could not rewrite one block/)).toBeInTheDocument();
-  });
-
-  it("says nothing changed when the AI changed nothing", async () => {
-    mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["done", { result: proposal(SEL, { changes: [], skipped: [{ blockId: "p1a", reason: "unchanged" }] }) }]]) }));
-    renderAt("/create/doc1");
-    const user = userEvent.setup();
-    await user.click(await within(await openRefine(user)).findByRole("button", { name: "Shorten" }));
-    const review = await screen.findByRole("region", { name: "Review the changes" });
-    expect(within(review).getByRole("status")).toHaveTextContent("did not change anything");
-    expect(within(review).getByRole("button", { name: "Apply 0 selected" })).toBeDisabled();
+    await user.click(await screen.findByRole("button", { name: "Shorten" }));
+    expect(await screen.findByText(/removes 1 citation\(s\)/)).toBeInTheDocument();
+    expect(screen.getByText(/drifted from the original meaning/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Discard" }));
+    mock.routes["GET /api/v1/jobs/rf1/events"] = sseResponse([["done", { result: proposal(SEL, { changes: [], skipped: [{ blockId: "p1a", reason: "unchanged" }] }) }]]);
+    await user.click(screen.getByRole("button", { name: "Shorten" }));
+    expect(await screen.findByText("The AI did not change anything.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Accept" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument();
   });
 
   it("a document that changed since the proposal asks to refine again instead of overwriting", async () => {
@@ -208,12 +196,11 @@ describe("refine panel", () => {
       "POST /api/v1/documents/doc1/refine/apply": () => new Response(JSON.stringify({ detail: "This document changed." }), { status: 409, headers: { "content-type": "application/json" } }) }));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    await user.click(await within(await openRefine(user)).findByRole("button", { name: "Shorten" }));
-    const review = await screen.findByRole("region", { name: "Review the changes" });
-    await user.click(within(review).getByRole("button", { name: "Apply 1 selected" }));
-    expect(await within(review).findByRole("alert")).toHaveTextContent("changed since this was proposed");
-    expect(within(review).getByRole("button", { name: "Apply 1 selected" })).toBeDisabled();
-    await user.click(within(review).getByRole("button", { name: "Refine again" }));
+    await user.click(await screen.findByRole("button", { name: "Shorten" }));
+    await user.click(await screen.findByRole("button", { name: "Accept" }));
+    expect(await screen.findByText(/changed since this was proposed/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Accept" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Refine again" }));
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine").length).toBe(2));
   });
 
@@ -221,8 +208,31 @@ describe("refine panel", () => {
     mockApi(base(deck(), { "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["error", { error: "No model is active. Open Models and choose one first." }]]) }));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    await user.click(await within(await openRefine(user)).findByRole("button", { name: "Shorten" }));
+    await user.click(await screen.findByRole("button", { name: "Shorten" }));
     expect(await screen.findByText(/Could not refine: No model is active/)).toBeInTheDocument();
+  });
+
+  it("checks spelling from the chat and fixes one suggestion or all of them", async () => {
+    const found = { baseVersion: 3, checked: 2, failed: 0, truncated: false, suggestions: [
+      { id: "x1", sectionId: "p1", blockId: "p1a", index: null, original: "introdution", suggestion: "introduction", reason: "Spelling.", kind: "spelling" },
+      { id: "x2", sectionId: "p2", blockId: "p2a", index: null, original: "Fixs", suggestion: "Fixes", reason: "Spelling.", kind: "spelling" },
+      { id: "x3", sectionId: "p2", blockId: "p2a", index: null, original: "the the", suggestion: "the", reason: "Repeated word.", kind: "repetition" },
+    ] };
+    const mock = mockApi(base(deck(), {
+      "POST /api/v1/documents/doc1/proofread": { jobId: "pf1" }, "GET /api/v1/jobs/pf1/events": sseResponse([["done", { result: found }]]),
+      "POST /api/v1/documents/doc1/proofread/apply": { document: { ...deck(), version: 4 }, applied: 1, skipped: [] },
+    }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Check spelling" }));
+    expect(await screen.findByText("I found 3 thing(s) to fix.")).toBeInTheDocument();
+    await user.click(screen.getAllByRole("button", { name: "Fix" })[0]!);
+    await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/proofread/apply").length).toBe(1));
+    expect(calls(mock, "/api/v1/documents/doc1/proofread/apply")[0]!.body).toEqual({ accept: [{ blockId: "p1a", index: null, original: "introdution", suggestion: "introduction" }], base_version: 3, branch: "main" });
+    expect(await screen.findByText("I found 2 thing(s) to fix.")).toBeInTheDocument();
+    await user.click(screen.getAllByRole("button", { name: "Skip" })[1]!);
+    expect(await screen.findByText("I found 1 thing(s) to fix.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Fix all/ })).not.toBeInTheDocument();
   });
 
   it("refines the selected words in a report and can widen the scope to the whole section", async () => {

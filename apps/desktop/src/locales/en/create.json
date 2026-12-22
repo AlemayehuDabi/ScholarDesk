@@ -1,6 +1,87 @@
 {
-  "title": "Create a document",
-  "subtitle": "Describe what you need. You'll review the outline before anything is written.",
+  "hub": {
+    "title": "What are you making?",
+    "subtitle": "ScholarDesk writes two kinds of work. Pick one, then describe it, choose a template and edit the result.",
+    "carousel": "Kinds of work",
+    "slideLabel": "{{name}}, {{n}} of {{total}}",
+    "templatesCount": "{{count}} templates",
+    "savedHere": "Saved on this computer",
+    "noDocs": "Nothing yet. Pick Presentation or Document to begin.",
+    "edited": "{{kind}}, edited {{date}}",
+    "more": "More actions for {{title}}",
+    "presentation": {
+      "body": "Slides for a class, a talk or a pitch, with charts, speaker notes and a theme you can switch at any time.",
+      "cta": "New presentation"
+    },
+    "document": {
+      "body": "Reports, essays, CVs, letters and more, with headings, tables, charts and citations from your own files.",
+      "cta": "New document"
+    },
+    "sample": {
+      "howTitle": "How it works",
+      "how1": "Light is absorbed",
+      "how2": "Water is split",
+      "how3": "Sugar is made",
+      "numberTitle": "One number to remember",
+      "numberCap": "Students who recalled more after a worked example",
+      "pitchTitle": "Solar kiosks for rural towns",
+      "pitchSub": "Pitch, March 2027",
+      "lessonTitle": "Photosynthesis",
+      "lessonSub": "Biology 101, week 3",
+      "reportTitle": "Water quality in the river"
+    }
+  },
+  "studio": {
+    "back": "Create",
+    "panel": "Assistant and design",
+    "assistant": "Assistant",
+    "outline": "Outline",
+    "design": "Design",
+    "template": "Template",
+    "blankDeck": "Start from an empty outline.",
+    "privacy": "Written on this computer. Your documents never leave it.",
+    "untitledDeck": "Untitled presentation",
+    "untitledDoc": "Untitled document",
+    "notSaved": "Not saved yet",
+    "helloDeck": "What's your presentation about?",
+    "helloDoc": "What do you need to write?",
+    "helloBody": "Describe it in a sentence. You can pick a template, add your own documents as sources, and change anything afterwards.",
+    "startBlank": "Or start blank and write it yourself",
+    "startWith": "Start with a template",
+    "seeAll": "See all",
+    "slides": "{{count}} slides",
+    "words": "About {{count}} words",
+    "remove": "Remove",
+    "noOutline": "No outline yet",
+    "noOutlineDeck": "Describe your idea in the Assistant tab and the outline appears here.",
+    "noOutlineDoc": "Describe what you need in the Assistant tab and the sections appear here.",
+    "canvas": "Canvas",
+    "slideStrip": "Slides",
+    "emptyDeck": "Your slides appear here",
+    "emptyDeckBody": "Describe your idea and pick a theme to begin.",
+    "emptyDeckPlanning": "The outline appears first. Then the slides are written.",
+    "emptyDoc": "Your pages appear here",
+    "emptyDocBody": "Pick a template on the left, or just describe what you need.",
+    "describeOnLeft": "Describe what it is about on the left.",
+    "describeDeck": "Describe your idea",
+    "describeDoc": "Describe what you need, for example “a lab report on enzyme activity”",
+    "working": "Working on it",
+    "outlineReady": "Your outline has {{count}} slides",
+    "outlineReadyBody": "Check it in Outline: rename, reorder or remove slides. Then write them.",
+    "reviewOutline": "Review the outline",
+    "writeSlides": "Write the slides",
+    "outlineJump": "Click a slide to jump to it. Edit it on the canvas.",
+    "notes": "Notes",
+    "suggest": {
+      "presentation1": "Introduction to photosynthesis for first-year biology",
+      "presentation2": "Pitch for a school recycling programme",
+      "presentation3": "Causes of the French Revolution, with sources",
+      "document1": "A lab report on enzyme activity and temperature",
+      "document2": "An essay on whether social media helps democracy",
+      "document3": "A one-page CV for a junior data analyst role"
+    },
+    "templatePreviewNote": "{{name}}: {{count}} slides, each with its layout, look and pictures. Describe your topic on the left and they are written for it."
+  },
   "kinds": {
     "document": "Document",
     "presentation": "Presentation"
@@ -18,11 +99,8 @@
     "custom": "Document"
   },
   "gallery": {
-    "templates": "Start from a template",
     "blank": "Blank",
-    "blankDesc": "An empty page. Describe what you want below, or write it yourself.",
     "describe": "Describe what you want",
-    "promptPlaceholder": "e.g. Introduction to photosynthesis for first-year biology, 12 slides",
     "sources": "Use my documents as sources",
     "noSources": "No documents in your Library yet.",
     "slideCount": "Number of slides",
@@ -30,26 +108,22 @@
     "tone": "Tone",
     "level": "Reading level",
     "create": "Draft the outline",
-    "creating": "Creating…",
     "yourDocs": "Your documents",
-    "noDocs": "Nothing yet. Pick a template to begin.",
     "open": "Open",
     "confirmDelete": "Delete “{{title}}”? This cannot be undone.",
     "delete": "Delete",
-    "stepsLabel": "Progress",
-    "steps": {
-      "describe": "Describe",
-      "outline": "Review outline",
-      "write": "Write sections",
-      "export": "Theme and export"
-    },
-    "type": "Document type",
     "sourcesHelp": "Facts and citations come only from these files.",
-    "pages": "{{count}} pp.",
-    "writtenWith": "Written on this computer with {{model}}.",
-    "noModelYet": "No model is active yet. Choose one in Models.",
-    "theme": "Theme",
-    "themeNote": "Switching theme later is instant and never rewrites your text."
+    "collections": {
+      "core": "Core",
+      "studio": "Studio",
+      "classic": "Classic"
+    },
+    "collectionsHelp": {
+      "core": "The everyday academic decks, each with its own look.",
+      "studio": "Ten design languages, with photographs and bold layouts.",
+      "classic": "Structures only: pick any look below."
+    },
+    "previewOf": "Preview of {{name}}"
   },
   "tones": {
     "neutral": "Neutral",
@@ -105,8 +179,68 @@
       "description": "Clear notes on a topic with key terms and examples."
     },
     "lecture_slides": {
-      "label": "Lecture slides",
-      "description": "A teaching deck with speaker notes."
+      "label": "Chalkboard lecture",
+      "description": "A dark board with bright key terms, built for a projector, with speaker notes."
+    },
+    "thesis_defense": {
+      "label": "Thesis defence",
+      "description": "Calm serif slides for a viva or PhD defence: one idea per slide."
+    },
+    "conference_talk": {
+      "label": "Conference talk",
+      "description": "Big type and one red accent, readable from the back row. For 10–15 minute talks."
+    },
+    "classroom_lesson": {
+      "label": "Classroom lesson",
+      "description": "Warm, rounded and playful, with a clear lesson flow from warm-up to exit ticket."
+    },
+    "project_pitch": {
+      "label": "Project pitch",
+      "description": "Dark cards on a soft glow, made to win a grant panel or demo day."
+    },
+    "journal_club": {
+      "label": "Journal club",
+      "description": "Newsprint, serif headlines and column rules for presenting and critiquing a paper."
+    },
+    "visual_story": {
+      "label": "Visual editorial",
+      "description": "A magazine feature: big photographs, serif headlines and captions."
+    },
+    "architecture_project": {
+      "label": "Modern architecture",
+      "description": "Concrete grey on a blueprint grid with brass details. Precise and quiet."
+    },
+    "documentary": {
+      "label": "Cinematic story",
+      "description": "Full-bleed photographs under dark grades and amber titles. Every slide is a scene."
+    },
+    "swiss_report": {
+      "label": "Swiss report",
+      "description": "A strict grid, flush-left type, huge numerals and three flat colours."
+    },
+    "field_report": {
+      "label": "Field report",
+      "description": "Moss, clay and sand, with photographs in soft rounded frames."
+    },
+    "luxury_brand": {
+      "label": "Luxury minimal",
+      "description": "Ivory, ink and gold hairlines, arched photographs and a great deal of air."
+    },
+    "creative_pitch": {
+      "label": "Creative studio",
+      "description": "Electric blue, acid green and pink stickers. Loud on purpose."
+    },
+    "data_story": {
+      "label": "Data story",
+      "description": "Information design: number tiles, charts and a calm categorical palette."
+    },
+    "travel_journal": {
+      "label": "Travel & fieldwork",
+      "description": "Landscape photographs, coordinates and field-journal captions."
+    },
+    "lab_meeting": {
+      "label": "Lab meeting",
+      "description": "Research imagery with figure numbers, method steps and fine hairlines."
     }
   },
   "editor": {
@@ -176,7 +310,17 @@
     "chart": "Chart",
     "quote": "Quote",
     "section_header": "Section header",
-    "table": "Table"
+    "table": "Table",
+    "agenda": "Agenda",
+    "statement": "Statement",
+    "big_number": "Big number",
+    "kpis": "Key figures",
+    "steps": "Steps",
+    "cards": "Cards",
+    "timeline": "Timeline",
+    "image_full": "Full-bleed picture",
+    "gallery": "Gallery",
+    "closing": "Closing"
   },
   "history": {
     "title": "History",
@@ -222,7 +366,10 @@
     "diagramRendering": "Drawing the diagram…",
     "image": "Image",
     "alt": "Description",
-    "pageBreak": "Page break"
+    "pageBreak": "Page break",
+    "chooseImage": "Choose a picture",
+    "replaceImage": "Replace picture",
+    "uploading": "Adding…"
   },
   "slash": {
     "title": "Insert block",
@@ -278,7 +425,24 @@
       "teacher": "Teacher",
       "resume": "Résumé",
       "editorial": "Editorial",
-      "obsidian": "Obsidian"
+      "obsidian": "Obsidian",
+      "ivory": "Ivory",
+      "chalk": "Chalk",
+      "signal": "Signal",
+      "meadow": "Meadow",
+      "aurora": "Aurora",
+      "broadsheet": "Broadsheet",
+      "lab": "Lab",
+      "folio": "Folio",
+      "plan": "Plan",
+      "reel": "Reel",
+      "raster": "Raster",
+      "terra": "Terra",
+      "atelier": "Atelier",
+      "riot": "Riot",
+      "metric": "Metric",
+      "atlas": "Atlas",
+      "lumen": "Lumen"
     },
     "formatHints": {
       "pdf": "Fixed layout with fonts embedded. Best for print.",
@@ -448,12 +612,36 @@
     "help": "A branch is a trial copy. Your original stays as it is until you merge."
   },
   "ribbon": {
-    "label": "Ribbon",
-    "home": "Home",
-    "insert": "Insert",
-    "design": "Design",
     "newSlide": "New slide",
     "duplicate": "Duplicate slide",
     "delete": "Delete slide"
+  },
+  "assistant": {
+    "writingSlide": "Writing slide {{n}} of {{total}} · {{title}}",
+    "writingSection": "Writing section {{n}} of {{total}} · {{title}}",
+    "stepsDone": "{{first}}, then {{count}} more",
+    "seconds": "{{count}}s",
+    "doneIn": "Done in {{count}}s",
+    "slideChip": "Slide {{n}} · {{title}}",
+    "on": "on {{context}}",
+    "outlineReady": "The outline has {{count}} slides. Check it, or write the slides now.",
+    "written": "Your {{count}} slides are ready. Click a slide to edit it, or tell me what to change.",
+    "stopped": "Stopped. What was written so far is kept.",
+    "proposal": "Here is the new version. Nothing changes until you accept it.",
+    "accept": "Accept",
+    "applied": "Applied. You can undo it.",
+    "discarded": "Discarded. Nothing was changed.",
+    "checkSpelling": "Check spelling",
+    "proofFound": "I found {{count}} thing(s) to fix.",
+    "fix": "Fix",
+    "skip": "Skip",
+    "fixAll": "Fix all {{count}}",
+    "translateTo": "Translate into {{language}}",
+    "adjust": "Tone, length and level",
+    "applyAdjust": "Apply",
+    "placeholderSlide": "Ask for a change to this slide",
+    "helloWritten": "What should change?",
+    "helloWrittenBody": "Pick a slide, then say what to change or use a quick action. You review every change before it is applied.",
+    "rewriting": "Rewriting {{context}}"
   }
 }

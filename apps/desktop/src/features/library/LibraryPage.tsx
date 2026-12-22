@@ -87,12 +87,12 @@ export function LibraryPage() {
     <div className="flex h-full">
       <aside aria-label={t("collections")} className="hidden w-60 shrink-0 flex-col gap-0.5 border-e border-border p-3 pt-9 md:flex">
         <h2 className="px-2.5 pb-1.5 text-xs font-medium text-muted">{t("collections")}</h2>
-        <button type="button" onClick={() => setCollectionId(null)} className={cn("flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-start text-sm text-text-2 hover:bg-surface-2", collectionId === null && "border border-border bg-surface font-medium text-text")}>
+        <button type="button" onClick={() => setCollectionId(null)} className={cn("flex items-center gap-2.5 rounded-control px-2.5 py-[7px] text-start text-sm text-text-2 hover:bg-accent-wash", collectionId === null && "bg-accent-wash font-medium text-accent-wash-ink")}>
           <Library className="size-4 shrink-0 text-muted" aria-hidden />{t("allDocuments")}
         </button>
         {collections.data?.map((c) => (
           <div key={c.id} className="group flex items-center">
-            <button type="button" onClick={() => setCollectionId(c.id)} className={cn("flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-start text-sm text-text-2 hover:bg-surface-2", collectionId === c.id && "border border-border bg-surface font-medium text-text")}>
+            <button type="button" onClick={() => setCollectionId(c.id)} className={cn("flex min-w-0 flex-1 items-center gap-2.5 rounded-control px-2.5 py-[7px] text-start text-sm text-text-2 hover:bg-accent-wash", collectionId === c.id && "bg-accent-wash font-medium text-accent-wash-ink")}>
               <span className="size-2 shrink-0 rounded-sm bg-brass" aria-hidden />
               <span className="truncate" dir="auto">{c.name}</span>
               <span className="ms-auto text-xs tabular-nums text-muted">({c.doc_count})</span>
@@ -103,7 +103,7 @@ export function LibraryPage() {
           </div>
         ))}
         <form className="mt-3 flex gap-1.5" onSubmit={(e) => { e.preventDefault(); void createCollection(); }}>
-          <input aria-label={t("collectionName")} placeholder={t("newCollection")} value={newName} onChange={(e) => setNewName(e.target.value)} className="h-8 min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-2.5 text-sm" />
+          <input aria-label={t("collectionName")} placeholder={t("newCollection")} value={newName} onChange={(e) => setNewName(e.target.value)} className="h-8 min-w-0 flex-1 rounded-control border border-border-strong bg-surface px-2.5 text-sm" />
           <Button size="icon" variant="secondary" type="submit" aria-label={t("create")} className="size-8"><FolderPlus className="size-4" /></Button>
         </form>
       </aside>
@@ -125,7 +125,7 @@ export function LibraryPage() {
               </>
             }
           />
-          <div className="flex items-center gap-3.5 rounded-xl border border-dashed border-border-strong px-[18px] py-3.5">
+          <div className="flex items-center gap-3.5 rounded-card border border-dashed border-border-strong px-[18px] py-3.5">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-text-2"><Upload className="size-4" aria-hidden /></span>
             <div className="min-w-0">
               <p className="text-[15px] font-medium">{t("dropHere")}</p>
@@ -144,18 +144,18 @@ export function LibraryPage() {
             </Card>
           )}
           {supported.data && !supported.data.ocr.available && <p className="text-xs text-muted">{t("ocrMissing")}</p>}
-          {notice && <div role="status" className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm">{notice}</div>}
+          {notice && <div role="status" className="rounded-control bg-quiet px-3 py-2 text-sm">{notice}</div>}
 
           <label className="relative block">
             <Search className="pointer-events-none absolute start-3 top-[11px] size-4 text-muted" aria-hidden />
-            <input type="search" aria-label={t("search")} placeholder={t("search")} value={query} onChange={(e) => setQuery(e.target.value)} className="h-9 w-full rounded-lg border border-border-strong bg-surface pe-3 ps-9 text-sm" />
+            <input type="search" aria-label={t("search")} placeholder={t("search")} value={query} onChange={(e) => setQuery(e.target.value)} className="h-9 w-full rounded-control border border-border-strong bg-surface pe-3 ps-9 text-sm" />
           </label>
 
           {debounced.length > 1 ? (
             <section aria-label={t("searchResults")} className="space-y-2">
               {results.data?.hits.length === 0 && <p className="text-muted">{t("noResults")}</p>}
               {results.data?.hits.map((h) => (
-                <Link key={h.chunkId} to={`/reader/${h.docId}?${new URLSearchParams({ ...(h.slide ?? h.page ? { page: String(h.slide ?? h.page) } : {}), hl: h.chunkId })}`} className="block rounded-xl border border-border bg-surface p-3.5 hover:border-border-strong">
+                <Link key={h.chunkId} to={`/reader/${h.docId}?${new URLSearchParams({ ...(h.slide ?? h.page ? { page: String(h.slide ?? h.page) } : {}), hl: h.chunkId })}`} className="block rounded-card bg-quiet p-3.5 hover:border-border-strong">
                   <div className="mb-1 flex items-center gap-2 text-xs text-muted">
                     <span className="font-medium text-text">{h.title}</span>
                     {h.slide != null ? t("slide", { n: h.slide }) : h.page != null ? t("page", { n: h.page }) : h.heading}
@@ -167,7 +167,7 @@ export function LibraryPage() {
           ) : list.length === 0 ? (
             <Card className="py-12 text-center text-muted">{docs.isSuccess ? t("empty") : ""}</Card>
           ) : (
-            <ul className="overflow-hidden rounded-xl border border-border bg-surface">
+            <ul className="overflow-hidden rounded-card bg-quiet">
               {list.map((d) => <DocItem key={d.id} d={d} live={progress[d.id]} onAsk={() => ask(d)} onDelete={() => void remove(d)} onRetry={() => void reingest(d)} />)}
             </ul>
           )}

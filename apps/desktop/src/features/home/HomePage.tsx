@@ -77,7 +77,7 @@ export function HomePage() {
       <ul className="mt-3 flex flex-wrap gap-2" aria-label={t("home.suggestions")}>
         {[t("chat:example1"), t("chat:example2"), t("chat:example3")].map((s) => (
           <li key={s}>
-            <button type="button" onClick={() => ask(s)} className="rounded-full border border-border px-3 py-1 text-[13px] text-text-2 transition-colors hover:border-border-strong hover:bg-surface hover:text-text">{s}</button>
+            <button type="button" onClick={() => ask(s)} className="rounded-control bg-fill px-3 py-1 text-[13px] text-text transition-colors hover:bg-fill-strong">{s}</button>
           </li>
         ))}
       </ul>
@@ -87,7 +87,7 @@ export function HomePage() {
           {recent.length > 0 && (
             <section aria-label={t("home.recentTitle")}>
               <SectionHead title={t("home.recentTitle")} />
-              <ul className="overflow-hidden rounded-xl border border-border bg-surface">
+              <ul className="overflow-hidden rounded-card bg-quiet">
                 {recent.map((r) => (
                   <li key={r.key} className="border-t border-border first:border-t-0">
                     <Link to={r.to} className="flex items-center gap-3.5 px-[18px] py-3.5 hover:bg-surface-2">
@@ -109,7 +109,7 @@ export function HomePage() {
             <ul className="grid gap-3 sm:grid-cols-2">
               {STARTS.map(({ to, icon: Icon, title, body }) => (
                 <li key={title}>
-                  <Link to={to} className="grid h-full grid-cols-[auto_1fr] gap-x-3.5 gap-y-0.5 rounded-xl border border-border p-4 transition-colors hover:border-border-strong hover:bg-surface">
+                  <Link to={to} className="grid h-full grid-cols-[auto_1fr] gap-x-3.5 gap-y-0.5 rounded-card bg-quiet p-4 transition-colors hover:bg-accent-wash">
                     <Icon className="row-span-2 mt-0.5 size-[18px] text-brass-ink" aria-hidden />
                     <span className="font-medium">{t(title)}</span>
                     <span className="text-[13px] text-muted">{t(body)}</span>
@@ -122,7 +122,7 @@ export function HomePage() {
 
         <aside aria-label={t("home.todayTitle")}>
           <SectionHead title={t("home.todayTitle")} action={<Link to="/study" className="hover:text-text">{t("home.studyDashboard")}</Link>} />
-          <div className="rounded-xl border border-border bg-surface p-[22px]">
+          <div className="rounded-card bg-quiet p-[22px]">
             <div className="flex items-baseline gap-2.5">
               <b className="title-serif text-[2.6rem] font-normal leading-none tabular-nums">{due}</b>
               <span className="text-text-2">{t("home.cardsDue")}</span>

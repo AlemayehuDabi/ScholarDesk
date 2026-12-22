@@ -69,7 +69,7 @@ export function CompareDialog({ docId, current, initialFrom, initialTo, onClose 
               {" · "}{t("compare.words", { before: d.wordsBefore, after: d.wordsAfter })}
             </p>
             {changed.map((s) => (
-              <section key={s.sectionId} aria-label={s.title} className="rounded-xl border border-border bg-bg p-4">
+              <section key={s.sectionId} aria-label={s.title} className="rounded-card bg-quiet p-4">
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold">{s.titleDiff ? <DiffText parts={s.titleDiff} /> : s.title || t("refine.untitled")}{badge(s.status)}</h3>
                 {s.notesDiff && <div className="mb-2"><p className="text-xs text-muted">{t("editor.notes")}</p><DiffText parts={s.notesDiff} /></div>}
                 <ul className="space-y-2">

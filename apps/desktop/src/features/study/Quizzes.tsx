@@ -57,7 +57,7 @@ export function Quizzes() {
         <h2 className="title-serif text-[1.3rem]">{t("quiz.newTitle")}</h2>
         {scope.loaded && !scope.hasDocs ? <p className="text-sm text-muted">{t("scope.none")}</p> : (
           <>
-            <div role="radiogroup" aria-label={t("quiz.newTitle")} className="inline-flex gap-1 rounded-lg border border-border bg-surface-2 p-[3px]">
+            <div role="radiogroup" aria-label={t("quiz.newTitle")} className="inline-flex gap-1 rounded-control bg-fill p-[3px]">
               <Button role="radio" aria-checked={kind === "quiz"} size="sm" variant="ghost" className={cn("h-7 rounded-md", kind === "quiz" && "bg-surface text-text shadow-raised")} onClick={() => setKind("quiz")}>{t("quiz.kindQuiz")}</Button>
               <Button role="radio" aria-checked={kind === "exam"} size="sm" variant="ghost" className={cn("h-7 rounded-md", kind === "exam" && "bg-surface text-text shadow-raised")} onClick={() => { setKind("exam"); setCount((c) => Math.max(c, 10)); }}>{t("quiz.kindExam")}</Button>
             </div>
@@ -94,7 +94,7 @@ export function Quizzes() {
       <section aria-label={t("quiz.yourQuizzes")}>
         <SectionHead title={t("quiz.yourQuizzes")} />
         {quizzes.data?.length === 0 && <p className="text-sm text-muted">{t("quiz.none")}</p>}
-        <ul className={cn("overflow-hidden rounded-xl border border-border bg-surface", !quizzes.data?.length && "hidden")}>
+        <ul className={cn("overflow-hidden rounded-card bg-quiet", !quizzes.data?.length && "hidden")}>
           {quizzes.data?.map((q) => (
             <li key={q.id} className="border-t border-border first:border-t-0">
               <div className="flex items-center gap-3.5 px-[18px] py-3">

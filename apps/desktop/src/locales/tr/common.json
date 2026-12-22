@@ -13,8 +13,11 @@
     "packs": "Bilgi paketleri",
     "settings": "Ayarlar",
     "chat": "Sohbet",
-    "recent": "Son kullanılanlar",
-    "system": "Bu bilgisayarda"
+    "system": "Bu bilgisayarda",
+    "search": "Ara",
+    "workspace": "Çalışma alanı",
+    "newChat": "Yeni sohbet",
+    "recentIn": "{{area}} içinde son kullanılanlar"
   },
   "actions": {
     "commandPalette": "Eylem ara…",
@@ -38,7 +41,8 @@
     "connecting": "Motor başlatılıyor…",
     "offline": "Çevrimdışı mod",
     "online": "Çevrimiçi araştırma açık",
-    "private": "Hiçbir şey bu bilgisayardan çıkmaz"
+    "private": "Hiçbir şey bu bilgisayardan çıkmaz",
+    "onlineShort": "Çevrimiçi"
   },
   "settings": {
     "title": "Ayarlar",
@@ -50,7 +54,7 @@
     "textSize": "Metin boyutu",
     "dyslexiaFont": "Disleksi dostu yazı tipi",
     "online": "Çevrimiçi araştırma",
-    "onlineHelp": "Varsayılan olarak kapalıdır. Yalnızca arama sorguları dışarı gider; belgeleriniz bu cihazdan asla çıkmaz.",
+    "onlineHelp": "Varsayılan olarak açıktır. Yalnızca arama sorguları dışarı gider; belgeleriniz bu cihazdan asla çıkmaz. İnternet yokken diğer her şey çevrimdışı çalışmaya devam eder.",
     "contactEmail": "İletişim e-postası (isteğe bağlı)",
     "contactEmailHelp": "Bazı ücretsiz veritabanları, bir program sorun çıkarırsa size ulaşabilmek için iletişim adresi ister. Yalnızca çevrimiçi araştırma açıkken gönderilir."
   },

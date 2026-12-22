@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { AppWindow } from "@/components/ui/app-window";
+import { ChapterEyebrow } from "@/features/landing/chapters";
 import type { PageContext } from "@/lib/page";
 
 const FILE_TYPES = [
@@ -15,6 +16,7 @@ export function Ask({ t }: PageContext) {
     <section className="section section-mist overflow-hidden" id="ask">
       <div className="wrap split split-center split-narrow">
         <div className="stack">
+          <ChapterEyebrow anchor="ask" t={t} />
           <h2 className="heading-2">{title}</h2>
           <p className="lead">{lead}</p>
           <ul className="icon-list">

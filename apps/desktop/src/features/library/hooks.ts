@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap } from "@/lib/api";
+import type { RecentItem } from "../registry";
 
 export interface DocRow {
   id: string;
@@ -23,6 +24,12 @@ export const useDocs = (collectionId: string | null) =>
     // keep polling while anything is still being prepared (a fallback to the live job streams)
     refetchInterval: (q) => ((q.state.data as DocRow[] | undefined)?.some((d) => BUSY.has(d.status)) ? 2000 : false),
   });
+
+/** The latest sources that are ready to read, for the sidebar; each opens in the reader. */
+export function useRecentSources(): RecentItem[] {
+  const docs = useDocs(null);
+  return (docs.data ?? []).filter((d) => d.status === "ready").slice(0, 5).map((d) => ({ id: d.id, title: d.title || d.original_name || "", to: `/reader/${d.id}` }));
+}
 
 export const useCollections = () =>
   useQuery({

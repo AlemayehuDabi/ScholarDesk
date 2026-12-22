@@ -69,7 +69,7 @@ export function Review() {
   if (queue === null) return <p role="status" className="text-muted">…</p>;
   if (!card) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-border bg-surface px-8 py-14 text-center" role="status">
+      <div className="mx-auto max-w-xl rounded-card bg-quiet px-8 py-14 text-center" role="status">
         <span className="mx-auto mb-4 grid size-11 place-items-center rounded-full bg-ok-wash text-ok"><Check className="size-5" aria-hidden /></span>
         <h2 className="title-serif text-[1.6rem]">{t("review.done")}</h2>
         <p className="mb-6 mt-1.5 text-muted">{t("review.doneBody")}</p>
@@ -88,8 +88,8 @@ export function Review() {
         <div className="relative min-h-60 space-y-5 rounded-2xl border border-border bg-surface px-9 py-8 shadow-raised">
           {editing ? (
             <div className="space-y-3">
-              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("review.front")}</span><textarea value={draft.front} onChange={(e) => setDraft({ ...draft, front: e.target.value })} className="read w-full rounded-lg border border-border-strong bg-surface p-3 text-[1.1rem]" /></label>
-              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("review.back2")}</span><textarea value={draft.back} onChange={(e) => setDraft({ ...draft, back: e.target.value })} className="read w-full rounded-lg border border-border-strong bg-surface p-3 text-[1.1rem]" /></label>
+              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("review.front")}</span><textarea value={draft.front} onChange={(e) => setDraft({ ...draft, front: e.target.value })} className="read w-full rounded-control border border-border-strong bg-surface p-3 text-[1.1rem]" /></label>
+              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("review.back2")}</span><textarea value={draft.back} onChange={(e) => setDraft({ ...draft, back: e.target.value })} className="read w-full rounded-control border border-border-strong bg-surface p-3 text-[1.1rem]" /></label>
               <div className="flex gap-2"><Button onClick={() => void save()}>{t("review.save")}</Button><Button variant="secondary" onClick={() => setEditing(false)}>{t("review.cancel")}</Button></div>
             </div>
           ) : (

@@ -9,7 +9,7 @@ import { pickFile } from "@/lib/platform";
 import { useCatalog, useEngine, useHardware, useInstalled, useRefreshModels, startImport, startJob } from "./hooks";
 
 const TIERS = ["lite", "standard", "pro"] as const;
-const rowsBox = "overflow-hidden rounded-xl border border-border bg-surface";
+const rowsBox = "overflow-hidden rounded-card bg-quiet";
 
 export function ModelsPage() {
   const { t } = useTranslation("models");
@@ -52,9 +52,9 @@ export function ModelsPage() {
     <div className="mx-auto max-w-[1120px] px-10 pb-20 pt-9">
       <PageHeader title={t("title")} description={t("subtitle")} />
 
-      <div className="mb-8 overflow-hidden rounded-xl border border-border bg-surface">
-        <div className="grid gap-px bg-border md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-          <div className="bg-surface p-6">
+      <div className="mb-8 overflow-hidden rounded-card bg-quiet">
+        <div className="grid gap-px bg-bg md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          <div className="bg-quiet p-6">
             <div className="mb-3 flex items-center gap-2.5">
               <Cpu className="size-4 text-brass-ink" aria-hidden />
               <h2 className="font-medium">{t("yourComputer")}</h2>
@@ -69,7 +69,7 @@ export function ModelsPage() {
               {engine.data?.found ? <span className="text-text-2">{t("engineReady")}</span> : <span className="text-danger">{t("engineMissing")}</span>}
             </div>
           </div>
-          <div className="bg-surface p-6">
+          <div className="bg-quiet p-6">
             {h && (
               <>
                 <p className="title-serif mb-4 text-[1.15rem] leading-snug">{t("tierSummary", { tier: t(`tier.${h.tier}`) })}</p>
@@ -92,7 +92,7 @@ export function ModelsPage() {
       </div>
 
       {running && (
-        <div role="status" aria-live="polite" className="mb-8 rounded-xl border border-border bg-surface p-5">
+        <div role="status" aria-live="polite" className="mb-8 rounded-card bg-quiet p-5">
           <div className="mb-2.5 text-sm">{job.state.message || t("downloading")}</div>
           <ProgressBar value={job.state.progress} label={t("downloading")} />
           <Button variant="secondary" size="sm" className="mt-3" onClick={() => void job.cancel()}>
@@ -166,13 +166,13 @@ export function ModelsPage() {
         </ul>
       </section>
 
-      <section className="rounded-xl border border-border bg-surface p-6">
+      <section className="rounded-card bg-quiet p-6">
         <h2 className="title-serif mb-1 text-[1.15rem]">{t("importTitle")}</h2>
         <p className="mb-4 text-sm text-muted">{t("importHelp")}</p>
         <div className="flex gap-2">
           <input
             aria-label={t("importPath")} placeholder={t("importPath")} value={path} onChange={(e) => setPath(e.target.value)} dir="ltr"
-            className="h-9 min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-3 text-sm"
+            className="h-9 min-w-0 flex-1 rounded-control border border-border-strong bg-surface px-3 text-sm"
           />
           <Button variant="secondary" onClick={() => void browse()}><FolderOpen aria-hidden />{t("browse")}</Button>
           <Button disabled={!path.trim() || running} onClick={() => void doImport()}>{t("importButton")}</Button>

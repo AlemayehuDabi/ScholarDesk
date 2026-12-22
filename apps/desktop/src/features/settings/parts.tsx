@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /** Text field / select styling shared by every settings control. */
-export const fieldClass = "h-9 rounded-lg border border-border-strong bg-surface px-3 text-sm text-text";
+export const fieldClass = "h-9 rounded-control border border-border-strong bg-surface px-3 text-sm text-text";
 
 /** A settings group: a serif title, an optional one-line help, and the group's rows inside a bordered sheet. */
 export function Panel({ title, help, children, className }: { title: string; help?: string; children: ReactNode; className?: string }) {
   return (
-    <section aria-label={title} className={cn("overflow-hidden rounded-xl border border-border bg-surface", className)}>
+    <section aria-label={title} className={cn("overflow-hidden rounded-card bg-quiet", className)}>
       <div className="px-[22px] pb-1 pt-5">
         <h2 className="title-serif text-[1.2rem]">{title}</h2>
         {help && <p className="mt-1 max-w-[62ch] text-[13px] text-muted">{help}</p>}

@@ -41,7 +41,7 @@
   },
   "papers": {
     "offTitle": "A pesquisa online está desativada",
-    "offBody": "Buscar novos artigos exige internet, por isso fica desativado por padrão. Quando você ativar nas Configurações, só os termos de busca saem do computador. Seus documentos nunca saem deste computador.",
+    "offBody": "Buscar novos artigos exige internet, e a pesquisa online está desativada. Ative nas Configurações e só os termos de busca saem do computador. Seus documentos nunca saem deste computador.",
     "goSettings": "Abrir Configurações",
     "privacy": "Só os termos de busca são enviados aos bancos de dados acadêmicos gratuitos que você escolher. Seus documentos nunca saem deste computador.",
     "search": "Buscar artigos",

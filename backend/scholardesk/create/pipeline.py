@@ -10,7 +10,7 @@ from typing import Any
 
 from scholardesk.api.deps import AppContext
 from scholardesk.create.schemas import outline_schema, writer_schema
-from scholardesk.docmodel.blocks import cites_in, new_id, strip_markup
+from scholardesk.docmodel.blocks import ImageBlock, cites_in, new_id, strip_markup
 from scholardesk.docmodel.model import Document, Section, parse_block
 from scholardesk.docmodel.ops import apply_ops, parse_ops
 from scholardesk.docmodel.store import DocumentStore
@@ -72,6 +72,16 @@ def _sections_ops(
     return parse_ops(raw)
 
 
+def template_slots(doc: Document) -> list[Section]:
+    """The sections of a document fresh from a template: two or more, none written yet, only pictures inside."""
+    secs = doc.sections
+    if len(secs) < 2 or any(
+        x.status != "outline" or any(not isinstance(b, ImageBlock) for b in x.blocks) for x in secs
+    ):
+        return []
+    return list(secs) if any(x.layout or x.blocks for x in secs) else []
+
+
 # -- plan ------------------------------------------------------------------------------------------------
 def generate_outline(
     ctx: AppContext,
@@ -92,6 +102,11 @@ def generate_outline(
         job.progress(0.1, "Reading your sources")
         context = _source_overview(ctx, scope)
     s = doc.settings
+    # D-024: a document made from a template keeps its slots (order, layouts, pictures); the model only fits the
+    # titles and intents to the request
+    template = template_slots(doc)
+    if template:
+        lo = hi = len(template)
     system = render(
         "outline",
         language=language,
@@ -101,6 +116,10 @@ def generate_outline(
         tone=s.tone or DEFAULTS["tone"],
         reading_level=s.readingLevel or DEFAULTS["readingLevel"],
         has_sources=bool(context),
+        structure=[
+            x.title + (f' (layout "{x.layout}")' if x.layout else "") + f": {x.intent or x.title}"
+            for x in template
+        ],
     )
     user = f"Source material:\n\n{context}\n\nRequest: {request}" if context else request
     job.progress(0.3, "Planning the structure")
@@ -114,14 +133,16 @@ def generate_outline(
         layout = item.get("layout") if slide else None
         if slide and i == 0:
             layout = "title"
+        slot = template[i] if i < len(template) else None
         sections.append(
             Section(
                 id=new_id(),
-                title=item["title"].strip(),
-                level=int(item["level"]),
-                layout=layout,
+                title=item["title"].strip() or (slot.title if slot else ""),
+                level=slot.level if slot else int(item["level"]),
+                layout=slot.layout if slot else layout,
                 intent=item["intent"].strip(),
                 status="outline",
+                blocks=[b for b in slot.blocks if isinstance(b, ImageBlock)] if slot else [],
             )
         )
     new_doc = store.apply(
@@ -262,6 +283,9 @@ def write_section(
             warning = warning or "Some blocks were dropped because they were not valid."
     if not blocks:
         raise LLMError("The model returned nothing usable for this section.")
+    blocks += [
+        b for b in section.blocks if isinstance(b, ImageBlock)
+    ]  # the section's pictures stay
     written = section.model_copy(
         update={"blocks": blocks, "notes": (notes or "").strip() or section.notes, "status": "done"}
     )

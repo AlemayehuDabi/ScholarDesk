@@ -1,0 +1,12 @@
+[
+  {"id": "kpis", "layout": "kpis", "title": "At a glance", "intent": "Four headline numbers from a student wellbeing survey: belonging 71%, sleep 6.4 hours, 38% work 15+ hours, 1 in 5 skipped meals.", "expect": {"min_items": 2, "max_items": 4, "all_heads": true}},
+  {"id": "steps", "layout": "steps", "title": "Method", "intent": "The three stages of a river sampling study: sampling, lab analysis, modelling.", "expect": {"min_items": 3, "max_items": 5, "all_heads": true}},
+  {"id": "cards", "layout": "cards", "title": "Key terms", "intent": "Four key terms of cellular respiration with one-line definitions: ATP, glycolysis, Krebs cycle, electron transport.", "expect": {"min_items": 3, "max_items": 6, "all_heads": true}},
+  {"id": "timeline", "layout": "timeline", "title": "Five years", "intent": "Milestones of a wetland restoration: drains blocked 2021, first flooding 2022, peat stabilised 2024, otters breeding 2026.", "expect": {"min_items": 3, "max_items": 6, "all_heads": true}},
+  {"id": "agenda", "layout": "agenda", "title": "Outline", "intent": "The five parts of a thesis defence talk.", "expect": {"min_items": 3, "max_items": 6}},
+  {"id": "big_number", "layout": "big_number", "title": "The problem", "intent": "99% of people breathe air above WHO guideline levels (WHO, 2022).", "expect": {"number": true}},
+  {"id": "statement", "layout": "statement", "title": "The gap", "intent": "Low-cost air sensors are everywhere, but their numbers are not yet trusted.", "expect": {"max_lead_words": 25}},
+  {"id": "two_column", "layout": "two_column", "title": "Strengths and limits", "intent": "Strengths and weaknesses of a pre-registered sleep and memory study run on students in one lab.", "expect": {"headings": 2}},
+  {"id": "image_text", "layout": "image_text", "title": "Slow water", "intent": "How blocking drains let a valley wetland refill within two winters.", "expect": {"no_images": true, "max_words": 60}},
+  {"id": "closing", "layout": "closing", "title": "Thank you", "intent": "Thank the committee and invite questions.", "expect": {"lead": true}}
+]

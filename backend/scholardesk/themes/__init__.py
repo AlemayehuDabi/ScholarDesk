@@ -88,6 +88,19 @@ class SlideOptions(_M):
     bodySize: float = 24
     titleAlign: Literal["left", "center"] = "left"
     titleBlock: bool = False  # title on a full-width colour block (Bold Pitch)
+    # D-024: decoration primitives. Every theme is drawn from the same few shapes, so a new look is data, not code.
+    surface: str | None = None  # card and panel fill; None = colors.tableStripe
+    decor: Literal[
+        "none", "circle", "quarter", "band", "frame", "grid", "dots", "orbs", "rules"
+    ] = "none"
+    decorColor: str | None = None  # None = colors.accent2
+    kicker: bool = False  # small numbered label above slide titles ("02")
+    titleCase: Literal["none", "upper"] = "none"
+    titleRule: bool = False  # short accent rule under titles
+    radius: float = Field(default=8, ge=0, le=40)  # corner radius of cards and images, in points
+    cardStyle: Literal["fill", "outline", "line"] = "fill"
+    imageShape: Literal["rect", "rounded", "circle", "arch"] = "rect"
+    scrim: float = Field(default=0.55, ge=0, le=0.9)  # darkening behind text on full-bleed images
 
 
 class Theme(_M):
@@ -123,7 +136,9 @@ class Theme(_M):
             c.callout.tip,
             *c.chart,
         ]
-        return out + [self.slides.bg, self.slides.text, self.slides.title, self.slides.accent]
+        sl = self.slides
+        extra = [x for x in (sl.surface, sl.decorColor) if x is not None]
+        return out + [sl.bg, sl.text, sl.title, sl.accent, *extra]
 
     def validate_colors(self) -> None:
         bad = [v for v in self.color_values() if not _HEX.match(v)]

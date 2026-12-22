@@ -3,7 +3,7 @@ import { resetApiClientForTests } from "@/lib/api";
 import { setBackendInfoForTests } from "@/lib/backend";
 
 export const SETTINGS = {
-  language: "en", theme: "system", text_scale: 1, dyslexia_font: false, online_enabled: false, contact_email: "",
+  language: "en", theme: "system", text_scale: 1, dyslexia_font: false, online_enabled: true, contact_email: "",
   default_citation_style: "apa", onboarding_done: true, ui_language_confirmed: false, telemetry: false, feature_flags: {},
 };
 export const MODEL = {

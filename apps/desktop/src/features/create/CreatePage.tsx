@@ -1,225 +1,205 @@
-import { Select } from "@/components/Select";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookText, Briefcase, Contact, Cpu, FileText, FlaskConical, Lightbulb, ListTree, Mail, NotebookPen, Pilcrow, Presentation, StickyNote, Trash2, Users, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { FileText, MoreHorizontal, Presentation, Trash2, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
-import { NumberField } from "@/components/NumberField";
-import { Button, PageHeader, SectionHead } from "@/components/ui";
+import { useNavigate } from "react-router-dom";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import type { DocSettings } from "@/lib/document";
-import { useDocs } from "../library/hooks";
-import { useInstalled } from "../models/hooks";
-import { useDocuments, useTemplates, type TemplateInfo } from "./hooks";
-import { ThemeThumb, type ThemeInfo } from "./ThemeThumb";
+import { useDocuments, useTemplates, type DocSummary } from "./hooks";
+import { MiniPage, MiniSlide, PAGE_FOR_KIND, PALETTES } from "./minis";
+import type { ThemeInfo } from "./ThemeThumb";
 
-const TONES = ["neutral", "formal", "friendly", "persuasive"] as const;
-const LEVELS = ["school", "undergrad", "graduate", "expert"] as const;
-/** An icon per template so the list can be scanned; anything new falls back to a plain page. */
-const TEMPLATE_ICONS: Record<string, LucideIcon> = {
-  lab_report: FlaskConical, thesis_chapter: BookText, research_proposal: Lightbulb, essay: Pilcrow, lesson_plan: NotebookPen,
-  cv: Contact, cover_letter: Mail, business_plan: Briefcase, meeting_minutes: Users, study_notes: StickyNote, lecture_slides: Presentation,
-};
-const STEPS = ["describe", "outline", "write", "export"] as const;
-const field = "h-9 rounded-lg border border-border-strong bg-surface px-3";
+export type WorkKind = "presentation" | "document";
+const KINDS: WorkKind[] = ["presentation", "document"];
+const GAP = 22; // px between cards on the rail; matches .sd-rail
 
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+
+/** Create: pick what to make (a carousel of the two kinds), or open something already made. */
 export function CreatePage() {
   const { t } = useTranslation("create");
   const navigate = useNavigate();
-  const qc = useQueryClient();
-  const templates = useTemplates();
   const documents = useDocuments();
-  const library = useDocs(null);
-  const installed = useInstalled();
+  const templates = useTemplates();
   const themes = useQuery({ queryKey: ["themes"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/themes")) as unknown as ThemeInfo[] });
-  const [themeId, setThemeId] = useState<string | null>(null);
-  const [mode, setMode] = useState<"document" | "presentation">("document");
-  const [tpl, setTpl] = useState<TemplateInfo | null>(null);
-  const [prompt, setPrompt] = useState("");
-  const [sources, setSources] = useState<string[]>([]);
-  const [settings, setSettings] = useState<DocSettings>({ tone: "neutral", readingLevel: "undergrad", targetWords: 1200, slideCount: 10 });
-  const [creating, setCreating] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const slides = mode === "presentation";
-  const visible = (templates.data ?? []).filter((x) => (x.kind === "slides") === slides);
-  const ready = (library.data ?? []).filter((d) => d.status === "ready");
-  const pick = (x: TemplateInfo | null) => { setTpl(x); if (x) setSettings((s) => ({ ...s, ...(x.settings as DocSettings) })); };
-  const switchMode = (m: typeof mode) => { setMode(m); setTpl(null); };
-
-  const create = async () => {
-    setCreating(true); setError(null);
-    try {
-      const doc = unwrap(await (await api()).POST("/api/v1/documents", {
-        body: { kind: tpl?.kind ?? (slides ? "slides" : "report"), template_id: tpl?.id ?? null, title: null, language: null, theme_id: themeId, settings: settings as never, project_id: null },
-      }));
-      const q = new URLSearchParams();
-      if (prompt.trim()) q.set("request", prompt.trim());
-      if (sources.length) q.set("src", sources.join(","));
-      void qc.invalidateQueries({ queryKey: ["documents"] });
-      navigate(`/create/${doc.id}${q.size ? `?${q}` : ""}`);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      setCreating(false);
-    }
-  };
-  const remove = async (id: string, title: string) => {
-    if (!window.confirm(t("gallery.confirmDelete", { title }))) return;
-    await (await api()).DELETE("/api/v1/documents/{doc_id}", { params: { path: { doc_id: id } } });
-    void qc.invalidateQueries({ queryKey: ["documents"] });
-  };
-  const model = installed.data?.find((m) => m.active)?.name;
-  const themeList = (themes.data ?? []).filter((x) => x.kinds.length === 0 || x.kinds.includes(tpl?.kind ?? (slides ? "slides" : "report")));
-  const activeTheme = themeId ?? tpl?.theme ?? null;
-  const label = (x: TemplateInfo) => t(`templates.${x.id}.label`, { defaultValue: x.label });
-  const desc = (x: TemplateInfo) => t(`templates.${x.id}.description`, { defaultValue: x.description });
+  const open = (k: WorkKind) => navigate(`/create/new/${k}`);
+  const themeCount = (themes.data ?? []).filter((x) => x.kinds.length === 0 || x.kinds.includes("slides")).length;
+  const templateCount = (templates.data ?? []).filter((x) => x.kind !== "slides").length;
+  const docs = [...(documents.data ?? [])].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
 
   return (
-    <div className="mx-auto max-w-[1120px] px-10 pb-20 pt-9">
-      <PageHeader title={t("title")} description={t("subtitle")} />
+    <div className="mx-auto max-w-[1340px] px-9 pb-24 pt-10">
+      <header className="mb-[30px]">
+        <h1 className="title-serif text-[44px] font-normal leading-[1.05] tracking-[-0.015em]">{t("hub.title")}</h1>
+        <p className="mt-2.5 max-w-[52ch] text-[15px] leading-normal text-muted">{t("hub.subtitle")}</p>
+      </header>
 
-      <ol aria-label={t("gallery.stepsLabel")} className="mb-7 flex items-center gap-2 text-sm">
-        {STEPS.map((step, i) => (
-          <li key={step} aria-current={i === 0 ? "step" : undefined} className={cn("flex items-center gap-2.5", i === 0 ? "font-medium text-text" : "text-muted")}>
-            <span className={cn("grid size-[22px] place-items-center rounded-full border text-xs tabular-nums", i === 0 ? "border-brass bg-brass text-[#17130a]" : "border-border-strong")}>{i + 1}</span>
-            {t(`gallery.steps.${step}`)}
-            {i < STEPS.length - 1 && <span className="mx-1 h-px w-10 bg-border-strong sm:w-16" aria-hidden />}
-          </li>
-        ))}
-      </ol>
+      <Carousel onOpen={open} meta={{ presentation: themeCount ? t("export.themesCount", { count: themeCount }) : "", document: templateCount ? t("hub.templatesCount", { count: templateCount }) : "" }} />
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-raised focus-within:border-brass focus-within:shadow-[0_0_0_4px_var(--brass-wash)]">
-          <label className="block">
-            <span className="sr-only">{t("gallery.describe")}</span>
-            <textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={t("gallery.promptPlaceholder")} dir="auto"
-              className="sd-bare read block min-h-[116px] w-full resize-none border-0 bg-transparent px-6 pb-4 pt-5 text-[1.2rem] leading-[1.5] shadow-none outline-none focus:shadow-none" />
-          </label>
-
-          <div className="space-y-5 border-t border-border px-6 py-5">
-            <div>
-              <span className="mb-1.5 block text-[13px] font-medium text-text-2">{t("gallery.type")}</span>
-            <div role="radiogroup" aria-label={t("title")} className="inline-flex gap-1 rounded-lg border border-border bg-surface-2 p-[3px]">
-              <Button role="radio" aria-checked={!slides} size="sm" variant="ghost" className={cn("h-7 rounded-md", !slides && "bg-surface text-text shadow-raised")} onClick={() => switchMode("document")}><FileText aria-hidden />{t("kinds.document")}</Button>
-              <Button role="radio" aria-checked={slides} size="sm" variant="ghost" className={cn("h-7 rounded-md", slides && "bg-surface text-text shadow-raised")} onClick={() => switchMode("presentation")}><Presentation aria-hidden />{t("kinds.presentation")}</Button>
-            </div>
-            </div>
-
-            <fieldset>
-              <legend className="text-[13px] font-medium text-text-2">{t("gallery.sources")}</legend>
-              <p className="text-[13px] text-muted">{t("gallery.sourcesHelp")}</p>
-              {ready.length === 0 ? <p className="text-sm text-muted">{t("gallery.noSources")}</p> : (
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {ready.map((d) => {
-                    const on = sources.includes(d.id);
-                    return (
-                      <label key={d.id} className={cn("flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors", on ? "border-brass bg-brass-wash text-brass-ink" : "border-border-strong hover:bg-surface-2")}>
-                        <input type="checkbox" aria-label={d.title} className="accent-accent" checked={on} onChange={() => setSources((x) => (x.includes(d.id) ? x.filter((y) => y !== d.id) : [...x, d.id]))} /><FileGlyph name={d.original_name} />{d.title}{d.pages ? <span className="text-xs text-muted tabular-nums">{t("gallery.pages", { count: d.pages })}</span> : null}
-                      </label>
-                    );
-                  })}
-                </div>
-              )}
-            </fieldset>
-
-            <div className="grid gap-4 sm:grid-cols-3">
-              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.tone")}</span>
-                <Select
-                  className="w-full" value={settings.tone ?? "neutral"} onChange={(tone) => setSettings({ ...settings, tone: tone as DocSettings["tone"] })}
-                  options={TONES.map((x) => ({ value: x as string, label: t(`tones.${x}`) }))}
-                /></label>
-              <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.level")}</span>
-                <Select
-                  className="w-full" value={settings.readingLevel ?? "undergrad"} onChange={(readingLevel) => setSettings({ ...settings, readingLevel: readingLevel as DocSettings["readingLevel"] })}
-                  options={LEVELS.map((x) => ({ value: x as string, label: t(`levels.${x}`) }))}
-                /></label>
-              {slides ? (
-                <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.slideCount")}</span><NumberField label={t("gallery.slideCount")} value={settings.slideCount ?? 10} min={1} max={100} className={field} onChange={(n) => setSettings({ ...settings, slideCount: n })} /></label>
-              ) : (
-                <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("gallery.targetWords")}</span><NumberField label={t("gallery.targetWords")} value={settings.targetWords ?? 1200} min={50} max={100000} className={field} onChange={(n) => setSettings({ ...settings, targetWords: n })} /></label>
-              )}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4 border-t border-border bg-bg/60 px-6 py-4">
-            {error ? <p role="alert" className="min-w-0 flex-1 text-sm text-danger">{error}</p> : (
-              <p className="flex min-w-0 flex-1 items-center gap-2 text-[13px] text-muted">
-                <Cpu className="size-3.5 shrink-0" aria-hidden />
-                {model ? t("gallery.writtenWith", { model }) : t("gallery.noModelYet")}
-              </p>
-            )}
-            <Button size="lg" onClick={() => void create()} disabled={creating}><ListTree aria-hidden />{creating ? t("gallery.creating") : t("gallery.create")}</Button>
-          </div>
+      <section aria-labelledby="your-docs" className="mt-[52px]">
+        <div className="mb-[18px] flex items-baseline gap-3.5">
+          <h2 id="your-docs" className="title-serif text-[28px] font-normal tracking-[-0.01em]">{t("gallery.yourDocs")}</h2>
+          <span className="text-[13px] text-muted">{t("hub.savedHere")}</span>
         </div>
-
-        <section aria-label={t("gallery.templates")}>
-          <SectionHead title={t("gallery.templates")} />
-          <ul className="overflow-hidden rounded-xl border border-border bg-surface">
-            <li className="border-t border-border first:border-t-0"><TemplateCard icon={FileText} selected={tpl === null} title={t("gallery.blank")} body={t("gallery.blankDesc")} onClick={() => pick(null)} /></li>
-            {visible.map((x) => <li key={x.id} className="border-t border-border first:border-t-0"><TemplateCard icon={TEMPLATE_ICONS[x.id] ?? FileText} selected={tpl?.id === x.id} title={label(x)} body={desc(x)} onClick={() => pick(x)} /></li>)}
-          </ul>
-        </section>
-      </div>
-
-      {themeList.length > 0 && (
-        <section aria-label={t("gallery.theme")} className="mt-11">
-          <SectionHead title={t("gallery.theme")} action={<span className="text-[13px]">{t("gallery.themeNote")}</span>} />
-          <div role="radiogroup" aria-label={t("gallery.theme")} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {themeList.map((x) => (
-              <button
-                key={x.id} type="button" role="radio" aria-checked={activeTheme === x.id} onClick={() => setThemeId(x.id)}
-                className={cn("rounded-xl border p-2 text-start transition-colors", activeTheme === x.id ? "border-brass bg-brass-wash ring-1 ring-brass" : "border-border hover:border-border-strong hover:bg-surface")}
-              >
-                <ThemeThumb theme={x} slides={slides} />
-                <span className="mt-2 block px-0.5 text-sm font-medium">{t(`export.themes.${x.id}`, { defaultValue: x.name })}</span>
-                {x.bestFor && <span className="block px-0.5 text-[13px] text-muted">{x.bestFor}</span>}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section aria-label={t("gallery.yourDocs")} className="mt-12">
-        <SectionHead title={t("gallery.yourDocs")} />
-        {documents.data?.length === 0 && <p className="text-sm text-muted">{t("gallery.noDocs")}</p>}
-        {(documents.data?.length ?? 0) > 0 && (
-          <ul className="overflow-hidden rounded-xl border border-border bg-surface">
-            {documents.data?.map((d) => (
-              <li key={d.id} className="flex items-center gap-3.5 border-t border-border px-[18px] py-3 first:border-t-0 hover:bg-surface-2">
-                <span className="grid size-[34px] shrink-0 place-items-center rounded-lg bg-surface-2 text-text-2">
-                  {d.kind === "slides" ? <Presentation className="size-4" aria-hidden /> : <FileText className="size-4" aria-hidden />}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <Link to={`/create/${d.id}`} className="block truncate font-medium hover:underline">{d.title}</Link>
-                  <div className="text-[13px] text-muted">{t(`docKind.${d.kind}`)}</div>
-                </div>
-                <span className="text-[13px] text-muted">{d.updated_at.slice(0, 10)}</span>
-                <Button size="icon" variant="ghost" aria-label={`${t("gallery.delete")}: ${d.title}`} onClick={() => void remove(d.id, d.title)}><Trash2 className="size-4" /></Button>
-              </li>
-            ))}
-          </ul>
-        )}
+        {documents.data?.length === 0 && <p className="text-sm text-muted">{t("hub.noDocs")}</p>}
+        {docs.length > 0 && <ul className="sd-mine-grid">{docs.map((d) => <li key={d.id}><DocCard d={d} /></li>)}</ul>}
       </section>
     </div>
   );
 }
 
-function TemplateCard({ icon: Icon, selected, title, body, onClick }: { icon: LucideIcon; selected: boolean; title: string; body: string; onClick: () => void }) {
+/** Two big cards that slide one way, one at a time. The brass fill in the current dot is the timer; pointing at
+ *  the carousel or focusing inside it pauses both. Keyboard users reach both cards: focusing one brings it in. */
+function Carousel({ onOpen, meta }: { onOpen: (k: WorkKind) => void; meta: Record<WorkKind, string> }) {
+  const { t } = useTranslation("create");
+  const N = KINDS.length;
+  const [i, setI] = useState(0);
+  const [animate, setAnimate] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const reduced = useRef(reducedMotion()).current;
+  const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
+
+  // After passing the originals the rail is on the copies: jump back without animating, which nobody can see.
+  useEffect(() => {
+    if (animate) return;
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+    return () => cancelAnimationFrame(id);
+  }, [animate]);
+  const settle = () => { if (i >= N) { setAnimate(false); setI(i - N); } };
+  const current = i % N;
+
+  const cards = [...KINDS, ...KINDS];
   return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={cn("flex w-full items-start gap-3 px-4 py-3 text-start transition-colors", selected ? "bg-brass-wash" : "hover:bg-surface-2")}>
-      <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", selected ? "bg-surface text-brass-ink" : "bg-surface-2 text-text-2")}><Icon className="size-4" aria-hidden /></span>
-      <span className="min-w-0">
-        <span className={cn("block font-medium", selected && "text-brass-ink")}>{title}</span>
-        <span className="mt-0.5 block text-[13px] text-muted">{body}</span>
-      </span>
-    </button>
+    <div
+      className={cn("sd-carousel", paused && "paused")} role="region" aria-roledescription="carousel" aria-label={t("hub.carousel")}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false); }}
+    >
+      <div className="sd-viewport">
+        <div
+          className="sd-rail" onTransitionEnd={(e) => { if (e.target === e.currentTarget) settle(); }}
+          style={{ transform: `translateX(calc(${rtl ? 1 : -1} * ${i} * (100% + ${GAP}px)))`, transition: animate ? undefined : "none" }}
+        >
+          {cards.map((k, n) => {
+            const copy = n >= N;
+            return (
+              <FormatCard key={`${k}-${n}`} kind={k} pos={n % N} total={N} copy={copy} meta={meta[k]} onOpen={() => onOpen(k)}
+                onFocusCard={() => { if (!copy && current !== n % N) { setAnimate(true); setI(n % N); } }} />
+            );
+          })}
+        </div>
+      </div>
+      <div className="sd-dots" aria-hidden onAnimationEnd={() => { if (!reduced) { setAnimate(true); setI((x) => x + 1); } }}>
+        {KINDS.map((k, n) => <i key={k} className={cn(n === current && "on")}><b /></i>)}
+      </div>
+    </div>
   );
 }
 
-/** A tiny file-type tab, coloured by format, like the Library's. */
-function FileGlyph({ name }: { name: string | null }) {
-  const ext = (name?.split(".").pop() ?? "").toLowerCase();
-  const tone = ext === "pdf" ? "bg-[#a5463b]" : ext === "docx" ? "bg-[#335c94]" : ext === "pptx" ? "bg-[#b8693a]" : ext === "epub" ? "bg-[#5b6e4a]" : "bg-[#4d5a56]";
-  return <span className={cn("block h-4 w-3 shrink-0 rounded-[2px_4px_2px_2px] rtl:rounded-[4px_2px_2px_2px]", tone)} aria-hidden />;
+const ICON: Record<WorkKind, LucideIcon> = { presentation: Presentation, document: FileText };
+
+function FormatCard({ kind, pos, total, copy, meta, onOpen, onFocusCard }: { kind: WorkKind; pos: number; total: number; copy: boolean; meta: string; onOpen: () => void; onFocusCard: () => void }) {
+  const { t } = useTranslation("create");
+  const Icon = ICON[kind];
+  const name = t(`kinds.${kind}`);
+  return (
+    <section
+      className="sd-fmt" onClick={onOpen} onFocus={onFocusCard}
+      aria-roledescription="slide" aria-label={t("hub.slideLabel", { name, n: pos + 1, total })}
+      aria-hidden={copy || undefined} ref={(el) => { el?.toggleAttribute("inert", copy); }}
+    >
+      <div className="sd-fbody">
+        <h2>{name}</h2>
+        <p>{t(`hub.${kind}.body`)}</p>
+        <div className="sd-frow">
+          <button type="button" className="sd-cta" onClick={(e) => { e.stopPropagation(); onOpen(); }}><Icon aria-hidden />{t(`hub.${kind}.cta`)}</button>
+          {meta && <span className="sd-fmeta">{meta}</span>}
+        </div>
+      </div>
+      {kind === "presentation" ? <SlidePile /> : <PagePile />}
+    </section>
+  );
+}
+
+function SlidePile() {
+  const { t } = useTranslation("create");
+  return (
+    <div className="sd-stack" aria-hidden>
+      <MiniSlide p={PALETTES.modern} s={{ t: "bullets", title: t("hub.sample.howTitle"), items: [t("hub.sample.how1"), t("hub.sample.how2"), t("hub.sample.how3")] }} />
+      <MiniSlide p={PALETTES.editorial} s={{ t: "big", title: t("hub.sample.numberTitle"), big: "3/4", cap: t("hub.sample.numberCap") }} />
+      <MiniSlide p={PALETTES.boldPitch} s={{ t: "title", title: t("hub.sample.pitchTitle"), sub: t("hub.sample.pitchSub") }} />
+      <MiniSlide p={PALETTES.obsidian} s={{ t: "title", title: t("hub.sample.lessonTitle"), sub: t("hub.sample.lessonSub") }} />
+    </div>
+  );
+}
+
+function PagePile() {
+  const { t } = useTranslation("create");
+  const label = (id: string, fallback: string) => t(`templates.${id}.label`, { defaultValue: fallback });
+  return (
+    <div className="sd-stack docs" aria-hidden>
+      <MiniPage v="letter" title={label("cover_letter", "Cover letter")} />
+      <MiniPage v="cv" title={label("cv", "CV")} />
+      <MiniPage v="lab" title={label("lab_report", "Lab report")} />
+      <MiniPage v="report" title={t("hub.sample.reportTitle")} />
+    </div>
+  );
+}
+
+/** One of the user's documents: a drawn thumbnail in its shape, the title, what it is and when it changed. */
+function DocCard({ d }: { d: DocSummary }) {
+  const { t, i18n } = useTranslation("create");
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const [menu, setMenu] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !menuRef.current?.contains(e.target as Node)) setMenu(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", close); };
+  }, [menu]);
+  const remove = async () => {
+    setMenu(false);
+    if (!window.confirm(t("gallery.confirmDelete", { title: d.title }))) return;
+    await (await api()).DELETE("/api/v1/documents/{doc_id}", { params: { path: { doc_id: d.id } } });
+    void qc.invalidateQueries({ queryKey: ["documents"] });
+  };
+  const date = new Date(d.updated_at);
+  const when = Number.isNaN(date.getTime()) ? d.updated_at.slice(0, 10) : new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" }).format(date);
+  const slides = d.kind === "slides";
+  return (
+    <article className="flex flex-col gap-3">
+      <button type="button" className="sd-md-open block rounded-[14px] text-start" onClick={() => navigate(`/create/${d.id}`)} aria-label={d.title}>
+        <span className="sd-md-th">
+          {slides ? <MiniSlide p={PALETTES.obsidian} s={{ t: "title", title: d.title }} /> : <MiniPage v={PAGE_FOR_KIND[d.kind] ?? "report"} title={d.title} />}
+        </span>
+      </button>
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <b className="block truncate text-[14.5px] font-semibold leading-tight" dir="auto">{d.title}</b>
+          <span className="text-[12.5px] text-muted">{t("hub.edited", { kind: t(`docKind.${d.kind}`), date: when })}</span>
+        </div>
+        <div className="relative" ref={menuRef}>
+          <button type="button" aria-label={t("hub.more", { title: d.title })} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((x) => !x)}
+            className="-mt-1 grid size-[30px] place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-text">
+            <MoreHorizontal className="size-4" aria-hidden />
+          </button>
+          {menu && (
+            <div role="menu" className="sd-rise absolute end-0 top-[calc(100%+4px)] z-30 min-w-[180px] rounded-xl bg-surface p-1.5 shadow-float">
+              <button type="button" role="menuitem" onClick={() => { setMenu(false); navigate(`/create/${d.id}`); }} className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm hover:bg-surface-2">
+                {slides ? <Presentation className="size-4" aria-hidden /> : <FileText className="size-4" aria-hidden />}{t("gallery.open")}
+              </button>
+              <button type="button" role="menuitem" onClick={() => void remove()} className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm text-danger hover:bg-danger-wash">
+                <Trash2 className="size-4" aria-hidden />{t("gallery.delete")}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
 }

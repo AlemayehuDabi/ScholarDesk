@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { api, unwrap } from "@/lib/api";
 import type { Citation } from "@/lib/citations";
 import { useCollections, useDocs } from "../library/hooks";
+import type { RecentItem } from "../registry";
 
 export interface Source { chunkId: string; docId: string; title: string; page: number | null; label: string }
 export interface Deck { id: string; name: string; total: number; due: number }
@@ -51,4 +52,14 @@ export function useScopeOptions() {
   const toBody = (key: string): ScopeBody =>
     key.startsWith("doc:") ? { doc_ids: [key.slice(4)] } : key.startsWith("col:") ? { collection_id: key.slice(4) } : {};
   return { docs: ready, collections: collections.data ?? [], toBody, hasDocs: ready.length > 0, loaded: docs.isSuccess };
+}
+
+/** Quizzes and flashcard decks, for the sidebar: the latest quizzes first, then the decks. */
+export function useRecentStudy(): RecentItem[] {
+  const quizzes = useQuizzes();
+  const decks = useDecks();
+  return [
+    ...(quizzes.data ?? []).slice(0, 3).map((q) => ({ id: `q-${q.id}`, title: q.title, to: `/study/quiz/${q.id}` })),
+    ...(decks.data ?? []).slice(0, 3).map((d) => ({ id: `d-${d.id}`, title: d.name, to: `/study/review/${d.id}` })),
+  ].slice(0, 5);
 }

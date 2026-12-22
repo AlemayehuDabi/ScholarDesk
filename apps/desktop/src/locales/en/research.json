@@ -41,7 +41,7 @@
   },
   "papers": {
     "offTitle": "Online research is off",
-    "offBody": "Finding new papers needs the internet, so it is switched off by default. When you turn it on in Settings, only your search words go out. Your documents never leave this computer.",
+    "offBody": "Finding new papers needs the internet, and online research is switched off. Turn it on in Settings and only your search words go out. Your documents never leave this computer.",
     "goSettings": "Open Settings",
     "privacy": "Only your search words are sent to the free scholarly databases you pick. Your documents never leave this computer.",
     "search": "Search papers",

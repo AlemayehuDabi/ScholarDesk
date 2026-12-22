@@ -1,6 +1,87 @@
 {
-  "title": "Belge oluştur",
-  "subtitle": "İhtiyacınızı anlatın. Hiçbir şey yazılmadan önce taslağı gözden geçirirsiniz.",
+  "hub": {
+    "title": "Ne oluşturuyorsunuz?",
+    "subtitle": "ScholarDesk iki tür çalışma yazar. Birini seçin, tanımlayın, bir şablon seçin ve sonucu düzenleyin.",
+    "carousel": "Çalışma türleri",
+    "slideLabel": "{{name}}, {{n}} / {{total}}",
+    "templatesCount": "{{count}} şablon",
+    "savedHere": "Bu bilgisayara kaydedildi",
+    "noDocs": "Henüz bir şey yok. Başlamak için Sunum veya Belge seçin.",
+    "edited": "{{kind}}, {{date}} tarihinde düzenlendi",
+    "more": "{{title}} için diğer işlemler",
+    "presentation": {
+      "body": "Bir ders, konuşma veya sunum için grafikler, konuşmacı notları ve istediğiniz zaman değiştirebileceğiniz bir temayla slaytlar.",
+      "cta": "Yeni sunum"
+    },
+    "document": {
+      "body": "Raporlar, denemeler, özgeçmişler, mektuplar ve daha fazlası; başlıklar, tablolar, grafikler ve kendi dosyalarınızdan alıntılarla.",
+      "cta": "Yeni belge"
+    },
+    "sample": {
+      "howTitle": "Nasıl çalışır",
+      "how1": "Işık emilir",
+      "how2": "Su ayrışır",
+      "how3": "Şeker üretilir",
+      "numberTitle": "Akılda kalacak bir sayı",
+      "numberCap": "Çözümlü örnekten sonra daha çok hatırlayan öğrenciler",
+      "pitchTitle": "Kırsal kasabalar için güneş kioskları",
+      "pitchSub": "Sunum, Mart 2027",
+      "lessonTitle": "Fotosentez",
+      "lessonSub": "Biyoloji 101, 3. hafta",
+      "reportTitle": "Nehirde su kalitesi"
+    }
+  },
+  "studio": {
+    "back": "Oluştur",
+    "panel": "Asistan ve tasarım",
+    "assistant": "Asistan",
+    "outline": "Taslak",
+    "design": "Tasarım",
+    "template": "Şablon",
+    "blankDeck": "Boş bir taslakla başlayın.",
+    "privacy": "Bu bilgisayarda yazılır. Belgeleriniz asla dışarı çıkmaz.",
+    "untitledDeck": "Adsız sunum",
+    "untitledDoc": "Adsız belge",
+    "notSaved": "Henüz kaydedilmedi",
+    "helloDeck": "Sunumunuz ne hakkında?",
+    "helloDoc": "Ne yazmanız gerekiyor?",
+    "helloBody": "Bir cümleyle tanımlayın. Bir şablon seçebilir, kendi belgelerinizi kaynak olarak ekleyebilir ve sonra her şeyi değiştirebilirsiniz.",
+    "startBlank": "Ya da boş başlayıp kendiniz yazın",
+    "startWith": "Bir şablonla başlayın",
+    "seeAll": "Tümünü gör",
+    "slides": "{{count}} slayt",
+    "words": "Yaklaşık {{count}} kelime",
+    "remove": "Kaldır",
+    "noOutline": "Henüz taslak yok",
+    "noOutlineDeck": "Fikrinizi Asistan sekmesinde tanımlayın, taslak burada görünür.",
+    "noOutlineDoc": "İhtiyacınızı Asistan sekmesinde tanımlayın, bölümler burada görünür.",
+    "canvas": "Tuval",
+    "slideStrip": "Slaytlar",
+    "emptyDeck": "Slaytlarınız burada görünür",
+    "emptyDeckBody": "Başlamak için fikrinizi tanımlayın ve bir tema seçin.",
+    "emptyDeckPlanning": "Önce taslak görünür. Sonra slaytlar yazılır.",
+    "emptyDoc": "Sayfalarınız burada görünür",
+    "emptyDocBody": "Soldan bir şablon seçin ya da yalnızca ihtiyacınızı tanımlayın.",
+    "describeOnLeft": "Konusunu solda tanımlayın.",
+    "describeDeck": "Fikrinizi tanımlayın",
+    "describeDoc": "İhtiyacınızı tanımlayın, örneğin “enzim etkinliği üzerine bir laboratuvar raporu”",
+    "working": "Üzerinde çalışılıyor",
+    "outlineReady": "Taslağınızda {{count}} slayt var",
+    "outlineReadyBody": "Taslak sekmesinde kontrol edin: slaytları yeniden adlandırın, sıralayın veya kaldırın. Sonra yazdırın.",
+    "reviewOutline": "Taslağı incele",
+    "writeSlides": "Slaytları yaz",
+    "outlineJump": "Bir slayta gitmek için tıklayın. Tuval üzerinde düzenleyin.",
+    "notes": "Notlar",
+    "suggest": {
+      "presentation1": "Birinci sınıf biyoloji için fotosenteze giriş",
+      "presentation2": "Okul geri dönüşüm programı sunumu",
+      "presentation3": "Kaynaklarıyla Fransız Devrimi'nin nedenleri",
+      "document1": "Enzim etkinliği ve sıcaklık üzerine bir laboratuvar raporu",
+      "document2": "Sosyal medyanın demokrasiye yardım edip etmediği üzerine bir deneme",
+      "document3": "Kıdemsiz veri analisti pozisyonu için tek sayfalık özgeçmiş"
+    },
+    "templatePreviewNote": "{{name}}: her biri kendi düzeni, görünümü ve resimleriyle {{count}} slayt. Konunuzu soldan anlatın, slaytlar ona göre yazılsın."
+  },
   "kinds": {
     "document": "Belge",
     "presentation": "Sunum"
@@ -18,11 +99,8 @@
     "custom": "Belge"
   },
   "gallery": {
-    "templates": "Şablonla başlayın",
     "blank": "Boş",
-    "blankDesc": "Boş bir sayfa. Aşağıda ne istediğinizi anlatın veya kendiniz yazın.",
     "describe": "Ne istediğinizi anlatın",
-    "promptPlaceholder": "ör. Birinci sınıf biyoloji için fotosentez girişi, 12 slayt",
     "sources": "Belgelerimi kaynak olarak kullan",
     "noSources": "Kitaplığınızda henüz belge yok.",
     "slideCount": "Slayt sayısı",
@@ -30,26 +108,22 @@
     "tone": "Üslup",
     "level": "Okuma düzeyi",
     "create": "Taslağı hazırla",
-    "creating": "Oluşturuluyor…",
     "yourDocs": "Belgeleriniz",
-    "noDocs": "Henüz bir şey yok. Başlamak için bir şablon seçin.",
     "open": "Aç",
     "confirmDelete": "“{{title}}” silinsin mi? Bu işlem geri alınamaz.",
     "delete": "Sil",
-    "stepsLabel": "İlerleme",
-    "steps": {
-      "describe": "Anlat",
-      "outline": "Taslağı incele",
-      "write": "Bölümleri yaz",
-      "export": "Tema ve dışa aktarma"
-    },
-    "type": "Belge türü",
     "sourcesHelp": "Bilgiler ve alıntılar yalnızca bu dosyalardan gelir.",
-    "pages": "{{count}} s.",
-    "writtenWith": "Bu bilgisayarda {{model}} ile yazıldı.",
-    "noModelYet": "Henüz etkin bir model yok. Modeller'den birini seçin.",
-    "theme": "Tema",
-    "themeNote": "Temayı sonradan değiştirmek anında olur ve metninizi asla yeniden yazmaz."
+    "collections": {
+      "core": "Temel",
+      "studio": "Stüdyo",
+      "classic": "Klasik"
+    },
+    "collectionsHelp": {
+      "core": "Her biri kendi görünümüyle, günlük akademik sunumlar.",
+      "studio": "Fotoğraflar ve cesur düzenlerle on tasarım dili.",
+      "classic": "Yalnızca yapılar: aşağıdan bir görünüm seçin."
+    },
+    "previewOf": "{{name}} önizlemesi"
   },
   "tones": {
     "neutral": "Nötr",
@@ -105,8 +179,68 @@
       "description": "Bir konuyla ilgili anahtar terimler ve örnekler içeren net notlar."
     },
     "lecture_slides": {
-      "label": "Ders slaytları",
-      "description": "Konuşmacı notlu bir öğretim sunumu."
+      "label": "Kara tahta dersi",
+      "description": "Projeksiyon için koyu bir tahta ve parlak anahtar terimler, konuşmacı notlarıyla."
+    },
+    "thesis_defense": {
+      "label": "Tez savunması",
+      "description": "Doktora savunması için sakin, tırnaklı yazılı slaytlar: her slaytta tek fikir."
+    },
+    "conference_talk": {
+      "label": "Konferans sunumu",
+      "description": "Arka sıradan okunan büyük yazı ve tek kırmızı vurgu. 10–15 dakikalık sunumlar için."
+    },
+    "classroom_lesson": {
+      "label": "Sınıf dersi",
+      "description": "Sıcak, yuvarlak hatlı ve eğlenceli; ısınmadan çıkış kartına net bir ders akışı."
+    },
+    "project_pitch": {
+      "label": "Proje sunumu",
+      "description": "Yumuşak bir ışıltı üzerinde koyu kartlar; hibe jürisini ya da demo gününü kazanmak için."
+    },
+    "journal_club": {
+      "label": "Makale kulübü",
+      "description": "Bir makaleyi sunmak ve eleştirmek için gazete kâğıdı, tırnaklı başlıklar ve sütun çizgileri."
+    },
+    "visual_story": {
+      "label": "Görsel dosya",
+      "description": "Bir dergi dosyası: büyük fotoğraflar, tırnaklı başlıklar ve alt yazılar."
+    },
+    "architecture_project": {
+      "label": "Modern mimari",
+      "description": "Plan ızgarası üzerinde beton grisi ve pirinç detaylar. Kesin ve sakin."
+    },
+    "documentary": {
+      "label": "Sinematik hikâye",
+      "description": "Koyu tonlu tam sayfa fotoğraflar ve kehribar başlıklar. Her slayt bir sahne."
+    },
+    "swiss_report": {
+      "label": "İsviçre raporu",
+      "description": "Katı bir ızgara, kenara yaslı yazı, dev rakamlar ve üç düz renk."
+    },
+    "field_report": {
+      "label": "Saha raporu",
+      "description": "Yosun, kil ve kum; yumuşak yuvarlak çerçeveli fotoğraflarla."
+    },
+    "luxury_brand": {
+      "label": "Minimal lüks",
+      "description": "Fildişi, mürekkep ve altın ince çizgiler, kemerli fotoğraflar ve bolca boşluk."
+    },
+    "creative_pitch": {
+      "label": "Yaratıcı stüdyo",
+      "description": "Elektrik mavisi, asit yeşili ve pembe çıkartmalar. Bilerek gürültülü."
+    },
+    "data_story": {
+      "label": "Veri hikâyesi",
+      "description": "Bilgi tasarımı: sayı kutucukları, grafikler ve sakin bir renk paleti."
+    },
+    "travel_journal": {
+      "label": "Seyahat ve saha çalışması",
+      "description": "Manzara fotoğrafları, koordinatlar ve saha defteri alt yazıları."
+    },
+    "lab_meeting": {
+      "label": "Laboratuvar toplantısı",
+      "description": "Şekil numaraları, yöntem adımları ve ince çizgilerle araştırma görselleri."
     }
   },
   "editor": {
@@ -176,7 +310,17 @@
     "chart": "Grafik",
     "quote": "Alıntı",
     "section_header": "Bölüm başlığı",
-    "table": "Tablo"
+    "table": "Tablo",
+    "agenda": "Gündem",
+    "statement": "Ana mesaj",
+    "big_number": "Büyük sayı",
+    "kpis": "Temel rakamlar",
+    "steps": "Adımlar",
+    "cards": "Kartlar",
+    "timeline": "Zaman çizelgesi",
+    "image_full": "Tam sayfa resim",
+    "gallery": "Galeri",
+    "closing": "Kapanış"
   },
   "history": {
     "title": "Geçmiş",
@@ -222,7 +366,10 @@
     "diagramRendering": "Diyagram çiziliyor…",
     "image": "Görsel",
     "alt": "Açıklama",
-    "pageBreak": "Sayfa sonu"
+    "pageBreak": "Sayfa sonu",
+    "chooseImage": "Resim seç",
+    "replaceImage": "Resmi değiştir",
+    "uploading": "Ekleniyor…"
   },
   "slash": {
     "title": "Blok ekle",
@@ -278,7 +425,24 @@
       "teacher": "Öğretmen",
       "resume": "Özgeçmiş",
       "editorial": "Dergi",
-      "obsidian": "Obsidyen"
+      "obsidian": "Obsidyen",
+      "ivory": "Fildişi",
+      "chalk": "Tebeşir",
+      "signal": "Sinyal",
+      "meadow": "Çayır",
+      "aurora": "Kutup ışığı",
+      "broadsheet": "Gazete",
+      "lab": "Laboratuvar",
+      "folio": "Folio",
+      "plan": "Plan",
+      "reel": "Makara",
+      "raster": "Izgara",
+      "terra": "Toprak",
+      "atelier": "Atölye",
+      "riot": "Coşku",
+      "metric": "Metrik",
+      "atlas": "Atlas",
+      "lumen": "Lümen"
     },
     "formatHints": {
       "pdf": "Gömülü yazı tipleriyle sabit düzen. Baskı için en iyisi.",
@@ -448,12 +612,36 @@
     "help": "Dal, deneme amaçlı bir kopyadır. Birleştirene kadar özgün belgeniz olduğu gibi kalır."
   },
   "ribbon": {
-    "label": "Şerit",
-    "home": "Giriş",
-    "insert": "Ekle",
-    "design": "Tasarım",
     "newSlide": "Yeni slayt",
     "duplicate": "Slaydı çoğalt",
     "delete": "Slaydı sil"
+  },
+  "assistant": {
+    "writingSlide": "Slayt {{n}}/{{total}} yazılıyor · {{title}}",
+    "writingSection": "Bölüm {{n}}/{{total}} yazılıyor · {{title}}",
+    "stepsDone": "{{first}}, ardından {{count}} adım daha",
+    "seconds": "{{count}} sn",
+    "doneIn": "{{count}} sn'de bitti",
+    "slideChip": "Slayt {{n}} · {{title}}",
+    "on": "{{context}} üzerinde",
+    "outlineReady": "Taslakta {{count}} slayt var. Gözden geçirin ya da slaytları şimdi yazın.",
+    "written": "{{count}} slaydınız hazır. Düzenlemek için bir slayda tıklayın ya da neyi değiştireceğimi söyleyin.",
+    "stopped": "Durduruldu. Şimdiye kadar yazılanlar korunuyor.",
+    "proposal": "Yeni sürüm burada. Siz kabul edene kadar hiçbir şey değişmez.",
+    "accept": "Kabul et",
+    "applied": "Uygulandı. Geri alabilirsiniz.",
+    "discarded": "Vazgeçildi. Hiçbir şey değişmedi.",
+    "checkSpelling": "Yazımı denetle",
+    "proofFound": "Düzeltilecek {{count}} şey buldum.",
+    "fix": "Düzelt",
+    "skip": "Atla",
+    "fixAll": "Tümünü düzelt ({{count}})",
+    "translateTo": "{{language}} diline çevir",
+    "adjust": "Ton, uzunluk ve düzey",
+    "applyAdjust": "Uygula",
+    "placeholderSlide": "Bu slaytta bir değişiklik isteyin",
+    "helloWritten": "Ne değişsin?",
+    "helloWrittenBody": "Bir slayt seçin, sonra neyin değişeceğini söyleyin ya da hızlı bir işlem kullanın. Her değişikliği uygulanmadan önce gözden geçirirsiniz.",
+    "rewriting": "Yeniden yazılıyor: {{context}}"
   }
 }

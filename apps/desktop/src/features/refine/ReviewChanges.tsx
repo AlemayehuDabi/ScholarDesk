@@ -33,7 +33,7 @@ export function ReviewChanges({ proposal, problem, onApply, onDiscard, onRetry }
       {none && <p role="status" className="text-sm text-muted">{t("refine.nothingChanged")}</p>}
       <ol className="space-y-2">
         {proposal.changes.map((c, i) => (
-          <li key={c.blockId} className="rounded-xl border border-border bg-bg p-3">
+          <li key={c.blockId} className="rounded-card bg-quiet p-3">
             <label className="mb-2 flex items-center gap-2 text-[13px] font-medium text-text-2">
               <input type="checkbox" className="accent-accent" checked={picked.has(c.blockId)} onChange={() => toggle(c.blockId)} aria-label={t("refine.acceptChange", { n: i + 1 })} />
               {t("refine.change", { n: i + 1 })} · {t(`refine.blockType.${c.before.type}`, { defaultValue: c.before.type })}

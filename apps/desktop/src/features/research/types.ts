@@ -6,7 +6,7 @@ export interface Paper {
 }
 export interface Provider { key: string; label: string; needsKey: boolean }
 export interface OnlineStatus { enabled: boolean; providers: Provider[]; pending: number; contactEmailSet: boolean }
-export interface SearchResult { papers: Paper[]; errors: Record<string, string> }
+export interface SearchResult { papers: Paper[]; errors: Record<string, string>; offline?: boolean }
 export interface QueueItem {
   id: string; kind: "search" | "download"; payload: Record<string, unknown>; status: "pending" | "running" | "done" | "error";
   error: string | null; result: (Partial<SearchResult> & { docId?: string; title?: string }) | null; attempts: number; createdAt: string;

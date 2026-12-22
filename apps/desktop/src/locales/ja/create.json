@@ -1,6 +1,87 @@
 {
-  "title": "ドキュメントを作成",
-  "subtitle": "必要なものを説明してください。文章を書く前に、構成を確認できます。",
+  "hub": {
+    "title": "何を作りますか？",
+    "subtitle": "ScholarDesk は 2 種類の作品を作成します。どちらかを選び、内容を説明し、テンプレートを選んで結果を編集しましょう。",
+    "carousel": "作品の種類",
+    "slideLabel": "{{name}}、{{total}} 件中 {{n}} 件目",
+    "templatesCount": "テンプレート {{count}} 件",
+    "savedHere": "このコンピューターに保存済み",
+    "noDocs": "まだ何もありません。プレゼンテーションか文書を選んで始めましょう。",
+    "edited": "{{kind}}、{{date}} に編集",
+    "more": "{{title}} のその他の操作",
+    "presentation": {
+      "body": "授業、講演、ピッチ用のスライド。グラフ、発表者ノート、いつでも切り替えられるテーマ付き。",
+      "cta": "新しいプレゼンテーション"
+    },
+    "document": {
+      "body": "レポート、エッセイ、履歴書、手紙など。見出し、表、グラフ、自分のファイルからの引用付き。",
+      "cta": "新しい文書"
+    },
+    "sample": {
+      "howTitle": "しくみ",
+      "how1": "光を吸収する",
+      "how2": "水が分解される",
+      "how3": "糖がつくられる",
+      "numberTitle": "覚えておきたい数字",
+      "numberCap": "例題のあとでより多く覚えていた学生",
+      "pitchTitle": "農村のためのソーラーキオスク",
+      "pitchSub": "ピッチ、2027 年 3 月",
+      "lessonTitle": "光合成",
+      "lessonSub": "生物学 101、第 3 週",
+      "reportTitle": "川の水質"
+    }
+  },
+  "studio": {
+    "back": "作成",
+    "panel": "アシスタントとデザイン",
+    "assistant": "アシスタント",
+    "outline": "アウトライン",
+    "design": "デザイン",
+    "template": "テンプレート",
+    "blankDeck": "空のアウトラインから始めます。",
+    "privacy": "このコンピューターで作成されます。文書が外に出ることはありません。",
+    "untitledDeck": "無題のプレゼンテーション",
+    "untitledDoc": "無題の文書",
+    "notSaved": "未保存",
+    "helloDeck": "プレゼンテーションのテーマは何ですか？",
+    "helloDoc": "何を書く必要がありますか？",
+    "helloBody": "1 文で説明してください。テンプレートを選び、自分の文書を出典として追加し、あとから何でも変更できます。",
+    "startBlank": "または白紙から自分で書く",
+    "startWith": "テンプレートから始める",
+    "seeAll": "すべて表示",
+    "slides": "スライド {{count}} 枚",
+    "words": "約 {{count}} 語",
+    "remove": "削除",
+    "noOutline": "まだアウトラインはありません",
+    "noOutlineDeck": "アシスタントタブでアイデアを説明すると、ここにアウトラインが表示されます。",
+    "noOutlineDoc": "アシスタントタブで必要なものを説明すると、ここにセクションが表示されます。",
+    "canvas": "キャンバス",
+    "slideStrip": "スライド",
+    "emptyDeck": "ここにスライドが表示されます",
+    "emptyDeckBody": "アイデアを説明し、テーマを選んで始めましょう。",
+    "emptyDeckPlanning": "まずアウトラインが表示され、そのあとスライドが作成されます。",
+    "emptyDoc": "ここにページが表示されます",
+    "emptyDocBody": "左でテンプレートを選ぶか、必要なものを説明してください。",
+    "describeOnLeft": "左で内容を説明してください。",
+    "describeDeck": "アイデアを説明",
+    "describeDoc": "必要なものを説明してください（例：「酵素の活性に関する実験レポート」）",
+    "working": "作業中",
+    "outlineReady": "アウトラインにはスライドが {{count}} 枚あります",
+    "outlineReadyBody": "アウトラインで確認し、スライドの名前変更・並べ替え・削除をしてから作成しましょう。",
+    "reviewOutline": "アウトラインを確認",
+    "writeSlides": "スライドを作成",
+    "outlineJump": "スライドをクリックすると移動します。キャンバスで編集できます。",
+    "notes": "ノート",
+    "suggest": {
+      "presentation1": "大学 1 年生向け生物学：光合成入門",
+      "presentation2": "学校のリサイクル計画のピッチ",
+      "presentation3": "フランス革命の原因（出典付き）",
+      "document1": "酵素の活性と温度に関する実験レポート",
+      "document2": "SNS は民主主義に役立つかを論じるエッセイ",
+      "document3": "ジュニアデータアナリスト職向けの 1 ページ履歴書"
+    },
+    "templatePreviewNote": "{{name}}：レイアウト、デザイン、写真がそろった {{count}} 枚のスライド。左でテーマを説明すると、それに合わせて書かれます。"
+  },
   "kinds": {
     "document": "ドキュメント",
     "presentation": "プレゼンテーション"
@@ -18,11 +99,8 @@
     "custom": "ドキュメント"
   },
   "gallery": {
-    "templates": "テンプレートから始める",
     "blank": "白紙",
-    "blankDesc": "空白のページです。下に内容を説明するか、自分で書いてください。",
     "describe": "内容を説明してください",
-    "promptPlaceholder": "例：大学1年生向け生物学の光合成の入門、スライド12枚",
     "sources": "自分のドキュメントを出典として使う",
     "noSources": "ライブラリにドキュメントがまだありません。",
     "slideCount": "スライド数",
@@ -30,26 +108,22 @@
     "tone": "トーン",
     "level": "読解レベル",
     "create": "構成を作成",
-    "creating": "作成中…",
     "yourDocs": "ドキュメント",
-    "noDocs": "まだありません。テンプレートを選んで始めましょう。",
     "open": "開く",
     "confirmDelete": "「{{title}}」を削除しますか？この操作は取り消せません。",
     "delete": "削除",
-    "stepsLabel": "進行状況",
-    "steps": {
-      "describe": "説明",
-      "outline": "構成を確認",
-      "write": "セクションを執筆",
-      "export": "テーマとエクスポート"
-    },
-    "type": "ドキュメントの種類",
     "sourcesHelp": "事実と引用は、これらのファイルからのみ取り込まれます。",
-    "pages": "{{count}}ページ",
-    "writtenWith": "このコンピューター上で{{model}}を使って作成されました。",
-    "noModelYet": "有効なモデルがまだありません。モデルで選択してください。",
-    "theme": "テーマ",
-    "themeNote": "テーマはあとからすぐに切り替えられ、文章が書き換えられることはありません。"
+    "collections": {
+      "core": "定番",
+      "studio": "スタジオ",
+      "classic": "クラシック"
+    },
+    "collectionsHelp": {
+      "core": "日常的な学術プレゼン。それぞれに独自のデザイン。",
+      "studio": "写真と大胆なレイアウトを備えた10のデザイン言語。",
+      "classic": "構成のみ。下からデザインを選べます。"
+    },
+    "previewOf": "{{name}} のプレビュー"
   },
   "tones": {
     "neutral": "中立",
@@ -105,8 +179,68 @@
       "description": "重要用語と例を含む、トピックの分かりやすいノート。"
     },
     "lecture_slides": {
-      "label": "講義スライド",
-      "description": "スピーカーノート付きの講義用スライド。"
+      "label": "黒板講義",
+      "description": "プロジェクター向けの暗い黒板と明るいキーワード。スピーカーノート付き。"
+    },
+    "thesis_defense": {
+      "label": "学位論文の口頭試問",
+      "description": "博士審査向けの落ち着いたセリフ体スライド。1枚に1つのアイデア。"
+    },
+    "conference_talk": {
+      "label": "学会発表",
+      "description": "後ろの席からも読める大きな文字と赤いアクセント1色。10〜15分の発表向け。"
+    },
+    "classroom_lesson": {
+      "label": "授業",
+      "description": "温かく丸みのある楽しいデザイン。ウォームアップから振り返りまで流れが明確。"
+    },
+    "project_pitch": {
+      "label": "プロジェクトピッチ",
+      "description": "柔らかな光に暗いカード。助成金審査やデモデイで選ばれるために。"
+    },
+    "journal_club": {
+      "label": "ジャーナルクラブ",
+      "description": "論文の紹介と批評のための新聞紙風の質感、セリフ体の見出し、段組みの罫線。"
+    },
+    "visual_story": {
+      "label": "ビジュアル特集",
+      "description": "雑誌の特集のように。大きな写真、セリフ体の見出し、キャプション。"
+    },
+    "architecture_project": {
+      "label": "モダン建築",
+      "description": "図面のグリッドにコンクリートグレーと真鍮のディテール。精密で静か。"
+    },
+    "documentary": {
+      "label": "シネマティック・ストーリー",
+      "description": "暗いグレーディングの全面写真と琥珀色のタイトル。1枚ごとにひとつの場面。"
+    },
+    "swiss_report": {
+      "label": "スイス・レポート",
+      "description": "厳格なグリッド、片寄せの文字、大きな数字、3つのフラットな色。"
+    },
+    "field_report": {
+      "label": "フィールドレポート",
+      "description": "苔、粘土、砂の色。やわらかな角丸の枠に写真。"
+    },
+    "luxury_brand": {
+      "label": "ミニマル・ラグジュアリー",
+      "description": "アイボリー、インク、金の細線、アーチ形の写真とたっぷりの余白。"
+    },
+    "creative_pitch": {
+      "label": "クリエイティブ・スタジオ",
+      "description": "エレクトリックブルー、アシッドグリーン、ピンクのステッカー。わざと派手に。"
+    },
+    "data_story": {
+      "label": "データストーリー",
+      "description": "インフォメーションデザイン。数値タイル、グラフ、落ち着いた配色。"
+    },
+    "travel_journal": {
+      "label": "旅とフィールドワーク",
+      "description": "風景写真、座標、フィールドノート風のキャプション。"
+    },
+    "lab_meeting": {
+      "label": "ラボミーティング",
+      "description": "図番号、手法のステップ、細い罫線を備えた研究画像。"
     }
   },
   "editor": {
@@ -176,7 +310,17 @@
     "chart": "グラフ",
     "quote": "引用",
     "section_header": "セクション見出し",
-    "table": "表"
+    "table": "表",
+    "agenda": "アジェンダ",
+    "statement": "ステートメント",
+    "big_number": "大きな数字",
+    "kpis": "主要な数値",
+    "steps": "ステップ",
+    "cards": "カード",
+    "timeline": "タイムライン",
+    "image_full": "全面写真",
+    "gallery": "ギャラリー",
+    "closing": "クロージング"
   },
   "history": {
     "title": "履歴",
@@ -222,7 +366,10 @@
     "diagramRendering": "図を描画中…",
     "image": "画像",
     "alt": "説明",
-    "pageBreak": "改ページ"
+    "pageBreak": "改ページ",
+    "chooseImage": "画像を選ぶ",
+    "replaceImage": "画像を置き換える",
+    "uploading": "追加しています…"
   },
   "slash": {
     "title": "ブロックを挿入",
@@ -278,7 +425,24 @@
       "teacher": "ティーチャー",
       "resume": "履歴書",
       "editorial": "エディトリアル",
-      "obsidian": "オブシディアン"
+      "obsidian": "オブシディアン",
+      "ivory": "アイボリー",
+      "chalk": "チョーク",
+      "signal": "シグナル",
+      "meadow": "メドウ",
+      "aurora": "オーロラ",
+      "broadsheet": "ブロードシート",
+      "lab": "ラボ",
+      "folio": "フォリオ",
+      "plan": "プラン",
+      "reel": "リール",
+      "raster": "ラスター",
+      "terra": "テラ",
+      "atelier": "アトリエ",
+      "riot": "ライオット",
+      "metric": "メトリック",
+      "atlas": "アトラス",
+      "lumen": "ルーメン"
     },
     "formatHints": {
       "pdf": "フォントを埋め込んだ固定レイアウト。印刷に最適です。",
@@ -448,12 +612,36 @@
     "help": "ブランチは試用のコピーです。マージするまで、元のドキュメントはそのまま残ります。"
   },
   "ribbon": {
-    "label": "リボン",
-    "home": "ホーム",
-    "insert": "挿入",
-    "design": "デザイン",
     "newSlide": "新しいスライド",
     "duplicate": "スライドを複製",
     "delete": "スライドを削除"
+  },
+  "assistant": {
+    "writingSlide": "スライド {{n}}/{{total}} を作成中 · {{title}}",
+    "writingSection": "セクション {{n}}/{{total}} を作成中 · {{title}}",
+    "stepsDone": "{{first}}、ほか {{count}} 件",
+    "seconds": "{{count}}秒",
+    "doneIn": "{{count}}秒で完了",
+    "slideChip": "スライド {{n}} · {{title}}",
+    "on": "{{context}} に対して",
+    "outlineReady": "アウトラインには {{count}} 枚のスライドがあります。確認するか、今すぐスライドを作成してください。",
+    "written": "{{count}} 枚のスライドができました。スライドをクリックして編集するか、変更したい点を教えてください。",
+    "stopped": "停止しました。ここまでに作成した内容は残ります。",
+    "proposal": "新しいバージョンです。承認するまで何も変わりません。",
+    "accept": "承認",
+    "applied": "適用しました。元に戻せます。",
+    "discarded": "破棄しました。何も変更されていません。",
+    "checkSpelling": "スペルチェック",
+    "proofFound": "修正点が {{count}} 件見つかりました。",
+    "fix": "修正",
+    "skip": "スキップ",
+    "fixAll": "すべて修正（{{count}}）",
+    "translateTo": "{{language}}に翻訳",
+    "adjust": "トーン・長さ・レベル",
+    "applyAdjust": "適用",
+    "placeholderSlide": "このスライドの変更を依頼",
+    "helloWritten": "何を変えますか？",
+    "helloWrittenBody": "スライドを選び、変更点を伝えるかクイック操作を使ってください。すべての変更は適用前に確認できます。",
+    "rewriting": "書き直し中: {{context}}"
   }
 }

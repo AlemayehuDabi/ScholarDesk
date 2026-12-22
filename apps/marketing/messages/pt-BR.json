@@ -115,10 +115,7 @@
     "docs": "Documentação"
   },
   "backCover": {
-    "title": [
-      "Baixe uma vez.",
-      "Fica com você."
-    ],
+    "title": ["Baixe uma vez.", "Fica com você."],
     "lead": "Gratuito para Windows, macOS e Linux. Depois da instalação, funciona sem internet, pelo tempo que você quiser.",
     "windows": "Baixar para Windows"
   },
@@ -259,12 +256,7 @@
       "progress": "Questão 7 de 20",
       "question": "Em dias quentes e secos, por que a fotorrespiração aumenta nas plantas C3?",
       "optionsLabel": "Respostas",
-      "letters": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
+      "letters": ["A", "B", "C", "D"],
       "options": [
         "A folha fica sem clorofila",
         "Os estômatos fechados deixam o oxigênio se acumular dentro da folha",
@@ -281,7 +273,7 @@
       "closing": "Isso. A água é dividida, o que devolve os elétrons. Essa etapa também libera um gás que nós respiramos. Qual? <chip>slide 3</chip>"
     },
     "matrix": {
-      "label": "Matriz de literatura, rola para os lados",
+      "label": "Matriz de literatura",
       "columns": [
         "Artigo",
         "Pergunta",
@@ -364,14 +356,7 @@
     },
     "board": {
       "codeLabel": "Código da turma K 7 M, 2 Q X",
-      "names": [
-        "Amina",
-        "Yonas",
-        "Claire",
-        "Omar",
-        "Leïla",
-        "Mateo"
-      ],
+      "names": ["Amina", "Yonas", "Claire", "Omar", "Leïla", "Mateo"],
       "answering": "Recebendo uma resposta",
       "next": "Próximo da fila",
       "second": "Segundo da fila",
@@ -392,10 +377,8 @@
   },
   "landing": {
     "hero": {
-      "title": [
-        "Pergunte ao seu livro.",
-        "Veja a página."
-      ],
+      "title": ["Pergunte ao seu livro.", "Veja a página."],
+      "eyebrow": "Grátis · Funciona offline · Código aberto",
       "lead": "O ScholarDesk é um app de estudo e escrita com a IA embutida. Ele roda no seu próprio computador, então funciona sem internet e seus arquivos ficam com você.",
       "download": "Baixar para Windows",
       "see": "Veja o que ele faz",
@@ -411,10 +394,7 @@
           {
             "source": "Biologia Vegetal, capítulo 3",
             "page": "página 3",
-            "running": [
-              "Biologia Vegetal",
-              "Capítulo 3"
-            ],
+            "running": ["Biologia Vegetal", "Capítulo 3"],
             "heading": "3.3 O ciclo de Calvin",
             "before": "O ciclo de Calvin tem três fases. Na fixação do carbono, a enzima rubisco liga o dióxido de carbono ao açúcar de cinco carbonos ribulose bifosfato (RuBP). <mark>O produto instável de seis carbonos se divide imediatamente em duas moléculas de 3-fosfoglicerato (3-PGA).</mark>",
             "caption": "Figura 3.4. As três fases do ciclo de Calvin.",
@@ -424,10 +404,7 @@
           {
             "source": "Biologia Vegetal, capítulo 3",
             "page": "página 5",
-            "running": [
-              "Biologia Vegetal",
-              "Capítulo 3"
-            ],
+            "running": ["Biologia Vegetal", "Capítulo 3"],
             "heading": "3.5 Plantas C4",
             "before": "As plantas C4 reduzem a fotorrespiração separando no espaço a captura de carbono do ciclo de Calvin. <mark>Nas células do mesofilo, a enzima PEP carboxilase fixa o dióxido de carbono em um composto de quatro carbonos, o oxaloacetato.</mark>",
             "caption": "Figura 3.7. Corte transversal de uma folha de milho. As células da bainha do feixe formam um anel ao redor de cada nervura.",
@@ -437,10 +414,7 @@
           {
             "source": "A evolução da fotossíntese C4",
             "page": "página 3",
-            "running": [
-              "M. Sandoval",
-              "Plant Evolution Review, 2004"
-            ],
+            "running": ["M. Sandoval", "Plant Evolution Review, 2004"],
             "heading": "Resultados e discussão",
             "before": "O baixo nível de dióxido de carbono atmosférico, combinado com calor e aridez, favoreceu a origem da fotossíntese C4. A maioria das linhagens surgiu nos últimos 30 milhões de anos, depois que os níveis de dióxido de carbono caíram.",
             "caption": "Figura 2. Linhagens C4 por idade estimada, em milhões de anos.",
@@ -451,22 +425,10 @@
         "figures": {
           "calvin": {
             "alt": "O ciclo de Calvin em três fases",
-            "name": [
-              "Ciclo de",
-              "Calvin"
-            ],
-            "fixation": [
-              "Fixação do carbono",
-              "produz 3-PGA"
-            ],
-            "reduction": [
-              "Redução",
-              "usa ATP"
-            ],
-            "regeneration": [
-              "Regeneração",
-              "o ATP refaz a RuBP"
-            ]
+            "name": ["Ciclo de", "Calvin"],
+            "fixation": ["Fixação do carbono", "produz 3-PGA"],
+            "reduction": ["Redução", "usa ATP"],
+            "regeneration": ["Regeneração", "o ATP refaz a RuBP"]
           },
           "leaf": {
             "alt": "Corte transversal de uma folha de milho: células da bainha do feixe formam um anel ao redor de cada nervura, cercadas por células do mesofilo",
@@ -500,11 +462,7 @@
     "problem": {
       "title": "Boas ferramentas de IA não deveriam depender de boa internet.",
       "lead": "A maioria exige uma conexão rápida, um pagamento mensal e uma cópia dos seus arquivos. Isso deixa de fora muitos estudantes, professores e pesquisadores.",
-      "columns": [
-        "O quê",
-        "Um site de IA comum",
-        "ScholarDesk"
-      ],
+      "columns": ["O quê", "Um site de IA comum", "ScholarDesk"],
       "rows": [
         {
           "label": "Conexão",
@@ -532,6 +490,11 @@
           "ours": "Um PDF, arquivo Word ou apresentação com design pronto"
         }
       ]
+    },
+    "contents": {
+      "label": "Sumário",
+      "title": "Um só app para o trabalho inteiro.",
+      "link": "Todos os recursos"
     },
     "create": {
       "title": "Escreva uma vez. Vista de dez jeitos.",
@@ -672,31 +635,7 @@
       ]
     },
     "languages": {
-      "title": "English, français, العربية.",
-      "lead": "O app inteiro está traduzido. Em árabe, cada tela é organizada da direita para a esquerda.",
-      "shots": {
-        "fr": "A tela inicial do ScholarDesk em francês",
-        "en": "A tela inicial do ScholarDesk em inglês",
-        "ar": "A tela inicial do ScholarDesk em árabe, organizada da direita para a esquerda"
-      },
-      "comforts": [
-        {
-          "title": "Texto maior",
-          "body": "Ajuste tudo de 90 a 150 por cento."
-        },
-        {
-          "title": "Fonte para dislexia",
-          "body": "Um único botão, em todo o app."
-        },
-        {
-          "title": "Só com o teclado",
-          "body": "Pressione <kbd>Ctrl</kbd> <kbd>K</kbd> e todas as ações estão ali."
-        },
-        {
-          "title": "Claro e escuro",
-          "body": "Segue o seu sistema, ou escolha um."
-        }
-      ]
+      "label": "Doze idiomas, incluindo escrita da direita para a esquerda"
     },
     "openSource": {
       "title": "Código aberto, para você poder conferir tudo isso.",
@@ -822,10 +761,7 @@
     "prompt": {
       "label": "Você escreve",
       "text": "Um relatório de laboratório comparando a fixação de carbono no milho e no trigo à medida que a temperatura sobe. Use o PDF do meu capítulo 3 e o artigo de Sandoval.",
-      "sources": [
-        "Biologia Vegetal, capítulo 3",
-        "A evolução da fotossíntese C4"
-      ]
+      "sources": ["Biologia Vegetal, capítulo 3", "A evolução da fotossíntese C4"]
     },
     "outline": {
       "label": "O ScholarDesk propõe",
@@ -1019,15 +955,7 @@
       "lead": "Diga o quanto você sabia cada cartão. Os difíceis voltam amanhã, os fáceis em umas duas semanas. Uma sessão curta por dia basta.",
       "week": "Revisões desta semana",
       "chartAlt": "Revisões por dia nesta semana, com o pico na quinta-feira, com 22",
-      "days": [
-        "Qui",
-        "Sex",
-        "Sáb",
-        "Dom",
-        "Seg",
-        "Ter",
-        "Hoje"
-      ],
+      "days": ["Qui", "Sex", "Sáb", "Dom", "Seg", "Ter", "Hoje"],
       "streak": "Uma sequência de 11 dias e dois tópicos que precisam de reforço: fotorrespiração e ciclo de Calvin."
     },
     "exam": {
@@ -1060,12 +988,7 @@
     "tables": {
       "title": "Tire os números do PDF.",
       "lead": "O ScholarDesk encontra as tabelas de um artigo e as transforma em linhas que você pode abrir em uma planilha.",
-      "columns": [
-        "Temperatura",
-        "Milho (C4)",
-        "Trigo (C3)",
-        "Diferença"
-      ],
+      "columns": ["Temperatura", "Milho (C4)", "Trigo (C3)", "Diferença"],
       "unit": "{value} °C",
       "found": "Encontrada na página 2",
       "save": "Salvar como CSV"
@@ -1167,37 +1090,17 @@
     "travels": {
       "title": "O que viaja pela sala",
       "lead": "Preferimos que você saiba exatamente, então aqui está.",
-      "columns": [
-        "O quê",
-        "Dispositivo do aluno",
-        "Computador do professor"
-      ],
+      "columns": ["O quê", "Dispositivo do aluno", "Computador do professor"],
       "rows": [
-        [
-          "Arquivos e biblioteca",
-          "Ficam aqui",
-          "Nunca enviados"
-        ],
-        [
-          "Documentos, flashcards e pontuações",
-          "Ficam aqui",
-          "Nunca enviados"
-        ],
-        [
-          "Perguntas",
-          "Escritas aqui",
-          "Enviadas, para serem respondidas"
-        ],
+        ["Arquivos e biblioteca", "Ficam aqui", "Nunca enviados"],
+        ["Documentos, flashcards e pontuações", "Ficam aqui", "Nunca enviados"],
+        ["Perguntas", "Escritas aqui", "Enviadas, para serem respondidas"],
         [
           "Trechos curtos de um arquivo",
           "Escolhidos aqui",
           "Enviados com a pergunta que precisa deles"
         ],
-        [
-          "Nome do aluno",
-          "Digitado aqui",
-          "Exibido na lista da turma"
-        ]
+        ["Nome do aluno", "Digitado aqui", "Exibido na lista da turma"]
       ],
       "note": "O tráfego da sala de aula não é criptografado na rede, e qualquer pessoa com o código pode entrar. Compartilhe o código somente com a sua turma."
     },
@@ -1259,22 +1162,10 @@
     "needs": {
       "title": "O que você precisa",
       "rows": [
-        [
-          "Memória",
-          "8 GB recomendados"
-        ],
-        [
-          "Placa de vídeo",
-          "Não é necessária; é usada se você tiver uma"
-        ],
-        [
-          "Espaço livre",
-          "Cerca de 1 GB, mais 1 a 9 GB para um modelo"
-        ],
-        [
-          "Internet",
-          "Somente para os downloads"
-        ]
+        ["Memória", "8 GB recomendados"],
+        ["Placa de vídeo", "Não é necessária; é usada se você tiver uma"],
+        ["Espaço livre", "Cerca de 1 GB, mais 1 a 9 GB para um modelo"],
+        ["Internet", "Somente para os downloads"]
       ]
     },
     "offline": {
@@ -1418,11 +1309,7 @@
     "menu": [
       {
         "title": "Comece aqui",
-        "items": [
-          "Primeiros passos",
-          "Instalar a partir de um pen drive",
-          "Escolher um modelo"
-        ]
+        "items": ["Primeiros passos", "Instalar a partir de um pen drive", "Escolher um modelo"]
       },
       {
         "title": "Use",
@@ -1435,16 +1322,11 @@
       },
       {
         "title": "Na escola",
-        "items": [
-          "Sala de aula"
-        ]
+        "items": ["Sala de aula"]
       },
       {
         "title": "Ajuda",
-        "items": [
-          "Solução de problemas",
-          "Backups e o cofre"
-        ]
+        "items": ["Solução de problemas", "Backups e o cofre"]
       }
     ],
     "setup": {
@@ -1469,27 +1351,15 @@
     },
     "next": {
       "title": "O que fazer a seguir",
-      "columns": [
-        "Quero",
-        "Abrir"
-      ],
+      "columns": ["Quero", "Abrir"],
       "rows": [
-        [
-          "Revisar para uma prova",
-          "Estudar, depois Flashcards ou Quizzes"
-        ],
+        ["Revisar para uma prova", "Estudar, depois Flashcards ou Quizzes"],
         [
           "Escrever um relatório, ensaio ou slides",
           "Criar, depois descrever ou escolher um modelo"
         ],
-        [
-          "Melhorar um parágrafo",
-          "Criar, selecionar o texto e depois Refinar"
-        ],
-        [
-          "Comparar artigos",
-          "Pesquisar, depois Matriz de literatura"
-        ]
+        ["Melhorar um parágrafo", "Criar, selecionar o texto e depois Refinar"],
+        ["Comparar artigos", "Pesquisar, depois Matriz de literatura"]
       ]
     },
     "keys": {
@@ -1534,9 +1404,7 @@
           },
           {
             "title": "Ensinar",
-            "items": [
-              "Modo Sala de aula com código de acesso e fila justa"
-            ]
+            "items": ["Modo Sala de aula com código de acesso e fila justa"]
           },
           {
             "title": "Em todo lugar",
@@ -1607,12 +1475,7 @@
   "compare": {
     "title": "O ScholarDesk é para você?",
     "lead": "Ele é muito bom em algumas coisas e pior em outras. Veja como ele se compara aos dois tipos de ferramenta em que as pessoas costumam pensar.",
-    "columns": [
-      "O quê",
-      "ScholarDesk",
-      "Sites de IA",
-      "Apps de notas com IA"
-    ],
+    "columns": ["O quê", "ScholarDesk", "Sites de IA", "Apps de notas com IA"],
     "rows": [
       [
         "Funciona offline",
@@ -1632,18 +1495,8 @@
         "Os servidores da empresa",
         "Geralmente os servidores da empresa"
       ],
-      [
-        "Cita a página",
-        "<b>Sim, e a abre</b>",
-        "Alguns citam",
-        "Alguns apontam para a nota"
-      ],
-      [
-        "PDF, Word ou slides prontos",
-        "<b>Sim, em 10 temas</b>",
-        "Varia",
-        "Exportação básica"
-      ],
+      ["Cita a página", "<b>Sim, e a abre</b>", "Alguns citam", "Alguns apontam para a nota"],
+      ["PDF, Word ou slides prontos", "<b>Sim, em 10 temas</b>", "Varia", "Exportação básica"],
       [
         "Flashcards e provas cronometradas",
         "<b>Integrados</b>",
@@ -1656,18 +1509,8 @@
         "<b>Muito mais amplo</b>",
         "<b>Mais amplo</b>"
       ],
-      [
-        "Velocidade",
-        "Depende do seu computador",
-        "<b>Rápido</b>",
-        "<b>Rápido</b>"
-      ],
-      [
-        "No seu celular",
-        "Não",
-        "<b>Sim</b>",
-        "<b>Sim</b>"
-      ]
+      ["Velocidade", "Depende do seu computador", "<b>Rápido</b>", "<b>Rápido</b>"],
+      ["No seu celular", "Não", "<b>Sim</b>", "<b>Sim</b>"]
     ],
     "yes": {
       "title": "Escolha o ScholarDesk se",
@@ -1770,11 +1613,7 @@
     },
     "built": {
       "title": "Construído com",
-      "columns": [
-        "Projeto",
-        "Usado para",
-        "Licença"
-      ],
+      "columns": ["Projeto", "Usado para", "Licença"],
       "uses": {
         "llama": "Executar o modelo de IA",
         "typst": "Gerar PDFs",

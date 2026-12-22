@@ -2,6 +2,7 @@ import { GraduationCap } from "lucide-react";
 import { COMMANDS } from "@/lib/commands";
 import { FEATURES } from "../registry";
 import { Flashcards } from "./Flashcards";
+import { useRecentStudy } from "./hooks";
 import { Overview } from "./Overview";
 import { AttemptView, QuizRunner } from "./QuizRunner";
 import { Quizzes } from "./Quizzes";
@@ -11,7 +12,7 @@ import { Tutor } from "./Tutor";
 
 FEATURES.register({
   id: "study", order: 40,
-  nav: { to: "/study", labelKey: "nav.study", icon: GraduationCap },
+  nav: { to: "/study", labelKey: "nav.study", icon: GraduationCap, useRecent: useRecentStudy },
   routes: [{
     path: "study", element: <StudyLayout />,
     children: [

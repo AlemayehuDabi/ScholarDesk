@@ -4,15 +4,26 @@ import type { ReactNode } from "react";
 export function SectionHead({
   title,
   lead,
+  eyebrow,
   children,
 }: {
   title: string;
   lead: string;
+  /** A label above the headline, usually a chapter number. */
+  eyebrow?: ReactNode;
   children?: ReactNode;
 }) {
+  const heading = <h2 className="heading-2">{title}</h2>;
   return (
     <div className="section-head">
-      <h2 className="heading-2">{title}</h2>
+      {eyebrow ? (
+        <div>
+          {eyebrow}
+          {heading}
+        </div>
+      ) : (
+        heading
+      )}
       {children ? (
         <div className="stack">
           <p className="lead">{lead}</p>

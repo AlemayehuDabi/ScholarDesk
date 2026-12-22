@@ -13,8 +13,11 @@
     "packs": "Packs de connaissances",
     "settings": "Paramètres",
     "chat": "Discussion",
-    "recent": "Récents",
-    "system": "Sur cet ordinateur"
+    "system": "Sur cet ordinateur",
+    "search": "Rechercher",
+    "workspace": "Espace de travail",
+    "newChat": "Nouvelle discussion",
+    "recentIn": "Récents dans {{area}}"
   },
   "actions": {
     "commandPalette": "Rechercher une action…",
@@ -38,7 +41,8 @@
     "connecting": "Démarrage du moteur…",
     "offline": "Mode hors ligne",
     "online": "Recherche en ligne activée",
-    "private": "Rien ne quitte cet ordinateur"
+    "private": "Rien ne quitte cet ordinateur",
+    "onlineShort": "En ligne"
   },
   "settings": {
     "title": "Paramètres",
@@ -50,7 +54,7 @@
     "textSize": "Taille du texte",
     "dyslexiaFont": "Police adaptée à la dyslexie",
     "online": "Recherche en ligne",
-    "onlineHelp": "Désactivée par défaut. Seules les requêtes de recherche sortent ; vos documents ne quittent jamais cet appareil.",
+    "onlineHelp": "Activée par défaut. Seules les requêtes de recherche sortent ; vos documents ne quittent jamais cet appareil. Sans internet, tout le reste continue de fonctionner hors ligne.",
     "contactEmail": "Adresse e-mail de contact (facultatif)",
     "contactEmailHelp": "Certaines bases gratuites demandent une adresse de contact pour vous joindre si un programme se comporte mal. Elle n’est envoyée que si la recherche en ligne est activée."
   },

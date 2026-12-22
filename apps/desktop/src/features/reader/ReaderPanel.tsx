@@ -66,13 +66,13 @@ function Notes({ docId, annotations, onGoToPage }: { docId: string; annotations:
     <div className="space-y-3">
       <ul className="space-y-3">
         {annotations.map((a) => (
-          <li key={a.id} className="rounded-xl border border-border p-3 text-sm">
+          <li key={a.id} className="rounded-card bg-quiet p-3 text-sm">
             <div className="mb-1 flex items-center justify-between text-xs text-muted">
               <button type="button" className="rounded border border-brass-rule bg-brass-wash px-1.5 font-medium text-brass-ink hover:border-brass" onClick={() => a.page && onGoToPage(a.page)}>{a.page ? `p. ${a.page}` : ""}</button>
               <button type="button" aria-label={t("deleteNote")} onClick={() => void remove(a)} className="hover:text-danger"><Trash2 className="size-3.5" /></button>
             </div>
             <blockquote className="read border-s-2 border-brass ps-3 text-[1.02rem] italic">{a.quote}</blockquote>
-            <input aria-label={t("notePlaceholder")} placeholder={t("notePlaceholder")} defaultValue={a.note} onBlur={(e) => { if (e.target.value !== a.note) void update(a, e.target.value); }} className="mt-2 h-8 w-full rounded-lg border border-border-strong bg-surface px-2.5 text-[13px]" />
+            <input aria-label={t("notePlaceholder")} placeholder={t("notePlaceholder")} defaultValue={a.note} onBlur={(e) => { if (e.target.value !== a.note) void update(a, e.target.value); }} className="mt-2 h-8 w-full rounded-control border border-border-strong bg-surface px-2.5 text-[13px]" />
           </li>
         ))}
       </ul>

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CalvinCycle } from "@/components/figures/calvin-cycle";
 import { LeafSection } from "@/components/figures/leaf-section";
 import { LineagePlot } from "@/components/figures/lineage-plot";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon, WindowsLogo } from "@/components/ui/icon";
 import { ButtonLink, TextLink } from "@/components/ui/links";
 import type { Dictionary } from "@/i18n/dictionary";
@@ -43,11 +44,14 @@ export function Hero({ locale, t }: PageContext) {
     <section className="hero cloth">
       <div className="wrap">
         <div className="hero-top">
-          <h1 className="display-1">
-            {hero.title.map((line) => (
-              <span key={line}>{line} </span>
-            ))}
-          </h1>
+          <div>
+            <Eyebrow foil>{hero.eyebrow}</Eyebrow>
+            <h1 className="display-1">
+              {hero.title.map((line) => (
+                <span key={line}>{line} </span>
+              ))}
+            </h1>
+          </div>
           <div className="hero-side">
             <p className="lead">{hero.lead}</p>
             <div className="row">

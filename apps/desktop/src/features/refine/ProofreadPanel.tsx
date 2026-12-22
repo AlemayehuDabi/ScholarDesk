@@ -29,7 +29,7 @@ export function ProofreadPanel({ pf, disabled }: { pf: ReturnType<typeof useProo
           {pf.skipped > 0 && <p role="status" className="text-xs text-muted">{t("proofread.skipped", { count: pf.skipped })}</p>}
           <ul className="space-y-2">
             {list.map((s) => (
-              <li key={s.id} className="rounded-xl border border-border bg-bg p-3 text-sm">
+              <li key={s.id} className="rounded-card bg-quiet p-3 text-sm">
                 <label className="flex items-start gap-2">
                   <input type="checkbox" className="mt-1 accent-accent" checked={!rejected.has(s.id)} onChange={() => toggle(s.id)} aria-label={t("proofread.accept", { original: s.original })} />
                   <span className="min-w-0 flex-1">

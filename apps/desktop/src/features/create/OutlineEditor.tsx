@@ -4,7 +4,10 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui";
 import { newId, type Section, type SlideLayout } from "@/lib/document";
 
-const LAYOUTS: SlideLayout[] = ["title", "title_bullets", "two_column", "image_text", "chart", "quote", "section_header", "table"];
+export const LAYOUTS: SlideLayout[] = [
+  "title", "title_bullets", "agenda", "section_header", "two_column", "image_text", "image_full", "gallery", "chart", "table",
+  "big_number", "kpis", "steps", "cards", "timeline", "quote", "statement", "closing",
+];
 const field = "rounded-lg border border-border-strong bg-surface px-2.5 py-1.5 text-sm disabled:opacity-60";
 
 /** The plan before writing: rename, reorder, add or remove parts. Edits flow through the normal autosave path. */

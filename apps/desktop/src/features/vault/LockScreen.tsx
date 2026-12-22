@@ -28,7 +28,7 @@ export function LockScreen() {
     >
       <form className="w-full max-w-sm space-y-5 text-center" onSubmit={(e) => { e.preventDefault(); if (pass) void unlock(); }}>
         <div className="mx-auto grid size-[72px] place-items-center rounded-full border border-binding-rule bg-binding-raised text-[#f2f5f3]">
-          <BrandMark className="h-8 w-7" />
+          <BrandMark className="h-8 w-8" />
         </div>
         <div className="space-y-2">
           <h1 id="lock-title" className="title-serif flex items-center justify-center gap-2.5 text-[1.9rem] text-[#f2f5f3]">

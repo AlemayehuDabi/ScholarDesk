@@ -6,11 +6,14 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 
 from scholardesk.docmodel.model import Document
 from scholardesk.registry import Registry, registry
 from scholardesk.themes import Theme
+
+if TYPE_CHECKING:
+    from scholardesk.create.assets import Asset, AssetResolver
 
 
 @runtime_checkable
@@ -31,6 +34,13 @@ class RenderContext:
     workdir: Path
     warnings: list[str] = field(default_factory=list)
     rtl: bool = False
+    assets: AssetResolver | None = None  # pictures for image blocks (D-024); None = placeholders
+
+    def asset(self, asset_id: str) -> Asset | None:
+        """The picture behind an image block, or None (then renderers draw a labelled placeholder)."""
+        if not asset_id or self.assets is None:
+            return None
+        return self.assets.get(asset_id)
 
     def warn(self, message: str) -> None:
         if message not in self.warnings:

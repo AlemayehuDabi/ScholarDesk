@@ -264,7 +264,8 @@ describe("tutor", () => {
     await pickOption(user, screen.getByLabelText("Study material"), "doc:d1");
     await user.click(screen.getByRole("button", { name: "Start a tutor session" }));
     expect(screen.getByTestId("where")).toHaveTextContent("/chat?mode=tutor&doc=d1");
-    expect(await screen.findByRole("radio", { name: "Tutor (Socratic)", checked: true })).toBeInTheDocument();
-    expect(within(screen.getByRole("radiogroup", { name: "Chat" })).getAllByRole("radio")).toHaveLength(3);
+    await user.click(await screen.findByRole("button", { name: "Tutor (Socratic)" })); // the mode menu shows the chosen mode
+    expect(await screen.findByRole("menuitemradio", { name: /Tutor \(Socratic\)/, checked: true })).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Chat mode" })).getAllByRole("menuitemradio")).toHaveLength(3);
   });
 });

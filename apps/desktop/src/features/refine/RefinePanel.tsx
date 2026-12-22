@@ -38,7 +38,7 @@ export function RefinePanel({ target, sectionTarget, rf, disabled }: {
       <section aria-label={t("refine.title")} className="space-y-3">
         <h3 className="text-[15px] font-semibold">{t("refine.title")}</h3>
         <p role="note" className="text-[13px] leading-snug text-muted">{t("refine.smallModel")}</p>
-        <p role="status" className="rounded-lg border border-border bg-bg px-3 py-2.5 text-[13px] text-text-2">
+        <p role="status" className="rounded-control bg-quiet px-3 py-2.5 text-[13px] text-text-2">
           {wide === null ? t("refine.noTarget")
             : wide.snippet ? t("refine.targetSnippet", { section: wide.sectionTitle || t("refine.untitled") })
             : t("refine.target", { count, section: wide.sectionTitle || t("refine.untitled") })}
@@ -63,7 +63,7 @@ export function RefinePanel({ target, sectionTarget, rf, disabled }: {
           ))}
         </div>
         <label className="block text-sm"><span className="mb-1.5 block font-medium text-text-2">{t("refine.instruction")}</span>
-          <textarea rows={3} value={instruction} disabled={busy} onChange={(e) => setInstruction(e.target.value)} placeholder={t("refine.placeholder")} className="w-full rounded-lg border border-border-strong bg-surface p-3 text-sm" />
+          <textarea rows={3} value={instruction} disabled={busy} onChange={(e) => setInstruction(e.target.value)} placeholder={t("refine.placeholder")} className="w-full rounded-control border border-border-strong bg-surface p-3 text-sm" />
         </label>
         <ControlsEditor value={controls} onChange={setControls} disabled={busy} />
         <Button size="lg" className="w-full" disabled={!can || (!hasText && !controlsActive(controls))} onClick={() => go({ instruction })}><Sparkles aria-hidden />{t("refine.run")}</Button>

@@ -85,7 +85,7 @@ export function PacksPage() {
           </div>
         )}
         {installed.data?.length === 0 && <p className="text-sm text-muted">{t("noneInstalled")}</p>}
-        <ul className="overflow-hidden rounded-xl border border-border bg-surface empty:hidden">
+        <ul className="overflow-hidden rounded-card bg-quiet empty:hidden">
           {installed.data?.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-3.5 border-t border-border px-[18px] py-3.5 first:border-t-0">
               <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-text-2"><BookOpen className="size-4" aria-hidden /></span>
@@ -104,11 +104,11 @@ export function PacksPage() {
             </li>
           ))}
         </ul>
-        <div className="space-y-2 rounded-xl border border-dashed border-border-strong p-4">
+        <div className="space-y-2 rounded-card bg-quiet p-4">
           <h3 className="text-sm font-medium">{t("import")}</h3>
           <p className="text-[13px] text-muted">{t("importHelp")}</p>
           {isTauri() ? <Button size="sm" variant="secondary" disabled={!!busy.import} onClick={() => void chooseFile()}>{t("chooseFile")}</Button> : (
-            <div className="flex gap-2"><input aria-label={t("pathLabel")} value={path} onChange={(e) => setPath(e.target.value)} placeholder="/media/usb/wikipedia.zim" dir="ltr" className="h-9 flex-1 rounded-lg border border-border-strong bg-surface px-3 text-sm" />
+            <div className="flex gap-2"><input aria-label={t("pathLabel")} value={path} onChange={(e) => setPath(e.target.value)} placeholder="/media/usb/wikipedia.zim" dir="ltr" className="h-9 flex-1 rounded-control border border-border-strong bg-surface px-3 text-sm" />
               <Button size="sm" variant="secondary" className="h-9" disabled={!path.trim() || !!busy.import} onClick={() => void importFrom(path.trim())}>{t("importRun")}</Button></div>
           )}
           {busy.import && <div role="status" aria-live="polite" className="space-y-1.5 text-sm"><p>{busy.import.m || t("importing")}</p><ProgressBar value={busy.import.p} label={t("importing")} /></div>}
@@ -117,7 +117,7 @@ export function PacksPage() {
 
       <section aria-label={t("catalog")} className="space-y-3">
         <div className="flex flex-wrap items-center gap-2"><h2 className="me-auto text-[15px] font-semibold">{t("catalog")}</h2>
-          <div role="group" aria-label={t("language")} className="inline-flex gap-0.5 rounded-lg border border-border bg-surface-2 p-[3px]">
+          <div role="group" aria-label={t("language")} className="inline-flex gap-0.5 rounded-control bg-fill p-[3px]">
             {["all", ...langs].map((l) => (
               <button
                 key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}
@@ -127,7 +127,7 @@ export function PacksPage() {
               </button>
             ))}
           </div></div>
-        <ul className="overflow-hidden rounded-xl border border-border bg-surface">
+        <ul className="overflow-hidden rounded-card bg-quiet">
           {shown.map((p) => {
             const b = busy[p.id];
             return (

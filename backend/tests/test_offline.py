@@ -70,7 +70,8 @@ def api(tmp_path: Path) -> Iterator[TestClient]:
 def test_a_whole_study_and_writing_session_works_offline_with_nothing_leaving_the_machine(
     api: TestClient, no_outbound_network: list[str]
 ) -> None:
-    assert api.get(f"{A}/settings").json()["online_enabled"] is False  # off by default
+    assert api.get(f"{A}/settings").json()["online_enabled"] is True  # online first (D-023)
+    api.put(f"{A}/settings", json={"online_enabled": False}).raise_for_status()  # the user switches it off
     ctx = api.ctx  # type: ignore[attr-defined]
 
     def reply(ms: Sequence[Message]) -> Any:

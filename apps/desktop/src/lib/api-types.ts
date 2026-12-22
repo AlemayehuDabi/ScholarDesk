@@ -545,6 +545,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/{doc_id}/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Document Assets */
+        get: operations["document_assets_api_v1_documents__doc_id__assets_get"];
+        put?: never;
+        /**
+         * Upload Asset
+         * @description Add a picture to a document. Returns its id, to put in an image block's `assetId`.
+         */
+        post: operations["upload_asset_api_v1_documents__doc_id__assets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{doc_id}/assets/{asset_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Asset File
+         * @description The picture behind an image block (also `sample:<name>` pictures that come with templates).
+         */
+        get: operations["asset_file_api_v1_documents__doc_id__assets__asset_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documents/{doc_id}/blocks/from-data": {
         parameters: {
             query?: never;
@@ -2253,6 +2294,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/templates/{template_id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Template Preview
+         * @description A template filled with its sample content and pictures, as HTML (D-024). `first` keeps only the first
+         *     slides or sections, for gallery thumbnails.
+         */
+        get: operations["template_preview_api_v1_templates__template_id__preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/themes": {
         parameters: {
             query?: never;
@@ -2460,7 +2522,7 @@ export interface components {
             onboarding_done: boolean;
             /**
              * Online Enabled
-             * @default false
+             * @default true
              */
             online_enabled: boolean;
             /**
@@ -2541,6 +2603,14 @@ export interface components {
         Body_upload_api_v1_library_upload_post: {
             /** Collection Id */
             collection_id?: string | null;
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+        };
+        /** Body_upload_asset_api_v1_documents__doc_id__assets_post */
+        Body_upload_asset_api_v1_documents__doc_id__assets_post: {
             /**
              * File
              * Format: binary
@@ -3440,7 +3510,7 @@ export interface components {
              */
             intent: string;
             /** Layout */
-            layout?: ("title" | "title_bullets" | "two_column" | "image_text" | "chart" | "quote" | "section_header" | "table") | null;
+            layout?: ("title" | "title_bullets" | "two_column" | "image_text" | "chart" | "quote" | "section_header" | "table" | "agenda" | "statement" | "big_number" | "kpis" | "steps" | "cards" | "timeline" | "image_full" | "gallery" | "closing") | null;
             /**
              * Level
              * @default 1
@@ -5045,6 +5115,114 @@ export interface operations {
                     "application/json": {
                         [key: string]: boolean;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    document_assets_api_v1_documents__doc_id__assets_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_asset_api_v1_documents__doc_id__assets_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_asset_api_v1_documents__doc_id__assets_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    asset_file_api_v1_documents__doc_id__assets__asset_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
@@ -8852,6 +9030,42 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    template_preview_api_v1_templates__template_id__preview_get: {
+        parameters: {
+            query?: {
+                theme_id?: string | null;
+                first?: number | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                template_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": string;
                 };
             };
             /** @description Validation Error */

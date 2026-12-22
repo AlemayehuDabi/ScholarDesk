@@ -41,7 +41,7 @@
   },
   "papers": {
     "offTitle": "La investigación en línea está desactivada",
-    "offBody": "Buscar artículos nuevos requiere internet, por eso está desactivado de forma predeterminada. Al activarlo en Ajustes, solo salen tus palabras de búsqueda. Tus documentos nunca abandonan este equipo.",
+    "offBody": "Buscar artículos nuevos requiere internet, y la investigación en línea está desactivada. Actívala en Ajustes y solo saldrán tus palabras de búsqueda. Tus documentos nunca abandonan este ordenador.",
     "goSettings": "Abrir Ajustes",
     "privacy": "Solo tus palabras de búsqueda se envían a las bases de datos académicas gratuitas que elijas. Tus documentos nunca abandonan este equipo.",
     "search": "Buscar artículos",

@@ -74,11 +74,11 @@ export function MatrixTab() {
 
   return (
     <div className="space-y-6">
-      <section aria-label={t("matrix.new")} className="space-y-3 rounded-xl border border-border bg-surface p-5">
+      <section aria-label={t("matrix.new")} className="space-y-3 rounded-card bg-quiet p-5">
         <h2 className="font-semibold">{t("matrix.new")}</h2>
         <p className="text-sm text-muted">{t("matrix.intro")}</p>
         {ready.length === 0 ? <p className="text-sm text-muted">{t("matrix.noPapers")}</p> : (
-          <ul aria-label={t("matrix.pick")} className="max-h-48 space-y-1 overflow-y-auto rounded-lg border border-border p-2.5">
+          <ul aria-label={t("matrix.pick")} className="max-h-48 space-y-1 overflow-y-auto rounded-card bg-quiet p-2.5">
             {ready.map((d) => (
               <li key={d.id}><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={picked.has(d.id)} onChange={() => toggle(d.id)} />{d.title}</label></li>
             ))}
@@ -90,11 +90,11 @@ export function MatrixTab() {
               <button type="button" aria-label={t("matrix.removeColumn", { name: c.label })} disabled={cols.length <= 1} onClick={() => setColumns(cols.filter((x) => x.key !== c.key))} className="text-muted hover:text-danger">×</button>
             </Badge>
           ))}
-          <input aria-label={t("matrix.columnLabel")} value={newCol} onChange={(e) => setNewCol(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") addColumn(); }} placeholder={t("matrix.columnPlaceholder")} className="h-7 rounded-lg border border-border-strong bg-surface px-2 text-sm" />
+          <input aria-label={t("matrix.columnLabel")} value={newCol} onChange={(e) => setNewCol(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") addColumn(); }} placeholder={t("matrix.columnPlaceholder")} className="h-7 rounded-control border border-border-strong bg-surface px-2 text-sm" />
           <Button size="sm" variant="secondary" disabled={!newCol.trim() || cols.length >= 10} onClick={addColumn}>{t("matrix.addColumn")}</Button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <input aria-label={t("matrix.name")} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("matrix.defaultName")} className="h-9 min-w-48 flex-1 rounded-lg border border-border-strong bg-surface px-3 text-sm" />
+          <input aria-label={t("matrix.name")} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("matrix.defaultName")} className="h-9 min-w-48 flex-1 rounded-control border border-border-strong bg-surface px-3 text-sm" />
           <Button disabled={picked.size === 0 || job.state.status === "running"} onClick={() => void build()}>{t("matrix.build", { count: picked.size })}</Button>
         </div>
         {job.state.status === "running" && (
@@ -145,7 +145,7 @@ function MatrixTable({ m }: { m: Matrix }) {
     } finally { setBusy(null); await refresh(); }
   };
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+    <div className="overflow-x-auto rounded-card bg-quiet">
       <table className="min-w-full border-separate border-spacing-0 text-sm">
         <caption className="sr-only">{m.name}</caption>
         <thead><tr>

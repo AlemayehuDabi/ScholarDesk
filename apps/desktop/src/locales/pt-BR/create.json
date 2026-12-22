@@ -1,6 +1,87 @@
 {
-  "title": "Criar um documento",
-  "subtitle": "Descreva o que você precisa. Você revisa o esboço antes de qualquer coisa ser escrita.",
+  "hub": {
+    "title": "O que você vai criar?",
+    "subtitle": "O ScholarDesk escreve dois tipos de trabalho. Escolha um, descreva-o, escolha um modelo e edite o resultado.",
+    "carousel": "Tipos de trabalho",
+    "slideLabel": "{{name}}, {{n}} de {{total}}",
+    "templatesCount": "{{count}} modelos",
+    "savedHere": "Salvos neste computador",
+    "noDocs": "Nada ainda. Escolha Apresentação ou Documento para começar.",
+    "edited": "{{kind}}, editado em {{date}}",
+    "more": "Mais ações para {{title}}",
+    "presentation": {
+      "body": "Slides para uma aula, uma palestra ou um pitch, com gráficos, anotações do apresentador e um tema que você pode trocar a qualquer momento.",
+      "cta": "Nova apresentação"
+    },
+    "document": {
+      "body": "Relatórios, redações, currículos, cartas e mais, com títulos, tabelas, gráficos e citações dos seus próprios arquivos.",
+      "cta": "Novo documento"
+    },
+    "sample": {
+      "howTitle": "Como funciona",
+      "how1": "A luz é absorvida",
+      "how2": "A água é quebrada",
+      "how3": "O açúcar é produzido",
+      "numberTitle": "Um número para lembrar",
+      "numberCap": "Alunos que lembraram mais após um exemplo resolvido",
+      "pitchTitle": "Quiosques solares para cidades rurais",
+      "pitchSub": "Pitch, março de 2027",
+      "lessonTitle": "Fotossíntese",
+      "lessonSub": "Biologia 101, semana 3",
+      "reportTitle": "Qualidade da água do rio"
+    }
+  },
+  "studio": {
+    "back": "Criar",
+    "panel": "Assistente e design",
+    "assistant": "Assistente",
+    "outline": "Estrutura",
+    "design": "Design",
+    "template": "Modelo",
+    "blankDeck": "Comece com uma estrutura vazia.",
+    "privacy": "Escrito neste computador. Seus documentos nunca saem dele.",
+    "untitledDeck": "Apresentação sem título",
+    "untitledDoc": "Documento sem título",
+    "notSaved": "Ainda não salvo",
+    "helloDeck": "Sobre o que é sua apresentação?",
+    "helloDoc": "O que você precisa escrever?",
+    "helloBody": "Descreva em uma frase. Você pode escolher um modelo, adicionar seus documentos como fontes e mudar tudo depois.",
+    "startBlank": "Ou comece em branco e escreva você mesmo",
+    "startWith": "Comece com um modelo",
+    "seeAll": "Ver todos",
+    "slides": "{{count}} slides",
+    "words": "Cerca de {{count}} palavras",
+    "remove": "Remover",
+    "noOutline": "Ainda sem estrutura",
+    "noOutlineDeck": "Descreva sua ideia na aba Assistente e a estrutura aparece aqui.",
+    "noOutlineDoc": "Descreva o que você precisa na aba Assistente e as seções aparecem aqui.",
+    "canvas": "Tela",
+    "slideStrip": "Slides",
+    "emptyDeck": "Seus slides aparecem aqui",
+    "emptyDeckBody": "Descreva sua ideia e escolha um tema para começar.",
+    "emptyDeckPlanning": "A estrutura aparece primeiro. Depois os slides são escritos.",
+    "emptyDoc": "Suas páginas aparecem aqui",
+    "emptyDocBody": "Escolha um modelo à esquerda ou apenas descreva o que você precisa.",
+    "describeOnLeft": "Descreva o assunto à esquerda.",
+    "describeDeck": "Descreva sua ideia",
+    "describeDoc": "Descreva o que você precisa, por exemplo “um relatório de laboratório sobre atividade enzimática”",
+    "working": "Trabalhando nisso",
+    "outlineReady": "Sua estrutura tem {{count}} slides",
+    "outlineReadyBody": "Confira em Estrutura: renomeie, reordene ou remova slides. Depois escreva-os.",
+    "reviewOutline": "Revisar a estrutura",
+    "writeSlides": "Escrever os slides",
+    "outlineJump": "Clique em um slide para ir até ele. Edite-o na tela.",
+    "notes": "Anotações",
+    "suggest": {
+      "presentation1": "Introdução à fotossíntese para o primeiro ano de biologia",
+      "presentation2": "Pitch de um programa de reciclagem escolar",
+      "presentation3": "Causas da Revolução Francesa, com fontes",
+      "document1": "Um relatório de laboratório sobre atividade enzimática e temperatura",
+      "document2": "Uma redação sobre se as redes sociais ajudam a democracia",
+      "document3": "Um currículo de uma página para uma vaga de analista de dados júnior"
+    },
+    "templatePreviewNote": "{{name}}: {{count}} slides, cada um com seu layout, visual e imagens. Descreva seu tema à esquerda e eles serão escritos para ele."
+  },
   "kinds": {
     "document": "Documento",
     "presentation": "Apresentação"
@@ -18,11 +99,8 @@
     "custom": "Documento"
   },
   "gallery": {
-    "templates": "Comece por um modelo",
     "blank": "Em branco",
-    "blankDesc": "Uma página vazia. Descreva o que quer abaixo ou escreva você mesmo.",
     "describe": "Descreva o que você quer",
-    "promptPlaceholder": "ex.: Introdução à fotossíntese para o primeiro ano de biologia, 12 slides",
     "sources": "Usar meus documentos como fontes",
     "noSources": "Ainda não há documentos na sua Biblioteca.",
     "slideCount": "Número de slides",
@@ -30,26 +108,22 @@
     "tone": "Tom",
     "level": "Nível de leitura",
     "create": "Criar o esboço",
-    "creating": "Criando…",
     "yourDocs": "Seus documentos",
-    "noDocs": "Nada ainda. Escolha um modelo para começar.",
     "open": "Abrir",
     "confirmDelete": "Excluir “{{title}}”? Esta ação não pode ser desfeita.",
     "delete": "Excluir",
-    "stepsLabel": "Progresso",
-    "steps": {
-      "describe": "Descrever",
-      "outline": "Revisar esboço",
-      "write": "Escrever seções",
-      "export": "Tema e exportação"
-    },
-    "type": "Tipo de documento",
     "sourcesHelp": "Fatos e citações vêm somente destes arquivos.",
-    "pages": "{{count}} p.",
-    "writtenWith": "Escrito neste computador com {{model}}.",
-    "noModelYet": "Nenhum modelo está ativo ainda. Escolha um em Modelos.",
-    "theme": "Tema",
-    "themeNote": "Trocar o tema depois é instantâneo e nunca reescreve seu texto."
+    "collections": {
+      "core": "Essenciais",
+      "studio": "Estúdio",
+      "classic": "Clássicos"
+    },
+    "collectionsHelp": {
+      "core": "As apresentações acadêmicas do dia a dia, cada uma com seu visual.",
+      "studio": "Dez linguagens de design, com fotos e layouts marcantes.",
+      "classic": "Só estruturas: escolha um visual abaixo."
+    },
+    "previewOf": "Prévia de {{name}}"
   },
   "tones": {
     "neutral": "Neutro",
@@ -105,8 +179,68 @@
       "description": "Notas claras sobre um tema, com termos-chave e exemplos."
     },
     "lecture_slides": {
-      "label": "Slides de aula",
-      "description": "Uma apresentação didática com notas do apresentador."
+      "label": "Aula no quadro",
+      "description": "Um quadro escuro com termos-chave em destaque, feito para projetor, com notas do apresentador."
+    },
+    "thesis_defense": {
+      "label": "Defesa de tese",
+      "description": "Slides serenos com serifa para uma defesa de doutorado: uma ideia por slide."
+    },
+    "conference_talk": {
+      "label": "Palestra em congresso",
+      "description": "Letras grandes e um único destaque vermelho, legível do fundo da sala. Para 10 a 15 minutos."
+    },
+    "classroom_lesson": {
+      "label": "Aula em sala",
+      "description": "Acolhedora, arredondada e divertida, com um roteiro claro do aquecimento ao bilhete de saída."
+    },
+    "project_pitch": {
+      "label": "Pitch de projeto",
+      "description": "Cartões escuros sobre um brilho suave, para conquistar uma banca de financiamento ou um demo day."
+    },
+    "journal_club": {
+      "label": "Clube de artigos",
+      "description": "Papel de jornal, títulos com serifa e fios de coluna para apresentar e criticar um artigo."
+    },
+    "visual_story": {
+      "label": "Reportagem visual",
+      "description": "Uma matéria de revista: fotos grandes, títulos com serifa e legendas."
+    },
+    "architecture_project": {
+      "label": "Arquitetura moderna",
+      "description": "Cinza concreto sobre uma grade de planta com detalhes em latão. Preciso e sereno."
+    },
+    "documentary": {
+      "label": "História cinematográfica",
+      "description": "Fotos em tela cheia com tons escuros e títulos âmbar. Cada slide é uma cena."
+    },
+    "swiss_report": {
+      "label": "Relatório suíço",
+      "description": "Uma grade rígida, texto alinhado à margem, números enormes e três cores chapadas."
+    },
+    "field_report": {
+      "label": "Relatório de campo",
+      "description": "Musgo, argila e areia, com fotos em molduras suavemente arredondadas."
+    },
+    "luxury_brand": {
+      "label": "Luxo minimalista",
+      "description": "Marfim, tinta e fios dourados, fotos em arco e muito respiro."
+    },
+    "creative_pitch": {
+      "label": "Estúdio criativo",
+      "description": "Azul elétrico, verde-limão e adesivos rosa. Chamativo de propósito."
+    },
+    "data_story": {
+      "label": "História com dados",
+      "description": "Design de informação: blocos de números, gráficos e uma paleta tranquila."
+    },
+    "travel_journal": {
+      "label": "Viagem e campo",
+      "description": "Fotos de paisagens, coordenadas e legendas de caderno de campo."
+    },
+    "lab_meeting": {
+      "label": "Reunião de laboratório",
+      "description": "Imagens de pesquisa com números de figura, etapas do método e fios finos."
     }
   },
   "editor": {
@@ -176,7 +310,17 @@
     "chart": "Gráfico",
     "quote": "Citação",
     "section_header": "Cabeçalho de seção",
-    "table": "Tabela"
+    "table": "Tabela",
+    "agenda": "Agenda",
+    "statement": "Afirmação",
+    "big_number": "Número em destaque",
+    "kpis": "Números-chave",
+    "steps": "Etapas",
+    "cards": "Cartões",
+    "timeline": "Linha do tempo",
+    "image_full": "Imagem em tela cheia",
+    "gallery": "Galeria",
+    "closing": "Encerramento"
   },
   "history": {
     "title": "Histórico",
@@ -222,7 +366,10 @@
     "diagramRendering": "Desenhando o diagrama…",
     "image": "Imagem",
     "alt": "Descrição",
-    "pageBreak": "Quebra de página"
+    "pageBreak": "Quebra de página",
+    "chooseImage": "Escolher uma imagem",
+    "replaceImage": "Substituir imagem",
+    "uploading": "Adicionando…"
   },
   "slash": {
     "title": "Inserir bloco",
@@ -278,7 +425,24 @@
       "teacher": "Professor",
       "resume": "Currículo",
       "editorial": "Editorial",
-      "obsidian": "Obsidiana"
+      "obsidian": "Obsidiana",
+      "ivory": "Marfim",
+      "chalk": "Giz",
+      "signal": "Sinal",
+      "meadow": "Campina",
+      "aurora": "Aurora",
+      "broadsheet": "Jornal",
+      "lab": "Laboratório",
+      "folio": "Fólio",
+      "plan": "Planta",
+      "reel": "Rolo",
+      "raster": "Grade",
+      "terra": "Terra",
+      "atelier": "Ateliê",
+      "riot": "Explosão",
+      "metric": "Métrica",
+      "atlas": "Atlas",
+      "lumen": "Lúmen"
     },
     "formatHints": {
       "pdf": "Layout fixo com fontes incorporadas. Ideal para impressão.",
@@ -448,12 +612,36 @@
     "help": "Uma ramificação é uma cópia de teste. O original continua como está até você mesclar."
   },
   "ribbon": {
-    "label": "Faixa de opções",
-    "home": "Página Inicial",
-    "insert": "Inserir",
-    "design": "Design",
     "newSlide": "Novo slide",
     "duplicate": "Duplicar slide",
     "delete": "Excluir slide"
+  },
+  "assistant": {
+    "writingSlide": "Escrevendo o slide {{n}} de {{total}} · {{title}}",
+    "writingSection": "Escrevendo a seção {{n}} de {{total}} · {{title}}",
+    "stepsDone": "{{first}} e mais {{count}}",
+    "seconds": "{{count}} s",
+    "doneIn": "Pronto em {{count}} s",
+    "slideChip": "Slide {{n}} · {{title}}",
+    "on": "em {{context}}",
+    "outlineReady": "O roteiro tem {{count}} slides. Revise-o ou escreva os slides agora.",
+    "written": "Seus {{count}} slides estão prontos. Clique em um slide para editá-lo ou diga o que mudar.",
+    "stopped": "Interrompido. O que já foi escrito foi mantido.",
+    "proposal": "Esta é a nova versão. Nada muda até você aceitá-la.",
+    "accept": "Aceitar",
+    "applied": "Aplicado. Você pode desfazer.",
+    "discarded": "Descartado. Nada foi alterado.",
+    "checkSpelling": "Verificar ortografia",
+    "proofFound": "Encontrei {{count}} item(ns) para corrigir.",
+    "fix": "Corrigir",
+    "skip": "Ignorar",
+    "fixAll": "Corrigir tudo ({{count}})",
+    "translateTo": "Traduzir para {{language}}",
+    "adjust": "Tom, extensão e nível",
+    "applyAdjust": "Aplicar",
+    "placeholderSlide": "Peça uma alteração neste slide",
+    "helloWritten": "O que deve mudar?",
+    "helloWrittenBody": "Escolha um slide e diga o que mudar ou use uma ação rápida. Você revisa cada alteração antes de ser aplicada.",
+    "rewriting": "Reescrevendo {{context}}"
   }
 }

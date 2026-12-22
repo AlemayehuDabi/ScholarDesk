@@ -2,17 +2,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes, HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
+/** Buttons in Astryx's manner, as the chat page draws them: no outline, a soft fill for secondary actions, its
+ *  control corners and heights. Kept as a native button so every caller keeps its children, ref and `disabled`. */
 const button = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "border-accent bg-accent text-accent-contrast hover:border-accent-hover hover:bg-accent-hover",
-        secondary: "border-border-strong bg-surface text-text hover:bg-surface-2",
-        ghost: "border-transparent text-text-2 hover:bg-surface-2 hover:text-text",
-        danger: "border-border-strong bg-surface text-danger hover:bg-danger-wash",
+        primary: "bg-accent text-accent-contrast hover:bg-accent-hover",
+        secondary: "bg-fill text-text hover:bg-fill-strong",
+        ghost: "text-text-2 hover:bg-fill hover:text-text",
+        danger: "bg-fill text-danger hover:bg-danger-wash",
       },
-      size: { sm: "h-7 px-2.5 text-[13px]", md: "h-9 px-3.5", lg: "h-11 px-5 text-[15px]", icon: "size-9" },
+      size: { sm: "h-7 px-3 text-[13px]", md: "h-8 px-3.5", lg: "h-10 px-5 text-[15px]", icon: "size-8" },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },
@@ -48,7 +50,7 @@ const badge = cva("inline-flex h-[22px] items-center gap-1 whitespace-nowrap rou
       ok: "bg-ok-wash text-ok",
       brass: "bg-brass-wash text-brass-ink",
       danger: "bg-danger-wash text-danger",
-      outline: "border border-border-strong text-text-2",
+      outline: "bg-fill text-text-2",
     },
   },
   defaultVariants: { tone: "neutral" },
@@ -59,7 +61,7 @@ export function Badge({ className, tone, ...props }: HTMLAttributes<HTMLSpanElem
 }
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-xl border border-border bg-surface p-5", className)} {...props} />;
+  return <div className={cn("rounded-card bg-quiet p-5", className)} {...props} />;
 }
 
 /** Page title block: a serif title, an optional one-line description, and actions at the end. */

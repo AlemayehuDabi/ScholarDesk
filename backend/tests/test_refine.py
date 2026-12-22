@@ -380,7 +380,7 @@ def test_slides_may_only_receive_slide_blocks(api: TestClient) -> None:
         else o["properties"]["type"]["enum"][0]
         for o in llm.calls[0]["schema"]["properties"]["blocks"]["items"]["anyOf"]
     }
-    assert allowed == {"bullets", "paragraph", "table", "chart", "quote"}
+    assert allowed == {"bullets", "paragraph", "heading", "table", "chart", "quote"}  # D-024
 
 
 # -- accept: scope, versions, undo -------------------------------------------------------------------------

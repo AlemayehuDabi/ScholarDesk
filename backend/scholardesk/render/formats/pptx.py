@@ -30,6 +30,8 @@ from scholardesk.docmodel.blocks import (
     TableBlock,
 )
 from scholardesk.docmodel.model import Document, Section
+from scholardesk.render.layouts import read_slide
+from scholardesk.render.pptx_layouts import Layouts
 from scholardesk.render.registry import RENDERERS, RenderContext
 from scholardesk.render.richtext import parse_inline
 from scholardesk.themes import Theme
@@ -54,12 +56,22 @@ def estimate_height(lines: list[tuple[str, float]], width_in: float) -> float:
 
 
 class PptxBuilder:
+    rgb = staticmethod(rgb)
+
     def __init__(self, doc: Document, theme: Theme, ctx: RenderContext) -> None:
         self.src, self.theme, self.ctx = doc, theme, ctx
         self.prs = Presentation()
         self.prs.slide_width, self.prs.slide_height = Inches(W), Inches(H)
         self.rtl = ctx.rtl
         self.count = 0
+        self.parts = 0  # section dividers so far, for their "01", "02" numbers
+        self.draw = Layouts(self)
+
+    @property
+    def styled(self) -> bool:
+        """Template looks (D-024) add a kicker, a title rule or decoration; the older themes keep their slides."""
+        sl = self.theme.slides
+        return sl.kicker or sl.titleRule or sl.decor != "none"
 
     # -- low-level text helpers ------------------------------------------------------------------------------
     def font(
@@ -139,12 +151,18 @@ class PptxBuilder:
             if ph.placeholder_format.idx not in (0,):
                 ph._element.getparent().remove(ph._element)
         self.count += 1
+        if self.styled:
+            self.draw.decor(slide)
         if sl.accentBar == "left":
             self.rect(slide, 0, 0, 0.35, H, sl.accent)
         elif sl.accentBar == "top":
             self.rect(slide, 0, 0, W, 0.3, sl.accent)
         tp = slide.shapes.title
-        if layout in ("title", "section_header"):
+        if self.styled and layout not in ("title", "section_header") and not sl.titleBlock:
+            from scholardesk.render.layouts import SlideContent
+
+            self.draw.header(slide, SlideContent(layout, title, kicker=f"{self.count:02d}"))
+        elif layout in ("title", "section_header"):
             tp.left, tp.top, tp.width, tp.height = (
                 Inches(1),
                 Inches(2.4),
@@ -204,13 +222,30 @@ class PptxBuilder:
         tree.insert(2, r._element)  # behind everything else (index 0/1 are the group properties)
         return r
 
-    def footer(self, slide: Any) -> None:
-        tb = slide.shapes.add_textbox(Inches(W - 1.6), Inches(H - 0.55), Inches(1.2), Inches(0.35))
+    def footer(self, slide: Any, color: str | None = None) -> None:
+        x = 0.4 if self.rtl and self.styled else W - 1.6
+        tb = slide.shapes.add_textbox(Inches(x), Inches(H - 0.55), Inches(1.2), Inches(0.35))
         p = tb.text_frame.paragraphs[0]
-        p.alignment = PP_ALIGN.RIGHT
+        p.alignment = PP_ALIGN.LEFT if self.rtl and self.styled else PP_ALIGN.RIGHT
         run = p.add_run()
         run.text = str(self.count)
-        self.font(run, 11, self.theme.colors.muted)
+        self.font(run, 11, color or self.theme.colors.muted)
+
+    def blank(self, notes: str | None, decor: bool = True) -> Any:
+        """A slide with only its title placeholder, the background and the theme's decoration. Layouts place the
+        title themselves (it stays the real title, for the outline view and screen readers)."""
+        slide = self.prs.slides.add_slide(self.prs.slide_layouts[5])
+        slide.background.fill.solid()
+        slide.background.fill.fore_color.rgb = rgb(self.theme.slides.bg)
+        for ph in list(slide.placeholders):
+            if ph.placeholder_format.idx != 0:
+                ph._element.getparent().remove(ph._element)
+        self.count += 1
+        if decor:
+            self.draw.decor(slide)
+        if notes:
+            slide.notes_slide.notes_text_frame.text = notes
+        return slide
 
     # -- content -----------------------------------------------------------------------------------------------
     def text_items(self, blocks: list[Any]) -> list[tuple[str, str, bool, bool]]:
@@ -233,9 +268,7 @@ class PptxBuilder:
             elif isinstance(b, DiagramBlock):
                 self.ctx.warn("Diagrams are shown as source in PowerPoint exports.")
                 out.append(("code", b.mermaid, False, False))
-            elif isinstance(b, ImageBlock):
-                self.ctx.warn("Images are not embedded in exports yet.")
-                out.append(("para", b.alt or self.ctx.strings["image"], False, False))
+            # pictures are placed by the layout (D-024), never flattened into text
         return out
 
     def fit(
@@ -257,8 +290,10 @@ class PptxBuilder:
         w: float,
         h: float,
         size: float,
+        color: str | None = None,
     ) -> None:
         sl = self.theme.slides
+        ink = color or sl.text
         tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
         tf = tb.text_frame
         tf.word_wrap = True
@@ -276,18 +311,18 @@ class PptxBuilder:
                     p,
                     text,
                     size * 1.1,
-                    sl.title if not self.theme.slides.titleBlock else sl.text,
+                    color or (sl.title if not self.theme.slides.titleBlock else sl.text),
                     bold=True,
                     heading=True,
                 )
             elif kind == "quote":
-                self.add_runs(p, text, size * 1.1, sl.text, italic=True)
+                self.add_runs(p, text, size * 1.1, ink, italic=True)
             elif kind == "code":
                 run = p.add_run()
                 run.text = text
-                self.font(run, size * 0.8, sl.text, mono=True)
+                self.font(run, size * 0.8, ink, mono=True)
             else:
-                self.add_runs(p, text, size, sl.text)
+                self.add_runs(p, text, size, ink)
 
     def add_table(self, slide: Any, b: TableBlock, x: float, y: float, w: float, h: float) -> None:
         c = self.theme.colors
@@ -372,10 +407,52 @@ class PptxBuilder:
     def section(self, sec: Section, n: int, total: int) -> None:
         layout = sec.layout or "title_bullets"
         blocks = list(sec.blocks)
+        sc = read_slide(sec, self.count + 1)
+        d = self.draw
+        has_visual = sc.chart is not None or sc.table is not None
+        simple = {
+            "image_full": d.image_full,
+            "closing": d.closing,
+            "statement": d.statement,
+            "big_number": d.big_number,
+            "kpis": d.kpis,
+            "steps": d.steps,
+            "cards": d.cards,
+            "timeline": d.timeline,
+            "agenda": d.agenda,
+            "gallery": d.gallery,
+        }
+        if layout in simple and not has_visual:
+            simple[layout](sc, sec.notes)
+            if sc.overflow:
+                self.ctx.warn(f"Slide {n} had more items than fit and continues on the next slide.")
+                cont = read_slide(sec, self.count + 1)
+                cont.title = f"{sec.title} {self.ctx.strings['continued']}"
+                cont.items, cont.overflow, cont.text = sc.overflow[: len(sc.items) or 1], [], []
+                simple[layout](cont, None)
+            return
+        if layout == "title" and (sc.images or self.styled):
+            d.cover(sc, sec.notes)
+            return
+        if layout == "section_header":
+            self.parts += 1
+            sc.kicker = f"{self.parts:02d}"
+        if layout == "section_header" and (sc.images or self.styled):
+            d.section(sc, sec.notes)
+            return
+        if layout in ("quote",) and self.styled and not has_visual:
+            d.statement(sc, sec.notes)
+            return
+        if layout == "image_text" and not has_visual:
+            d.image_text(sc, sec.notes, blocks)
+            return
+        if layout == "two_column" and not has_visual:
+            d.two_column(sc, sec.notes, blocks)
+            return
         charts = [b for b in blocks if isinstance(b, ChartBlock)]
         tables = [b for b in blocks if isinstance(b, TableBlock)]
         items = self.text_items(blocks)
-        self.emit(sec.title, items, charts, tables, sec.notes, layout, n)
+        self.emit(sec.title, items, charts, tables, sec.notes, layout, n, sc.images)
 
     def emit(
         self,
@@ -386,6 +463,7 @@ class PptxBuilder:
         notes: str | None,
         layout: str,
         n: int,
+        images: list[ImageBlock] | None = None,
     ) -> None:
         slide = self.new_slide(title, notes, layout)
         top, bottom, left, right = 1.75, H - 0.7, 0.8, W - 0.8
@@ -393,7 +471,7 @@ class PptxBuilder:
             if items:
                 self.add_text(slide, items, 1, 4.3, W - 2, 2.2, 22)
             return
-        visual = bool(charts or tables)
+        visual = bool(charts or tables or images)
         total_w = right - left
         text_w = (
             (total_w * 0.46 if visual else total_w) if items else 0.0
@@ -421,6 +499,16 @@ class PptxBuilder:
             self.add_chart(slide, charts[0], vx, top, vw, height)
         elif tables:
             self.add_table(slide, tables[0], vx, top + 0.1, vw, height)
+        elif images:
+            self.draw.picture(
+                slide,
+                images[0],
+                vx,
+                top,
+                vw,
+                height,
+                shape="rounded" if self.theme.slides.radius > 0 else "rect",
+            )
 
     def build(self) -> bytes:
         doc, ctx = self.src, self.ctx

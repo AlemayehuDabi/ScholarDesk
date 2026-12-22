@@ -38,20 +38,23 @@ export function useRefine({ docId, flush, onDocument }: Deps) {
   }, [docId, flush, job]);
 
   const [branch, setBranch] = useState<string | null>(null);
-  const accept = useCallback(async (blockIds: string[], toBranch?: string) => {
-    if (!proposal) return;
+  /** Resolves true once the change is written (to the document or to the branch). */
+  const accept = useCallback(async (blockIds: string[], toBranch?: string): Promise<boolean> => {
+    if (!proposal) return false;
     const changes = proposal.changes.filter((c) => blockIds.includes(c.blockId)).map((c) => ({ blockId: c.blockId, after: c.after }));
-    if (changes.length === 0) { setProposal(null); return; }
+    if (changes.length === 0) { setProposal(null); return false; }
     if (toBranch) {
       const made = await (await api()).POST("/api/v1/documents/{doc_id}/branches", { params: { path: { doc_id: docId } }, body: { name: toBranch, from_version: proposal.baseVersion } });
-      if (made.error !== undefined) { setProblem({ kind: "error", message: String((made.error as { detail?: unknown }).detail ?? "") }); return; }
+      if (made.error !== undefined) { setProblem({ kind: "error", message: String((made.error as { detail?: unknown }).detail ?? "") }); return false; }
     }
     const r = await post("/api/v1/documents/{doc_id}/refine/apply", docId, { selection: proposal.selection, changes, base_version: toBranch ? null : proposal.baseVersion, branch: toBranch ?? "main" });
     if (r.ok) {
       setProposal(null);
       if (toBranch) { setBranch(toBranch); void qc.invalidateQueries({ queryKey: ["branches", docId] }); } else onDocument(r.data as Document);
+      return true;
     }
-    else setProblem(r.status === 409 ? { kind: "conflict" } : { kind: "error", message: r.detail });
+    setProblem(r.status === 409 ? { kind: "conflict" } : { kind: "error", message: r.detail });
+    return false;
   }, [proposal, docId, onDocument, qc]);
 
   const discard = useCallback(() => { setProposal(null); setProblem(null); job.reset(); }, [job]);

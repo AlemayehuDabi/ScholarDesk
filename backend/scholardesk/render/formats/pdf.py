@@ -71,6 +71,7 @@ class TypstWriter:
     def __init__(self, doc: Document, theme: Theme, ctx: RenderContext) -> None:
         self.doc, self.theme, self.ctx = doc, theme, ctx
         self.charts = 0
+        self.images: dict[str, str] = {}
         self.eq_ok: dict[str, str | None] = {}
 
     # -- inline --------------------------------------------------------------------------------------------
@@ -92,6 +93,23 @@ class TypstWriter:
                     t = f"#strong[{t}]"
                 out.append(t)
         return "".join(out)
+
+    # -- pictures -------------------------------------------------------------------------------------------
+    def image_file(self, b: ImageBlock | None) -> str | None:
+        """Copy the block's picture into the Typst work folder; the file name to use, or None (placeholder)."""
+        if b is None:
+            return None
+        asset = self.ctx.asset(b.assetId)
+        if asset is None:
+            if b.assetId:
+                self.ctx.warn("A picture could not be found and is shown as a placeholder.")
+            return None
+        name = f"img-{len(self.images) + 1}{asset.ext}"
+        if asset.id in self.images:
+            return self.images[asset.id]
+        (self.ctx.workdir / name).write_bytes(asset.data())
+        self.images[asset.id] = name
+        return name
 
     # -- equations ----------------------------------------------------------------------------------------
     def equation(self, latex: str) -> str:
@@ -151,8 +169,11 @@ class TypstWriter:
             cap = f", caption: [{T(b.caption)}]" if b.caption else ""
             return f"#figure(block(fill: {rgb(c.codeBg)}, inset: 8pt, width: 100%)[#raw({S(b.mermaid)})]{cap})\n\n"
         if isinstance(b, ImageBlock):
-            self.ctx.warn("Images are not embedded in exports yet.")
-            return f"#figure(block(fill: {rgb(c.codeBg)}, inset: 10pt, width: 100%)[#align(center)[{T(b.alt or self.ctx.strings['image'])}]])\n\n"
+            pic = self.image_file(b)
+            cap = f", caption: [{T(b.caption)}]" if b.caption else ""
+            if pic is None:
+                return f"#figure(block(fill: {rgb(c.codeBg)}, inset: 10pt, width: 100%)[#align(center)[{T(b.alt or self.ctx.strings['image'])}]]{cap})\n\n"
+            return f"#figure(image({S(pic)}, width: 90%, alt: {S(b.alt or '')}){cap})\n\n"
         if isinstance(b, EquationBlock):
             return self.equation(b.latex) + "\n\n"
         if isinstance(b, PageBreakBlock):
@@ -308,13 +329,16 @@ def _slide(w: TypstWriter, sec: Section, n: int, total: int) -> str:
 
 
 def _slides(w: TypstWriter) -> str:
+    from scholardesk.render.typst_slides import TypstSlides
+
     doc = w.doc
     out = [w.preamble(True)]
     total = len(doc.sections)
+    layouts = TypstSlides(w)
     for i, sec in enumerate(doc.sections, 1):
         if i > 1:
             out.append("#pagebreak()\n")
-        out.append(_slide(w, sec, i, total))
+        out.append(layouts.render(sec, i, total) or _slide(w, sec, i, total))
     refs = w.ctx.citations.bibliography
     if refs:
         out.append(

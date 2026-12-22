@@ -41,7 +41,7 @@
   },
   "papers": {
     "offTitle": "La recherche en ligne est désactivée",
-    "offBody": "Trouver de nouveaux articles demande internet ; c’est donc désactivé par défaut. Si vous l’activez dans les Paramètres, seuls vos mots de recherche sortent. Vos documents ne quittent jamais cet ordinateur.",
+    "offBody": "Trouver de nouveaux articles demande internet, et la recherche en ligne est désactivée. Activez-la dans les Paramètres : seuls vos mots de recherche sortent. Vos documents ne quittent jamais cet ordinateur.",
     "goSettings": "Ouvrir les Paramètres",
     "privacy": "Seuls vos mots de recherche sont envoyés aux bases scientifiques gratuites que vous choisissez. Vos documents ne quittent jamais cet ordinateur.",
     "search": "Rechercher des articles",

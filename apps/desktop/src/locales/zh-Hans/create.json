@@ -1,6 +1,87 @@
 {
-  "title": "创建文档",
-  "subtitle": "描述您的需求。在写作开始之前，您可以先审阅大纲。",
+  "hub": {
+    "title": "你要创建什么？",
+    "subtitle": "ScholarDesk 可撰写两类作品。选择其一，描述内容，选择模板，然后编辑结果。",
+    "carousel": "作品类型",
+    "slideLabel": "{{name}}，第 {{n}} 个，共 {{total}} 个",
+    "templatesCount": "{{count}} 个模板",
+    "savedHere": "保存在这台电脑上",
+    "noDocs": "还没有内容。选择演示文稿或文档开始。",
+    "edited": "{{kind}}，编辑于 {{date}}",
+    "more": "{{title}} 的更多操作",
+    "presentation": {
+      "body": "适用于课堂、讲座或路演的幻灯片，带图表、演讲者备注，以及可随时切换的主题。",
+      "cta": "新建演示文稿"
+    },
+    "document": {
+      "body": "报告、论文、简历、信函等，带标题、表格、图表和来自你自己文件的引用。",
+      "cta": "新建文档"
+    },
+    "sample": {
+      "howTitle": "工作原理",
+      "how1": "吸收光能",
+      "how2": "分解水",
+      "how3": "生成糖",
+      "numberTitle": "值得记住的数字",
+      "numberCap": "看过例题后记得更多的学生",
+      "pitchTitle": "乡村小镇的太阳能小亭",
+      "pitchSub": "路演，2027 年 3 月",
+      "lessonTitle": "光合作用",
+      "lessonSub": "生物学 101，第 3 周",
+      "reportTitle": "河流水质"
+    }
+  },
+  "studio": {
+    "back": "创建",
+    "panel": "助手与设计",
+    "assistant": "助手",
+    "outline": "大纲",
+    "design": "设计",
+    "template": "模板",
+    "blankDeck": "从空白大纲开始。",
+    "privacy": "在这台电脑上撰写。你的文档绝不会离开它。",
+    "untitledDeck": "未命名演示文稿",
+    "untitledDoc": "未命名文档",
+    "notSaved": "尚未保存",
+    "helloDeck": "你的演示文稿是关于什么的？",
+    "helloDoc": "你需要写什么？",
+    "helloBody": "用一句话描述。你可以选择模板、添加自己的文档作为来源，之后随时修改。",
+    "startBlank": "或从空白开始自己写",
+    "startWith": "从模板开始",
+    "seeAll": "查看全部",
+    "slides": "{{count}} 张幻灯片",
+    "words": "约 {{count}} 字",
+    "remove": "移除",
+    "noOutline": "还没有大纲",
+    "noOutlineDeck": "在“助手”标签中描述你的想法，大纲会显示在这里。",
+    "noOutlineDoc": "在“助手”标签中描述你的需求，章节会显示在这里。",
+    "canvas": "画布",
+    "slideStrip": "幻灯片",
+    "emptyDeck": "你的幻灯片会显示在这里",
+    "emptyDeckBody": "描述你的想法并选择主题即可开始。",
+    "emptyDeckPlanning": "先生成大纲，然后撰写幻灯片。",
+    "emptyDoc": "你的页面会显示在这里",
+    "emptyDocBody": "在左侧选择模板，或直接描述你的需求。",
+    "describeOnLeft": "在左侧描述主题。",
+    "describeDeck": "描述你的想法",
+    "describeDoc": "描述你的需求，例如“一份关于酶活性的实验报告”",
+    "working": "正在处理",
+    "outlineReady": "你的大纲有 {{count}} 张幻灯片",
+    "outlineReadyBody": "在“大纲”中检查：重命名、调整顺序或删除幻灯片，然后撰写。",
+    "reviewOutline": "查看大纲",
+    "writeSlides": "撰写幻灯片",
+    "outlineJump": "点击幻灯片即可跳转，在画布上编辑。",
+    "notes": "备注",
+    "suggest": {
+      "presentation1": "面向大一生物的光合作用入门",
+      "presentation2": "学校回收计划路演",
+      "presentation3": "法国大革命的起因（附来源）",
+      "document1": "关于酶活性与温度的实验报告",
+      "document2": "关于社交媒体是否有助于民主的论文",
+      "document3": "应聘初级数据分析师的一页简历"
+    },
+    "templatePreviewNote": "{{name}}：{{count}} 页幻灯片，每页都有版式、外观和图片。在左侧描述你的主题，内容会据此写成。"
+  },
   "kinds": {
     "document": "文档",
     "presentation": "演示文稿"
@@ -18,11 +99,8 @@
     "custom": "文档"
   },
   "gallery": {
-    "templates": "从模板开始",
     "blank": "空白",
-    "blankDesc": "一张空白页。在下方描述您的需求，或自己动手写。",
     "describe": "描述您的需求",
-    "promptPlaceholder": "例如：面向生物学一年级学生的光合作用入门，12 张幻灯片",
     "sources": "将我的文档用作资料来源",
     "noSources": "资料库中还没有文档。",
     "slideCount": "幻灯片数量",
@@ -30,26 +108,22 @@
     "tone": "语气",
     "level": "阅读水平",
     "create": "起草大纲",
-    "creating": "创建中…",
     "yourDocs": "您的文档",
-    "noDocs": "暂无内容。选择一个模板即可开始。",
     "open": "打开",
     "confirmDelete": "要删除“{{title}}”吗？此操作无法撤销。",
     "delete": "删除",
-    "stepsLabel": "进度",
-    "steps": {
-      "describe": "描述",
-      "outline": "审阅大纲",
-      "write": "撰写章节",
-      "export": "主题与导出"
-    },
-    "type": "文档类型",
     "sourcesHelp": "事实和引用仅来自这些文件。",
-    "pages": "{{count}} 页",
-    "writtenWith": "由{{model}}在本机上撰写。",
-    "noModelYet": "尚未启用任何模型。请在“模型”中选择一个。",
-    "theme": "主题",
-    "themeNote": "之后随时切换主题，立即生效，且不会改写您的文字。"
+    "collections": {
+      "core": "核心",
+      "studio": "工作室",
+      "classic": "经典"
+    },
+    "collectionsHelp": {
+      "core": "常用的学术演示，各有自己的风格。",
+      "studio": "十种设计语言，配有照片和大胆的版式。",
+      "classic": "仅含结构：在下方任选一种外观。"
+    },
+    "previewOf": "{{name}} 预览"
   },
   "tones": {
     "neutral": "中性",
@@ -105,8 +179,68 @@
       "description": "围绕某一主题的清晰笔记，含关键术语和示例。"
     },
     "lecture_slides": {
-      "label": "课堂幻灯片",
-      "description": "带演讲者备注的教学演示文稿。"
+      "label": "黑板讲课",
+      "description": "深色黑板配醒目的关键词，适合投影，并附演讲者备注。"
+    },
+    "thesis_defense": {
+      "label": "论文答辩",
+      "description": "沉稳的衬线字体幻灯片，适合博士答辩：每页一个观点。"
+    },
+    "conference_talk": {
+      "label": "会议报告",
+      "description": "大字号加一处红色强调，最后一排也看得清。适合 10–15 分钟的报告。"
+    },
+    "classroom_lesson": {
+      "label": "课堂教学",
+      "description": "温暖、圆润、活泼，从热身到课堂小测，流程清晰。"
+    },
+    "project_pitch": {
+      "label": "项目路演",
+      "description": "柔和光晕上的深色卡片，助你打动基金评审或路演现场。"
+    },
+    "journal_club": {
+      "label": "文献研讨会",
+      "description": "新闻纸质感、衬线标题和分栏线，用于介绍和评析论文。"
+    },
+    "visual_story": {
+      "label": "视觉专题",
+      "description": "杂志专题风格：大幅照片、衬线标题和图注。"
+    },
+    "architecture_project": {
+      "label": "现代建筑",
+      "description": "图纸网格上的混凝土灰配黄铜细节，精确而安静。"
+    },
+    "documentary": {
+      "label": "电影叙事",
+      "description": "暗调全幅照片配琥珀色标题，每页都是一个镜头。"
+    },
+    "swiss_report": {
+      "label": "瑞士风报告",
+      "description": "严格的网格、齐边排版、巨大的数字和三种平涂色。"
+    },
+    "field_report": {
+      "label": "野外报告",
+      "description": "苔绿、陶土与沙色，照片配柔和圆角边框。"
+    },
+    "luxury_brand": {
+      "label": "极简奢华",
+      "description": "象牙白、墨色与金色细线，拱形照片和大量留白。"
+    },
+    "creative_pitch": {
+      "label": "创意工作室",
+      "description": "电光蓝、荧光绿和粉色贴纸，刻意张扬。"
+    },
+    "data_story": {
+      "label": "数据故事",
+      "description": "信息设计：数字卡片、图表和沉稳的分类配色。"
+    },
+    "travel_journal": {
+      "label": "旅行与田野调查",
+      "description": "风景照片、坐标和野外笔记式图注。"
+    },
+    "lab_meeting": {
+      "label": "组会汇报",
+      "description": "带图号、方法步骤和细线的科研图像。"
     }
   },
   "editor": {
@@ -176,7 +310,17 @@
     "chart": "图表",
     "quote": "引文",
     "section_header": "章节标题页",
-    "table": "表格"
+    "table": "表格",
+    "agenda": "议程",
+    "statement": "核心陈述",
+    "big_number": "大数字",
+    "kpis": "关键数据",
+    "steps": "步骤",
+    "cards": "卡片",
+    "timeline": "时间线",
+    "image_full": "全幅图片",
+    "gallery": "图库",
+    "closing": "结束页"
   },
   "history": {
     "title": "历史记录",
@@ -222,7 +366,10 @@
     "diagramRendering": "正在绘制示意图…",
     "image": "图片",
     "alt": "描述",
-    "pageBreak": "分页符"
+    "pageBreak": "分页符",
+    "chooseImage": "选择图片",
+    "replaceImage": "替换图片",
+    "uploading": "正在添加…"
   },
   "slash": {
     "title": "插入内容块",
@@ -278,7 +425,24 @@
       "teacher": "教师",
       "resume": "简历",
       "editorial": "杂志社论",
-      "obsidian": "黑曜石"
+      "obsidian": "黑曜石",
+      "ivory": "象牙",
+      "chalk": "粉笔",
+      "signal": "信号",
+      "meadow": "草地",
+      "aurora": "极光",
+      "broadsheet": "大报",
+      "lab": "实验室",
+      "folio": "对开本",
+      "plan": "图纸",
+      "reel": "胶片",
+      "raster": "网格",
+      "terra": "大地",
+      "atelier": "工作室",
+      "riot": "狂欢",
+      "metric": "度量",
+      "atlas": "地图集",
+      "lumen": "流明"
     },
     "formatHints": {
       "pdf": "固定版式，内嵌字体。最适合打印。",
@@ -448,12 +612,36 @@
     "help": "分支是试验用的副本。在您合并之前，原文保持不变。"
   },
   "ribbon": {
-    "label": "功能区",
-    "home": "开始",
-    "insert": "插入",
-    "design": "设计",
     "newSlide": "新建幻灯片",
     "duplicate": "复制幻灯片",
     "delete": "删除幻灯片"
+  },
+  "assistant": {
+    "writingSlide": "正在撰写第 {{n}}/{{total}} 张幻灯片 · {{title}}",
+    "writingSection": "正在撰写第 {{n}}/{{total}} 节 · {{title}}",
+    "stepsDone": "{{first}}，另有 {{count}} 步",
+    "seconds": "{{count}} 秒",
+    "doneIn": "用时 {{count}} 秒",
+    "slideChip": "第 {{n}} 张 · {{title}}",
+    "on": "针对 {{context}}",
+    "outlineReady": "大纲共有 {{count}} 张幻灯片。检查一下，或者现在就撰写。",
+    "written": "{{count}} 张幻灯片已就绪。点击幻灯片即可编辑，或告诉我要改什么。",
+    "stopped": "已停止。已写好的内容会保留。",
+    "proposal": "这是新版本。在你接受之前，什么都不会改变。",
+    "accept": "接受",
+    "applied": "已应用，可以撤销。",
+    "discarded": "已放弃，未做任何更改。",
+    "checkSpelling": "检查拼写",
+    "proofFound": "发现 {{count}} 处需要修改。",
+    "fix": "修改",
+    "skip": "跳过",
+    "fixAll": "全部修改（{{count}}）",
+    "translateTo": "翻译成{{language}}",
+    "adjust": "语气、长度和难度",
+    "applyAdjust": "应用",
+    "placeholderSlide": "请求修改这张幻灯片",
+    "helloWritten": "要改什么？",
+    "helloWrittenBody": "选择一张幻灯片，然后说出要改什么，或使用快捷操作。每项更改在应用前都由你审阅。",
+    "rewriting": "正在改写：{{context}}"
   }
 }

@@ -1,4 +1,10 @@
+/* Cascade layers first, before anything names them (Astryx + Tailwind): reset lowest, Tailwind's preflight above
+   it, Astryx component and theme styles in the middle, utilities last so a className can still override. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 
 /* Fonts ship inside the app (offline-first): Newsreader for reading, IBM Plex for the interface. */
 @import "@fontsource-variable/newsreader/opsz.css";
@@ -23,7 +29,7 @@
   --binding-muted: #9fb5ad;
   --binding-rule: #31524a;
 
-  --bg: #f4f5f2;
+  --bg: #ffffff;
   --surface: #ffffff;
   --surface-2: #eceeea;
   --border: #dde1db;
@@ -42,6 +48,9 @@
   --accent: #1f3d35;
   --accent-hover: #2a4c43;
   --accent-contrast: #ffffff;
+  /* A light wash of the primary colour, for hover on navigation. */
+  --accent-wash: #e9f0ed;
+  --accent-wash-ink: #1f3d35;
 
   --danger: #a8322a;
   --danger-wash: #f9e8e5;
@@ -82,6 +91,8 @@
   --accent: #cfa757;
   --accent-hover: #dbb76c;
   --accent-contrast: #17130a;
+  --accent-wash: #2b2618;
+  --accent-wash-ink: #e2bf74;
 
   --danger: #e2827a;
   --danger-wash: #2f1b19;
@@ -113,6 +124,8 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-contrast: var(--accent-contrast);
+  --color-accent-wash: var(--accent-wash);
+  --color-accent-wash-ink: var(--accent-wash-ink);
   --color-brass: var(--brass);
   --color-brass-ink: var(--brass-ink);
   --color-brass-wash: var(--brass-wash);
@@ -131,6 +144,13 @@
   --font-serif: var(--font-reading);
   --shadow-raised: var(--elev-raised);
   --shadow-float: var(--elev-float);
+  /* Astryx's look for the shared controls (components/ui.tsx): soft fills instead of outlines, its control and card
+     corners. The fallbacks cover screens drawn outside the Astryx theme (onboarding, the lock screen). */
+  --color-fill: var(--color-overlay-hover, rgb(0 0 0 / 5%));
+  --color-fill-strong: var(--color-overlay-pressed, rgb(0 0 0 / 10%));
+  --color-quiet: var(--color-background-muted, var(--surface-2));
+  --radius-control: var(--radius-element, 10px);
+  --radius-card: var(--radius-container, 12px);
 }
 
 html {
@@ -188,6 +208,9 @@ body {
   pointer-events: none;
 }
 
+@keyframes sd-drop {
+  from { opacity: 0; transform: translateY(-4px); }
+}
 @keyframes sd-rise {
   from { opacity: 0; transform: translateY(6px) scale(0.99); }
 }
@@ -196,7 +219,8 @@ body {
 }
 /* A field whose surrounding box shows the focus (focus-within): it must not also draw its own ring. The global
    :focus-visible rule is unlayered, so Tailwind's outline-none cannot override it. */
-.sd-bare:focus-visible {
+.sd-bare:focus-visible,
+.sd-bare [contenteditable]:focus-visible {
   outline: none;
 }
 

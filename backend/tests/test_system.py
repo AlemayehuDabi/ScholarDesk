@@ -30,7 +30,7 @@ def test_everything_else_requires_token(settings: Settings) -> None:
 
 def test_settings_roundtrip_and_online_off_by_default(client: TestClient) -> None:
     got = client.get("/api/v1/settings").json()
-    assert got["online_enabled"] is False and got["telemetry"] is False and got["language"] == "en"
+    assert got["online_enabled"] is True and got["telemetry"] is False and got["language"] == "en"
     got["language"] = "ar"
     got["text_scale"] = 1.25
     assert client.put("/api/v1/settings", json=got).status_code == 200

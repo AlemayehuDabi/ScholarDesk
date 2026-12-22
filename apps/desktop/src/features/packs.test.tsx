@@ -1,4 +1,4 @@
-import { pickOption } from "@/test/select";
+import { pickMenuItem } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -134,8 +134,10 @@ describe("chat with knowledge packs", () => {
     }));
     renderAt("/chat?mode=qa");
     const user = userEvent.setup();
-    await pickOption(user, screen.getByLabelText("Search in"), "packs");
-    expect(screen.queryByRole("checkbox", { name: "Also use knowledge packs" })).not.toBeInTheDocument(); // packs are already the whole scope
+    await pickMenuItem(user, /^Search in/, "Knowledge packs only");
+    await user.click(await screen.findByRole("button", { name: "Search in: Knowledge packs only" }));
+    expect(screen.queryByRole("menuitemcheckbox", { name: "Also use knowledge packs" })).not.toBeInTheDocument(); // packs are already the whole scope
+    await user.keyboard("{Escape}");
     await user.type(screen.getByLabelText("Your message"), "What is malaria?{Enter}");
     await waitFor(() => expect(calls(mock, "POST", "/api/v1/chats")[0]!.body).toMatchObject({ mode: "qa", scope: { pack_ids: ["*"], library: false } }));
   });
@@ -148,7 +150,10 @@ describe("chat with knowledge packs", () => {
     }));
     renderAt("/chat?mode=qa");
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("checkbox", { name: "Also use knowledge packs" }));
+    await user.click(await screen.findByRole("button", { name: /^Search in/ }));
+    await user.click(await screen.findByRole("menuitemcheckbox", { name: "Also use knowledge packs" }));
+    expect(screen.getByRole("menuitemcheckbox", { name: "Also use knowledge packs" })).toHaveAttribute("aria-checked", "true");
+    await user.keyboard("{Escape}");
     await user.type(screen.getByLabelText("Your message"), "What is malaria?{Enter}");
     await waitFor(() => expect(calls(mock, "POST", "/api/v1/chats")[0]!.body).toMatchObject({ scope: { pack_ids: ["*"] } }));
   });
@@ -156,9 +161,9 @@ describe("chat with knowledge packs", () => {
   it("offers no pack option when none is installed", async () => {
     mockApi({ "GET /api/v1/models/installed": active, "GET /api/v1/packs/installed": [] });
     renderAt("/chat?mode=qa");
-    await userEvent.setup().click(await screen.findByLabelText("Search in"));
-    expect((await screen.findAllByRole("option")).length).toBeGreaterThan(0); // the list is open and filled
-    expect(screen.queryByRole("option", { name: "Knowledge packs only" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("checkbox", { name: "Also use knowledge packs" })).not.toBeInTheDocument();
+    await userEvent.setup().click(await screen.findByRole("button", { name: /^Search in/ }));
+    expect((await screen.findAllByRole("menuitemradio")).length).toBeGreaterThan(0); // the menu is open and filled
+    expect(screen.queryByRole("menuitemradio", { name: "Knowledge packs only" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("menuitemcheckbox", { name: "Also use knowledge packs" })).not.toBeInTheDocument();
   });
 });

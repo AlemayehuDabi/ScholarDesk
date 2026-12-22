@@ -1,0 +1,91 @@
+{
+  "id": "lab",
+  "name": "Lab",
+  "description": "Clean white pages, blue headings and numbered sections.",
+  "bestFor": "Lab reports",
+  "kinds": [
+    "report",
+    "lesson_plan",
+    "notes",
+    "essay",
+    "proposal",
+    "custom"
+  ],
+  "colors": {
+    "bg": "#ffffff",
+    "text": "#1b1d21",
+    "muted": "#5c636d",
+    "accent": "#0b5cad",
+    "accent2": "#0b3a6e",
+    "heading": "#0b3a6e",
+    "rule": "#cdcdce",
+    "tableHeader": "#0b5cad",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#f1f1f2",
+    "codeBg": "#efefef",
+    "callout": {
+      "info": "#e5ecfd",
+      "warning": "#fbe5e5",
+      "tip": "#e3f4e9"
+    },
+    "chart": [
+      "#0b5cad",
+      "#0b3a6e",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": true,
+    "toc": false,
+    "numberedHeadings": true,
+    "headerFooter": true,
+    "headingStyle": "rule",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#ffffff",
+    "text": "#1b1d21",
+    "title": "#0b3a6e",
+    "accent": "#0b5cad",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#f0f4f9",
+    "decorColor": "#0b3a6e",
+    "decor": "none",
+    "radius": 4,
+    "cardStyle": "outline"
+  }
+}

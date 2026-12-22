@@ -1,0 +1,86 @@
+{
+  "id": "meadow",
+  "name": "Meadow",
+  "description": "Sunny colours, round cards and big friendly type.",
+  "bestFor": "Classroom lessons",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#fff6e8",
+    "text": "#2b2420",
+    "muted": "#76695f",
+    "accent": "#b9502e",
+    "accent2": "#23877b",
+    "heading": "#2b2420",
+    "rule": "#d0c8bc",
+    "tableHeader": "#b9502e",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#f2e9dc",
+    "codeBg": "#f0e7da",
+    "callout": {
+      "info": "#e5e4e8",
+      "warning": "#fbddd1",
+      "tip": "#e3ecd5"
+    },
+    "chart": [
+      "#dc5f37",
+      "#23877b",
+      "#f1b431",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#fff6e8",
+    "text": "#2b2420",
+    "title": "#2b2420",
+    "accent": "#dc5f37",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#ffffff",
+    "decorColor": "#f1b431",
+    "decor": "orbs",
+    "radius": 22,
+    "cardStyle": "fill"
+  }
+}

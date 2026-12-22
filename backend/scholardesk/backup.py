@@ -49,6 +49,10 @@ PLAN: list[tuple[str, str]] = [
         "SELECT v.* FROM doc_versions v JOIN documents d ON d.id=v.doc_id WHERE d.project_id=:p ORDER BY v.doc_id, v.version",
     ),
     (
+        "doc_assets",
+        "SELECT a.* FROM doc_assets a JOIN documents d ON d.id=a.doc_id WHERE d.project_id=:p",
+    ),
+    (
         "doc_branches",
         "SELECT b.* FROM doc_branches b JOIN documents d ON d.id=b.doc_id WHERE d.project_id=:p",
     ),
@@ -80,6 +84,7 @@ PRIMARY_KEYS = {
     "annotations": ("id",),
     "documents": ("id",),
     "doc_versions": ("doc_id", "version"),
+    "doc_assets": ("id",),
     "doc_branches": ("doc_id", "name"),
     "chats": ("id",),
     "messages": ("id",),
@@ -98,6 +103,7 @@ ID_TABLES = (
     "chunks",
     "annotations",
     "documents",
+    "doc_assets",
     "chats",
     "messages",
     "decks",
@@ -150,8 +156,8 @@ def backup(ctx: AppContext, job: JobContext, project_id: str) -> dict[str, Any]:
                 job.progress(0.02 + 0.6 * n / len(PLAN), f"Saving {table.replace('_', ' ')}")
                 rows = [dict(r) for r in ctx.db.query(sql, {"p": project_id})]
                 counts[table] = len(rows)
-                if table == "library_docs":
-                    files = [plain_path(ctx, r["file_path"]) for r in rows if r.get("file_path")]
+                if table in ("library_docs", "doc_assets"):
+                    files += [plain_path(ctx, r["file_path"]) for r in rows if r.get("file_path")]
                     for r in rows:
                         r["file_path"] = Path(r["file_path"]).name if r.get("file_path") else None
                 z.writestr(
@@ -177,6 +183,7 @@ def backup(ctx: AppContext, job: JobContext, project_id: str) -> dict[str, Any]:
                                 }
                             )
                     z.writestr("data/chunk_vecs.jsonl", "\n".join(json.dumps(v) for v in vecs))
+            files = list(dict.fromkeys(files))  # the same picture can be used by several documents
             for i, f in enumerate(files):
                 job.progress(
                     0.62 + 0.36 * i / max(1, len(files)), f"Adding file {i + 1} of {len(files)}"
@@ -327,6 +334,18 @@ def restore(ctx: AppContext, job: JobContext, source: Path) -> dict[str, Any]:
                     protect_existing(ctx, dest)  # encrypted straight away when a vault is on
                 except KeyError:
                     r["status"], r["error"] = "error", "The original file was not in the backup."
+            r["file_path"] = str(dest)
+        for r in data[
+            "doc_assets"
+        ]:  # pictures are named by checksum, so one already here is the same picture
+            dest = originals / Path(r["file_path"]).name
+            if not dest.exists() and not dest.with_name(dest.name + ".enc").exists():
+                try:
+                    with z.open(f"files/{dest.name}") as src, dest.open("wb") as out:
+                        shutil.copyfileobj(src, out)
+                    protect_existing(ctx, dest)
+                except KeyError:
+                    pass  # shown as a picture placeholder, like a picture that was deleted
             r["file_path"] = str(dest)
         emb = ctx.services["embedder"]
         same_model = (

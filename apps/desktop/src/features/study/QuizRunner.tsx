@@ -132,7 +132,7 @@ function Results({ result, onRetry, timeUp }: { result: AttemptResult; onRetry?:
       {topics.length > 0 && (
         <section aria-label={t("quiz.byTopic")}>
           <SectionHead title={t("quiz.byTopic")} />
-          <ul className="space-y-3.5 rounded-xl border border-border bg-surface p-5">
+          <ul className="space-y-3.5 rounded-card bg-quiet p-5">
             {topics.map(([topic, v]) => (
               <li key={topic} className="flex items-center gap-3 text-sm">
                 <span className="w-40 truncate">{topic}</span>

@@ -41,7 +41,7 @@
   },
   "papers": {
     "offTitle": "Online-Recherche ist aus",
-    "offBody": "Für das Finden neuer Arbeiten ist Internet nötig, daher ist es standardmäßig aus. Wenn Sie es in den Einstellungen aktivieren, werden nur Ihre Suchbegriffe gesendet. Ihre Dokumente verlassen diesen Computer nie.",
+    "offBody": "Für das Finden neuer Arbeiten ist Internet nötig, und die Online-Recherche ist ausgeschaltet. Schalten Sie sie in den Einstellungen ein, dann werden nur Ihre Suchbegriffe gesendet. Ihre Dokumente verlassen diesen Computer nie.",
     "goSettings": "Einstellungen öffnen",
     "privacy": "Nur Ihre Suchbegriffe werden an die von Ihnen gewählten kostenlosen Wissenschaftsdatenbanken gesendet. Ihre Dokumente verlassen diesen Computer nie.",
     "search": "Arbeiten suchen",

@@ -36,7 +36,7 @@ class AppSettings(BaseModel):
     theme: Literal["light", "dark", "system"] = "system"
     text_scale: float = Field(1.0, ge=0.9, le=1.5)
     dyslexia_font: bool = False
-    online_enabled: bool = False  # PRODUCT 4.5: off by default
+    online_enabled: bool = True  # D-023: online first (PRODUCT 4.5); the user can switch it off
     contact_email: str = ""  # optional, only sent to providers that ask for it
     default_citation_style: Literal["apa", "mla", "ieee", "harvard"] = "apa"
     onboarding_done: bool = False

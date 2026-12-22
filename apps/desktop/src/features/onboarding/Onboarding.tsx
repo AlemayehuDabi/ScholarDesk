@@ -77,7 +77,7 @@ export function Onboarding({ onFinished }: { onFinished: () => void }) {
 
   const steps = [t("chooseLanguage"), t("hardwareTitle"), t("modelTitle"), t("tourTitle"), t("projectTitle")];
   const title = "title-serif mb-3 text-[2rem] font-normal leading-tight";
-  const field = "h-10 rounded-lg border border-border-strong bg-surface px-3 text-sm";
+  const field = "h-10 rounded-control border border-border-strong bg-surface px-3 text-sm";
   return (
     <div className="fixed inset-0 z-50 flex overflow-y-auto bg-bg" role="dialog" aria-modal="true" aria-labelledby="onb-title">
       <aside className="spine relative hidden w-[380px] shrink-0 flex-col justify-between bg-binding p-9 text-binding-text md:flex">
@@ -128,7 +128,7 @@ export function Onboarding({ onFinished }: { onFinished: () => void }) {
               {hw.isLoading || catalog.isLoading ? (
                 <p role="status" className="text-muted">{t("checking")}</p>
               ) : (
-                <div className="flex items-start gap-5 rounded-xl border border-border bg-surface p-6">
+                <div className="flex items-start gap-5 rounded-card bg-quiet p-6">
                   {hw.data && (
                     <div className="grid min-w-20 place-items-center rounded-lg bg-surface-2 px-3 py-3">
                       <b className="title-serif text-[1.9rem] font-normal leading-none tabular-nums">{Math.round(hw.data.total_ram_gb)}</b>
@@ -182,7 +182,7 @@ export function Onboarding({ onFinished }: { onFinished: () => void }) {
               <h1 id="onb-title" className={title}>{t("tourTitle")}</h1>
               <ul className="space-y-3">
                 {[t("tour1"), t("tour2"), t("tour3")].map((line) => (
-                  <li key={line} className="flex gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-[15px] text-text-2">
+                  <li key={line} className="flex gap-3 rounded-card bg-quiet px-4 py-3 text-[15px] text-text-2">
                     <Check className="mt-0.5 size-4 shrink-0 text-brass-ink" aria-hidden />{line}
                   </li>
                 ))}

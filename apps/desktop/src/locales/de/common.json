@@ -13,8 +13,11 @@
     "packs": "Wissenspakete",
     "settings": "Einstellungen",
     "chat": "Chat",
-    "recent": "Zuletzt",
-    "system": "Auf diesem Computer"
+    "system": "Auf diesem Computer",
+    "search": "Suchen",
+    "workspace": "Arbeitsbereich",
+    "newChat": "Neuer Chat",
+    "recentIn": "Zuletzt in {{area}}"
   },
   "actions": {
     "commandPalette": "Aktionen suchen…",
@@ -38,7 +41,8 @@
     "connecting": "Engine startet…",
     "offline": "Offline-Modus",
     "online": "Online-Recherche an",
-    "private": "Nichts verlässt diesen Computer"
+    "private": "Nichts verlässt diesen Computer",
+    "onlineShort": "Online"
   },
   "settings": {
     "title": "Einstellungen",
@@ -50,7 +54,7 @@
     "textSize": "Textgröße",
     "dyslexiaFont": "Legasthenie-freundliche Schrift",
     "online": "Online-Recherche",
-    "onlineHelp": "Standardmäßig aus. Es werden nur Suchanfragen gesendet; Ihre Dokumente verlassen dieses Gerät nie.",
+    "onlineHelp": "Standardmäßig an. Es werden nur Suchanfragen gesendet; Ihre Dokumente verlassen dieses Gerät nie. Ohne Internet funktioniert alles andere weiter offline.",
     "contactEmail": "Kontakt-E-Mail (optional)",
     "contactEmailHelp": "Manche kostenlosen Datenbanken verlangen eine Kontaktadresse, um Sie bei Problemen zu erreichen. Sie wird nur gesendet, wenn die Online-Recherche aktiv ist."
   },

@@ -41,7 +41,7 @@
   },
   "papers": {
     "offTitle": "Çevrimiçi araştırma kapalı",
-    "offBody": "Yeni makale bulmak için internet gerekir; bu yüzden varsayılan olarak kapalıdır. Ayarlar'dan açtığınızda yalnızca arama sözcükleriniz dışarı gider. Belgeleriniz bu bilgisayardan asla çıkmaz.",
+    "offBody": "Yeni makale bulmak için internet gerekir ve çevrimiçi araştırma kapalı. Ayarlar'dan açtığınızda yalnızca arama sözcükleriniz dışarı gider. Belgeleriniz bu bilgisayardan asla çıkmaz.",
     "goSettings": "Ayarlar'ı aç",
     "privacy": "Seçtiğiniz ücretsiz akademik veritabanlarına yalnızca arama sözcükleriniz gönderilir. Belgeleriniz bu bilgisayardan asla çıkmaz.",
     "search": "Makale ara",

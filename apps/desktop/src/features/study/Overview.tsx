@@ -19,7 +19,7 @@ export function Overview() {
   if (!d) return <p role="status" className="text-muted">…</p>;
   return (
     <div className="space-y-9">
-      <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-surface sm:grid-cols-4 sm:divide-x sm:divide-border rtl:sm:divide-x-reverse">
+      <div className="grid grid-cols-2 overflow-hidden rounded-card bg-quiet sm:grid-cols-4 sm:divide-x sm:divide-border rtl:sm:divide-x-reverse">
         <Stat label={t("overview.due")} value={d.cards_due} accent />
         <Stat label={t("overview.streak")} value={d.streak_days} icon={<Flame className="size-3.5 text-brass" aria-hidden />} />
         <Stat label={t("overview.today")} value={d.reviews_today} />
@@ -28,13 +28,13 @@ export function Overview() {
       {firstDue ? (
         <Link to={`/study/review/${firstDue.id}`} className="inline-block"><Button size="lg">{t("overview.reviewNow")}</Button></Link>
       ) : d.cards_total === 0 && d.recent_attempts.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border-strong px-5 py-6 text-muted">{t("overview.empty")}</p>
+        <p className="rounded-card bg-quiet px-5 py-6 text-muted">{t("overview.empty")}</p>
       ) : null}
 
       <div className="grid gap-9 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <section aria-label={t("overview.week")}>
           <SectionHead title={t("overview.week")} />
-          <div className="rounded-xl border border-border bg-surface p-5">
+          <div className="rounded-card bg-quiet p-5">
             <div className="flex h-28 items-end gap-2.5 border-b border-border" role="img" aria-label={d.week.map((w) => `${w.day}: ${w.reviews}`).join(", ")}>
               {d.week.map((w, i) => {
                 const peak = w.reviews === maxWeek && w.reviews > 0;
@@ -57,7 +57,7 @@ export function Overview() {
 
         <section aria-label={t("overview.weak")}>
           <SectionHead title={t("overview.weak")} />
-          <div className="rounded-xl border border-border bg-surface p-5">
+          <div className="rounded-card bg-quiet p-5">
             {d.weak_topics.length === 0 ? <p className="text-sm text-muted">{t("overview.noWeak")}</p> : (
               <ul className="space-y-3.5">
                 {d.weak_topics.map((w) => (
@@ -75,7 +75,7 @@ export function Overview() {
       <section aria-label={t("overview.recent")}>
         <SectionHead title={t("overview.recent")} />
         {d.recent_attempts.length === 0 ? <p className="text-sm text-muted">{t("overview.noRecent")}</p> : (
-          <ul className="overflow-hidden rounded-xl border border-border bg-surface text-sm">
+          <ul className="overflow-hidden rounded-card bg-quiet text-sm">
             {d.recent_attempts.map((a) => (
               <li key={a.id} className="border-t border-border first:border-t-0"><Link to={`/study/attempt/${a.id}`} className="block px-[18px] py-3 hover:bg-surface-2">{a.kind === "exam" ? t("quiz.exam") : t("quiz.quiz")} · {t("overview.scoreOf", { pct: pct(a.score) })} · {a.finished_at.slice(0, 10)}</Link></li>
             ))}

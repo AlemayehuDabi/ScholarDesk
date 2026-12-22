@@ -13,8 +13,11 @@
     "packs": "Paquetes de conocimiento",
     "settings": "Ajustes",
     "chat": "Chat",
-    "recent": "Recientes",
-    "system": "En este equipo"
+    "system": "En este equipo",
+    "search": "Buscar",
+    "workspace": "Espacio de trabajo",
+    "newChat": "Nuevo chat",
+    "recentIn": "Recientes en {{area}}"
   },
   "actions": {
     "commandPalette": "Buscar acciones…",
@@ -38,7 +41,8 @@
     "connecting": "Iniciando el motor…",
     "offline": "Modo sin conexión",
     "online": "Investigación en línea activada",
-    "private": "Nada sale de este equipo"
+    "private": "Nada sale de este equipo",
+    "onlineShort": "En línea"
   },
   "settings": {
     "title": "Ajustes",
@@ -50,7 +54,7 @@
     "textSize": "Tamaño del texto",
     "dyslexiaFont": "Fuente para dislexia",
     "online": "Investigación en línea",
-    "onlineHelp": "Desactivada de forma predeterminada. Solo salen las consultas de búsqueda; tus documentos nunca abandonan este dispositivo.",
+    "onlineHelp": "Activada de forma predeterminada. Solo salen las consultas de búsqueda; tus documentos nunca abandonan este dispositivo. Sin internet, todo lo demás sigue funcionando sin conexión.",
     "contactEmail": "Correo de contacto (opcional)",
     "contactEmailHelp": "Algunas bases de datos gratuitas piden una dirección de contacto para poder avisarte si un programa se comporta mal. Solo se envía cuando la investigación en línea está activada."
   },

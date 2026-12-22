@@ -1,13 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
 import { api, unwrap } from "@/lib/api";
-import type { DocKind, DocOp, Document } from "@/lib/document";
+import type { DocKind, DocOp, Document, SlideLayout } from "@/lib/document";
+import type { RecentItem } from "../registry";
 
 export interface DocSummary { id: string; project_id: string | null; kind: DocKind; title: string; head_version: number; updated_at: string }
-export interface TemplateInfo { id: string; label: string; kind: DocKind; description: string; theme: string | null; settings: Record<string, unknown>; sections: { title: string; intent: string }[] }
+export type TemplateCollection = "classic" | "core" | "studio";
+export type TemplateAudience = "research" | "teaching" | "students" | "work";
+export interface TemplateInfo {
+  id: string; label: string; kind: DocKind; description: string; theme: string | null; settings: Record<string, unknown>;
+  collection: TemplateCollection; audience: TemplateAudience; example: string;
+  sections: { title: string; intent: string; layout: SlideLayout | null; pictures: number }[];
+}
 export interface VersionInfo { version: number; author: string; created_at: string; kind: string; branch: string; parent: number | null; summary: Record<string, number>; label: string }
 
 export const useDocuments = () =>
   useQuery({ queryKey: ["documents"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/documents", { params: { query: {} } })) as unknown as DocSummary[] });
+/** The latest presentations and documents, for the sidebar. */
+export function useRecentDocuments(): RecentItem[] {
+  const docs = useDocuments();
+  return [...(docs.data ?? [])]
+    .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
+    .slice(0, 5)
+    .map((d) => ({ id: d.id, title: d.title, to: `/create/${d.id}`, thumb: d.kind === "slides" ? "slide" : "page" }));
+}
 export const useTemplates = () =>
   useQuery({ queryKey: ["templates"], staleTime: Infinity, queryFn: async () => unwrap(await (await api()).GET("/api/v1/templates")) as unknown as TemplateInfo[] });
 

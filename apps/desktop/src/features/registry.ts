@@ -5,10 +5,21 @@ import type { Command } from "@/lib/commands";
 
 /** A feature is a self-contained slice of the app. Dropping a folder with an `index.ts(x)` that
  *  registers a FeatureModule adds its route, sidebar entry and palette commands. */
+/** One piece of recent work shown under a sidebar tab. `thumb` draws a tiny slide or page in front of the title. */
+export interface RecentItem { id: string; title: string; to: string; thumb?: "slide" | "page" }
+
 export interface FeatureModule {
   id: string;
   order?: number;
-  nav?: { to: string; labelKey: string; icon: LucideIcon; end?: boolean; /** Sidebar section; defaults to "work". */ group?: "work" | "system" };
+  nav?: {
+    to: string; labelKey: string; icon: LucideIcon; end?: boolean;
+    /** Sidebar section; defaults to "work". */
+    group?: "work" | "system";
+    /** Other paths that belong to this tab (it shows as current there too), e.g. the reader for the library. */
+    alsoActive?: string[];
+    /** A hook returning this tab's recent work, newest first. While the tab is current the sidebar lists it under the tab. */
+    useRecent?: () => RecentItem[];
+  };
   routes: RouteObject[];
   commands?: Command[];
 }

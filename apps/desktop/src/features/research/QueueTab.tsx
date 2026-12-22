@@ -39,7 +39,7 @@ export function QueueTab() {
   }, [enabled]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!status.data) return <p role="status" className="text-sm text-muted">…</p>;
-  if (!enabled) return <p className="rounded-xl border border-border bg-surface p-5 text-sm text-muted">{t("papers.offBody")} <Link to="/settings" className="text-accent underline">{t("papers.goSettings")}</Link></p>;
+  if (!enabled) return <p className="rounded-card bg-quiet p-5 text-sm text-muted">{t("papers.offBody")} <Link to="/settings" className="text-accent underline">{t("papers.goSettings")}</Link></p>;
   const items = queue.data ?? [];
   const result = job.state.result as { offline?: boolean; remaining?: number } | null;
   return (
@@ -64,7 +64,7 @@ function QueueRow({ item, onRemove }: { item: QueueItem; onRemove: () => void })
   const p = item.payload as { query?: string; paper?: { title?: string } };
   const label = item.kind === "search" ? t("queue.search", { query: p.query ?? "" }) : t("queue.download", { title: p.paper?.title ?? "" });
   return (
-    <li className="space-y-2 rounded-xl border border-border bg-surface p-3.5">
+    <li className="space-y-2 rounded-card bg-quiet p-3.5">
       <div className="flex items-center gap-2">
         <span className="min-w-0 flex-1 truncate">{label}</span>
         <Badge tone={item.status === "done" ? "ok" : item.status === "error" ? "danger" : "neutral"}>{t(`queue.status.${item.status}`)}</Badge>

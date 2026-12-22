@@ -1,6 +1,87 @@
 {
-  "title": "문서 만들기",
-  "subtitle": "필요한 내용을 설명하세요. 글을 쓰기 전에 개요를 먼저 검토해요.",
+  "hub": {
+    "title": "무엇을 만드시나요?",
+    "subtitle": "ScholarDesk는 두 가지 작업을 작성합니다. 하나를 고르고, 설명하고, 템플릿을 고른 뒤 결과를 편집하세요.",
+    "carousel": "작업 종류",
+    "slideLabel": "{{name}}, {{total}}개 중 {{n}}",
+    "templatesCount": "템플릿 {{count}}개",
+    "savedHere": "이 컴퓨터에 저장됨",
+    "noDocs": "아직 아무것도 없습니다. 프레젠테이션이나 문서를 골라 시작하세요.",
+    "edited": "{{kind}}, {{date}} 수정",
+    "more": "{{title}}의 추가 작업",
+    "presentation": {
+      "body": "수업, 강연, 피치를 위한 슬라이드. 차트, 발표자 노트, 언제든 바꿀 수 있는 테마를 함께 제공합니다.",
+      "cta": "새 프레젠테이션"
+    },
+    "document": {
+      "body": "보고서, 에세이, 이력서, 편지 등. 제목, 표, 차트, 내 파일에서 가져온 인용을 함께 넣습니다.",
+      "cta": "새 문서"
+    },
+    "sample": {
+      "howTitle": "작동 원리",
+      "how1": "빛이 흡수됩니다",
+      "how2": "물이 분해됩니다",
+      "how3": "당이 만들어집니다",
+      "numberTitle": "기억할 숫자 하나",
+      "numberCap": "풀이 예제 후 더 많이 기억한 학생",
+      "pitchTitle": "농촌 마을을 위한 태양광 키오스크",
+      "pitchSub": "피치, 2027년 3월",
+      "lessonTitle": "광합성",
+      "lessonSub": "생물학 101, 3주차",
+      "reportTitle": "강의 수질"
+    }
+  },
+  "studio": {
+    "back": "만들기",
+    "panel": "어시스턴트와 디자인",
+    "assistant": "어시스턴트",
+    "outline": "개요",
+    "design": "디자인",
+    "template": "템플릿",
+    "blankDeck": "빈 개요로 시작합니다.",
+    "privacy": "이 컴퓨터에서 작성됩니다. 문서는 절대 밖으로 나가지 않습니다.",
+    "untitledDeck": "제목 없는 프레젠테이션",
+    "untitledDoc": "제목 없는 문서",
+    "notSaved": "아직 저장되지 않음",
+    "helloDeck": "프레젠테이션의 주제는 무엇인가요?",
+    "helloDoc": "무엇을 작성해야 하나요?",
+    "helloBody": "한 문장으로 설명하세요. 템플릿을 고르고, 내 문서를 출처로 추가하고, 나중에 무엇이든 바꿀 수 있습니다.",
+    "startBlank": "또는 빈 문서로 시작해 직접 쓰기",
+    "startWith": "템플릿으로 시작",
+    "seeAll": "모두 보기",
+    "slides": "슬라이드 {{count}}장",
+    "words": "약 {{count}}단어",
+    "remove": "제거",
+    "noOutline": "아직 개요가 없습니다",
+    "noOutlineDeck": "어시스턴트 탭에서 아이디어를 설명하면 여기에 개요가 나타납니다.",
+    "noOutlineDoc": "어시스턴트 탭에서 필요한 내용을 설명하면 여기에 섹션이 나타납니다.",
+    "canvas": "캔버스",
+    "slideStrip": "슬라이드",
+    "emptyDeck": "슬라이드가 여기에 나타납니다",
+    "emptyDeckBody": "아이디어를 설명하고 테마를 골라 시작하세요.",
+    "emptyDeckPlanning": "개요가 먼저 나타나고, 그다음 슬라이드가 작성됩니다.",
+    "emptyDoc": "페이지가 여기에 나타납니다",
+    "emptyDocBody": "왼쪽에서 템플릿을 고르거나 필요한 내용을 설명하세요.",
+    "describeOnLeft": "왼쪽에서 주제를 설명하세요.",
+    "describeDeck": "아이디어를 설명하세요",
+    "describeDoc": "필요한 내용을 설명하세요. 예: “효소 활성에 관한 실험 보고서”",
+    "working": "작업 중",
+    "outlineReady": "개요에 슬라이드가 {{count}}장 있습니다",
+    "outlineReadyBody": "개요 탭에서 확인하세요. 슬라이드 이름을 바꾸거나 순서를 바꾸거나 삭제한 뒤 작성하세요.",
+    "reviewOutline": "개요 검토",
+    "writeSlides": "슬라이드 작성",
+    "outlineJump": "슬라이드를 클릭하면 이동합니다. 캔버스에서 편집하세요.",
+    "notes": "노트",
+    "suggest": {
+      "presentation1": "생물학 1학년을 위한 광합성 입문",
+      "presentation2": "학교 재활용 프로그램 피치",
+      "presentation3": "출처와 함께 보는 프랑스 혁명의 원인",
+      "document1": "효소 활성과 온도에 관한 실험 보고서",
+      "document2": "소셜 미디어가 민주주의에 도움이 되는가에 관한 에세이",
+      "document3": "주니어 데이터 분석가 지원용 한 페이지 이력서"
+    },
+    "templatePreviewNote": "{{name}}: 레이아웃, 디자인, 사진을 갖춘 슬라이드 {{count}}장. 왼쪽에 주제를 설명하면 그에 맞게 작성됩니다."
+  },
   "kinds": {
     "document": "문서",
     "presentation": "프레젠테이션"
@@ -18,11 +99,8 @@
     "custom": "문서"
   },
   "gallery": {
-    "templates": "템플릿으로 시작",
     "blank": "빈 문서",
-    "blankDesc": "빈 페이지예요. 아래에 원하는 내용을 설명하거나 직접 작성하세요.",
     "describe": "원하는 내용 설명",
-    "promptPlaceholder": "예: 1학년 생물학용 광합성 입문, 슬라이드 12장",
     "sources": "내 문서를 출처로 사용",
     "noSources": "라이브러리에 문서가 아직 없어요.",
     "slideCount": "슬라이드 수",
@@ -30,26 +108,22 @@
     "tone": "어조",
     "level": "읽기 수준",
     "create": "개요 초안 작성",
-    "creating": "만드는 중…",
     "yourDocs": "내 문서",
-    "noDocs": "아직 없어요. 템플릿을 골라 시작하세요.",
     "open": "열기",
     "confirmDelete": "“{{title}}” 문서를 삭제할까요? 되돌릴 수 없어요.",
     "delete": "삭제",
-    "stepsLabel": "진행 상황",
-    "steps": {
-      "describe": "설명",
-      "outline": "개요 검토",
-      "write": "섹션 작성",
-      "export": "테마 및 내보내기"
-    },
-    "type": "문서 유형",
     "sourcesHelp": "사실과 인용은 이 파일에서만 가져와요.",
-    "pages": "{{count}}쪽",
-    "writtenWith": "이 컴퓨터에서 {{model}} 모델로 작성했어요.",
-    "noModelYet": "사용 중인 모델이 아직 없어요. 모델에서 하나를 선택하세요.",
-    "theme": "테마",
-    "themeNote": "나중에 테마를 바꿔도 즉시 적용되며 텍스트는 다시 쓰이지 않아요."
+    "collections": {
+      "core": "기본",
+      "studio": "스튜디오",
+      "classic": "클래식"
+    },
+    "collectionsHelp": {
+      "core": "자주 쓰는 학술 발표 자료, 각각 고유한 디자인.",
+      "studio": "사진과 과감한 레이아웃을 갖춘 열 가지 디자인 언어.",
+      "classic": "구조만 제공: 아래에서 디자인을 고르세요."
+    },
+    "previewOf": "{{name}} 미리보기"
   },
   "tones": {
     "neutral": "중립적",
@@ -105,8 +179,68 @@
       "description": "핵심 용어와 예시가 있는 주제별 정리 노트."
     },
     "lecture_slides": {
-      "label": "강의 슬라이드",
-      "description": "발표자 노트가 있는 강의용 슬라이드."
+      "label": "칠판 강의",
+      "description": "프로젝터에 맞춘 어두운 칠판과 또렷한 핵심 용어, 발표자 노트 포함."
+    },
+    "thesis_defense": {
+      "label": "학위 논문 심사",
+      "description": "박사 심사를 위한 차분한 세리프 슬라이드: 슬라이드마다 한 가지 생각."
+    },
+    "conference_talk": {
+      "label": "학회 발표",
+      "description": "뒷줄에서도 보이는 큰 글자와 빨간 포인트 하나. 10–15분 발표용."
+    },
+    "classroom_lesson": {
+      "label": "교실 수업",
+      "description": "따뜻하고 둥글고 즐거운 디자인, 도입부터 마무리 질문까지 분명한 수업 흐름."
+    },
+    "project_pitch": {
+      "label": "프로젝트 피치",
+      "description": "은은한 빛 위의 어두운 카드, 연구비 심사나 데모데이를 위한 디자인."
+    },
+    "journal_club": {
+      "label": "저널 클럽",
+      "description": "논문을 발표하고 비평하기 위한 신문지 질감, 세리프 제목, 단 구분선."
+    },
+    "visual_story": {
+      "label": "비주얼 에디토리얼",
+      "description": "잡지 특집처럼: 큰 사진, 세리프 제목, 캡션."
+    },
+    "architecture_project": {
+      "label": "현대 건축",
+      "description": "도면 그리드 위의 콘크리트 회색과 황동 디테일. 정밀하고 차분함."
+    },
+    "documentary": {
+      "label": "시네마틱 스토리",
+      "description": "어두운 색보정의 전체 화면 사진과 호박색 제목. 슬라이드 하나하나가 장면."
+    },
+    "swiss_report": {
+      "label": "스위스 리포트",
+      "description": "엄격한 그리드, 한쪽 정렬 글자, 커다란 숫자, 세 가지 평면 색."
+    },
+    "field_report": {
+      "label": "현장 보고서",
+      "description": "이끼, 점토, 모래 색에 부드럽게 둥근 액자 속 사진."
+    },
+    "luxury_brand": {
+      "label": "미니멀 럭셔리",
+      "description": "아이보리, 잉크, 금빛 헤어라인, 아치형 사진과 넉넉한 여백."
+    },
+    "creative_pitch": {
+      "label": "크리에이티브 스튜디오",
+      "description": "일렉트릭 블루, 애시드 그린, 핑크 스티커. 일부러 강렬하게."
+    },
+    "data_story": {
+      "label": "데이터 스토리",
+      "description": "정보 디자인: 숫자 타일, 차트, 차분한 범주형 팔레트."
+    },
+    "travel_journal": {
+      "label": "여행과 현장 연구",
+      "description": "풍경 사진, 좌표, 현장 일지 같은 캡션."
+    },
+    "lab_meeting": {
+      "label": "랩 미팅",
+      "description": "그림 번호, 방법 단계, 가는 선이 있는 연구 이미지."
     }
   },
   "editor": {
@@ -176,7 +310,17 @@
     "chart": "차트",
     "quote": "인용문",
     "section_header": "섹션 머리글",
-    "table": "표"
+    "table": "표",
+    "agenda": "목차",
+    "statement": "핵심 문장",
+    "big_number": "큰 숫자",
+    "kpis": "핵심 지표",
+    "steps": "단계",
+    "cards": "카드",
+    "timeline": "타임라인",
+    "image_full": "전체 화면 사진",
+    "gallery": "갤러리",
+    "closing": "마무리"
   },
   "history": {
     "title": "기록",
@@ -222,7 +366,10 @@
     "diagramRendering": "다이어그램 그리는 중…",
     "image": "이미지",
     "alt": "설명",
-    "pageBreak": "페이지 나누기"
+    "pageBreak": "페이지 나누기",
+    "chooseImage": "사진 선택",
+    "replaceImage": "사진 바꾸기",
+    "uploading": "추가하는 중…"
   },
   "slash": {
     "title": "블록 삽입",
@@ -278,7 +425,24 @@
       "teacher": "교사용",
       "resume": "이력서",
       "editorial": "에디토리얼",
-      "obsidian": "옵시디언"
+      "obsidian": "옵시디언",
+      "ivory": "아이보리",
+      "chalk": "분필",
+      "signal": "시그널",
+      "meadow": "초원",
+      "aurora": "오로라",
+      "broadsheet": "신문",
+      "lab": "실험실",
+      "folio": "폴리오",
+      "plan": "도면",
+      "reel": "릴",
+      "raster": "그리드",
+      "terra": "테라",
+      "atelier": "아틀리에",
+      "riot": "라이엇",
+      "metric": "메트릭",
+      "atlas": "아틀라스",
+      "lumen": "루멘"
     },
     "formatHints": {
       "pdf": "글꼴이 포함된 고정 레이아웃. 인쇄에 가장 적합해요.",
@@ -448,12 +612,36 @@
     "help": "브랜치는 시험용 사본이에요. 병합하기 전까지 원본은 그대로 유지돼요."
   },
   "ribbon": {
-    "label": "리본",
-    "home": "홈",
-    "insert": "삽입",
-    "design": "디자인",
     "newSlide": "새 슬라이드",
     "duplicate": "슬라이드 복제",
     "delete": "슬라이드 삭제"
+  },
+  "assistant": {
+    "writingSlide": "슬라이드 {{n}}/{{total}} 작성 중 · {{title}}",
+    "writingSection": "섹션 {{n}}/{{total}} 작성 중 · {{title}}",
+    "stepsDone": "{{first}} 외 {{count}}개",
+    "seconds": "{{count}}초",
+    "doneIn": "{{count}}초 만에 완료",
+    "slideChip": "슬라이드 {{n}} · {{title}}",
+    "on": "{{context}}에 적용",
+    "outlineReady": "개요에 슬라이드가 {{count}}장 있습니다. 확인하거나 지금 슬라이드를 작성하세요.",
+    "written": "슬라이드 {{count}}장이 준비되었습니다. 슬라이드를 클릭해 편집하거나 무엇을 바꿀지 알려 주세요.",
+    "stopped": "중지했습니다. 지금까지 작성한 내용은 유지됩니다.",
+    "proposal": "새 버전입니다. 수락하기 전에는 아무것도 바뀌지 않습니다.",
+    "accept": "수락",
+    "applied": "적용했습니다. 실행 취소할 수 있습니다.",
+    "discarded": "취소했습니다. 바뀐 것은 없습니다.",
+    "checkSpelling": "맞춤법 검사",
+    "proofFound": "고칠 부분을 {{count}}개 찾았습니다.",
+    "fix": "수정",
+    "skip": "건너뛰기",
+    "fixAll": "모두 수정 ({{count}})",
+    "translateTo": "{{language}}(으)로 번역",
+    "adjust": "어조, 길이, 수준",
+    "applyAdjust": "적용",
+    "placeholderSlide": "이 슬라이드의 변경을 요청하세요",
+    "helloWritten": "무엇을 바꿀까요?",
+    "helloWrittenBody": "슬라이드를 고른 뒤 바꿀 내용을 말하거나 빠른 작업을 사용하세요. 모든 변경은 적용 전에 확인합니다.",
+    "rewriting": "다시 쓰는 중: {{context}}"
   }
 }

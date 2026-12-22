@@ -24,7 +24,7 @@ afterEach(() => { vi.useRealTimers(); });
 const TEMPLATES = [
   { id: "essay", label: "Essay", kind: "essay", description: "Introduction, argued body and conclusion.", theme: "minimal", settings: { targetWords: 1200, tone: "neutral" }, sections: [] },
   { id: "lab_report", label: "Lab report", kind: "report", description: "Aim, method, results and discussion.", theme: "academic", settings: { targetWords: 1500, tone: "formal" }, sections: [] },
-  { id: "lecture_slides", label: "Lecture slides", kind: "slides", description: "A teaching deck.", theme: "bold-pitch", settings: { slideCount: 6 }, sections: [] },
+  { id: "lecture_slides", label: "Lecture slides", kind: "slides", description: "A teaching deck.", theme: "bold-pitch", settings: { slideCount: 6 }, collection: "core", audience: "teaching", example: "", sections: [{ title: "Title", intent: "x", layout: "title", pictures: 0 }] },
 ];
 const sec = (id: string, title: string, over: Partial<Section> = {}): Section => ({ id, title, level: 1, layout: null, blocks: [], notes: null, status: "outline", intent: `About ${title}`, ...over });
 const para = (id: string, text: string): Block => ({ id, type: "paragraph", text });
@@ -42,52 +42,119 @@ const base = (doc: Document, extra: Record<string, unknown> = {}) => ({
   "GET /api/v1/documents/doc1": doc, "GET /api/v1/documents": [], "GET /api/v1/templates": TEMPLATES, "GET /api/v1/documents/doc1/versions": VERSIONS, ...extra,
 });
 
-describe("create gallery", () => {
-  it("shows templates for the chosen kind, with translated names, and a blank option", async () => {
+const SLIDE_THEMES = [
+  { id: "bold-pitch", name: "Bold pitch", description: "", bestFor: "", kinds: ["slides"], colors: { bg: "#fff", text: "#111", accent: "#c4451a", heading: "#111", chart: ["#c4451a"] }, slides: { bg: "#fff", text: "#222", title: "#fff", accent: "#c4451a", titleBlock: true }, fonts: { body: "Noto Sans", heading: "Noto Sans" } },
+  { id: "dark-slides", name: "Dark slides", description: "", bestFor: "", kinds: ["slides"], colors: { bg: "#0f172a", text: "#e2e8f0", accent: "#38bdf8", heading: "#f8fafc", chart: ["#38bdf8"] }, slides: { bg: "#0f172a", text: "#e2e8f0", title: "#f8fafc", accent: "#38bdf8", titleBlock: false }, fonts: { body: "Noto Sans", heading: "Noto Sans" } },
+  { id: "academic", name: "Academic", description: "", bestFor: "", kinds: ["report"], colors: { bg: "#fff", text: "#111", accent: "#1d4ed8", heading: "#111", chart: ["#1d4ed8"] }, slides: { bg: "#fff", text: "#111", title: "#111", accent: "#1d4ed8", titleBlock: false }, fonts: { body: "Noto Serif", heading: "Noto Serif" } },
+];
+const created = (m: Mock) => m.calls.find((c) => c.method === "POST" && c.path === "/api/v1/documents")?.body;
+
+describe("create hub", () => {
+  it("offers the two kinds of work, each opening its own workspace", async () => {
+    mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES }));
+    renderAt("/create");
+    const user = userEvent.setup();
+    expect(await screen.findByRole("heading", { name: "What are you making?" })).toBeInTheDocument();
+    const carousel = screen.getByRole("region", { name: "Kinds of work" });
+    expect((await within(carousel).findAllByText("2 themes"))[0]).toBeInTheDocument(); // the slide themes only (the second is the hidden copy)
+    expect(within(carousel).getAllByText("2 templates")[0]).toBeInTheDocument(); // the document templates only
+    await user.click(within(carousel).getByRole("button", { name: "New presentation" }));
+    expect(screen.getByTestId("where")).toHaveTextContent("/create/new/presentation");
+  });
+
+  it("keeps the copies used for the endless slide out of reach, and opens Document too", async () => {
     mockApi(base(document()));
     renderAt("/create");
-    expect(await screen.findByRole("button", { name: /Lab report/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Blank/ })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.queryByRole("button", { name: /Lecture slides/ })).not.toBeInTheDocument();
-    await userEvent.setup().click(screen.getByRole("radio", { name: /Presentation/ }));
-    expect(screen.getByRole("button", { name: /Lecture slides/ })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Lab report/ })).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Number of slides")).toBeInTheDocument();
-  });
-
-  it("creates from a template with its defaults, the prompt and the chosen sources, then opens the editor", async () => {
-    const mock = mockApi(base(document(), { "GET /api/v1/library": [DOC()], "POST /api/v1/documents": { ...document(), id: "new1" } }));
-    renderAt("/create");
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: /Lab report/ }));
-    expect(screen.getByLabelText("Length (words)")).toHaveValue(1500); // template default
-    await user.type(screen.getByLabelText("Describe what you want"), "Osmosis in potato cells");
-    await user.click(await screen.findByRole("checkbox", { name: "Biology" }));
-    await user.click(screen.getByRole("button", { name: "Draft the outline" }));
-    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/new1?request=Osmosis+in+potato+cells&src=d1"));
-    expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/documents")?.body).toMatchObject({ template_id: "lab_report", kind: "report", settings: { targetWords: 1500, tone: "formal" } });
+    expect(await screen.findAllByRole("button", { name: "New document" })).toHaveLength(1); // the copy is hidden and inert
+    await user.click(screen.getByRole("button", { name: "New document" }));
+    expect(screen.getByTestId("where")).toHaveTextContent("/create/new/document");
   });
 
-  it("creates a blank presentation with the chosen slide count", async () => {
-    const mock = mockApi(base(document(), { "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s9" } }));
-    renderAt("/create");
-    const user = userEvent.setup();
-    await user.click(await screen.findByRole("radio", { name: /Presentation/ }));
-    const n = screen.getByLabelText("Number of slides");
-    await user.clear(n); await user.type(n, "12");
-    await user.click(screen.getByRole("button", { name: "Draft the outline" }));
-    await waitFor(() => expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/documents")?.body).toMatchObject({ kind: "slides", template_id: null, settings: { slideCount: 12 } }));
-    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/s9"));
-  });
-
-  it("lists and deletes existing documents after confirmation", async () => {
+  it("lists your documents, opens one and deletes one after confirmation", async () => {
     const mock = mockApi(base(document(), { "GET /api/v1/documents": [{ id: "doc1", project_id: null, kind: "report", title: "My report", head_version: 2, updated_at: "2026-12-09T10:00:00Z" }], "DELETE /api/v1/documents/doc1": { ok: true } }));
     vi.spyOn(window, "confirm").mockReturnValue(true);
     renderAt("/create");
-    // The sidebar also lists recent documents, so look inside the page itself.
-    expect(await within(await screen.findByRole("main")).findByRole("link", { name: "My report" })).toHaveAttribute("href", "/create/doc1");
-    await userEvent.setup().click(screen.getByRole("button", { name: "Delete: My report" }));
-    await waitFor(() => expect(mock.calls.some((c) => c.method === "DELETE")).toBe(true));
+    const user = userEvent.setup();
+    const page = await screen.findByRole("main");
+    expect(await within(page).findByText(/^Report, edited /)).toBeInTheDocument();
+    await user.click(within(page).getByRole("button", { name: "More actions for My report" }));
+    await user.click(screen.getByRole("menuitem", { name: "Delete" }));
+    await waitFor(() => expect(mock.calls.some((c) => c.method === "DELETE" && c.path === "/api/v1/documents/doc1")).toBe(true));
+    await user.click(within(page).getByRole("button", { name: "My report" }));
+    expect(screen.getByTestId("where")).toHaveTextContent("/create/doc1");
+  });
+});
+
+describe("new workspace", () => {
+  it("creates a document from a template with its defaults, the prompt and the chosen sources, then opens it", async () => {
+    const mock = mockApi(base(document(), { "GET /api/v1/library": [DOC()], "POST /api/v1/documents": { ...document(), id: "new1" } }));
+    renderAt("/create/new/document");
+    const user = userEvent.setup();
+    expect(await screen.findByRole("heading", { name: "What do you need to write?" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Chalkboard lecture/ })).not.toBeInTheDocument(); // slide templates belong to presentations
+    await user.click(await screen.findByRole("button", { name: "Lab report" }));
+    expect(screen.getByLabelText("Length (words)")).toHaveTextContent("About 1500 words"); // the template's default
+    expect(screen.getByRole("button", { name: "Remove: Lab report" })).toBeInTheDocument();
+    await user.type(screen.getByLabelText("Describe what you want"), "Osmosis in potato cells");
+    await user.click(screen.getByRole("button", { name: "Use my documents as sources" }));
+    await user.click(await screen.findByRole("checkbox", { name: "Biology" }));
+    await user.click(screen.getByRole("button", { name: "Draft the outline" }));
+    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/new1?request=Osmosis+in+potato+cells&src=d1"));
+    expect(created(mock)).toMatchObject({ template_id: "lab_report", kind: "report", settings: { targetWords: 1500, tone: "formal" } });
+  });
+
+  it("creates a presentation with the chosen theme and slide count when Enter is pressed", async () => {
+    const mock = mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES, "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s9" } }));
+    renderAt("/create/new/presentation");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("tab", { name: "Design" }));
+    await user.click(await screen.findByRole("radio", { name: "Dark slides" }));
+    await user.click(screen.getByRole("tab", { name: "Assistant" }));
+    await pickOption(user, screen.getByLabelText("Number of slides"), "16");
+    await user.type(screen.getByLabelText("Describe what you want"), "Photosynthesis{Enter}");
+    await waitFor(() => expect(created(mock)).toMatchObject({ kind: "slides", template_id: null, theme_id: "dark-slides", settings: { slideCount: 16 } }));
+    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/s9?request=Photosynthesis"));
+  });
+
+  it("can start blank, with no request for the AI", async () => {
+    const mock = mockApi(base(document(), { "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s3" } }));
+    renderAt("/create/new/presentation");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Or start blank and write it yourself" }));
+    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent(/^\/create\/s3$/));
+    expect(created(mock)).toMatchObject({ kind: "slides" });
+  });
+
+  it("shows every theme and the slide templates in the Design tab, and saves nothing until sent", async () => {
+    const mock = mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES }));
+    renderAt("/create/new/presentation");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("tab", { name: "Design" }));
+    const gallery = await screen.findByRole("radiogroup", { name: "Theme" });
+    expect(within(gallery).getAllByRole("radio")).toHaveLength(2);
+    await user.click(within(gallery).getByRole("radio", { name: "Bold pitch" }));
+    expect(within(gallery).getByRole("radio", { name: "Bold pitch" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("button", { name: /Chalkboard lecture/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Core" })).toBeInTheDocument(); // templates are grouped by collection
+    expect(created(mock)).toBeUndefined();
+  });
+
+  it("a template picked from the start strip brings its own look, structure and settings", async () => {
+    const mock = mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES, "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s4" } }));
+    renderAt("/create/new/presentation");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: /Chalkboard lecture/ }));
+    expect(screen.getAllByRole("button", { name: /Chalkboard lecture/ })[0]).toHaveAttribute("aria-pressed", "true"); // and a chip to take it off again
+    await user.type(screen.getByLabelText("Describe what you want"), "Enzymes{Enter}");
+    await waitFor(() => expect(created(mock)).toMatchObject({ kind: "slides", template_id: "lecture_slides", theme_id: null, settings: { slideCount: 6 } }));
+  });
+
+  it("folds the sidebar to named icons inside a workspace", async () => {
+    mockApi(base(document()));
+    renderAt("/create/new/presentation");
+    const nav = await screen.findByRole("navigation", { name: "Main" });
+    expect(within(nav).getByRole("link", { name: "Create" })).toHaveAttribute("title", "Create");
+    expect(within(nav).queryByText("Create")).not.toBeInTheDocument(); // icon only; the name is its label
   });
 });
 
@@ -326,6 +393,7 @@ describe("slides", () => {
     await userEvent.setup().click(screen.getByRole("button", { name: "Slide 2: The Calvin cycle" }));
     expect(screen.getByLabelText("Speaker notes")).toHaveValue("Explain the cycle.");
     expect((await screen.findAllByText(/Fixes carbon/)).length).toBeGreaterThanOrEqual(1);
+    await userEvent.setup().click(screen.getByRole("tab", { name: "Design" }));
     expect(screen.getByLabelText("Layout")).toHaveTextContent("Title and bullets");
   });
 
@@ -334,6 +402,7 @@ describe("slides", () => {
     renderAt("/create/doc1");
     const user = userEvent.setup();
     await screen.findByRole("button", { name: "Slide 1: Photosynthesis" });
+    await user.click(screen.getByRole("tab", { name: "Design" }));
     await pickOption(user, screen.getByLabelText("Layout"), "quote");
     await waitFor(() => expect(opsCalls(mock).length).toBe(1), { timeout: 4000 });
     expect(opsCalls(mock)[0]!.body).toMatchObject({ ops: [{ op: "replace_section", section: { id: "p1", layout: "quote" } }] });
@@ -349,7 +418,7 @@ describe("slides", () => {
   });
 });
 
-describe("slide ribbon", () => {
+describe("slide studio", () => {
   const deck = (): Document => document({ kind: "slides", themeId: "bold-pitch", version: 3, sections: [
     sec("p1", "Photosynthesis", { layout: "title", status: "done", blocks: [para("a", "An introduction")], notes: "Welcome everyone." }),
     sec("p2", "The Calvin cycle", { layout: "title_bullets", status: "done", blocks: [para("b", "Fixes carbon")], notes: "Explain the cycle." }),
@@ -361,18 +430,48 @@ describe("slide ribbon", () => {
   ];
   const open = (extra: Record<string, unknown> = {}) => { const m = mockApi(base(deck(), { "GET /api/v1/themes": THEMES, ...extra })); renderAt("/create/doc1"); return m; };
 
-  it("shows Home, Insert and Design tabs and a status bar", async () => {
+  it("has Assistant, Outline and Design tabs, slide actions over the canvas and a status line", async () => {
     open();
     const user = userEvent.setup();
-    expect(await screen.findByRole("tab", { name: "Home" })).toHaveAttribute("aria-selected", "true");
+    expect(await screen.findByRole("tab", { name: "Assistant" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("heading", { name: "What should change?" })).toBeInTheDocument(); // a written deck is refined in the Assistant's chat
+    expect(screen.getByLabelText("Ask for a change to this slide")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "New slide" })).toBeInTheDocument();
-    expect(screen.getByText("Slide 1 of 2")).toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: "Insert" }));
     expect(screen.getByRole("button", { name: "Insert from data" })).toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: "Home" }));
     expect(screen.getByRole("button", { name: "Compare" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Slide 2: The Calvin cycle" }));
+    expect(screen.getByText("Slide 1 of 2")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Outline" }));
+    await user.click(screen.getByRole("button", { name: "The Calvin cycle" }));
     expect(screen.getByText("Slide 2 of 2")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Slide 1: Photosynthesis" }));
+    expect(screen.getByText("Slide 1 of 2")).toBeInTheDocument();
+  });
+
+  it("plans first: a planned deck asks for review, then writes the slides", async () => {
+    const planned = document({ kind: "slides", sections: [sec("p1", "Photosynthesis", { layout: "title" }), sec("p2", "The Calvin cycle")] as never });
+    const mock = mockApi(base(planned, { "GET /api/v1/themes": THEMES, "POST /api/v1/documents/doc1/generate": { jobId: "g9" }, "GET /api/v1/jobs/g9/events": sseResponse([["done", { result: { written: 2, failed: [], version: 2 } }]]) }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    expect(await screen.findByRole("heading", { name: "Your outline has 2 slides" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Review the outline" }));
+    expect(screen.getAllByLabelText("Section title")[0]).toHaveValue("Photosynthesis");
+    await user.click(screen.getByRole("tab", { name: "Assistant" }));
+    await user.click(screen.getByRole("button", { name: "Write the slides" }));
+    await waitFor(() => expect(mock.calls.some((c) => c.path === "/api/v1/documents/doc1/generate")).toBe(true));
+    expect(await screen.findByText(/Done in \d+s/)).toBeInTheDocument(); // finished steps fold into one quiet line
+    expect(screen.getByText(/Your 2 slides are ready/)).toBeInTheDocument();
+  });
+
+  it("plans a gallery request inside the conversation, then offers to write the slides", async () => {
+    const empty = document({ kind: "slides", sections: [] as never });
+    const outlined = document({ kind: "slides", version: 2, sections: [sec("p1", "Photosynthesis", { layout: "title" }), sec("p2", "The Calvin cycle")] as never });
+    const mock = mockApi(base(empty, { "GET /api/v1/themes": THEMES, "POST /api/v1/documents/doc1/outline": { jobId: "o1" }, "GET /api/v1/jobs/o1/events": sseResponse([["progress", { progress: 0.3, message: "Planning the structure" }], ["done", { result: { version: 2 } }]]) }));
+    mock.routes["POST /api/v1/documents/doc1/outline"] = () => { mock.routes["GET /api/v1/documents/doc1"] = outlined; return { jobId: "o1" }; };
+    renderAt("/create/doc1?request=Photosynthesis%20for%20year%2010");
+    expect(await screen.findByText("Photosynthesis for year 10")).toBeInTheDocument();
+    expect(await screen.findByText("The outline has 2 slides. Check it, or write the slides now.")).toBeInTheDocument();
+    expect(mock.calls.filter((c) => c.method === "POST" && c.path === "/api/v1/documents/doc1/outline")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Write the slides" })).toBeInTheDocument();
   });
 
   it("changes the theme from the Design tab (only themes that fit slides) and saves it as set_meta", async () => {

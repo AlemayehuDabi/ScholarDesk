@@ -63,7 +63,7 @@ export function HostPanel() {
         {host.students.length === 0 ? <p className="text-sm text-muted">{t("noStudents")}</p> : (
           <ul className="space-y-1">
             {host.students.map((s) => (
-              <li key={s.id} className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm">
+              <li key={s.id} className="flex items-center gap-2 rounded-control bg-quiet px-3 py-2 text-sm">
                 <span className="min-w-0 flex-1 truncate font-medium">{s.name}</span>
                 <span className="text-xs text-muted">{s.inflight > 0 ? t("working") : t("idle", { seconds: s.idleSeconds })} · {t("requests", { count: s.requests })}</span>
                 <Button size="sm" variant="ghost" aria-label={t("remove", { name: s.name })} onClick={() => void kick(s.id)}>{t("removeShort")}</Button>

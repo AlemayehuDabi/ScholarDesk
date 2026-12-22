@@ -52,7 +52,7 @@ export function Flashcards() {
       <section aria-label={t("flashcards.decks")}>
         <SectionHead title={t("flashcards.decks")} />
         {decks.data?.length === 0 && <p className="text-sm text-muted">{t("flashcards.noDecks")}</p>}
-        <ul className={cn("overflow-hidden rounded-xl border border-border bg-surface", !decks.data?.length && "hidden")}>
+        <ul className={cn("overflow-hidden rounded-card bg-quiet", !decks.data?.length && "hidden")}>
           {decks.data?.map((d) => (
             <li key={d.id} className="border-t border-border first:border-t-0">
               <div className="flex items-center gap-3.5 px-[18px] py-3">

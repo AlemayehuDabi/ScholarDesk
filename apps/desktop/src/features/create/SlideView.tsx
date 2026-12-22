@@ -1,6 +1,6 @@
 import type { JSONContent } from "@tiptap/core";
-import { Plus } from "lucide-react";
-import { useMemo, type CSSProperties } from "react";
+import { BarChart3, Copy, GitCompare, PenLine, Plus, Trash2, type LucideIcon } from "lucide-react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { SlideBlocksEditor } from "@/editor/DocumentEditor";
 import { contentToBlocks, sectionToContent } from "@/editor/convert";
@@ -32,50 +32,68 @@ function sheetStyle(theme: ThemeInfo | undefined): CSSProperties {
   };
 }
 
+/** One slide in the strip under the canvas, drawn in the deck's theme, with its number in the corner. */
 export function Thumb({ s, active, n, onClick, theme }: { s: Section; active: boolean; n: number; onClick: () => void; theme?: ThemeInfo }) {
   const { t } = useTranslation("create");
   const sl = theme?.slides;
   const block = !!sl?.titleBlock;
   return (
-    <button type="button" onClick={onClick} aria-current={active} aria-label={`${t("editor.slide", { n })}: ${s.title}`} className="flex w-full items-start gap-1.5 text-start">
-      <span className="w-4 shrink-0 pt-0.5 text-end text-[11px] tabular-nums text-muted" aria-hidden>{n}</span>
-      <span className="min-w-0 flex-1">
-        <span className={cn("block aspect-video overflow-hidden rounded-[3px] border-2 text-[7px] leading-tight shadow-raised transition-colors", active ? "border-brass" : "border-transparent hover:border-border-strong", !sl && "bg-white text-neutral-800")} style={sl ? { background: sl.bg, color: sl.text } : undefined}>
-          <span className="block truncate px-1.5 py-[3px] text-[8px] font-bold" style={sl ? (block ? { background: sl.accent, color: sl.bg } : { color: sl.title }) : undefined}>{s.title || "…"}</span>
-          <span className="line-clamp-5 block whitespace-pre-wrap px-1.5 opacity-80">{s.blocks.map(miniText).join("\n")}</span>
-        </span>
-        {s.status !== "done" && <span className="mt-0.5 block px-0.5 text-[11px] text-muted">{t(`outline.status.${s.status}`)}</span>}
+    <button type="button" onClick={onClick} aria-current={active} aria-label={`${t("editor.slide", { n })}: ${s.title}`} className="relative w-[128px] shrink-0 text-start">
+      <span className={cn("block aspect-video overflow-hidden rounded-md border-2 text-[7px] leading-tight shadow-raised transition-colors", active ? "border-brass" : "border-transparent hover:border-border-strong", !sl && "bg-white text-neutral-800")} style={sl ? { background: sl.bg, color: sl.text } : undefined}>
+        <span className="block truncate px-1.5 py-[3px] text-[8px] font-bold" style={sl ? (block ? { background: sl.accent, color: sl.bg } : { color: sl.title }) : undefined}>{s.title || "…"}</span>
+        <span className="line-clamp-4 block whitespace-pre-wrap px-1.5 opacity-80">{s.blocks.map(miniText).join("\n")}</span>
       </span>
+      <b className="absolute bottom-1.5 start-2 rounded bg-black/55 px-1.5 text-[11px] font-medium text-white" aria-hidden>{n}</b>
+      {s.status !== "done" && <span className="absolute end-1.5 top-1.5 rounded bg-surface/90 px-1 text-[10px] text-muted">{t(`outline.status.${s.status}`)}</span>}
     </button>
   );
 }
 
-/** Thumbnail strip, a 16:9 slide canvas in the deck's theme and a speaker-notes pane under it. The layout picker, theme
- *  gallery and slide actions live in the ribbon above (SlideRibbon). */
-export function SlideView({ sections, index, editable, theme, onSelect, onChange, onAdd }: {
+function ToolButton({ icon: Icon, label, onClick, disabled }: { icon: LucideIcon; label: string; onClick: () => void; disabled?: boolean }) {
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] text-text-2 hover:bg-surface disabled:cursor-not-allowed disabled:opacity-45 [&_svg]:size-4">
+      <Icon aria-hidden />{label}
+    </button>
+  );
+}
+
+/** The canvas: slide actions above, the selected slide at full size in the deck's theme, speaker notes, the strip of
+ *  every slide, and a status line. Layout and theme are chosen in the Design tab on the left. */
+export function SlideView({ sections, index, editable, canEditStructure, theme, wordsLabel, onSelect, onChange, onAdd, onDuplicate, onDelete, onData, onCompare }: {
   sections: Section[];
   index: number;
   editable: boolean;
+  canEditStructure: boolean;
   theme?: ThemeInfo;
+  wordsLabel: string;
   onSelect: (i: number) => void;
   onChange: (id: string, patch: Partial<Section>) => void;
   onAdd: () => void;
+  onDuplicate: () => void;
+  onDelete: () => void;
+  onData: () => void;
+  onCompare: () => void;
 }) {
   const { t } = useTranslation("create");
-  const s = sections[Math.min(index, sections.length - 1)];
+  const [notes, setNotes] = useState(true);
+  const pos = Math.min(index, sections.length - 1);
+  const s = sections[pos];
   const content = useMemo<JSONContent>(() => (s ? sectionToContent(s) : { type: "doc", content: [{ type: "paragraph" }] }), [s?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!s) return null;
   const sl = theme?.slides;
   const block = !!sl?.titleBlock;
   return (
-    <div className="flex h-full min-h-0">
-      <nav aria-label={t("outline.title")} className="w-48 shrink-0 space-y-3 overflow-y-auto border-e border-border bg-surface-3 p-3">
-        {sections.map((x, i) => <Thumb key={x.id} s={x} n={i + 1} theme={theme} active={i === index} onClick={() => onSelect(i)} />)}
-        <button type="button" disabled={!editable} onClick={onAdd} className="flex w-full items-center justify-center gap-1 rounded-lg border border-dashed border-border-strong py-2 text-xs text-muted hover:bg-surface-2 disabled:opacity-50"><Plus className="size-3" aria-hidden />{t("editor.addSlide")}</button>
-      </nav>
-      <div className="flex min-w-0 flex-1 flex-col bg-surface-3">
-        <div className="grid min-h-0 flex-1 place-items-center overflow-auto p-5">
-          <div className={cn("slide-sheet aspect-video w-full max-w-[min(58rem,calc((100vh-27rem)*16/9))] overflow-auto rounded-sm shadow-float", !sl && "bg-white text-neutral-900")} style={sheetStyle(theme)}>
+    <section aria-label={t("studio.canvas")} className="flex min-h-0 min-w-0 flex-col bg-surface-2">
+      <div className="flex shrink-0 flex-wrap items-center gap-0.5 px-4 pt-2.5">
+        <ToolButton icon={Plus} label={t("ribbon.newSlide")} disabled={!canEditStructure} onClick={onAdd} />
+        <ToolButton icon={Copy} label={t("ribbon.duplicate")} disabled={!canEditStructure || !s} onClick={onDuplicate} />
+        <ToolButton icon={Trash2} label={t("ribbon.delete")} disabled={!canEditStructure || !s || sections.length < 2} onClick={onDelete} />
+        <span className="mx-1.5 h-5 w-px bg-border" aria-hidden />
+        <ToolButton icon={BarChart3} label={t("editor.insertData")} disabled={!editable || !s} onClick={onData} />
+        <ToolButton icon={GitCompare} label={t("compare.button")} onClick={onCompare} />
+      </div>
+      <div className="grid min-h-0 flex-1 place-items-center overflow-auto px-7 py-5">
+        {s ? (
+          <div className={cn("sd-sheet slide-sheet aspect-video w-full max-w-[min(1100px,calc((100vh-24rem)*16/9))] overflow-auto rounded shadow-float", !sl && "bg-white text-neutral-900")} style={sheetStyle(theme)}>
             <div className={cn(block ? "px-8 py-5" : "px-8 pt-8")} style={block && sl ? { background: sl.accent } : undefined}>
               <input aria-label={t("outline.sectionTitle")} disabled={!editable} value={s.title} onChange={(e) => onChange(s.id, { title: e.target.value })} dir="auto"
                 className="w-full bg-transparent text-[1.7rem] font-semibold tracking-tight outline-none" style={sl ? { color: block ? sl.bg : sl.title, fontFamily: font(theme?.fonts.heading, "sans-serif") } : undefined} />
@@ -85,12 +103,32 @@ export function SlideView({ sections, index, editable, theme, onSelect, onChange
               <SlideBlocksEditor sectionKey={s.id} content={content} editable={editable} onChange={(json) => onChange(s.id, { blocks: contentToBlocks(json), status: "done" })} />
             </div>
           </div>
-        </div>
-        <label className="block h-28 shrink-0 border-t border-border bg-surface px-4 py-2 text-sm"><span className="mb-1 block text-[12px] font-medium text-muted">{t("editor.notes")}</span>
-          <textarea aria-label={t("editor.notes")} disabled={!editable} placeholder={t("editor.notesPlaceholder")} value={s.notes ?? ""} onChange={(e) => onChange(s.id, { notes: e.target.value || null })} className="h-[calc(100%-1.4rem)] w-full resize-none bg-transparent outline-none" />
-        </label>
+        ) : (
+          <div className="relative grid aspect-video w-full max-w-[min(1100px,calc((100vh-24rem)*16/9))] place-items-center rounded p-8 text-center shadow-float" style={{ background: sl?.bg ?? "#fff", color: sl?.text ?? "#5d6863" }}>
+            <div><b className="title-serif mb-1.5 block text-[22px] font-medium">{t("studio.emptyDeck")}</b><span className="text-[14px] opacity-75">{t("studio.emptyDeckPlanning")}</span></div>
+          </div>
+        )}
       </div>
-    </div>
+      {notes && s && (
+        <label className="block shrink-0 border-t border-border bg-surface px-4 py-2 text-sm">
+          <span className="mb-1 block text-[12px] font-medium text-muted">{t("editor.notes")}</span>
+          <textarea aria-label={t("editor.notes")} disabled={!editable} placeholder={t("editor.notesPlaceholder")} value={s.notes ?? ""} onChange={(e) => onChange(s.id, { notes: e.target.value || null })}
+            className="h-14 w-full resize-none rounded-lg border border-border bg-bg px-2.5 py-2 outline-none" />
+        </label>
+      )}
+      <nav aria-label={t("studio.slideStrip")} className="sd-film flex shrink-0 gap-2.5 overflow-x-auto px-5 pb-3 pt-2.5 [justify-content:safe_center]">
+        {sections.map((x, i) => <Thumb key={x.id} s={x} n={i + 1} theme={theme} active={i === pos} onClick={() => onSelect(i)} />)}
+        <button type="button" aria-label={t("editor.addSlide")} disabled={!canEditStructure} onClick={onAdd}
+          className="grid aspect-video w-[90px] shrink-0 place-items-center rounded-md border border-dashed border-border-strong bg-surface text-muted hover:bg-surface-2 disabled:opacity-50"><Plus className="size-4" aria-hidden /></button>
+      </nav>
+      <div className="flex h-10 shrink-0 items-center gap-4 border-t border-border bg-surface px-4 text-[13px] text-text-2">
+        <button type="button" aria-pressed={notes} onClick={() => setNotes((x) => !x)} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-surface-2"><PenLine className="size-4" aria-hidden />{t("studio.notes")}</button>
+        <span className="flex-1" />
+        {theme && <span className="text-muted">{t(`export.themes.${theme.id}`, { defaultValue: theme.name })}</span>}
+        <span className="tabular-nums text-muted">{wordsLabel}</span>
+        {s && <span className="tabular-nums">{t("editor.slideOf", { n: pos + 1, total: sections.length })}</span>}
+      </div>
+    </section>
   );
 }
 

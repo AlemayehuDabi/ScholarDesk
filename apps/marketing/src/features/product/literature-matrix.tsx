@@ -2,10 +2,14 @@ import clsx from "clsx";
 import type { Dictionary } from "@/i18n/dictionary";
 import { rich } from "@/i18n/rich";
 
+/**
+ * Five papers compared side by side. A table that fits the page on wide screens; on narrower
+ * ones each paper becomes a card, and every cell carries its column name to say what it is.
+ */
 export function LiteratureMatrix({ t }: { t: Dictionary }) {
   const { label, columns, rows } = t.demos.matrix;
   return (
-    <div className="matrix-scroll" tabIndex={0} role="region" aria-label={label}>
+    <div className="matrix-frame" role="region" aria-label={label}>
       <table className="matrix">
         <thead>
           <tr>
@@ -25,7 +29,11 @@ export function LiteratureMatrix({ t }: { t: Dictionary }) {
               </th>
               {row.cells.map((cell, index) => (
                 // A cell without a page is one the paper says nothing about.
-                <td key={index} className={clsx(!cell.includes("<chip>") && "matrix-empty")}>
+                <td
+                  key={index}
+                  data-label={columns[index + 1]}
+                  className={clsx(!cell.includes("<chip>") && "matrix-empty")}
+                >
                   {rich(cell)}
                 </td>
               ))}

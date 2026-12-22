@@ -1,6 +1,87 @@
 {
-  "title": "Créer un document",
-  "subtitle": "Décrivez ce qu'il vous faut. Vous relirez le plan avant toute rédaction.",
+  "hub": {
+    "title": "Que voulez-vous créer ?",
+    "subtitle": "ScholarDesk rédige deux types de travaux. Choisissez-en un, décrivez-le, choisissez un modèle et modifiez le résultat.",
+    "carousel": "Types de travaux",
+    "slideLabel": "{{name}}, {{n}} sur {{total}}",
+    "templatesCount": "{{count}} modèles",
+    "savedHere": "Enregistrés sur cet ordinateur",
+    "noDocs": "Rien pour l’instant. Choisissez Présentation ou Document pour commencer.",
+    "edited": "{{kind}}, modifié le {{date}}",
+    "more": "Plus d’actions pour {{title}}",
+    "presentation": {
+      "body": "Des diapositives pour un cours, un exposé ou une présentation, avec graphiques, notes de l’orateur et un thème modifiable à tout moment.",
+      "cta": "Nouvelle présentation"
+    },
+    "document": {
+      "body": "Rapports, dissertations, CV, lettres et plus, avec titres, tableaux, graphiques et citations tirées de vos propres fichiers.",
+      "cta": "Nouveau document"
+    },
+    "sample": {
+      "howTitle": "Comment ça marche",
+      "how1": "La lumière est absorbée",
+      "how2": "L’eau est scindée",
+      "how3": "Le sucre est produit",
+      "numberTitle": "Un chiffre à retenir",
+      "numberCap": "Élèves ayant mieux retenu après un exemple résolu",
+      "pitchTitle": "Kiosques solaires pour les villages",
+      "pitchSub": "Présentation, mars 2027",
+      "lessonTitle": "La photosynthèse",
+      "lessonSub": "Biologie 101, semaine 3",
+      "reportTitle": "Qualité de l’eau de la rivière"
+    }
+  },
+  "studio": {
+    "back": "Créer",
+    "panel": "Assistant et apparence",
+    "assistant": "Assistant",
+    "outline": "Plan",
+    "design": "Apparence",
+    "template": "Modèle",
+    "blankDeck": "Commencer avec un plan vide.",
+    "privacy": "Rédigé sur cet ordinateur. Vos documents ne le quittent jamais.",
+    "untitledDeck": "Présentation sans titre",
+    "untitledDoc": "Document sans titre",
+    "notSaved": "Pas encore enregistré",
+    "helloDeck": "Quel est le sujet de votre présentation ?",
+    "helloDoc": "Que devez-vous rédiger ?",
+    "helloBody": "Décrivez-le en une phrase. Vous pouvez choisir un modèle, ajouter vos propres documents comme sources et tout modifier ensuite.",
+    "startBlank": "Ou commencez vierge et rédigez vous-même",
+    "startWith": "Commencer avec un modèle",
+    "seeAll": "Tout voir",
+    "slides": "{{count}} diapositives",
+    "words": "Environ {{count}} mots",
+    "remove": "Retirer",
+    "noOutline": "Pas encore de plan",
+    "noOutlineDeck": "Décrivez votre idée dans l’onglet Assistant et le plan apparaîtra ici.",
+    "noOutlineDoc": "Décrivez votre besoin dans l’onglet Assistant et les sections apparaîtront ici.",
+    "canvas": "Canevas",
+    "slideStrip": "Diapositives",
+    "emptyDeck": "Vos diapositives apparaîtront ici",
+    "emptyDeckBody": "Décrivez votre idée et choisissez un thème pour commencer.",
+    "emptyDeckPlanning": "Le plan apparaît d’abord. Les diapositives sont ensuite rédigées.",
+    "emptyDoc": "Vos pages apparaîtront ici",
+    "emptyDocBody": "Choisissez un modèle à gauche ou décrivez simplement votre besoin.",
+    "describeOnLeft": "Décrivez le sujet à gauche.",
+    "describeDeck": "Décrivez votre idée",
+    "describeDoc": "Décrivez votre besoin, par exemple « un rapport de TP sur l’activité enzymatique »",
+    "working": "En cours",
+    "outlineReady": "Votre plan compte {{count}} diapositives",
+    "outlineReadyBody": "Vérifiez-le dans Plan : renommez, réordonnez ou supprimez des diapositives. Puis rédigez-les.",
+    "reviewOutline": "Revoir le plan",
+    "writeSlides": "Rédiger les diapositives",
+    "outlineJump": "Cliquez sur une diapositive pour y aller. Modifiez-la sur le canevas.",
+    "notes": "Notes",
+    "suggest": {
+      "presentation1": "Introduction à la photosynthèse pour la première année de biologie",
+      "presentation2": "Présentation d’un programme de recyclage scolaire",
+      "presentation3": "Les causes de la Révolution française, avec sources",
+      "document1": "Un rapport de TP sur l’activité enzymatique et la température",
+      "document2": "Une dissertation : les réseaux sociaux servent-ils la démocratie ?",
+      "document3": "Un CV d’une page pour un poste d’analyste de données junior"
+    },
+    "templatePreviewNote": "{{name}} : {{count}} diapositives, chacune avec sa mise en page, son style et ses images. Décrivez votre sujet à gauche et elles seront rédigées pour lui."
+  },
   "kinds": {
     "document": "Document",
     "presentation": "Présentation"
@@ -18,11 +99,8 @@
     "custom": "Document"
   },
   "gallery": {
-    "templates": "Partir d'un modèle",
     "blank": "Vide",
-    "blankDesc": "Une page vierge. Décrivez ce que vous voulez ci-dessous, ou écrivez-le vous-même.",
     "describe": "Décrivez ce que vous voulez",
-    "promptPlaceholder": "ex. Introduction à la photosynthèse pour la première année de biologie, 12 diapositives",
     "sources": "Utiliser mes documents comme sources",
     "noSources": "Aucun document dans votre bibliothèque pour l'instant.",
     "slideCount": "Nombre de diapositives",
@@ -30,26 +108,22 @@
     "tone": "Ton",
     "level": "Niveau de lecture",
     "create": "Préparer le plan",
-    "creating": "Création…",
     "yourDocs": "Vos documents",
-    "noDocs": "Rien pour l'instant. Choisissez un modèle pour commencer.",
     "open": "Ouvrir",
     "confirmDelete": "Supprimer « {{title}} » ? Cette action est irréversible.",
     "delete": "Supprimer",
-    "stepsLabel": "Progression",
-    "steps": {
-      "describe": "Décrire",
-      "outline": "Relire le plan",
-      "write": "Rédiger les sections",
-      "export": "Thème et export"
-    },
-    "type": "Type de document",
     "sourcesHelp": "Les faits et les citations viennent uniquement de ces fichiers.",
-    "pages": "{{count}} p.",
-    "writtenWith": "Rédigé sur cet ordinateur avec {{model}}.",
-    "noModelYet": "Aucun modèle n'est actif. Choisissez-en un dans Modèles.",
-    "theme": "Thème",
-    "themeNote": "Changer de thème plus tard est instantané et ne réécrit jamais votre texte."
+    "collections": {
+      "core": "Essentiels",
+      "studio": "Studio",
+      "classic": "Classiques"
+    },
+    "collectionsHelp": {
+      "core": "Les présentations universitaires courantes, chacune avec son style.",
+      "studio": "Dix langages graphiques, avec des photos et des mises en page fortes.",
+      "classic": "Structures seules : choisissez un style ci-dessous."
+    },
+    "previewOf": "Aperçu de {{name}}"
   },
   "tones": {
     "neutral": "Neutre",
@@ -105,8 +179,68 @@
       "description": "Notes claires sur un sujet avec termes clés et exemples."
     },
     "lecture_slides": {
-      "label": "Diaporama de cours",
-      "description": "Un diaporama pédagogique avec notes de l'intervenant."
+      "label": "Cours au tableau",
+      "description": "Un tableau sombre et des termes clés lumineux, pensé pour le projecteur, avec notes de l’orateur."
+    },
+    "thesis_defense": {
+      "label": "Soutenance de thèse",
+      "description": "Des diapositives sobres à empattements pour une soutenance : une idée par diapositive."
+    },
+    "conference_talk": {
+      "label": "Communication en colloque",
+      "description": "Grands caractères et un seul accent rouge, lisibles du fond de la salle. Pour 10 à 15 minutes."
+    },
+    "classroom_lesson": {
+      "label": "Leçon en classe",
+      "description": "Chaleureux, arrondi et ludique, avec un déroulé clair de l’échauffement au ticket de sortie."
+    },
+    "project_pitch": {
+      "label": "Présentation de projet",
+      "description": "Des cartes sombres sur un halo doux, pour convaincre un jury de financement ou un demo day."
+    },
+    "journal_club": {
+      "label": "Club de lecture d’articles",
+      "description": "Papier journal, titres à empattements et filets de colonnes pour présenter et critiquer un article."
+    },
+    "visual_story": {
+      "label": "Reportage visuel",
+      "description": "Un article de magazine : grandes photos, titres à empattements et légendes."
+    },
+    "architecture_project": {
+      "label": "Architecture moderne",
+      "description": "Gris béton sur une trame de plan, avec des détails laiton. Précis et calme."
+    },
+    "documentary": {
+      "label": "Récit cinématographique",
+      "description": "Photos pleine page sous un étalonnage sombre et des titres ambrés. Chaque diapositive est une scène."
+    },
+    "swiss_report": {
+      "label": "Rapport suisse",
+      "description": "Une grille stricte, un texte au fer à gauche, des chiffres immenses et trois couleurs franches."
+    },
+    "field_report": {
+      "label": "Rapport de terrain",
+      "description": "Mousse, argile et sable, avec des photos dans des cadres doucement arrondis."
+    },
+    "luxury_brand": {
+      "label": "Luxe minimal",
+      "description": "Ivoire, encre et filets dorés, photos en arche et beaucoup d’espace."
+    },
+    "creative_pitch": {
+      "label": "Studio créatif",
+      "description": "Bleu électrique, vert acide et autocollants roses. Volontairement percutant."
+    },
+    "data_story": {
+      "label": "Récit de données",
+      "description": "Design d’information : tuiles de chiffres, graphiques et palette calme."
+    },
+    "travel_journal": {
+      "label": "Voyage et terrain",
+      "description": "Photos de paysages, coordonnées et légendes de carnet de terrain."
+    },
+    "lab_meeting": {
+      "label": "Réunion de labo",
+      "description": "Images de recherche avec numéros de figure, étapes de méthode et filets fins."
     }
   },
   "editor": {
@@ -176,7 +310,17 @@
     "chart": "Graphique",
     "quote": "Citation",
     "section_header": "En-tête de section",
-    "table": "Tableau"
+    "table": "Tableau",
+    "agenda": "Sommaire",
+    "statement": "Affirmation",
+    "big_number": "Grand chiffre",
+    "kpis": "Chiffres clés",
+    "steps": "Étapes",
+    "cards": "Cartes",
+    "timeline": "Frise chronologique",
+    "image_full": "Image pleine page",
+    "gallery": "Galerie",
+    "closing": "Conclusion"
   },
   "history": {
     "title": "Historique",
@@ -222,7 +366,10 @@
     "diagramRendering": "Dessin du diagramme…",
     "image": "Image",
     "alt": "Description",
-    "pageBreak": "Saut de page"
+    "pageBreak": "Saut de page",
+    "chooseImage": "Choisir une image",
+    "replaceImage": "Remplacer l’image",
+    "uploading": "Ajout…"
   },
   "slash": {
     "title": "Insérer un bloc",
@@ -278,7 +425,24 @@
       "teacher": "Enseignant",
       "resume": "CV",
       "editorial": "Éditorial",
-      "obsidian": "Obsidienne"
+      "obsidian": "Obsidienne",
+      "ivory": "Ivoire",
+      "chalk": "Craie",
+      "signal": "Signal",
+      "meadow": "Prairie",
+      "aurora": "Aurore",
+      "broadsheet": "Grand format",
+      "lab": "Labo",
+      "folio": "Folio",
+      "plan": "Plan",
+      "reel": "Bobine",
+      "raster": "Trame",
+      "terra": "Terre",
+      "atelier": "Atelier",
+      "riot": "Éclat",
+      "metric": "Métrique",
+      "atlas": "Atlas",
+      "lumen": "Lumen"
     },
     "formatHints": {
       "pdf": "Mise en page fixe, polices intégrées. Idéal pour imprimer.",
@@ -448,12 +612,36 @@
     "help": "Une branche est une copie d’essai. Votre original reste intact jusqu’à la fusion."
   },
   "ribbon": {
-    "label": "Ruban",
-    "home": "Accueil",
-    "insert": "Insertion",
-    "design": "Création",
     "newSlide": "Nouvelle diapositive",
     "duplicate": "Dupliquer la diapositive",
     "delete": "Supprimer la diapositive"
+  },
+  "assistant": {
+    "writingSlide": "Rédaction de la diapositive {{n}} sur {{total}} · {{title}}",
+    "writingSection": "Rédaction de la section {{n}} sur {{total}} · {{title}}",
+    "stepsDone": "{{first}}, puis {{count}} de plus",
+    "seconds": "{{count}} s",
+    "doneIn": "Terminé en {{count}} s",
+    "slideChip": "Diapositive {{n}} · {{title}}",
+    "on": "sur {{context}}",
+    "outlineReady": "Le plan compte {{count}} diapositives. Vérifiez-le ou rédigez les diapositives maintenant.",
+    "written": "Vos {{count}} diapositives sont prêtes. Cliquez sur une diapositive pour la modifier, ou dites-moi quoi changer.",
+    "stopped": "Arrêté. Ce qui a déjà été rédigé est conservé.",
+    "proposal": "Voici la nouvelle version. Rien ne change tant que vous ne l’acceptez pas.",
+    "accept": "Accepter",
+    "applied": "Appliqué. Vous pouvez l’annuler.",
+    "discarded": "Ignoré. Rien n’a été modifié.",
+    "checkSpelling": "Vérifier l’orthographe",
+    "proofFound": "J’ai trouvé {{count}} point(s) à corriger.",
+    "fix": "Corriger",
+    "skip": "Ignorer",
+    "fixAll": "Tout corriger ({{count}})",
+    "translateTo": "Traduire en {{language}}",
+    "adjust": "Ton, longueur et niveau",
+    "applyAdjust": "Appliquer",
+    "placeholderSlide": "Demandez une modification de cette diapositive",
+    "helloWritten": "Que faut-il changer ?",
+    "helloWrittenBody": "Choisissez une diapositive, puis dites ce qu’il faut changer ou utilisez une action rapide. Vous vérifiez chaque modification avant qu’elle soit appliquée.",
+    "rewriting": "Réécriture : {{context}}"
   }
 }

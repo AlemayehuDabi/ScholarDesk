@@ -8,7 +8,8 @@ import { RightPanel } from "@/components/RightPanel";
 import { Button, ProgressBar } from "@/components/ui";
 import { DocumentEditor } from "@/editor/DocumentEditor";
 import { api, unwrap } from "@/lib/api";
-import { applySectionUpdate, diffDocument, wordCount, type DocSettings, type Document, type Section } from "@/lib/document";
+import { DocumentIdContext } from "@/lib/assets";
+import { applySectionUpdate, diffDocument, wordCount, type DocSettings, type Document, type Section, type SlideLayout } from "@/lib/document";
 import { streamJob } from "@/lib/sse";
 import { useUi } from "@/stores/ui";
 import { DataDialog } from "./DataDialog";
@@ -22,7 +23,10 @@ import { useProofread, useRefine } from "@/features/refine/useRefine";
 import { SaveError, fetchDocument, postOps } from "./hooks";
 import { OutlineEditor } from "./OutlineEditor";
 import { PropertiesPanel } from "./PropertiesPanel";
-import { SlideRibbon } from "./SlideRibbon";
+import { Select } from "@/components/Select";
+import { LAYOUTS } from "./OutlineEditor";
+import { AssistantChat, type JobOutcome } from "./AssistantChat";
+import { StudioTabs, StudioTopBar, ThemeGallery, TitleField, type StudioTab } from "./Studio";
 import { copySlide, newSlide, SlideView } from "./SlideView";
 import type { ThemeInfo } from "./ThemeThumb";
 import { VersionsPanel } from "./VersionsPanel";
@@ -40,10 +44,12 @@ export function EditorPage() {
   const [resetKey, setResetKey] = useState(0);
   const [save, setSave] = useState<SaveState>("saved");
   const [saveMsg, setSaveMsg] = useState("");
-  const [busy, setBusy] = useState<null | { label: string; progress: number }>(null);
+  /** `step` is what the job is doing right now, in the interface language (built from the job's events). */
+  const [busy, setBusy] = useState<null | { label: string; progress: number; step: string | null }>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
   const [panel, setPanel] = useState<"history" | "properties" | "refine">("history");
+  const [tab, setTab] = useState<StudioTab>("assistant");
   const [editor, setEditor] = useState<Editor | null>(null);
   const [selTarget, setSelTarget] = useState<RefineTarget | null>(null);
   const [compare, setCompare] = useState<{ from?: number; to?: string } | null>(null);
@@ -95,17 +101,27 @@ export function EditorPage() {
   const patchSection = (id: string, patch: Partial<Section>) => local && edit({ ...local, sections: local.sections.map((s) => (s.id === id ? { ...s, ...patch } : s)) });
 
   // -- AI jobs ----------------------------------------------------------------------------------------
-  const runJob = useCallback(async (label: string, start: () => Promise<string>) => {
-    if (!(await flush())) return;
+  const runJob = useCallback(async (label: string, start: () => Promise<string>): Promise<JobOutcome> => {
+    const outcome: JobOutcome = { status: "done", error: null, failedParts: 0, doc: null };
+    if (!(await flush())) return { ...outcome, status: "error", error: t("editor.saveError") };
     setFailed(null);
-    setBusy({ label, progress: 0.02 });
+    setBusy({ label, progress: 0.02, step: null });
     try {
       const id = await start();
       jobId.current = id;
       let error: string | null = null;
       await streamJob(id, {
-        onProgress: (p, m) => setBusy({ label: m || label, progress: p }),
+        onProgress: (p, m) => setBusy((b) => ({ label: m || label, progress: p, step: b?.step ?? null })),
         onOp: (op) => {
+          if (op.op === "section_status" && op.status === "generating") {
+            const all = localRef.current?.sections ?? [];
+            const i = all.findIndex((x) => x.id === op.sectionId);
+            const sec = all[i];
+            if (sec) {
+              const step = t(all.length && localRef.current?.kind === "slides" ? "assistant.writingSlide" : "assistant.writingSection", { n: i + 1, total: all.length, title: sec.title || t("refine.untitled") });
+              setBusy((b) => (b ? { ...b, step } : b));
+            }
+          }
           if (op.op === "replace_section" && op.section) {
             const sec = op.section as unknown as Section;
             const v = Number(op.version);
@@ -115,19 +131,23 @@ export function EditorPage() {
         },
         onDone: (result) => {
           const failedParts = (result as { failed?: unknown[] } | null)?.failed;
+          outcome.failedParts = failedParts?.length ?? 0;
           if (failedParts?.length) setFailed(t("outline.failed", { count: failedParts.length }));
         },
-        onError: (e, cancelled) => { if (!cancelled) error = e; },
+        onError: (e, cancelled) => { if (cancelled) outcome.status = "cancelled"; else error = e; },
       });
-      if (error) setFailed(t("outline.genError", { error }));
+      if (error) { setFailed(t("outline.genError", { error })); outcome.status = "error"; outcome.error = error; }
     } catch (e) {
-      setFailed(t("outline.genError", { error: e instanceof Error ? e.message : String(e) }));
+      const error = e instanceof Error ? e.message : String(e);
+      setFailed(t("outline.genError", { error }));
+      outcome.status = "error"; outcome.error = error;
     } finally {
       jobId.current = null;
       setBusy(null);
-      try { adopt(await fetchDocument(docId)); } catch { /* keep what we have */ }
+      try { outcome.doc = await fetchDocument(docId); adopt(outcome.doc); } catch { /* keep what we have */ }
       void qc.invalidateQueries({ queryKey: ["versions", docId] });
     }
+    return outcome;
   }, [flush, docId, adopt, qc, t]);
 
   const startOutline = useCallback((request: string, sources: string[]) =>
@@ -141,7 +161,7 @@ export function EditorPage() {
   const started = useRef(false);
   useEffect(() => {
     const request = params.get("request");
-    if (!request || !server || started.current) return;
+    if (!request || !server || started.current || server.kind === "slides") return;
     started.current = true;
     const next = new URLSearchParams(params);
     next.delete("request");
@@ -235,43 +255,153 @@ export function EditorPage() {
   const wholeSection = target ? (() => { const sec = local.sections.find((x) => x.id === target.sectionId); return sec ? sectionTarget(sec) : null; })() : null;
   const written = local.sections.filter((s) => s.status === "done").length;
 
-  const ribbon = slides && !planned; // a deck that has been planned gets the ribbon; the outline step keeps the plain toolbar
   const slidePos = Math.min(slideIndex, local.sections.length - 1);
   const themeList = themes.data ?? [];
   const themeInfo = themeList.find((x) => x.id === local.themeId);
+  const exportButton = <Button size="sm" disabled={locked || planned} onClick={() => void flush().then((ok) => ok && setExportOpen(true))}><Download aria-hidden />{t("export.button")}</Button>;
   const mainActions = (
     <span className="flex items-center gap-1.5">
       {!planned && written < local.sections.length && <Button size="sm" variant="secondary" disabled={locked} onClick={() => void startWrite()}>{t("outline.write")}</Button>}
-      <Button size="sm" disabled={locked || planned} onClick={() => void flush().then((ok) => ok && setExportOpen(true))}><Download aria-hidden />{t("export.button")}</Button>
+      {exportButton}
     </span>
   );
   const target_words = local.settings.targetWords ?? null;
   const total_words = wordCount(local);
+  const banners = (
+    <>
+      {busy && (
+        <div role="status" aria-live="polite" className="flex items-center gap-3 border-b border-brass-rule bg-brass-wash px-5 py-2 text-sm">
+          <span className="size-3.5 shrink-0 animate-[sd-spin_0.9s_linear_infinite] rounded-full border-2 border-brass-rule border-t-brass" aria-hidden />
+          <span className="min-w-0 flex-1 truncate">{busy.label}</span>
+          <div className="w-48"><ProgressBar value={busy.progress} label={busy.label} /></div>
+          <Button size="sm" variant="secondary" onClick={() => void stop()}>{t("outline.stop")}</Button>
+        </div>
+      )}
+      {failed && <div role="alert" className="border-b border-danger/30 bg-danger-wash px-5 py-2 text-sm text-danger">{failed}</div>}
+    </>
+  );
+  const saveStatus = (
+    <>
+      <span role="status" aria-live="polite" className={`inline-flex shrink-0 items-center gap-1.5 text-[13px] ${save === "error" || save === "conflict" ? "text-danger" : "text-muted"}`}>
+        {save === "saved" && <Check className="size-3.5 text-ok" aria-hidden />}
+        {save === "saving" ? t("editor.saving") : save === "saved" ? t("editor.saved") : save === "error" ? `${t("editor.saveError")} ${saveMsg}` : t("editor.conflict")}
+      </span>
+      {save === "conflict" && <Button size="sm" onClick={() => void fetchDocument(docId).then(adopt)}>{t("editor.reload")}</Button>}
+    </>
+  );
+  const dialogs = (
+    <>
+      {dataOpen && <DataDialog error={dataError} onClose={() => { setDataOpen(false); setDataError(null); }} onInsert={(k, text, ct) => void insertData(k, text, ct)} />}
+      {compare && <CompareDialog docId={docId} current={server?.version ?? local.version} initialFrom={compare.from} initialTo={compare.to} onClose={() => setCompare(null)} />}
+      {exportOpen && <ExportDialog doc={server ?? local} onClose={() => setExportOpen(false)} />}
+    </>
+  );
+  const sources = (params.get("src") ?? "").split(",").filter(Boolean);
+
+  if (slides) {
+    const writeButton = <Button disabled={locked || local.sections.length === 0 || local.sections.some((s) => !s.title.trim())} onClick={() => void startWrite()}>{busy ? t("outline.writing") : t("studio.writeSlides")}</Button>;
+    const current = local.sections[slidePos];
+    return (
+      <DocumentIdContext.Provider value={docId}>
+      <div className="flex h-full flex-col">
+        <StudioTopBar kind="presentation">
+          <TitleField value={local.title} disabled={locked} onChange={(title) => edit({ ...local, title })} />
+          {saveStatus}
+          <span className="flex-1" />
+          <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.undo")} disabled={locked} onClick={() => void historyCall("undo")}><Undo2 /></Button>
+          <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.redo")} disabled={locked} onClick={() => void historyCall("redo")}><Redo2 /></Button>
+          {exportButton}
+        </StudioTopBar>
+        {tab === "assistant" ? failed && <div role="alert" className="border-b border-danger/30 bg-danger-wash px-5 py-2 text-sm text-danger">{failed}</div> : banners}
+        <div className="grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)]">
+          <section aria-label={t("studio.panel")} className="flex min-h-0 flex-col border-e border-border bg-surface">
+            <StudioTabs tab={tab} onTab={setTab} kind="presentation" />
+            {/* Kept mounted so the conversation survives a visit to Outline or Design. */}
+            <div className={tab === "assistant" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
+              <AssistantChat
+                doc={local} target={target} slideNumber={slidePos + 1}
+                activity={busy ? busy.step ?? (planned && local.sections.length === 0 ? t("outline.planning") : t("outline.writing")) : null}
+                locked={locked} rf={refine} pf={proof}
+                autoRequest={params.get("request")}
+                onAutoRequestUsed={() => { const next = new URLSearchParams(params); next.delete("request"); setParams(next, { replace: true }); }}
+                onOutline={(r) => startOutline(r, sources)} onWrite={() => startWrite()} onStop={() => void stop()}
+                onRestore={restore} onReviewOutline={() => setTab("outline")}
+              />
+            </div>
+            {tab === "outline" && (
+              <div className="min-h-0 flex-1 overflow-auto p-4">
+                {planned ? (
+                  <div className="space-y-4">
+                    <p className="text-[13.5px] text-muted">{t("outline.hint")}</p>
+                    <OutlineEditor sections={local.sections} slides editable={!locked} onChange={(sections) => edit({ ...local, sections })} />
+                    {writeButton}
+                  </div>
+                ) : (
+                  <>
+                    <p className="mb-3 text-[13px] text-muted">{t("studio.outlineJump")}</p>
+                    <ol className="space-y-1.5">
+                      {local.sections.map((s, i) => (
+                        <li key={s.id}>
+                          <button type="button" aria-current={i === slidePos} onClick={() => setSlideIndex(i)}
+                            className={`flex w-full items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-start text-[13.5px] ${i === slidePos ? "border-brass bg-brass-wash" : "border-border bg-surface hover:border-border-strong"}`}>
+                            <span className="w-[18px] text-center text-xs tabular-nums text-muted" aria-hidden>{i + 1}</span>
+                            <span className="min-w-0 flex-1 truncate" dir="auto">{s.title || t("refine.untitled")}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )}
+              </div>
+            )}
+            {tab === "design" && (
+              <div className="min-h-0 flex-1 space-y-6 overflow-auto p-4">
+                <section>
+                  <label htmlFor="slide-layout" className="mb-2 block text-[15px] font-semibold">{t("editor.layout")}</label>
+                  <Select id="slide-layout" className="w-full" disabled={locked || !current} value={current?.layout ?? "title_bullets"}
+                    onChange={(layout) => { if (current) patchSection(current.id, { layout: layout as SlideLayout }); }} options={LAYOUTS.map((l) => ({ value: l as string, label: t(`layouts.${l}`) }))} />
+                </section>
+                <section>
+                  <h3 className="mb-3 text-[15px] font-semibold">{t("export.theme")}</h3>
+                  <ThemeGallery themes={themeList} value={local.themeId} onPick={(id) => void applyTheme(id)} slides disabled={locked} />
+                  <p className="mt-3 text-[12.5px] text-muted">{t("export.themeNote")}</p>
+                </section>
+              </div>
+            )}
+          </section>
+          <SlideView sections={local.sections} index={slideIndex} editable={!locked && !planned} canEditStructure={!locked} theme={themeInfo} wordsLabel={t("editor.words", { count: total_words })}
+            onSelect={setSlideIndex} onChange={patchSection}
+            onAdd={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }}
+            onDuplicate={duplicateSlide} onDelete={deleteSlide} onData={() => setDataOpen(true)} onCompare={() => setCompare({})} />
+        </div>
+        {dialogs}
+        <RightPanel>
+          <div className="flex gap-5 border-b border-border px-[18px]" role="tablist">
+            {(["history", "properties"] as const).map((p) => (
+              <button key={p} type="button" role="tab" aria-selected={panel === p || (p === "history" && panel === "refine")} onClick={() => setPanel(p)} className={`relative py-3 text-[15px] ${panel === p || (p === "history" && panel === "refine") ? "font-medium text-text after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-brass" : "text-muted hover:text-text"}`}>{p === "history" ? t("history.title") : t("editor.properties")}</button>
+            ))}
+          </div>
+          {panel === "properties" ? <PropertiesPanel doc={local} disabled={locked} onChange={(p) => void applySettings(p)} />
+            : <VersionsPanel docId={docId} current={server?.version ?? local.version} disabled={locked} onRestore={(v) => void restore(v)} onCompare={(v) => setCompare({ from: v })} onCompareBranch={(b) => setCompare({ to: b })} onMerged={() => void fetchDocument(docId).then(adopt)} />}
+        </RightPanel>
+      </div>
+      </DocumentIdContext.Provider>
+    );
+  }
+
   return (
+    <DocumentIdContext.Provider value={docId}>
     <div className="flex h-full flex-col">
-      <header className={`space-y-2 border-b border-border bg-bg px-5 pt-3 ${ribbon ? "pb-0" : "pb-2.5"}`}>
+      <header className="space-y-2 border-b border-border bg-bg px-5 pb-2.5 pt-3">
         <div className="flex items-center gap-3">
           <Link to="/create" className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm text-muted hover:bg-surface-2 hover:text-text"><ArrowLeft className="size-4 rtl:scale-x-[-1]" aria-hidden />{t("editor.back")}</Link>
           <input aria-label={t("editor.title")} disabled={locked} value={local.title} onChange={(e) => edit({ ...local, title: e.target.value })} dir="auto" className="title-serif min-w-0 flex-1 rounded-md border-transparent bg-transparent px-2 py-1 text-[1.3rem] outline-none hover:bg-surface-2 focus:bg-surface" />
-          <span role="status" aria-live="polite" className={`inline-flex shrink-0 items-center gap-1.5 text-[13px] ${save === "error" || save === "conflict" ? "text-danger" : "text-muted"}`}>
-            {save === "saved" && <Check className="size-3.5 text-ok" aria-hidden />}
-            {save === "saving" ? t("editor.saving") : save === "saved" ? t("editor.saved") : save === "error" ? `${t("editor.saveError")} ${saveMsg}` : t("editor.conflict")}
-          </span>
-          {save === "conflict" && <Button size="sm" onClick={() => void fetchDocument(docId).then(adopt)}>{t("editor.reload")}</Button>}
+          {saveStatus}
           <span className="inline-flex shrink-0 items-center gap-2 text-[13px] tabular-nums text-muted">
             {t("editor.words", { count: total_words })}
             {target_words ? <span aria-hidden className="h-1 w-14 overflow-hidden rounded-full bg-surface-2"><span className="block h-full rounded-full bg-brass" style={{ width: `${Math.min(100, Math.round((total_words / target_words) * 100))}%` }} /></span> : null}
           </span>
-          {ribbon && mainActions}
         </div>
-        {ribbon ? (
-          <SlideRibbon disabled={locked} slide={local.sections[slidePos]} themes={themeList} themeId={local.themeId} canDelete={local.sections.length > 1}
-            onUndo={() => void historyCall("undo")} onRedo={() => void historyCall("redo")}
-            onNewSlide={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }}
-            onDuplicate={duplicateSlide} onDelete={deleteSlide}
-            onLayout={(layout) => { const sec = local.sections[slidePos]; if (sec) patchSection(sec.id, { layout }); }}
-            onTheme={(id) => void applyTheme(id)} onData={() => setDataOpen(true)} onRefine={openRefine} onCompare={() => setCompare({})} />
-        ) : (
         <div className="flex flex-wrap items-center gap-1.5">
           <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.undo")} disabled={locked} onClick={() => void historyCall("undo")}><Undo2 /></Button>
           <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.redo")} disabled={locked} onClick={() => void historyCall("redo")}><Redo2 /></Button>
@@ -282,30 +412,18 @@ export function EditorPage() {
           <Button size="sm" variant="ghost" onClick={() => { useUi.getState().openRightPanel(); setPanel(panel === "history" ? "properties" : "history"); }}>{panel === "history" ? t("editor.properties") : t("history.title")}</Button>
           <span className="ms-auto">{mainActions}</span>
         </div>
-        )}
       </header>
 
-      {busy && (
-        <div role="status" aria-live="polite" className="flex items-center gap-3 border-b border-brass-rule bg-brass-wash px-5 py-2 text-sm">
-          <span className="size-3.5 shrink-0 animate-[sd-spin_0.9s_linear_infinite] rounded-full border-2 border-brass-rule border-t-brass" aria-hidden />
-          <span className="min-w-0 flex-1 truncate">{busy.label}</span>
-          <div className="w-48"><ProgressBar value={busy.progress} label={busy.label} /></div>
-          <Button size="sm" variant="secondary" onClick={() => void stop()}>{t("outline.stop")}</Button>
-        </div>
-      )}
-      {failed && <div role="alert" className="border-b border-danger/30 bg-danger-wash px-5 py-2 text-sm text-danger">{failed}</div>}
+      {banners}
       {busy && <p className="px-5 pt-2 text-xs text-muted">{t("editor.readOnlyWhileWriting")}</p>}
 
       <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
         {planned ? (
           <div className="mx-auto max-w-3xl space-y-5 px-6 py-8">
             <div><h2 className="title-serif text-[1.5rem]">{t("outline.title")}</h2><p className="mt-1 text-[15px] text-muted">{t("outline.hint")}</p></div>
-            <OutlineEditor sections={local.sections} slides={slides} editable={!locked} onChange={(sections) => edit({ ...local, sections })} />
+            <OutlineEditor sections={local.sections} slides={false} editable={!locked} onChange={(sections) => edit({ ...local, sections })} />
             <Button size="lg" disabled={locked || local.sections.length === 0 || local.sections.some((s) => !s.title.trim())} onClick={() => void startWrite()}>{busy ? t("outline.writing") : t("outline.write")}</Button>
           </div>
-        ) : slides ? (
-          <SlideView sections={local.sections} index={slideIndex} editable={!locked} theme={themeInfo} onSelect={setSlideIndex} onChange={patchSection}
-            onAdd={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }} />
         ) : (
           <div className="mx-auto flex max-w-[1060px] items-start gap-8 px-6 py-8">
             <nav aria-label={t("outline.title")} className="sticky top-8 hidden w-48 shrink-0 lg:block">
@@ -330,16 +448,7 @@ export function EditorPage() {
         )}
       </div>
 
-      {ribbon && (
-        <div className="flex h-7 shrink-0 items-center gap-5 border-t border-border bg-surface-3 px-4 text-[12px] text-muted">
-          <span>{t("editor.slideOf", { n: slidePos + 1, total: local.sections.length })}</span>
-          {themeInfo && <span>{t(`export.themes.${themeInfo.id}`, { defaultValue: themeInfo.name })}</span>}
-          <span className="tabular-nums">{t("editor.words", { count: total_words })}</span>
-        </div>
-      )}
-      {dataOpen && <DataDialog error={dataError} onClose={() => { setDataOpen(false); setDataError(null); }} onInsert={(k, text, ct) => void insertData(k, text, ct)} />}
-      {compare && <CompareDialog docId={docId} current={server?.version ?? local.version} initialFrom={compare.from} initialTo={compare.to} onClose={() => setCompare(null)} />}
-      {exportOpen && <ExportDialog doc={server ?? local} onClose={() => setExportOpen(false)} />}
+      {dialogs}
       <RightPanel>
         <div className="flex gap-5 border-b border-border px-[18px]" role="tablist">
           {(["history", "properties", "refine"] as const).map((p) => (
@@ -351,5 +460,6 @@ export function EditorPage() {
           : <><RefinePanel target={target} sectionTarget={wholeSection} rf={refine} disabled={locked && !refine.running} /><div className="border-t border-border p-[18px]"><ProofreadPanel pf={proof} disabled={locked && !proof.running} /></div></>}
       </RightPanel>
     </div>
+    </DocumentIdContext.Provider>
   );
 }

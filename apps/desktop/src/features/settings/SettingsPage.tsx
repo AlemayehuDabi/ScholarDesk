@@ -69,7 +69,7 @@ export function SettingsPage() {
           <div id="settings-appearance" className="scroll-mt-6">
             <Panel title={t("settings:appearance")}>
               <SettingRow label={t("settings.theme")}>
-                <div role="group" aria-label={t("settings.theme")} className="inline-flex gap-0.5 rounded-lg border border-border bg-surface-2 p-[3px]">
+                <div role="group" aria-label={t("settings.theme")} className="inline-flex gap-0.5 rounded-control bg-fill p-[3px]">
                   {THEMES.map(({ mode, icon: Icon, key }) => (
                     <button
                       key={mode} type="button" aria-pressed={ui.theme === mode}

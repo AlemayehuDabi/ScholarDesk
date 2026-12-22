@@ -13,8 +13,11 @@
     "packs": "지식 팩",
     "settings": "설정",
     "chat": "채팅",
-    "recent": "최근",
-    "system": "이 컴퓨터"
+    "system": "이 컴퓨터",
+    "search": "검색",
+    "workspace": "작업 공간",
+    "newChat": "새 채팅",
+    "recentIn": "{{area}}의 최근 항목"
   },
   "actions": {
     "commandPalette": "동작 검색…",
@@ -38,7 +41,8 @@
     "connecting": "엔진 시작 중…",
     "offline": "오프라인 모드",
     "online": "온라인 연구 켜짐",
-    "private": "이 컴퓨터 밖으로 나가는 정보 없음"
+    "private": "이 컴퓨터 밖으로 나가는 정보 없음",
+    "onlineShort": "온라인"
   },
   "settings": {
     "title": "설정",
@@ -50,7 +54,7 @@
     "textSize": "글자 크기",
     "dyslexiaFont": "난독증 친화 글꼴",
     "online": "온라인 연구",
-    "onlineHelp": "기본값은 꺼짐이에요. 검색어만 전송되며 문서는 이 기기를 떠나지 않아요.",
+    "onlineHelp": "기본값은 켜짐이에요. 검색어만 전송되며 문서는 이 기기를 떠나지 않아요. 인터넷이 없어도 나머지 기능은 오프라인으로 계속 작동해요.",
     "contactEmail": "연락처 이메일(선택)",
     "contactEmailHelp": "일부 무료 데이터베이스는 프로그램에 문제가 생겼을 때 연락할 수 있도록 연락처를 요청해요. 온라인 연구가 켜져 있을 때만 전송돼요."
   },

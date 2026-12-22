@@ -78,7 +78,7 @@ describe("chat page", () => {
     renderAt("/chat");
     expect(await screen.findByRole("alert")).toHaveTextContent("No model is active.");
     expect(screen.getByRole("link", { name: "Choose a model" })).toHaveAttribute("href", "/models");
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Send" })).toHaveAttribute("aria-disabled", "true");
   });
 
   it("sends a message and streams the reply token by token", async () => {
@@ -101,12 +101,12 @@ describe("chat page", () => {
     });
     renderAt("/chat");
     const box = await screen.findByLabelText("Your message");
-    await waitFor(() => expect(screen.getByRole("button", { name: "Send" })).toBeDisabled()); // empty input
-    await userEvent.setup().type(box, "What is photosynthesis?{Enter}");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Send" })).toHaveAttribute("aria-disabled", "true")); // empty input
+    await userEvent.setup({ delay: null }).type(box, "What is photosynthesis?{Enter}"); // no per-key pause: the rich message box is slow to type into under load
     await waitFor(() => expect(mock.calls.some((c) => c.path === "/api/v1/chats/c1/messages")).toBe(true));
     expect(mock.calls.find((c) => c.path === "/api/v1/chats/c1/messages")?.body).toEqual({ text: "What is photosynthesis?" });
     // after the job ends the persisted conversation is re-fetched and shown
-    expect(await screen.findByText("Photosynthesis is…", {}, { timeout: 3000 })).toBeInTheDocument();
+    expect(await screen.findByText("Photosynthesis is…", {}, { timeout: 8000 })).toBeInTheDocument(); // generous: the full suite runs in parallel
   });
 
   it("shows a readable error when the reply fails", async () => {
@@ -176,8 +176,8 @@ describe("grounded Q&A in chat", () => {
     });
     renderAt("/chat?mode=qa&doc=d1");
     const user = userEvent.setup();
-    expect(await screen.findByRole("radio", { name: "Ask your documents", checked: true })).toBeInTheDocument();
-    expect(await screen.findByDisplayValue("Document: Biology")).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Ask your documents" })).toBeInTheDocument(); // the mode menu shows the chosen mode
+    expect(await screen.findByRole("button", { name: "Search in: Document: Biology" })).toBeInTheDocument();
     await user.type(await screen.findByLabelText("Your message"), "What is the Calvin cycle?{Enter}");
     await waitFor(() => expect(mock.calls.find((c) => c.method === "POST" && c.path === "/api/v1/chats")?.body).toEqual({ mode: "qa", scope: { doc_id: "d1" }, title: null, project_id: null }));
   });

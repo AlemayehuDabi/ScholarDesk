@@ -3,7 +3,7 @@ import type { PageContext } from "@/lib/page";
 export function Problem({ t }: PageContext) {
   const { title, lead, columns, rows } = t.landing.problem;
   return (
-    <section className="section">
+    <section className="section section-leaf problem">
       <div className="wrap split">
         <div className="stack">
           <h2 className="heading-2">{title}</h2>
