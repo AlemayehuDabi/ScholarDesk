@@ -168,7 +168,7 @@ export function AssistantChat({ doc, target, slideNumber, activity, locked, rf, 
   const afterJob = (o: JobOutcome, before: number, kind: "outline" | "write", since: number) => {
     const { steps, seconds } = finished(kind === "outline" ? t("outline.planning") : t("outline.writing"), since);
     const d = o.doc ?? docRef.current; // the page has not re-rendered yet when the job's promise resolves
-    if (o.status === "cancelled") { push({ kind: "reply", text: t("assistant.stopped"), steps, seconds, tone: "note", undoTo: before }); return; }
+    if (o.status === "cancelled") { push({ kind: "reply", text: t("assistant.stopped"), steps, seconds, tone: "note", undoTo: d.version > before ? before : undefined }); return; } // nothing saved: nothing to undo
     if (o.status === "error") { push({ kind: "reply", text: t("outline.genError", { error: o.error ?? "" }), steps, seconds, tone: "error" }); return; }
     if (kind === "outline") push({ kind: "reply", text: t("assistant.outlineReady", { count: d.sections.length }), steps, seconds, undoTo: before, outline: true });
     else push({ kind: "reply", text: o.failedParts ? t("outline.failed", { count: o.failedParts }) : t("assistant.written", { count: d.sections.length }), steps, seconds, undoTo: before, tone: o.failedParts ? "error" : undefined });

@@ -28,6 +28,7 @@ import { LAYOUTS } from "./OutlineEditor";
 import { AssistantChat, type JobOutcome } from "./AssistantChat";
 import { StudioTabs, StudioTopBar, ThemeGallery, TitleField, type StudioTab } from "./Studio";
 import { copySlide, newSlide, SlideView } from "./SlideView";
+import { requestedSlides } from "./slideCount";
 import type { ThemeInfo } from "./ThemeThumb";
 import { VersionsPanel } from "./VersionsPanel";
 
@@ -297,10 +298,22 @@ export function EditorPage() {
     </>
   );
   const sources = (params.get("src") ?? "").split(",").filter(Boolean);
+  /** "Make 6 slides about…" typed here sets the deck's slide count. A request from the setup screen already has it. */
+  const planSlides = async (request: string): Promise<JobOutcome> => {
+    const n = request === params.get("request") ? null : requestedSlides(request);
+    try {
+      if (n !== null && n !== local.settings.slideCount) await applySettings({ slideCount: n });
+    } catch (e) {
+      return { status: "error", error: e instanceof Error ? e.message : String(e), failedParts: 0, doc: null };
+    }
+    return startOutline(request, sources);
+  };
 
   if (slides) {
     const writeButton = <Button disabled={locked || local.sections.length === 0 || local.sections.some((s) => !s.title.trim())} onClick={() => void startWrite()}>{busy ? t("outline.writing") : t("studio.writeSlides")}</Button>;
     const current = local.sections[slidePos];
+    // planned or named, but still empty: after a stop, or when some slides were written by hand
+    const unwritten = planned ? [] : local.sections.filter((s) => s.status === "outline" && (s.intent || s.title.trim()));
     return (
       <DocumentIdContext.Provider value={docId}>
       <div className="flex h-full flex-col">
@@ -310,6 +323,7 @@ export function EditorPage() {
           <span className="flex-1" />
           <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.undo")} disabled={locked} onClick={() => void historyCall("undo")}><Undo2 /></Button>
           <Button size="icon" variant="ghost" className="size-8" aria-label={t("editor.redo")} disabled={locked} onClick={() => void historyCall("redo")}><Redo2 /></Button>
+          {unwritten.length > 0 && <Button size="sm" variant="secondary" disabled={locked} onClick={() => void startWrite(unwritten.map((s) => s.id))}>{t("studio.writeRest")}</Button>}
           {exportButton}
         </StudioTopBar>
         {tab === "assistant" ? failed && <div role="alert" className="border-b border-danger/30 bg-danger-wash px-5 py-2 text-sm text-danger">{failed}</div> : banners}
@@ -324,7 +338,7 @@ export function EditorPage() {
                 locked={locked} rf={refine} pf={proof}
                 autoRequest={params.get("request")}
                 onAutoRequestUsed={() => { const next = new URLSearchParams(params); next.delete("request"); setParams(next, { replace: true }); }}
-                onOutline={(r) => startOutline(r, sources)} onWrite={() => startWrite()} onStop={() => void stop()}
+                onOutline={(r) => planSlides(r)} onWrite={() => startWrite()} onStop={() => void stop()}
                 onRestore={restore} onReviewOutline={() => setTab("outline")}
               />
             </div>
@@ -369,7 +383,7 @@ export function EditorPage() {
               </div>
             )}
           </section>
-          <SlideView sections={local.sections} index={slideIndex} editable={!locked && !planned} canEditStructure={!locked} theme={themeInfo} wordsLabel={t("editor.words", { count: total_words })}
+          <SlideView sections={local.sections} index={slideIndex} resetKey={resetKey} editable={!locked} canEditStructure={!locked} theme={themeInfo} wordsLabel={t("editor.words", { count: total_words })}
             onSelect={setSlideIndex} onChange={patchSection}
             onAdd={() => { edit({ ...local, sections: [...local.sections, newSlide()] }); setSlideIndex(local.sections.length); }}
             onDuplicate={duplicateSlide} onDelete={deleteSlide} onData={() => setDataOpen(true)} onCompare={() => setCompare({})} />

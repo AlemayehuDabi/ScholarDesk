@@ -6,6 +6,7 @@ DocOps, so each step is a version that can be undone and the document is never l
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from typing import Any
 
 from scholardesk.api.deps import AppContext
@@ -44,7 +45,7 @@ def planned_sections(doc: Document) -> tuple[int, int]:
     """(min, max) number of sections to ask for, from the slide count or word target."""
     if doc.kind == "slides":
         n = doc.settings.slideCount or 10
-        return max(2, n - 1), n + 1
+        return n, n  # a slide count is a promise: exactly what was asked for
     words = doc.settings.targetWords or 1200
     n = max(3, min(10, round(words / 350)))
     return max(2, n - 1), n + 2
@@ -112,7 +113,7 @@ def generate_outline(
         language=language,
         kind=doc.kind,
         request=request,
-        count=f"{lo} to {hi}",
+        count=str(lo) if lo == hi else f"{lo} to {hi}",
         tone=s.tone or DEFAULTS["tone"],
         reading_level=s.readingLevel or DEFAULTS["readingLevel"],
         has_sources=bool(context),
@@ -126,8 +127,10 @@ def generate_outline(
     out = llm.json(
         [{"role": "system", "content": system}, {"role": "user", "content": user}],
         outline_schema(slide=slide, min_sections=lo, max_sections=hi),
-        max_tokens=1200,
+        max_tokens=max(1200, 100 * hi),  # a long deck must fit, or its JSON is cut off
+        should_stop=lambda: job.cancelled,
     )
+    job.check_cancelled()  # stopped just as the answer arrived: the document must not change
     sections: list[Section] = []
     for i, item in enumerate(out["sections"]):
         layout = item.get("layout") if slide else None
@@ -204,7 +207,9 @@ def _rich(block: dict[str, Any], fn: Any) -> dict[str, Any]:
     return block
 
 
-def _fallback_blocks(llm: Any, messages: list[dict[str, str]]) -> list[dict[str, Any]]:
+def _fallback_blocks(
+    llm: Any, messages: list[dict[str, str]], should_stop: Callable[[], bool] | None
+) -> list[dict[str, Any]]:
     """If structured output fails twice: ask for plain prose and make paragraph blocks of it."""
     text = llm.chat(
         messages[:-1]
@@ -215,6 +220,7 @@ def _fallback_blocks(llm: Any, messages: list[dict[str, str]]) -> list[dict[str,
             }
         ],
         max_tokens=900,
+        should_stop=should_stop,
     ).strip()
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     return [{"type": "paragraph", "text": p} for p in paras[:6]]
@@ -227,8 +233,10 @@ def write_section(
     previous: str,
     scope: Scope | None,
     language: str,
+    should_stop: Callable[[], bool] | None = None,
 ) -> tuple[Section, list[dict[str, Any]], str | None]:
-    """Returns (written section, new bibliography entries, warning). Raises LLMError only if every attempt failed."""
+    """Returns (written section, new bibliography entries, warning). Raises LLMError only if every attempt failed,
+    and Cancelled when stopped."""
     llm = _llm(ctx)
     slide = doc.kind == "slides"
     s = doc.settings
@@ -267,10 +275,15 @@ def write_section(
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     warning: str | None = None
     try:
-        out = llm.json(messages, writer_schema(slide=slide), max_tokens=min(2200, words * 3 + 400))
+        out = llm.json(
+            messages,
+            writer_schema(slide=slide),
+            max_tokens=min(2200, words * 3 + 400),
+            should_stop=should_stop,
+        )
         raw_blocks, notes = out["blocks"], out.get("notes")
     except LLMError:
-        raw_blocks, notes = _fallback_blocks(llm, messages), None
+        raw_blocks, notes = _fallback_blocks(llm, messages, should_stop), None
         warning = "The model did not follow the structure, so this part is plain text."
     refs: dict[str, dict[str, Any]] = {}
     blocks = []
@@ -325,7 +338,9 @@ def generate_sections(
             else ""
         )
         try:
-            sec, new_refs, warning = write_section(ctx, doc, current, previous, scope, language)
+            sec, new_refs, warning = write_section(
+                ctx, doc, current, previous, scope, language, lambda: job.cancelled
+            )
         except LLMError as exc:
             failed.append({"sectionId": target.id, "error": str(exc)})
             job.op({"op": "section_status", "sectionId": target.id, "status": "outline"})

@@ -62,11 +62,26 @@ class ScriptedLLM:
     def chat(self, messages: Sequence[Message], **opts: Any) -> str:
         return "".join(self.stream_chat(messages, **opts))
 
-    def json(self, messages: Sequence[Message], schema: dict[str, Any], **opts: Any) -> Any:
+    def json(
+        self,
+        messages: Sequence[Message],
+        schema: dict[str, Any],
+        *,
+        should_stop: Callable[[], bool] | None = None,
+        **opts: Any,
+    ) -> Any:
         self.calls.append(
-            {"kind": "json", "messages": list(messages), "schema": schema, "opts": opts}
+            {
+                "kind": "json",
+                "messages": list(messages),
+                "schema": schema,
+                "opts": opts,
+                "stoppable": should_stop is not None,
+            }
         )
         value = self._resolve(messages)
+        if should_stop and should_stop():
+            raise Cancelled()
         if isinstance(value, str):
             value = json.loads(value)
         try:

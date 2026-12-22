@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { pickOption } from "@/test/select";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
@@ -498,6 +500,153 @@ describe("slide studio", () => {
     expect((opsCalls(mock)[0]!.body as { ops: { op: string }[] }).ops[0]!.op).toBe("insert_section");
     await user.click(screen.getByRole("button", { name: "Delete slide" }));
     expect(screen.getByText("Slide 1 of 2")).toBeInTheDocument();
+  });
+});
+
+describe("the slide canvas always shows the real slide", () => {
+  const slide = (text: string, over: Partial<Section> = {}) => sec("p1", "Photosynthesis", { layout: "title_bullets", status: "done", blocks: [para("a", text)], ...over });
+  const deck = (sections: Section[], version = 3): Document => document({ kind: "slides", themeId: "bold-pitch", version, sections });
+  const canvas = () => globalThis.document.querySelector<HTMLElement & { editor?: import("@tiptap/core").Editor }>(".prose-slide")!;
+  const SAVE = { timeout: 4000 };
+
+  it("shows the older text after Undo, and typing then does not bring the undone text back", async () => {
+    const mock = mockApi(base(deck([slide("New wording")]), {
+      "POST /api/v1/documents/doc1/undo": { changed: true, document: deck([slide("Old wording")], 4) },
+      "POST /api/v1/documents/doc1/ops": deck([slide("Old wording!")], 5),
+    }));
+    renderAt("/create/doc1");
+    await waitFor(() => expect(canvas()).toHaveTextContent("New wording"));
+    await userEvent.setup().click(screen.getByRole("button", { name: "Undo" }));
+    await waitFor(() => expect(canvas()).toHaveTextContent("Old wording"));
+    await act(async () => { canvas().editor!.chain().focus("end").insertContent("!").run(); });
+    await waitFor(() => expect(opsCalls(mock)).toHaveLength(1), SAVE);
+    expect(opsCalls(mock)[0]!.body).toMatchObject({ base_version: 4, ops: [{ op: "replace_block", block: { text: "Old wording!" } }] });
+  });
+
+  it("never brings one slide's text into another with the editor's own undo", async () => {
+    mockApi(base(deck([slide("First slide text"), sec("p2", "Cycle", { status: "done", blocks: [para("b", "Second slide text")] })])));
+    renderAt("/create/doc1");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Slide 2: Cycle" }));
+    await waitFor(() => expect(canvas()).toHaveTextContent("Second slide text"));
+    await act(async () => { canvas().editor!.commands.undo(); });
+    expect(canvas()).toHaveTextContent("Second slide text");
+  });
+
+  it("shows an accepted AI change on the slide, not only in the thumbnail", async () => {
+    const change = { blockId: "a", before: para("a", "A long introduction"), after: [para("a", "Short intro")], inline: [{ op: "delete", text: "A long introduction" }, { op: "insert", text: "Short intro" }], droppedCitations: [] };
+    mockApi(base(deck([slide("A long introduction")]), {
+      "GET /api/v1/refine/actions": [],
+      "POST /api/v1/documents/doc1/refine": { jobId: "r1" },
+      "GET /api/v1/jobs/r1/events": () => sseResponse([["done", { result: { baseVersion: 3, selection: { sectionId: "p1", blockIds: ["a"], snippet: null }, instruction: "Shorter", changes: [change], skipped: [] } }]]),
+      "POST /api/v1/documents/doc1/refine/apply": deck([slide("Short intro")], 4),
+    }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText("Ask for a change to this slide"), "Shorter{Enter}");
+    await user.click(await screen.findByRole("button", { name: /^Accept/ }));
+    await waitFor(() => expect(canvas()).toHaveTextContent(/^Short intro$/));
+  });
+
+  it("fills the open slide as soon as the AI has written it, while the rest is still being written", async () => {
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => { release = r; });
+    const event = { op: "replace_section", section: slide("Plants store light as sugar", { intent: "About it" }), version: 4 };
+    mockApi(base(deck([slide("", { status: "outline", blocks: [] }), sec("p2", "Cycle")]), {
+      "POST /api/v1/documents/doc1/generate": { jobId: "w1" },
+      "GET /api/v1/jobs/w1/events": () => new Response(new ReadableStream({ async start(c) { c.enqueue(new TextEncoder().encode(`event: op\ndata: ${JSON.stringify(event)}\n\n`)); await gate; c.close(); } }), { status: 200, headers: { "content-type": "text/event-stream" } }),
+    }));
+    renderAt("/create/doc1");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Write the slides" }));
+    await waitFor(() => expect(canvas()).toHaveTextContent("Plants store light as sugar"));
+    release();
+  });
+
+  it("offers Undo after a stop only when something had been written", async () => {
+    for (const version of [3, 4]) {
+      const planned = deck([sec("p1", "Photosynthesis"), sec("p2", "Cycle")]);
+      const mock = mockApi(base(planned, { "GET /api/v1/jobs/w3/events": sseResponse([["error", { error: "cancelled", cancelled: true }]]) }));
+      mock.routes["POST /api/v1/documents/doc1/generate"] = () => { mock.routes["GET /api/v1/documents/doc1"] = version === 3 ? planned : deck([slide("Done"), sec("p2", "Cycle")], 4); return { jobId: "w3" }; };
+      const view = renderAt("/create/doc1");
+      await userEvent.setup().click(await screen.findByRole("button", { name: "Write the slides" }));
+      const log = (await screen.findByText(/^Stopped/)).closest("section")!;
+      expect(within(log).queryAllByRole("button", { name: "Undo" })).toHaveLength(version - 3);
+      view.unmount();
+    }
+  });
+
+  it("can be written by hand from an empty deck: slide, notes and Export, with no AI", async () => {
+    let saved = deck([], 1);
+    const mock = mockApi(base(saved, { "POST /api/v1/documents/doc1/ops": () => { saved = { ...saved, version: saved.version + 1 }; return saved; } }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    const canvasArea = await screen.findByRole("region", { name: "Canvas" });
+    expect(screen.getByRole("button", { name: "Export" })).toBeDisabled(); // nothing to export yet
+    await user.click(within(canvasArea).getAllByRole("button", { name: "Add slide" })[0]!);
+    expect(screen.getByLabelText("Speaker notes")).toBeEnabled();
+    expect(canvas()).toHaveAttribute("contenteditable", "true");
+    await user.type(within(canvasArea).getByLabelText("Section title"), "Rivers");
+    expect(screen.getByRole("button", { name: "Export" })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: /^Write/ })).not.toBeInTheDocument();
+    await waitFor(() => expect(opsCalls(mock).length).toBeGreaterThan(0), SAVE);
+    expect(opsCalls(mock).at(-1)!.body).toMatchObject({ ops: [{ op: "insert_section", section: { title: "Rivers", status: "done" } }] });
+  });
+
+  it("offers the AI only the slides that are still unwritten when some were written by hand", async () => {
+    const mock = mockApi(base(deck([slide("Mine"), sec("p2", "Cycle"), sec("p3", "", { intent: "" })]), {
+      "POST /api/v1/documents/doc1/generate": { jobId: "w2" }, "GET /api/v1/jobs/w2/events": sseResponse([["done", { result: { written: 1, failed: [], version: 4 } }]]),
+    }));
+    renderAt("/create/doc1");
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Write the rest" }));
+    await waitFor(() => expect(mock.calls.find((c) => c.path === "/api/v1/documents/doc1/generate")?.body).toMatchObject({ section_ids: ["p2"] }));
+  });
+
+  it("takes its text colour from the slide theme, whatever the app's own text colour is", async () => {
+    const reset = globalThis.document.createElement("style");
+    reset.textContent = `p { color: rgb(1, 2, 3); } ${readFileSync(resolve(process.cwd(), "src/editor/editor.css"), "utf8")}`;
+    globalThis.document.head.prepend(reset);
+    mockApi(base({ ...deck([slide("Readable")]), themeId: "dark-slides" }, { "GET /api/v1/themes": SLIDE_THEMES }));
+    renderAt("/create/doc1");
+    await waitFor(() => expect(canvas()).toHaveTextContent("Readable"));
+    const sheet = canvas().closest<HTMLElement>(".sd-sheet")!;
+    await waitFor(() => expect(sheet.style.getPropertyValue("--text")).toBe("#e2e8f0"));
+    expect(sheet.style.getPropertyValue("--accent")).toBe("#e2e8f0"); // links too
+    expect(getComputedStyle(canvas().querySelector("p")!).color).not.toBe("rgb(1, 2, 3)");
+    reset.remove();
+  });
+});
+
+describe("slide count", () => {
+  const start = () => mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES, "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s9" } }));
+
+  it("follows a number typed in the prompt, and shows it in the menu before anything is made", async () => {
+    const mock = start();
+    renderAt("/create/new/presentation");
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText("Describe what you want"), "Water cycle, 7 slides");
+    expect(screen.getByLabelText("Number of slides")).toHaveTextContent("7 slides");
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(created(mock)).toMatchObject({ settings: { slideCount: 7 } }));
+  });
+
+  it("keeps a count picked in the menu over a number in the prompt", async () => {
+    const mock = start();
+    renderAt("/create/new/presentation");
+    const user = userEvent.setup();
+    await pickOption(user, await screen.findByLabelText("Number of slides"), "16");
+    await user.type(screen.getByLabelText("Describe what you want"), "Water cycle, 7 slides{Enter}");
+    await waitFor(() => expect(created(mock)).toMatchObject({ settings: { slideCount: 16 } }));
+  });
+
+  it("is saved to an empty deck when the request is typed to the assistant there", async () => {
+    const empty = document({ kind: "slides", settings: { tone: "neutral", slideCount: 10 }, sections: [] });
+    const mock = mockApi(base(empty, {
+      "POST /api/v1/documents/doc1/ops": { ...empty, version: 2, settings: { ...empty.settings, slideCount: 6 } },
+      "POST /api/v1/documents/doc1/outline": { jobId: "o1" }, "GET /api/v1/jobs/o1/events": sseResponse([["done", { result: { version: 3 } }]]),
+    }));
+    renderAt("/create/doc1");
+    await userEvent.setup().type(await screen.findByLabelText("Describe your idea"), "Water cycle, 6 slides{Enter}");
+    await waitFor(() => expect(mock.calls.some((c) => c.path === "/api/v1/documents/doc1/outline")).toBe(true));
+    expect(opsCalls(mock)[0]!.body).toMatchObject({ ops: [{ op: "set_meta", patch: { settings: { slideCount: 6 } } }] });
   });
 });
 

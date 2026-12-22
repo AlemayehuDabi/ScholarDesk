@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import threading
 import time
 from collections.abc import Iterator
 from pathlib import Path
@@ -441,10 +442,53 @@ def test_slide_outline_requests_a_slide_count_and_forces_a_title_slide(api: Test
     )
     schema = llm.calls[0]["schema"]["properties"]["sections"]
     assert (
-        schema["minItems"] == 11
-        and schema["maxItems"] == 13
+        schema["minItems"] == 12  # exactly what was asked for, not one more or less
+        and schema["maxItems"] == 12
+        and "Plan 12 slides" in llm.calls[0]["messages"][0]["content"]
         and "presentation slides" in llm.calls[0]["messages"][0]["content"]
     )
+
+
+def test_a_long_deck_has_room_for_its_whole_outline(api: TestClient) -> None:
+    d = new_doc(api, kind="slides", settings={"slideCount": 40})
+    llm = use(api, ScriptedLLM().when("You plan", outline_reply(40, slides=True)))
+    ref = api.post(f"{A}/documents/{d['id']}/outline", json={"request": "World history"}).json()
+    assert wait(api, ref["jobId"])["status"] == "done"
+    assert llm.calls[0]["opts"]["max_tokens"] >= 40 * 100
+
+
+def test_stopping_the_plan_leaves_the_document_untouched(api: TestClient) -> None:
+    d = new_doc(api, kind="slides", settings={"slideCount": 5})
+    asked, answer = threading.Event(), threading.Event()
+
+    def slow(_: Any) -> dict[str, Any]:
+        asked.set()
+        assert answer.wait(20)
+        return outline_reply(5, slides=True)
+
+    use(api, ScriptedLLM().when("You plan", slow))
+    ref = api.post(f"{A}/documents/{d['id']}/outline", json={"request": "The water cycle"}).json()
+    assert asked.wait(20)
+    api.post(f"{A}/jobs/{ref['jobId']}/cancel")
+    answer.set()  # the model still answers, but too late
+    assert wait(api, ref["jobId"])["status"] == "cancelled"
+    after = api.get(f"{A}/documents/{d['id']}").json()
+    assert after["version"] == d["version"] and after["sections"] == []
+
+
+def test_data_on_an_unwritten_slide_counts_as_writing_it(api: TestClient) -> None:
+    d = new_doc(api, kind="slides")
+    slide = {"id": "s1", "title": "", "level": 1, "status": "outline", "blocks": []}
+    ops = [{"op": "insert_section", "afterSectionId": None, "section": slide}]
+    assert api.post(f"{A}/documents/{d['id']}/ops", json={"ops": ops}).status_code == 200
+    out = api.post(
+        f"{A}/documents/{d['id']}/blocks/from-data",
+        json={"section_id": "s1", "kind": "table", "text": "A;B\n1;2"},
+    ).json()
+    assert out["sections"][0]["status"] == "done"
+    assert [b["type"] for b in out["sections"][0]["blocks"]] == ["table"]
+    undone = api.post(f"{A}/documents/{d['id']}/undo").json()["document"]
+    assert undone["sections"][0]["blocks"] == []  # one step back, not two
 
 
 def test_outline_errors_are_friendly(api: TestClient) -> None:

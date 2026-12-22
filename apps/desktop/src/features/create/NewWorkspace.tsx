@@ -11,6 +11,7 @@ import { useTemplates, type TemplateInfo } from "./hooks";
 import { MiniPage, MiniSlide, PAGE_FOR_TEMPLATE, paletteOf } from "./minis";
 import { TemplatePreview } from "./TemplatePreview";
 import { Chip, Composer, Hello, MiniSelect, Privacy, TemplateGrid, StudioTabs, StudioTopBar, TemplateGallery, ThemeGallery, TitleField, type StudioTab } from "./Studio";
+import { requestedSlides } from "./slideCount";
 import type { ThemeInfo } from "./ThemeThumb";
 
 const TONES = ["neutral", "formal", "friendly", "persuasive"] as const;
@@ -42,6 +43,7 @@ function NewWork({ kind }: { kind: WorkKind }) {
   const [themeId, setThemeId] = useState<string | null>(null);
   const [sources, setSources] = useState<string[]>([]);
   const [settings, setSettings] = useState<DocSettings>({ tone: "neutral", readingLevel: "undergrad", targetWords: 1200, slideCount: 10 });
+  const [countPicked, setCountPicked] = useState(false); // chosen in the menu: wins over a number in the prompt
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,11 +56,14 @@ function NewWork({ kind }: { kind: WorkKind }) {
   // a template brings its own look: choosing one drops an earlier theme choice (the theme can still be changed after)
   const pick = (x: TemplateInfo | null) => { setTpl(x); if (x) { setThemeId(null); setSettings((s) => ({ ...s, ...(x.settings as DocSettings) })); } };
 
+  // "6 slides" in the prompt sets the menu while typing, so what will be made is always visible. A template has its own slides.
+  const slideCount = (slides && !tpl && !countPicked ? requestedSlides(prompt) : null) ?? settings.slideCount ?? 10;
+
   const create = async (request: string) => {
     setCreating(true); setError(null);
     try {
       const doc = unwrap(await (await api()).POST("/api/v1/documents", {
-        body: { kind: tpl?.kind ?? (slides ? "slides" : "report"), template_id: tpl?.id ?? null, title: title.trim() || null, language: null, theme_id: themeId, settings: settings as never, project_id: null },
+        body: { kind: tpl?.kind ?? (slides ? "slides" : "report"), template_id: tpl?.id ?? null, title: title.trim() || null, language: null, theme_id: themeId, settings: (slides ? { ...settings, slideCount } : settings) as never, project_id: null },
       }));
       const q = new URLSearchParams();
       if (request.trim()) q.set("request", request.trim());
@@ -83,9 +88,9 @@ function NewWork({ kind }: { kind: WorkKind }) {
         </button>
       ));
 
-  const counts = slides ? withValue(SLIDE_COUNTS, settings.slideCount ?? 10) : withValue(WORD_COUNTS, settings.targetWords ?? 1200);
+  const counts = slides ? withValue(SLIDE_COUNTS, slideCount) : withValue(WORD_COUNTS, settings.targetWords ?? 1200);
   const lengthSelect = slides
-    ? <MiniSelect label={t("gallery.slideCount")} value={String(settings.slideCount ?? 10)} onChange={(v) => setSettings({ ...settings, slideCount: Number(v) })} options={counts.map((n) => ({ value: String(n), label: t("studio.slides", { count: n }) }))} />
+    ? <MiniSelect label={t("gallery.slideCount")} value={String(slideCount)} onChange={(v) => { setCountPicked(true); setSettings({ ...settings, slideCount: Number(v) }); }} options={counts.map((n) => ({ value: String(n), label: t("studio.slides", { count: n }) }))} />
     : <MiniSelect label={t("gallery.targetWords")} value={String(settings.targetWords ?? 1200)} onChange={(v) => setSettings({ ...settings, targetWords: Number(v) })} options={counts.map((n) => ({ value: String(n), label: t("studio.words", { count: n }) }))} />;
 
   const chips = (

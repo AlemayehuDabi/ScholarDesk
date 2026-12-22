@@ -2,6 +2,13 @@
 .tiptap {
   color: var(--text);
 }
+/* The design system's reset gives every <p> the app's own text colour. Text here takes the colour of the sheet it is on,
+   which on a slide is the slide theme's, whatever theme the app is in. */
+.tiptap > p,
+.tiptap li > p,
+.tiptap blockquote > p {
+  color: inherit;
+}
 .prose-doc {
   font-family: var(--font-reading);
   font-size: 1.0625rem;

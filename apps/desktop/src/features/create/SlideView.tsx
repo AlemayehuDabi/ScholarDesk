@@ -2,6 +2,7 @@ import type { JSONContent } from "@tiptap/core";
 import { BarChart3, Copy, GitCompare, PenLine, Plus, Trash2, type LucideIcon } from "lucide-react";
 import { useMemo, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui";
 import { SlideBlocksEditor } from "@/editor/DocumentEditor";
 import { contentToBlocks, sectionToContent } from "@/editor/convert";
 import { cn } from "@/lib/cn";
@@ -28,6 +29,7 @@ function sheetStyle(theme: ThemeInfo | undefined): CSSProperties {
     background: sl.bg, color: sl.text, fontFamily: font(theme.fonts.body, "sans-serif"),
     // the editor inside the slide reads these tokens; point them at the slide's palette
     ["--text" as string]: sl.text, ["--text-2" as string]: sl.text, ["--muted" as string]: sl.text,
+    ["--accent" as string]: sl.text, // links
     ["--border" as string]: `${sl.text}33`, ["--border-strong" as string]: `${sl.text}55`, ["--surface" as string]: sl.bg, ["--surface-2" as string]: `${sl.text}14`,
   };
 }
@@ -59,9 +61,11 @@ function ToolButton({ icon: Icon, label, onClick, disabled }: { icon: LucideIcon
 
 /** The canvas: slide actions above, the selected slide at full size in the deck's theme, speaker notes, the strip of
  *  every slide, and a status line. Layout and theme are chosen in the Design tab on the left. */
-export function SlideView({ sections, index, editable, canEditStructure, theme, wordsLabel, onSelect, onChange, onAdd, onDuplicate, onDelete, onData, onCompare }: {
+export function SlideView({ sections, index, resetKey, editable, canEditStructure, theme, wordsLabel, onSelect, onChange, onAdd, onDuplicate, onDelete, onData, onCompare }: {
   sections: Section[];
   index: number;
+  /** Changes whenever the slides were replaced from outside the canvas (undo, restore, an AI change). */
+  resetKey: number;
   editable: boolean;
   canEditStructure: boolean;
   theme?: ThemeInfo;
@@ -78,7 +82,10 @@ export function SlideView({ sections, index, editable, canEditStructure, theme, 
   const [notes, setNotes] = useState(true);
   const pos = Math.min(index, sections.length - 1);
   const s = sections[pos];
-  const content = useMemo<JSONContent>(() => (s ? sectionToContent(s) : { type: "doc", content: [{ type: "paragraph" }] }), [s?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const content = useMemo<JSONContent>(() => (s ? sectionToContent(s) : { type: "doc", content: [{ type: "paragraph" }] }), [s?.id, resetKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A slide with no brief is the user's own: what they type on it is the slide, so it counts as written. A planned slide
+  // keeps its status when only its title or notes change, and the AI still writes it.
+  const own = s && !s.intent ? { status: "done" as const } : {};
   const sl = theme?.slides;
   const block = !!sl?.titleBlock;
   return (
@@ -95,24 +102,25 @@ export function SlideView({ sections, index, editable, canEditStructure, theme, 
         {s ? (
           <div className={cn("sd-sheet slide-sheet aspect-video w-full max-w-[min(1100px,calc((100vh-24rem)*16/9))] overflow-auto rounded shadow-float", !sl && "bg-white text-neutral-900")} style={sheetStyle(theme)}>
             <div className={cn(block ? "px-8 py-5" : "px-8 pt-8")} style={block && sl ? { background: sl.accent } : undefined}>
-              <input aria-label={t("outline.sectionTitle")} disabled={!editable} value={s.title} onChange={(e) => onChange(s.id, { title: e.target.value })} dir="auto"
+              <input aria-label={t("outline.sectionTitle")} disabled={!editable} value={s.title} onChange={(e) => onChange(s.id, { title: e.target.value, ...own })} dir="auto"
                 className="w-full bg-transparent text-[1.7rem] font-semibold tracking-tight outline-none" style={sl ? { color: block ? sl.bg : sl.title, fontFamily: font(theme?.fonts.heading, "sans-serif") } : undefined} />
               {sl && !block && <span aria-hidden className="mt-1 block h-1 w-12 rounded-full" style={{ background: sl.accent }} />}
             </div>
             <div className="px-8 pb-8 pt-3">
-              <SlideBlocksEditor sectionKey={s.id} content={content} editable={editable} onChange={(json) => onChange(s.id, { blocks: contentToBlocks(json), status: "done" })} />
+              <SlideBlocksEditor key={`${s.id}:${resetKey}`} content={content} editable={editable} onChange={(json) => onChange(s.id, { blocks: contentToBlocks(json), status: "done" })} />
             </div>
           </div>
         ) : (
           <div className="relative grid aspect-video w-full max-w-[min(1100px,calc((100vh-24rem)*16/9))] place-items-center rounded p-8 text-center shadow-float" style={{ background: sl?.bg ?? "#fff", color: sl?.text ?? "#5d6863" }}>
-            <div><b className="title-serif mb-1.5 block text-[22px] font-medium">{t("studio.emptyDeck")}</b><span className="text-[14px] opacity-75">{t("studio.emptyDeckPlanning")}</span></div>
+            <div><b className="title-serif mb-1.5 block text-[22px] font-medium">{t("studio.emptyDeck")}</b><span className="text-[14px]">{t(canEditStructure ? "studio.emptyDeckBody" : "studio.emptyDeckPlanning")}</span>
+              {canEditStructure && <Button size="sm" className="mx-auto mt-4 flex" onClick={onAdd}><Plus aria-hidden />{t("editor.addSlide")}</Button>}</div>
           </div>
         )}
       </div>
       {notes && s && (
         <label className="block shrink-0 border-t border-border bg-surface px-4 py-2 text-sm">
           <span className="mb-1 block text-[12px] font-medium text-muted">{t("editor.notes")}</span>
-          <textarea aria-label={t("editor.notes")} disabled={!editable} placeholder={t("editor.notesPlaceholder")} value={s.notes ?? ""} onChange={(e) => onChange(s.id, { notes: e.target.value || null })}
+          <textarea aria-label={t("editor.notes")} disabled={!editable} placeholder={t("editor.notesPlaceholder")} value={s.notes ?? ""} onChange={(e) => onChange(s.id, { notes: e.target.value || null, ...own })}
             className="h-14 w-full resize-none rounded-lg border border-border bg-bg px-2.5 py-2 outline-none" />
         </label>
       )}

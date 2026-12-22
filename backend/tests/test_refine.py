@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from collections.abc import Iterator, Sequence
 from pathlib import Path
@@ -731,3 +732,32 @@ def test_an_echoed_block_is_retried_once_with_a_firmer_request(api: TestClient) 
     assert [c["after"][0]["text"] for c in r["changes"]] == ["Plants make sugar."] and r[
         "skipped"
     ] == []
+
+
+@pytest.mark.parametrize(
+    ("path", "prompt", "body"),
+    [
+        ("refine", "You edit one block", {"selection": sel("a1"), "instruction": "Shorten"}),
+        ("proofread", "", {"section_ids": None}),
+    ],
+)
+def test_stopping_an_edit_or_a_check_ends_it_without_a_result(
+    api: TestClient, path: str, prompt: str, body: dict[str, Any]
+) -> None:
+    doc = store(api).create(make_doc())
+    asked, answer = threading.Event(), threading.Event()
+
+    def slow(_: Sequence[Message]) -> dict[str, Any]:
+        asked.set()
+        assert answer.wait(20)
+        return {"blocks": [{"type": "paragraph", "text": "Too late."}], "suggestions": []}
+
+    llm = use(api, ScriptedLLM().when(prompt, slow))
+    job = api.post(f"{A}/documents/{doc.id}/{path}", json=body).json()["jobId"]
+    assert asked.wait(20)
+    api.post(f"{A}/jobs/{job}/cancel")
+    answer.set()
+    done = wait(api, job)
+    assert done["status"] == "cancelled" and done["result"] is None
+    assert len(llm.calls) == 1  # nothing more was asked of the model
+    assert llm.calls[0]["stoppable"]  # and a real model is interrupted, not waited for
