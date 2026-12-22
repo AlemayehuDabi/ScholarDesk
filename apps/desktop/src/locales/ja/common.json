@@ -17,7 +17,8 @@
     "search": "検索",
     "workspace": "ワークスペース",
     "newChat": "新しいチャット",
-    "recentIn": "{{area}}の最近の項目"
+    "recentIn": "{{area}}の最近の項目",
+    "menu": "メニュー"
   },
   "actions": {
     "commandPalette": "操作を検索…",

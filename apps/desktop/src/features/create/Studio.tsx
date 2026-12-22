@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUp, Check, FileText, Paperclip, Presentation, ShieldCheck, X } from "lucide-react";
+import { ArrowLeft, ArrowUp, Check, FileText, Paperclip, ShieldCheck, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import type { WorkKind } from "./CreatePage";
 import { MiniPage, MiniSlide, PAGE_FOR_TEMPLATE, paletteOf } from "./minis";
 import type { TemplateCollection, TemplateInfo } from "./hooks";
+import { TopBar } from "./slides/TopBar";
 import { TemplatePreview } from "./TemplatePreview";
 import { ThemeThumb, type ThemeInfo } from "./ThemeThumb";
 
@@ -15,25 +16,26 @@ export type StudioTab = "assistant" | "outline" | "design";
 /** The workspace's top bar: back to Create, what this is, its title, then the page's own status and actions. */
 export function StudioTopBar({ kind, children }: { kind: WorkKind; children: ReactNode }) {
   const { t } = useTranslation("create");
-  const Icon = kind === "presentation" ? Presentation : FileText;
+  if (kind === "presentation") return <TopBar>{children}</TopBar>;
   return (
     <header className="flex h-14 shrink-0 items-center gap-2.5 border-b border-border bg-surface px-4">
       <Link to="/create" className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-sm text-muted hover:bg-surface-2 hover:text-text">
         <ArrowLeft className="size-4 rtl:scale-x-[-1]" aria-hidden />{t("studio.back")}
       </Link>
       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-brass-rule bg-brass-wash px-2.5 py-0.5 text-xs font-semibold text-brass-ink">
-        <Icon className="size-3.5" aria-hidden />{t(`kinds.${kind}`)}
+        <FileText className="size-3.5" aria-hidden />{t(`kinds.${kind}`)}
       </span>
       {children}
     </header>
   );
 }
 
-export function TitleField({ value, onChange, placeholder, disabled }: { value: string; onChange: (v: string) => void; placeholder?: string; disabled?: boolean }) {
+/** `fit` makes it as wide as its text, so that what stands next to it belongs to it. */
+export function TitleField({ value, onChange, placeholder, disabled, fit }: { value: string; onChange: (v: string) => void; placeholder?: string; disabled?: boolean; fit?: boolean }) {
   const { t } = useTranslation("create");
   return (
-    <input aria-label={t("editor.title")} value={value} placeholder={placeholder} disabled={disabled} onChange={(e) => onChange(e.target.value)} dir="auto"
-      className="min-w-[200px] max-w-[560px] flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1.5 text-[15px] font-semibold outline-none hover:border-border focus:border-border-strong focus:bg-bg" />
+    <input aria-label={t("editor.title")} title={fit ? value : undefined} size={fit ? Math.max(8, (value || placeholder || "").length) : undefined} value={value} placeholder={placeholder} disabled={disabled} onChange={(e) => onChange(e.target.value)} dir="auto"
+      className={cn("rounded-lg border border-transparent bg-transparent px-2 py-1.5 text-[15px] font-semibold outline-none hover:border-border focus:border-border-strong focus:bg-bg", fit ? "min-w-0 max-w-[min(560px,38vw)] shrink truncate [field-sizing:content]" : "min-w-[200px] max-w-[560px] flex-1")} />
   );
 }
 
@@ -79,7 +81,7 @@ export function ThemeGallery({ themes, value, onPick, slides, disabled }: { them
           <button key={x.id} type="button" role="radio" aria-checked={on} aria-label={name} disabled={disabled} onClick={() => onPick(x.id)}
             className={cn("relative rounded-[10px] border-2 p-0.5 text-start disabled:opacity-50", on ? "border-brass" : "border-transparent hover:border-border-strong")}>
             {slides ? <MiniSlide p={paletteOf(x)} s={{ t: "title", title: name }} className="rounded-[7px] border border-border" /> : <ThemeThumb theme={x} slides={false} />}
-            {on && <span className="absolute start-2 top-2 grid size-[22px] place-items-center rounded-full bg-brass text-white" aria-hidden><Check className="size-3.5" strokeWidth={3} /></span>}
+            {on && <span className="absolute end-2 top-2 grid size-[22px] place-items-center rounded-full bg-brass text-white" aria-hidden><Check className="size-3.5" strokeWidth={3} /></span>}
             <small className="block truncate px-0.5 pt-1 text-[12px] text-muted" aria-hidden>{name}</small>
           </button>
         );

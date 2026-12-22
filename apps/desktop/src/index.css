@@ -261,6 +261,18 @@ body {
 .sd-select-content[data-side="top"] {
   animation-name: sd-pop-up;
 }
+.sd-menu-over {
+  animation: sd-slide 0.18s ease-out;
+}
+@keyframes sd-slide {
+  from { transform: translateX(-24px); opacity: 0; }
+}
+[dir="rtl"] .sd-menu-over {
+  animation-name: sd-slide-rtl;
+}
+@keyframes sd-slide-rtl {
+  from { transform: translateX(24px); opacity: 0; }
+}
 @keyframes sd-spin {
   to { transform: rotate(360deg); }
 }

@@ -17,7 +17,8 @@
     "search": "Ara",
     "workspace": "Çalışma alanı",
     "newChat": "Yeni sohbet",
-    "recentIn": "{{area}} içinde son kullanılanlar"
+    "recentIn": "{{area}} içinde son kullanılanlar",
+    "menu": "Menü"
   },
   "actions": {
     "commandPalette": "Eylem ara…",

@@ -17,7 +17,8 @@
     "search": "Поиск",
     "workspace": "Рабочая область",
     "newChat": "Новый чат",
-    "recentIn": "Недавнее: {{area}}"
+    "recentIn": "Недавнее: {{area}}",
+    "menu": "Меню"
   },
   "actions": {
     "commandPalette": "Поиск действий…",

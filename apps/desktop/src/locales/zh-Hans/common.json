@@ -17,7 +17,8 @@
     "search": "搜索",
     "workspace": "工作区",
     "newChat": "新对话",
-    "recentIn": "{{area}}中的最近项目"
+    "recentIn": "{{area}}中的最近项目",
+    "menu": "菜单"
   },
   "actions": {
     "commandPalette": "搜索操作…",

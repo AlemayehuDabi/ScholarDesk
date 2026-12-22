@@ -4,7 +4,7 @@ import type { JSONContent } from "@tiptap/core";
 import { newId, type Block, type Document, type Section } from "@/lib/document";
 
 // -- inline RichText <-> ProseMirror inline nodes -------------------------------------------------------
-const TOKEN = /(\[@cite:[A-Za-z0-9_-]+\]|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g;
+const TOKEN = /(\[@cite:[A-Za-z0-9_-]+\]|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g;
 
 export function richToInline(text: string): JSONContent[] {
   if (!text) return [];
@@ -15,6 +15,7 @@ export function richToInline(text: string): JSONContent[] {
     const at = m.index ?? 0;
     if (at > last) out.push({ type: "text", text: text.slice(last, at) });
     if (tok.startsWith("[@cite:")) out.push({ type: "cite", attrs: { refId: tok.slice(7, -1) } });
+    else if (tok.startsWith("***")) out.push({ type: "text", text: tok.slice(3, -3), marks: [{ type: "bold" }, { type: "italic" }] });
     else if (tok.startsWith("**")) out.push({ type: "text", text: tok.slice(2, -2), marks: [{ type: "bold" }] });
     else if (tok.startsWith("`")) out.push({ type: "text", text: tok.slice(1, -1), marks: [{ type: "code" }] });
     else out.push({ type: "text", text: tok.slice(1, -1), marks: [{ type: "italic" }] });
@@ -31,11 +32,11 @@ export function inlineToRich(nodes: JSONContent[] | undefined): string {
       if (n.type === "hardBreak") return " ";
       const t = n.text ?? "";
       const marks = new Set((n.marks ?? []).map((m) => m.type));
-      if (marks.has("code")) return `\`${t}\``;
-      if (marks.has("bold") && marks.has("italic")) return `***${t}***`;
-      if (marks.has("bold")) return `**${t}**`;
-      if (marks.has("italic")) return `*${t}*`;
-      return t;
+      const sign = marks.has("code") ? "`" : marks.has("bold") && marks.has("italic") ? "***" : marks.has("bold") ? "**" : marks.has("italic") ? "*" : "";
+      if (!sign || !t.trim()) return t;
+      // the signs hug the words: "**two **" would not be read as bold
+      const [, before = "", words = "", after = ""] = /^(\s*)([\s\S]*?)(\s*)$/.exec(t) ?? [];
+      return `${before}${sign}${words}${sign}${after}`;
     })
     .join("");
 }
@@ -95,10 +96,6 @@ export function nodesToBlocks(nodes: JSONContent[], taken: Set<string> = new Set
   }
   return out;
 }
-
-// -- whole sections (slide editor: one editor per slide) ---------------------------------------------------
-export const sectionToContent = (s: Section): JSONContent => ({ type: "doc", content: s.blocks.length ? s.blocks.map(blockToNode) : [{ type: "paragraph" }] });
-export const contentToBlocks = (doc: JSONContent): Block[] => nodesToBlocks(doc.content ?? []);
 
 // -- whole documents (document editor: sections are `sectionTitle` nodes followed by their blocks) -----------
 export function docToContent(doc: Document): JSONContent {

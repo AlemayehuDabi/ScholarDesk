@@ -11,6 +11,7 @@ import { BLOCK_EXTENSIONS, SectionTitle } from "@/editor/extensions";
 import { initI18n } from "@/lib/i18n";
 import type { Block, Document, Section } from "@/lib/document";
 import { targetFromSelection } from "@/features/refine/target";
+import { useUi } from "@/stores/ui";
 import { mockApi, sseResponse, type Mock } from "@/test/mockApi";
 
 function renderAt(path: string) {
@@ -21,7 +22,8 @@ function renderAt(path: string) {
     </QueryClientProvider>,
   );
 }
-beforeEach(async () => { vi.unstubAllGlobals(); await initI18n("en"); });
+// a presentation with its assistant open, in a window wide enough for the slide list next to it
+beforeEach(async () => { vi.unstubAllGlobals(); window.innerWidth = 1280; useUi.setState({ slidePanel: "assistant" }); await initI18n("en"); });
 afterEach(() => { vi.useRealTimers(); });
 
 const sec = (id: string, title: string, blocks: Block[], over: Partial<Section> = {}): Section => ({ id, title, level: 1, layout: null, blocks, notes: null, status: "done", intent: "", ...over });
@@ -120,7 +122,9 @@ describe("refine panel", () => {
     expect(await screen.findByText("Rewriting Slide 1 · Photosynthesis")).toBeInTheDocument();
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
     expect(screen.getByText("on Slide 1 · Photosynthesis")).toBeInTheDocument(); // the request remembers what it was about
-    await user.click(screen.getByRole("button", { name: /stop/i }));
+    // Stop is in the bar above the slide too, so it is there when this panel is closed
+    expect(within(screen.getByRole("region", { name: "Canvas" })).getByRole("button", { name: "Stop" })).toBeEnabled();
+    await user.click(within(screen.getByRole("complementary", { name: "Assistant" })).getByRole("button", { name: /stop/i }));
     await waitFor(() => expect(calls(mock, "/api/v1/jobs/rf1/cancel").length).toBe(1));
   });
 

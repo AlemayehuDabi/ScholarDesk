@@ -85,6 +85,8 @@ class SlideHtml:
         self.composer = Composer(theme, ctx, split=not edit)
         body, head = fonts
         self.vars = e(f"--fb:{body};--fh:{head};--fm:'{theme.fonts.mono}',monospace")
+        if edit:  # colour and line height of a heading typed into text that has none yet
+            self.vars += f";--hc:{self.look.title};--hl:{self.composer.ruler.lh_head:g}"
         self.style = ChartStyle(self.look.text, self.look.soft, self.look.faint, self.look.bg)
 
     def ref(self, ref: str) -> str:

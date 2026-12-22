@@ -41,6 +41,7 @@ CW = W - 2 * MARGIN
 MIN_PT = 16.0  # an export continues on another slide rather than go below this
 FLOOR_PT = 6.0  # the canvas keeps everything on one slide, down to this
 LIGHT = "#fbfaf7"  # text on pictures
+NEW = "new.0"  # marks the place of a first list item on a slide that has none yet (canvas only)
 
 
 def mix(a: str, b: str, t: float) -> str:
@@ -209,7 +210,7 @@ class Composer:
     def section(self, sec: Section, n: int, index: int) -> list[Slide]:
         """The slide for one section, plus continuation slides when it holds more than fits."""
         self.index = index
-        sc = read_slide(sec, n)
+        sc = read_slide(sec, n, blanks=not self.split)
         if sc.layout == "section_header":
             self.parts += 1
             sc.kicker = f"{self.parts:02d}"
@@ -245,12 +246,12 @@ class Composer:
     def pick(self, sc: SlideContent) -> Callable[[Section, SlideContent, int], list[Slide]]:
         visual = sc.chart is not None or sc.table is not None
         fancy = self.look.styled or bool(sc.images)
+        if visual:  # also on title and section slides, whose own designs have no place for one
+            return self.plain
         if sc.layout == "title":
             return self.cover if fancy else self.centered
         if sc.layout == "section_header":
             return self.divider if fancy else self.centered
-        if visual:
-            return self.plain
         found = {
             "image_full": self.image_full,
             "closing": self.closing,
@@ -463,7 +464,7 @@ class Composer:
                 rx = x + (w - 0.9) / 2 if al == "center" else x
                 s.els.append(Shape(rx, y + 0.13, 0.9, 0.055, "rect", look.accent))
                 y += 0.18
-        if lead and lead.text:
+        if lead and (lead.text or not self.split):
             y += 0.16 if not sl.titleBlock else 0.3
             f = self.fit([lead], w, 1.0, 20, 14)
             s.els.append(
@@ -892,7 +893,9 @@ class Composer:
         big = Para(sc.quote.text, ref=sc.quote.id) if sc.quote else lead
         if sc.quote and lead:
             rest = [lead, *rest]
-        if big is None or not big.text:  # nothing to state: the title is the statement
+        if big is None or not (
+            big.text or not self.split
+        ):  # nothing to state: the title is the statement
             parts = [(self.title_text(sc.title, x, w, self.sl.titleSize * 1.4, look.title, 4), 0.0)]
             if rest:
                 parts.append((self.text(rest, x, w, 2.0, 22, look.soft, "body"), 0.3))
@@ -964,13 +967,13 @@ class Composer:
             w, py = W * 0.5 - MARGIN - 0.3, y if self.sl.titleBlock else 0.85
             shape = self.sl.imageShape if self.sl.imageShape != "rect" else "rounded"
             s.els.append(self.picture(img, W * 0.52, py, W * 0.48 - MARGIN, H - 0.85 - py, shape))
-        num = Para(sc.number or "—", ref=sc.number_ref, bold=True, heading=True)
+        num = Para(sc.number or "—", ref=sc.number_ref or "number", bold=True, heading=True)
         wide = self.ruler.width(num.text, heading=True, bold=True)
         size = min(150.0 if img is None else 110.0, w * 72 * 0.95 / max(wide, 0.1))
         parts = [
             (self.text([num], x := MARGIN, w, 2.6, size, look.acc, "number", small=28, lh=1.0), 0.0)
         ]
-        if sc.caption:
+        if sc.caption or (sc.caption_ref and not self.split):
             parts.append(
                 (
                     self.text(
@@ -1095,7 +1098,7 @@ class Composer:
 
     def kpis(self, sec: Section, sc: SlideContent, n: int) -> list[Slide]:
         s, y, bottom = self.frame(sec, sc, n)
-        items = sc.items or [Item("—", "")]
+        items = sc.items or [Item("—", "", NEW)]
         k = len(items)
         cols = k if k <= 4 else math.ceil(k / 2)
         cw = (CW - 0.3 * (cols - 1)) / cols - (0.06 if self.sl.cardStyle == "line" else 0.6)
@@ -1121,7 +1124,7 @@ class Composer:
 
     def steps(self, sec: Section, sc: SlideContent, n: int) -> list[Slide]:
         s, y, bottom = self.frame(sec, sc, n)
-        items = sc.items or [Item("", "")]
+        items = sc.items or [Item("", "", NEW)]
         cells = [
             [
                 Para(
@@ -1142,7 +1145,7 @@ class Composer:
 
     def cards(self, sec: Section, sc: SlideContent, n: int) -> list[Slide]:
         s, y, bottom = self.frame(sec, sc, n)
-        items = sc.items or [Item("", "")]
+        items = sc.items or [Item("", "", NEW)]
         k = len(items)
         cols = k if k <= 3 else 2 if k == 4 else 3 if k <= 9 else 4
         self.grid(s, [self.item_paras(it) for it in items], cols, y, bottom, 28)
@@ -1150,7 +1153,7 @@ class Composer:
 
     def timeline(self, sec: Section, sc: SlideContent, n: int) -> list[Slide]:
         s, y, bottom = self.frame(sec, sc, n)
-        look, items = self.look, sc.items or [Item("", "")]
+        look, items = self.look, sc.items or [Item("", "", NEW)]
         cw = CW / len(items)
         inner = cw - 0.3
         heads = [
@@ -1226,7 +1229,7 @@ class Composer:
 
     def agenda(self, sec: Section, sc: SlideContent, n: int) -> list[Slide]:
         s, y, bottom = self.frame(sec, sc, n)
-        look, items = self.look, sc.items or [Item("", "")]
+        look, items = self.look, sc.items or [Item("", "", NEW)]
         k = len(items)
         per = k if k <= 5 else math.ceil(k / 2)
         cols, gap = math.ceil(k / per), 0.5

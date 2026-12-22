@@ -17,7 +17,8 @@
     "search": "بحث",
     "workspace": "مساحة العمل",
     "newChat": "محادثة جديدة",
-    "recentIn": "الأحدث في {{area}}"
+    "recentIn": "الأحدث في {{area}}",
+    "menu": "القائمة"
   },
   "actions": {
     "commandPalette": "ابحث عن إجراء…",

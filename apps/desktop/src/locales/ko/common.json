@@ -17,7 +17,8 @@
     "search": "검색",
     "workspace": "작업 공간",
     "newChat": "새 채팅",
-    "recentIn": "{{area}}의 최근 항목"
+    "recentIn": "{{area}}의 최근 항목",
+    "menu": "메뉴"
   },
   "actions": {
     "commandPalette": "동작 검색…",

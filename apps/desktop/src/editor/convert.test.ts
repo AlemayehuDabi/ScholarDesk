@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applySectionUpdate, diffBlocks, diffDocument, wordCount, type Block, type Document } from "@/lib/document";
-import { blockToNode, contentToBlocks, contentToSections, docToContent, emptyBlock, inlineToRich, nodesToBlocks, richToInline, sectionToContent } from "./convert";
+import { blockToNode, contentToSections, docToContent, emptyBlock, inlineToRich, nodesToBlocks, richToInline } from "./convert";
 
 const doc = (sections: Document["sections"]): Document => ({
   id: "d", kind: "report", title: "T", language: "en", themeId: "academic", settings: {}, sections, bibliography: [], version: 1, updatedAt: "",
@@ -22,6 +22,11 @@ describe("inline RichText", () => {
   });
   it("handles bold+italic combined marks", () => {
     expect(inlineToRich([{ type: "text", text: "x", marks: [{ type: "bold" }, { type: "italic" }] }])).toBe("***x***");
+    expect(richToInline("a ***x y*** b")).toEqual([{ type: "text", text: "a " }, { type: "text", text: "x y", marks: [{ type: "bold" }, { type: "italic" }] }, { type: "text", text: " b" }]);
+  });
+  it("keeps spaces outside the signs, so the words between them are still read as bold", () => {
+    expect(inlineToRich([{ type: "text", text: "two ", marks: [{ type: "bold" }] }, { type: "text", text: "words" }])).toBe("**two** words");
+    expect(inlineToRich([{ type: "text", text: " ", marks: [{ type: "italic" }] }])).toBe(" ");
   });
 });
 
@@ -55,11 +60,6 @@ describe("blocks <-> editor nodes", () => {
   it("drops empty list items and unknown nodes", () => {
     const out = nodesToBlocks([{ type: "bulletList", attrs: { blockId: "x" }, content: [{ type: "listItem", content: [{ type: "paragraph" }] }, { type: "listItem", content: [{ type: "paragraph", content: [{ type: "text", text: "kept" }] }] }] }, { type: "mystery" }]);
     expect(out).toEqual([{ id: "x", type: "bullets", ordered: false, items: ["kept"] }]);
-  });
-  it("section content for the slide editor round-trips", () => {
-    const s = sec("s1", ALL);
-    expect(contentToBlocks(sectionToContent(s))).toEqual(ALL);
-    expect(contentToBlocks(sectionToContent(sec("e", [])))).toEqual([{ id: expect.any(String), type: "paragraph", text: "" }]);
   });
   it("emptyBlock creates a valid block of every type", () => {
     for (const b of ALL) expect(emptyBlock(b.type).type).toBe(b.type);

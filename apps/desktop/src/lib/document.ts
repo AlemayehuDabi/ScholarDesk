@@ -131,7 +131,8 @@ export function diffDocument(prev: Document, next: Document): DocOp[] {
       ops.push({ op: "move_section", sectionId: s.id, toIndex: i });
     }
   });
-  if (prev.title !== next.title) ops.push({ op: "set_meta", patch: { title: next.title } });
+  const meta = { ...(prev.title !== next.title && { title: next.title }), ...(!same(prev.authors ?? [], next.authors ?? []) && { authors: next.authors ?? [] }) };
+  if (Object.keys(meta).length) ops.push({ op: "set_meta", patch: meta });
   return ops;
 }
 

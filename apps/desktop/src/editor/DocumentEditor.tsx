@@ -51,26 +51,3 @@ export function DocumentEditor({ doc, editable, resetKey, onChange, onReady }: {
   }, [resetKey, editor]);
   return (<><EditorContent editor={editor} /><SlashMenu editor={editor} /></>);
 }
-
-/** Editor for one slide's blocks. `content` is read once: give it a `key` that changes with the slide and whenever the
- *  slide is replaced from outside (undo, an accepted AI change), so neither old text nor another slide's undo history
- *  can come back. */
-export function SlideBlocksEditor({ content, editable, onChange, onReady }: {
-  content: JSONContent;
-  editable: boolean;
-  onChange: (json: JSONContent) => void;
-  onReady?: (editor: Editor) => void;
-}) {
-  const { t } = useTranslation("create");
-  const editor = useEditor({
-    extensions: baseExtensions(t("editor.slidePlaceholder")),
-    content,
-    editable,
-    editorProps: { attributes: { class: "tiptap prose-slide outline-none", "aria-label": t("editor.slideLabel"), dir: "auto" } },
-    onUpdate: ({ editor: e }) => onChange(e.getJSON()),
-  });
-  useEffect(() => { if (editor) onReady?.(editor); }, [editor, onReady]);
-  // `false`: toggling read-only is not a user edit, so it must not fire onUpdate (that would trigger an autosave)
-  useEffect(() => { editor?.setEditable(editable, false); }, [editor, editable]);
-  return (<><EditorContent editor={editor} /><SlashMenu editor={editor} /></>);
-}

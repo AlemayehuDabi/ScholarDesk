@@ -5,9 +5,10 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import type { DocSettings } from "@/lib/document";
+import { useWide } from "@/stores/ui";
 import { useDocs } from "../library/hooks";
 import type { WorkKind } from "./CreatePage";
-import { useTemplates, type TemplateInfo } from "./hooks";
+import { useTemplates, type DocSummary, type TemplateInfo } from "./hooks";
 import { MiniPage, MiniSlide, PAGE_FOR_TEMPLATE, paletteOf } from "./minis";
 import { TemplatePreview } from "./TemplatePreview";
 import { Chip, Composer, Hello, MiniSelect, Privacy, TemplateGrid, StudioTabs, StudioTopBar, TemplateGallery, ThemeGallery, TitleField, type StudioTab } from "./Studio";
@@ -33,6 +34,7 @@ function NewWork({ kind }: { kind: WorkKind }) {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const slides = kind === "presentation";
+  useWide(slides);
   const templates = useTemplates();
   const library = useDocs(null);
   const themes = useQuery({ queryKey: ["themes"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/themes")) as unknown as ThemeInfo[] });
@@ -68,6 +70,8 @@ function NewWork({ kind }: { kind: WorkKind }) {
       const q = new URLSearchParams();
       if (request.trim()) q.set("request", request.trim());
       if (sources.length) q.set("src", sources.join(","));
+      // the editor reads the kind from this list, to open in its own frame at once
+      qc.setQueryData<DocSummary[]>(["documents"], (list) => list && [{ id: String(doc.id), project_id: null, kind: doc.kind as DocSummary["kind"], title: doc.title, head_version: 1, updated_at: new Date().toISOString() }, ...list]);
       void qc.invalidateQueries({ queryKey: ["documents"] });
       navigate(`/create/${doc.id}${q.size ? `?${q}` : ""}`);
     } catch (e) {
@@ -106,7 +110,7 @@ function NewWork({ kind }: { kind: WorkKind }) {
   return (
     <div className="flex h-full flex-col">
       <StudioTopBar kind={kind}>
-        <TitleField value={title} onChange={setTitle} placeholder={t(slides ? "studio.untitledDeck" : "studio.untitledDoc")} />
+        <TitleField fit={slides} value={title} onChange={setTitle} placeholder={t(slides ? "studio.untitledDeck" : "studio.untitledDoc")} />
         <span className="ms-auto text-[12.5px] text-muted">{t("studio.notSaved")}</span>
       </StudioTopBar>
       <div className="grid min-h-0 flex-1 grid-cols-[420px_minmax(0,1fr)]">

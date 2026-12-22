@@ -33,6 +33,7 @@ from scholardesk.render.compose import (
     Text,
     W,
 )
+from scholardesk.render.layouts import read_slide, split_number
 from scholardesk.render.measure import Ruler
 from scholardesk.themes import THEMES, contrast_ratio, ensure_themes, get_theme
 
@@ -339,6 +340,14 @@ def test_a_chart_is_kept_when_its_text_needs_more_slides(tmp_path: Path) -> None
     assert len(slides) > 2 and any(isinstance(e, Chart) for e in slides[-1].els)
 
 
+@pytest.mark.parametrize("layout", ["title", "section_header"])
+def test_a_table_or_chart_on_a_title_or_section_slide_is_drawn(layout: str, tmp_path: Path) -> None:
+    table = {"type": "table", "header": ["No", "Word"], "rows": [["1", "leaf"]]}
+    for raw, kind in ((table, Table), ({"type": "chart", "chart": CHART}, Chart)):
+        [slide] = compose(deck([sec(layout, "Start", raw)]), tmp_path)
+        assert any(isinstance(e, kind) for e in slide.els), kind
+
+
 def test_the_canvas_keeps_one_slide_and_says_it_is_crowded(tmp_path: Path) -> None:
     sections = [
         sec("title_bullets", "Too much", L(*[f"Bullet {i} is a sentence about plants, light and the sugar they store for later." for i in range(24)])),
@@ -480,3 +489,41 @@ def test_slide_fonts_come_from_the_app_and_only_presentations_have_slides(api: T
     report = api.post(f"{A}/documents", json={"kind": "report", "title": "R"}).json()
     assert api.post(f"{A}/documents/{report['id']}/slides", json={}).status_code == 422
     assert api.post(f"{A}/documents/{'0' * 32}/slides", json={}).status_code == 404
+
+
+def test_empty_parts_of_a_slide_can_be_clicked_on_the_canvas_and_are_never_exported(
+    api: TestClient,
+) -> None:
+    doc = api.post(
+        f"{A}/documents", json={"kind": "slides", "title": "D", "theme_id": "atlas"}
+    ).json()
+
+    def drawn(layout: str, blocks: list[dict[str, object]]) -> str:
+        sec = {"id": "s1", "title": "", "layout": layout, "blocks": blocks, "status": "done"}
+        r = api.post(f"{A}/documents/{doc['id']}/slides", json={"sections": [sec]})
+        assert r.status_code == 200, r.text
+        return str(r.json()["slides"][0]["html"])
+
+    empty = drawn("title_bullets", [])
+    assert 'data-ref="title"' in empty and 'data-ref="body"' in empty and "--hc:#" in empty
+    for layout in ("cards", "steps", "timeline", "agenda", "kpis"):
+        assert 'data-ref="new.0' in drawn(layout, []), layout
+    assert 'data-ref="number"' in drawn("big_number", [])
+    # an item stays in its place while its text is being typed again
+    items = {"id": "b1", "type": "bullets", "ordered": False, "items": ["**One**: a", "", "Three"]}
+    html = drawn("cards", [items])
+    assert 'data-ref="b1.1"' in html and 'data-ref="b1.2"' in html
+    line = {"id": "p1", "type": "paragraph", "text": ""}
+    for layout in ("statement", "big_number", "cards", "title"):
+        assert 'data-ref="p1"' in drawn(layout, [line]), layout
+    # exports leave empty items out
+    sec = Section.model_validate({"id": "s1", "title": "T", "layout": "cards", "blocks": [items]})
+    assert [i.body for i in read_slide(sec).items] == ["a", "Three"]
+
+
+def test_a_bold_start_is_the_big_part_of_a_key_figure_even_when_it_is_a_word() -> None:
+    assert split_number("**Half** of all birds") == ("Half", "of all birds")
+    assert split_number("**62%** of birds") == ("62%", "of birds")
+    assert split_number("Birds: they fly") == ("", "Birds: they fly")
+    assert split_number("120 million people") == ("120", "million people")  # not "120 m"
+    assert split_number("5x faster") == ("5x", "faster")

@@ -20,6 +20,10 @@ import { useQuickActions, type useProofread, type useRefine } from "@/features/r
 /** How a writing job ended, as the editor page reports it. */
 export interface JobOutcome { status: "done" | "error" | "cancelled"; error: string | null; failedParts: number; doc: Document | null }
 
+/** A request made on the slide itself: rewrite this piece of text (`n` makes each one new). Without an action, the
+ *  caret goes to the message box, to say what to change. */
+export interface Ask { n: number; action: string | null; target: RefineTarget }
+
 type Entry =
   | { id: number; kind: "user"; text: string; context?: string }
   | { id: number; kind: "reply"; text: string; steps: string[]; seconds: number; tone?: "error" | "note"; undoTo?: number; outline?: boolean };
@@ -100,11 +104,14 @@ function Bubble({ children }: { children: React.ReactNode }) {
 /** The presentation Assistant (D-024 follow-up): one conversation for planning, writing, refining and
  *  proofreading. While the AI works it shows only what it is doing now; every change is reviewed first and can be
  *  undone from the message. */
-export function AssistantChat({ doc, target, slideNumber, activity, locked, rf, pf, autoRequest, onAutoRequestUsed, onOutline, onWrite, onStop, onRestore, onReviewOutline }: {
+export function AssistantChat({ doc, target, slideNumber, ask, reviewing = false, activity, locked, rf, pf, autoRequest, onAutoRequestUsed, onOutline, onWrite, onStop, onRestore, onReviewOutline }: {
   doc: Document;
   /** The current slide, as a refine target. */
   target: RefineTarget | null;
   slideNumber: number;
+  ask?: Ask | null;
+  /** The outline is open next to this panel, with its own button to write the slides. */
+  reviewing?: boolean;
   /** The writing job's current message (planning, writing slide n), or null. */
   activity: string | null;
   locked: boolean;
@@ -188,15 +195,24 @@ export function AssistantChat({ doc, target, slideNumber, activity, locked, rf, 
     push({ kind: "user", text: t("studio.writeSlides") });
     afterJob(await onWrite(), before, "write", since);
   };
-  const refine = (text: string, req: RefineRequest) => {
-    if (!target) return;
+  const refine = (text: string, req: RefineRequest, on: RefineTarget | null = target) => {
+    if (!on?.blockIds.length) return;
     pf.discard(); setSkipped(new Set());
-    const selection = { sectionId: target.sectionId, blockIds: target.blockIds, snippet: target.snippet };
+    const selection = { sectionId: on.sectionId, blockIds: on.blockIds, snippet: on.snippet };
     const full = { ...req, controls };
     lastReq.current = { selection, req: full, context: chip ?? "" };
     push({ kind: "user", text, context: chip });
     void rf.run(selection, full);
   };
+  const asked = useRef(ask?.n ?? 0);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ask || ask.n === asked.current) return;
+    asked.current = ask.n;
+    const name = ask.action && t(`refine.actions.${ask.action}`, { defaultValue: actions.data?.find((a) => a.key === ask.action)?.label ?? ask.action });
+    if (name && !busy && !locked) refine(name, { action: ask.action ?? undefined }, ask.target);
+    else box.current?.querySelector<HTMLElement>("[contenteditable=true], textarea")?.focus();
+  });
   const proofread = () => {
     rf.discard(); setSkipped(new Set());
     push({ kind: "user", text: t("assistant.checkSpelling") });
@@ -257,7 +273,7 @@ export function AssistantChat({ doc, target, slideNumber, activity, locked, rf, 
 
   const composer = (
     // Opaque, so the conversation scrolling under the sticky composer never shows through the quick actions.
-    <VStack gap={2} className="bg-surface pt-2">
+    <VStack ref={box} gap={2} className="bg-surface pt-2">
       {showChips && (
         <HStack gap={1} wrap="wrap">
           {quick.map((a) => {
@@ -310,7 +326,7 @@ export function AssistantChat({ doc, target, slideNumber, activity, locked, rf, 
                 {[1, 2, 3].map((n) => { const s = t(`studio.suggest.presentation${n}`); return <Token key={n} size="sm" label={s} onClick={() => void outline(s)} />; })}
               </HStack>
             )}
-            {planned && <HStack gap={2} hAlign="center"><Button size="sm" variant="primary" label={t("studio.writeSlides")} onClick={() => void write()} /><Button size="sm" variant="ghost" label={t("studio.reviewOutline")} onClick={onReviewOutline} /></HStack>}
+            {planned && !reviewing && <HStack gap={2} hAlign="center"><Button size="sm" variant="primary" label={t("studio.writeSlides")} onClick={() => void write()} /><Button size="sm" variant="ghost" label={t("studio.reviewOutline")} onClick={onReviewOutline} /></HStack>}
           </VStack>
         }
       >
@@ -328,9 +344,9 @@ export function AssistantChat({ doc, target, slideNumber, activity, locked, rf, 
                 <span className={e.tone === "error" ? "text-danger" : undefined}>
                   <Text type={e.tone === "note" ? "supporting" : "body"} color={e.tone === "note" ? "secondary" : "inherit"} dir="auto">{e.text}</Text>
                 </span>
-                {(e.undoTo !== undefined || (e.outline && lastIsOutline && planned)) && (
+                {(e.undoTo !== undefined || (e.outline && lastIsOutline && planned && !reviewing)) && (
                   <HStack gap={2} wrap="wrap">
-                    {e.outline && lastIsOutline && planned && !busy && <>
+                    {e.outline && lastIsOutline && planned && !reviewing && !busy && <>
                       <Button size="sm" variant="primary" label={t("studio.writeSlides")} onClick={() => void write()} />
                       <Button size="sm" variant="ghost" label={t("studio.reviewOutline")} onClick={onReviewOutline} />
                     </>}

@@ -36,7 +36,7 @@ ITEM_LAYOUTS = {"agenda": 6, "steps": 5, "cards": 6, "timeline": 6, "kpis": 4}
 
 _HEAD = re.compile(r"^\s*\*\*(?P<head>[^*]{1,80})\*\*\s*(?:[:：—–-]\s*)?(?P<body>.*)$", re.S)
 _PLAIN_HEAD = re.compile(r"^\s*(?P<head>[^:：\n]{1,40})[:：]\s+(?P<body>.+)$", re.S)
-_NUMBER = re.compile(r"[-+±~≈]?[$€£¥]?\d[\d.,\s]*(?:%|[kKmMbB]n?|x|×)?")
+_NUMBER = re.compile(r"[-+±~≈]?[$€£¥]?\d[\d.,\s]*(?:%|×|(?:[kKmMbB]n?|x)\b)?")
 
 
 @dataclass
@@ -86,9 +86,10 @@ def split_item(text: str) -> Item:
 
 
 def split_number(text: str) -> tuple[str, str]:
-    """A big number and its label, from `**62%** of birds` or `62% of birds`. ("", text) when there is none."""
+    """A big number and its label, from `**62%** of birds` or `62% of birds`. ("", text) when there is none.
+    A bold start is always the big part, so it may also be a word (`**Half** of all birds`)."""
     item = split_item(text)
-    if item.head and _NUMBER.search(item.head):
+    if item.head and (_HEAD.match(text) or _NUMBER.search(item.head)):
         return item.head, item.body
     m = _NUMBER.match(text.strip())
     if m and m.group(0).strip():
@@ -100,8 +101,9 @@ def kicker_for(index: int) -> str:
     return f"{index:02d}"
 
 
-def read_slide(sec: Section, index: int = 1) -> SlideContent:
-    """Pick a section's blocks apart for its layout. Pure: the same section always gives the same result."""
+def read_slide(sec: Section, index: int = 1, *, blanks: bool = False) -> SlideContent:
+    """Pick a section's blocks apart for its layout. Pure: the same section always gives the same result.
+    `blanks` keeps empty list items, which the canvas shows while they are being typed."""
     layout = sec.layout or "title_bullets"
     sc = SlideContent(layout=layout, title=sec.title, kicker=kicker_for(index))
     limit = ITEM_LAYOUTS.get(layout)
@@ -127,7 +129,9 @@ def read_slide(sec: Section, index: int = 1) -> SlideContent:
             sc.ordered = b.ordered or layout in ("agenda", "steps")
             split = split_item if layout != "kpis" else lambda x: Item(*split_number(x))
             items = [
-                replace(split(x), ref=f"{b.id}.{i}") for i, x in enumerate(b.items) if x.strip()
+                replace(split(x), ref=f"{b.id}.{i}")
+                for i, x in enumerate(b.items)
+                if blanks or x.strip()
             ]
             sc.items, sc.overflow = items[:limit], items[limit:]
         else:

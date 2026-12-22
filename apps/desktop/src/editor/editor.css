@@ -1,12 +1,12 @@
-/* Typography for the document and slide editors (TipTap). Documents are read, so they are set in the serif. */
-.tiptap {
+/* Typography for the document editor (TipTap). Documents are read, so they are set in the serif. Text on a slide has its
+   own styles, the drawing's (features/create/slides/slides.css), so nothing here may reach it. */
+.prose-doc {
   color: var(--text);
 }
-/* The design system's reset gives every <p> the app's own text colour. Text here takes the colour of the sheet it is on,
-   which on a slide is the slide theme's, whatever theme the app is in. */
-.tiptap > p,
-.tiptap li > p,
-.tiptap blockquote > p {
+/* The design system's reset gives every <p> the app's own text colour. */
+.prose-doc > p,
+.prose-doc li > p,
+.prose-doc blockquote > p {
   color: inherit;
 }
 .prose-doc {
@@ -14,78 +14,55 @@
   font-size: 1.0625rem;
   line-height: 1.65;
 }
-.prose-slide {
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.5;
-}
-.tiptap > * + * {
+.prose-doc > * + * {
   margin-top: 0.85em;
 }
-.tiptap h1,
-.tiptap h2,
-.tiptap h3 {
+.prose-doc h1,
+.prose-doc h2,
+.prose-doc h3 {
   font-family: var(--font-reading);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.005em;
   margin-top: 1.3em;
 }
-.tiptap h1 { font-size: 1.6rem; }
-.tiptap h2 { font-size: 1.35rem; }
-.tiptap h3 { font-size: 1.15rem; font-weight: 600; }
-.prose-slide h1,
-.prose-slide h2,
-.prose-slide h3 {
-  font-family: var(--font-body);
-  font-weight: 600;
-}
-.tiptap ul,
-.tiptap ol {
+.prose-doc h1 { font-size: 1.6rem; }
+.prose-doc h2 { font-size: 1.35rem; }
+.prose-doc h3 { font-size: 1.15rem; font-weight: 600; }
+.prose-doc ul,
+.prose-doc ol {
   padding-inline-start: 1.4em;
 }
-.tiptap ul { list-style: disc; }
-.tiptap ol { list-style: decimal; }
-.tiptap li + li { margin-top: 0.3em; }
-.tiptap li > p { margin: 0; }
-.tiptap blockquote {
+.prose-doc ul { list-style: disc; }
+.prose-doc ol { list-style: decimal; }
+.prose-doc li + li { margin-top: 0.3em; }
+.prose-doc li > p { margin: 0; }
+.prose-doc blockquote {
   border-inline-start: 3px solid var(--brass-rule);
   padding-inline-start: 1em;
   font-style: italic;
   color: var(--text-2);
 }
-.tiptap code {
+.prose-doc code {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.88em;
   padding: 0.1em 0.3em;
   border-radius: 4px;
   background: var(--surface-2);
 }
-.tiptap a { color: var(--accent); text-decoration: underline; }
-.tiptap .is-empty::before {
+.prose-doc a { color: var(--accent); text-decoration: underline; }
+.prose-doc .is-empty::before {
   content: attr(data-placeholder);
   float: inline-start;
   height: 0;
   color: var(--muted);
   pointer-events: none;
 }
-.tiptap ::selection {
+.prose-doc ::selection {
   background: color-mix(in oklab, var(--brass) 30%, transparent);
 }
-.tiptap .ProseMirror-selectednode {
+.prose-doc .ProseMirror-selectednode {
   outline: 2px solid var(--brass);
   outline-offset: 2px;
   border-radius: 6px;
-}
-/* The slide canvas is always a white sheet, in light and dark mode. */
-.slide-sheet {
-  color: #1c2421;
-  --text: #1c2421;
-  --text-2: #3a4541;
-  --muted: #66716c;
-  --surface-2: #eceeea;
-  --border: #dde1db;
-  --border-strong: #c6cdc6;
-  --surface: #ffffff;
-  --bg: #f4f5f2;
 }

@@ -37,23 +37,24 @@ export function Tip({ label, keys, side = "bottom", children }: { label: string;
 }
 
 /** A toolbar button. Icon only by default; `showLabel` writes the name next to the icon and drops the tip unless
- *  there is a shortcut to tell. `pressed` makes it a toggle. */
+ *  there is a shortcut to tell; "wide" writes it only while the surrounding `@container/stage` has room.
+ *  `pressed` makes it a toggle. */
 export function ToolButton({ icon: Icon, label, showLabel = false, keys, pressed, side, className, ...props }: {
-  icon: LucideIcon; label: string; showLabel?: boolean; keys?: string; pressed?: boolean; side?: "top" | "bottom" | "left" | "right";
+  icon: LucideIcon; label: string; showLabel?: boolean | "wide"; keys?: string; pressed?: boolean; side?: "top" | "bottom" | "left" | "right";
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "aria-label" | "children">) {
   const button = (
     <button
       type="button" aria-label={label} aria-pressed={pressed} aria-keyshortcuts={keys && ariaKeys(keys)}
       className={cn(
         "inline-flex h-tool shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-tool text-[13px] text-text-2 transition-colors hover:bg-fill hover:text-text disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4",
-        showLabel ? "px-2.5" : "w-tool", pressed && "bg-accent-wash text-accent-wash-ink hover:bg-accent-wash hover:text-accent-wash-ink", className,
+        showLabel ? "px-2.5" : "w-tool", showLabel === "wide" && "@max-[600px]/stage:w-tool @max-[600px]/stage:px-0", pressed && "bg-accent-wash text-accent-wash-ink hover:bg-accent-wash hover:text-accent-wash-ink", className,
       )}
       {...props}
     >
-      <Icon aria-hidden />{showLabel && label}
+      <Icon aria-hidden />{showLabel === "wide" ? <span className="@max-[600px]/stage:hidden">{label}</span> : showLabel && label}
     </button>
   );
-  return showLabel && !keys ? button : <Tip label={label} keys={keys} side={side}>{button}</Tip>;
+  return showLabel === true && !keys ? button : <Tip label={label} keys={keys} side={side}>{button}</Tip>;
 }
 
 export const ToolSeparator = () => <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-border" />;
@@ -89,7 +90,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, d
 /** The top row of a side panel: its name, then its own actions at the end. */
 export const PanelHead = ({ title, children }: { title: string; children?: ReactNode }) => (
   <div className="flex h-head shrink-0 items-center gap-1 pe-2 ps-4">
-    <h2 className="min-w-0 truncate text-[14px] font-semibold">{title}</h2>
+    <h2 className="min-w-0 truncate font-sans text-[14px] font-semibold">{title}</h2>
     {children && <div className="ms-auto flex items-center gap-0.5">{children}</div>}
   </div>
 );

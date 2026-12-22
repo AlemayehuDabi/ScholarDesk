@@ -17,7 +17,8 @@
     "search": "खोजें",
     "workspace": "कार्यक्षेत्र",
     "newChat": "नई चैट",
-    "recentIn": "{{area}} में हाल के"
+    "recentIn": "{{area}} में हाल के",
+    "menu": "मेन्यू"
   },
   "actions": {
     "commandPalette": "कार्रवाइयाँ खोजें…",
