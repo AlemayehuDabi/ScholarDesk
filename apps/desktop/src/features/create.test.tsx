@@ -127,7 +127,7 @@ describe("outline stage", () => {
     await waitFor(() => expect(opsCalls(mock)).toHaveLength(1));
     const sent = opsCalls(mock)[0]!.body as { ops: { op: string; section: { title: string } }[]; base_version: number; coalesce: boolean };
     expect(sent.base_version).toBe(1);
-    expect(sent.coalesce).toBe(true);
+    expect(sent.coalesce).toBe(false); // the first typing after opening is an undo step of its own
     expect(sent.ops).toHaveLength(1);
     expect(sent.ops[0]).toMatchObject({ op: "replace_section", section: { id: "s1", title: "Intro renamed" } });
     expect(await screen.findByText("All changes saved")).toBeInTheDocument();

@@ -262,7 +262,10 @@ describe("the slide canvas always shows the real slide", () => {
     await type(" and water");
     expect(slideText()).toBe("Photosynthesis | Plants need light and water");
     await waitFor(() => expect(saves(mock)).toHaveLength(1), SAVE);
-    expect(saves(mock)[0]).toMatchObject({ coalesce: true, ops: [{ op: "replace_block", block: { text: "Plants **need** light and water" } }] });
+    expect(saves(mock)[0]).toMatchObject({ coalesce: false, ops: [{ op: "replace_block", block: { text: "Plants **need** light and water" } }] });
+    await type(" too"); // more typing joins it: one undo takes back both, and nothing from before the deck was opened
+    await waitFor(() => expect(saves(mock)).toHaveLength(2), SAVE);
+    expect(saves(mock)[1]).toMatchObject({ coalesce: true });
     live().focus();
     await user.keyboard("{Escape}");
     expect(live()).toBeNull();

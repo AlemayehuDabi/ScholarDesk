@@ -48,6 +48,7 @@ export function useDocumentSession(docId: string, sources: string[]) {
   const adopt = useCallback((d: Document) => {
     if (timer.current) { clearTimeout(timer.current); timer.current = null; }
     marks.current = [];
+    fresh.current = true; // typing never joins what was there before, such as a slide added just before the deck was closed
     putServer(d); putLocal(d); setResetKey((k) => k + 1); setSave("saved");
   }, [putServer, putLocal]);
   const reload = useCallback(async () => {
