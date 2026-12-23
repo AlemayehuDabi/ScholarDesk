@@ -1,5 +1,5 @@
 import { Eye, X } from "lucide-react";
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { memo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialog } from "@/components/Dialog";
 import { Segmented, ToolButton } from "@/components/tools";
@@ -69,7 +69,7 @@ const ORDER: TemplateCollection[] = ["core", "studio", "classic"];
 
 /** How the deck will look: a template (structure and look) and a theme, chosen from real slides. With `preview` the
  *  first six slides stand above the choices. */
-export function LookPicker({ templates, themes, loading, failed, onRetry, template, theme, onTemplate, onTheme, preview }: {
+export const LookPicker = memo(function LookPicker({ templates, themes, loading, failed, onRetry, template, theme, onTemplate, onTheme, preview }: {
   templates: TemplateInfo[]; themes: ThemeInfo[]; loading: boolean; failed: boolean; onRetry: () => void;
   template: TemplateInfo | null; /** Chosen on its own, or null for the template's or the usual one. */ theme: string | null;
   onTemplate: (t: TemplateInfo | null) => void; onTheme: (id: string | null) => void;
@@ -121,4 +121,4 @@ export function LookPicker({ templates, themes, loading, failed, onRetry, templa
       {all && from && <AllSlides name={name} from={from} onClose={() => setAll(false)} />}
     </section>
   );
-}
+});

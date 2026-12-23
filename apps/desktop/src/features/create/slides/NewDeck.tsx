@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Lightbulb, Plus, ShieldCheck } from "lucide-react";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ToolMenu } from "@/components/Menu";
 import { NumberField } from "@/components/NumberField";
@@ -23,6 +23,7 @@ import { TopBar } from "./TopBar";
 
 const TONES = ["neutral", "formal", "friendly", "persuasive"] as const;
 const LEVELS = ["school", "undergrad", "graduate", "expert"] as const;
+const NO_THEMES: ThemeInfo[] = [];
 
 const Field = ({ name, children }: { name: string; children: ReactNode }) => <div className="grid gap-1"><span aria-hidden className="text-[12.5px] leading-[17px] text-muted">{name}</span>{children}</div>;
 
@@ -43,7 +44,10 @@ export function NewDeck() {
   const [counted, setCounted] = useState(false); // the number was set by hand: it wins over one in the text
 
   // A template brings its own slides, look, tone and level. Its slides are what will be made, so their number is fixed.
-  const pick = (x: TemplateInfo | null) => { setTpl(x); setTheme(null); if (x) setSettings((s) => ({ ...s, ...(x.settings as DocSettings) })); };
+  const pick = useCallback((x: TemplateInfo | null) => { setTpl(x); setTheme(null); if (x) setSettings((s) => ({ ...s, ...(x.settings as DocSettings) })); }, []);
+  const decks = useMemo(() => (templates.data ?? []).filter((x) => x.kind === "slides"), [templates.data]);
+  const { refetch: again } = templates, { refetch: themesAgain } = themes;
+  const retry = useCallback(() => { void again(); void themesAgain(); }, [again, themesAgain]);
   const fixed = tpl && tpl.sections.length > 1 ? tpl.sections.length : null;
   const slides = fixed ?? (counted || tpl ? null : requestedSlides(prompt)) ?? settings.slideCount ?? 10; // "6 slides" in the text counts while typing
   const start = (request: string) => void create({ kind: tpl?.kind ?? "slides", template: tpl?.id ?? null, title, theme, settings: { ...settings, slideCount: slides }, request, sources });
@@ -94,8 +98,8 @@ export function NewDeck() {
   const heading = <h1 id="about" className="title-serif text-[29px] leading-[34px] max-[1099px]:text-[26px] max-[1099px]:leading-[31px]">{t("studio.helloDeck")}</h1>;
   const look = (
     <LookPicker
-      templates={(templates.data ?? []).filter((x) => x.kind === "slides")} themes={themes.data ?? []} loading={templates.isLoading || themes.isLoading}
-      failed={templates.isError || themes.isError} onRetry={() => { void templates.refetch(); void themes.refetch(); }}
+      templates={decks} themes={themes.data ?? NO_THEMES} loading={templates.isLoading || themes.isLoading}
+      failed={templates.isError || themes.isError} onRetry={retry}
       template={tpl} theme={theme} onTemplate={pick} onTheme={setTheme} preview={roomy}
     />
   );
