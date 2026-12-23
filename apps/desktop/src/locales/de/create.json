@@ -1,12 +1,12 @@
 {
   "hub": {
-    "title": "Was möchtest du erstellen?",
-    "subtitle": "ScholarDesk schreibt zwei Arten von Arbeiten. Wähle eine, beschreibe sie, wähle eine Vorlage und bearbeite das Ergebnis.",
+    "title": "Was möchten Sie erstellen?",
+    "subtitle": "ScholarDesk schreibt zwei Arten von Arbeiten. Wählen Sie eine, beschreiben Sie sie, wählen Sie eine Vorlage und bearbeiten Sie das Ergebnis.",
     "carousel": "Arten von Arbeiten",
     "slideLabel": "{{name}}, {{n}} von {{total}}",
     "templatesCount": "{{count}} Vorlagen",
     "savedHere": "Auf diesem Computer gespeichert",
-    "noDocs": "Noch nichts da. Wähle Präsentation oder Dokument, um zu beginnen.",
+    "noDocs": "Noch nichts da. Wählen Sie Präsentation oder Dokument, um zu beginnen.",
     "edited": "{{kind}}, bearbeitet am {{date}}",
     "more": "Weitere Aktionen für {{title}}",
     "presentation": {
@@ -14,7 +14,7 @@
       "cta": "Neue Präsentation"
     },
     "document": {
-      "body": "Berichte, Aufsätze, Lebensläufe, Briefe und mehr, mit Überschriften, Tabellen, Diagrammen und Zitaten aus deinen eigenen Dateien.",
+      "body": "Berichte, Aufsätze, Lebensläufe, Briefe und mehr, mit Überschriften, Tabellen, Diagrammen und Zitaten aus Ihren eigenen Dateien.",
       "cta": "Neues Dokument"
     },
     "sample": {
@@ -38,35 +38,30 @@
     "outline": "Gliederung",
     "design": "Design",
     "template": "Vorlage",
-    "blankDeck": "Mit einer leeren Gliederung beginnen.",
-    "privacy": "Auf diesem Computer geschrieben. Deine Dokumente verlassen ihn nie.",
+    "privacy": "Auf diesem Computer geschrieben. Ihre Dokumente verlassen ihn nie.",
     "untitledDeck": "Unbenannte Präsentation",
     "untitledDoc": "Unbenanntes Dokument",
     "notSaved": "Noch nicht gespeichert",
-    "helloDeck": "Worum geht es in deiner Präsentation?",
-    "helloDoc": "Was musst du schreiben?",
-    "helloBody": "Beschreibe es in einem Satz. Du kannst eine Vorlage wählen, eigene Dokumente als Quellen hinzufügen und später alles ändern.",
+    "helloDeck": "Worum geht es in Ihrer Präsentation?",
+    "helloDoc": "Was müssen Sie schreiben?",
+    "helloBody": "Beschreiben Sie es in einem Satz. Sie können eine Vorlage wählen, eigene Dokumente als Quellen hinzufügen und später alles ändern.",
     "startBlank": "Oder leer beginnen und selbst schreiben",
     "startWith": "Mit einer Vorlage beginnen",
     "seeAll": "Alle ansehen",
-    "slides": "{{count}} Folien",
     "words": "Etwa {{count}} Wörter",
     "remove": "Entfernen",
     "noOutline": "Noch keine Gliederung",
-    "noOutlineDeck": "Beschreibe deine Idee im Tab Assistent, dann erscheint die Gliederung hier.",
-    "noOutlineDoc": "Beschreibe im Tab Assistent, was du brauchst, dann erscheinen die Abschnitte hier.",
+    "noOutlineDoc": "Beschreiben Sie im Tab Assistent, was Sie brauchen, dann erscheinen die Abschnitte hier.",
     "canvas": "Arbeitsfläche",
     "slideStrip": "Folien",
-    "emptyDeck": "Hier erscheinen deine Folien",
-    "emptyDeckBody": "Beschreibe deine Idee und wähle ein Design, um zu beginnen.",
-    "emptyDoc": "Hier erscheinen deine Seiten",
-    "emptyDocBody": "Wähle links eine Vorlage oder beschreibe einfach, was du brauchst.",
-    "describeOnLeft": "Beschreibe links, worum es geht.",
-    "describeDeck": "Beschreibe deine Idee",
-    "describeDoc": "Beschreibe, was du brauchst, zum Beispiel „ein Laborbericht über Enzymaktivität“",
+    "emptyDoc": "Hier erscheinen Ihre Seiten",
+    "emptyDocBody": "Wählen Sie links eine Vorlage oder beschreiben Sie einfach, was Sie brauchen.",
+    "describeOnLeft": "Beschreiben Sie links, worum es geht.",
+    "describeDeck": "Beschreiben Sie Ihre Idee",
+    "describeDoc": "Beschreiben Sie, was Sie brauchen, zum Beispiel „ein Laborbericht über Enzymaktivität“",
     "working": "Wird bearbeitet",
-    "outlineReady": "Deine Gliederung hat {{count}} Folien",
-    "outlineReadyBody": "Prüfe sie unter Gliederung: Folien umbenennen, umsortieren oder entfernen. Dann schreiben lassen.",
+    "outlineReady": "Ihre Gliederung hat {{count}} Folien",
+    "outlineReadyBody": "Benennen Sie Folien um, ordnen oder entfernen Sie sie und schreiben Sie sie dann.",
     "reviewOutline": "Gliederung prüfen",
     "writeSlides": "Folien schreiben",
     "writeRest": "Rest schreiben",
@@ -78,8 +73,7 @@
       "document1": "Ein Laborbericht über Enzymaktivität und Temperatur",
       "document2": "Ein Aufsatz darüber, ob soziale Medien der Demokratie helfen",
       "document3": "Ein einseitiger Lebenslauf für eine Stelle als Junior-Datenanalyst"
-    },
-    "templatePreviewNote": "{{name}}: {{count}} Folien, jede mit Layout, Look und Bildern. Beschreiben Sie links Ihr Thema, dann werden sie dafür geschrieben."
+    }
   },
   "kinds": {
     "document": "Dokument",
@@ -298,7 +292,15 @@
       "outline": "Geplant"
     },
     "failed": "{{count}} Teil(e) konnten nicht geschrieben werden. Versuchen Sie es erneut.",
-    "genError": "Etwas ist schiefgelaufen: {{error}}"
+    "genError": "Etwas ist schiefgelaufen: {{error}}",
+    "check": "Gliederung prüfen",
+    "checkHint": "Klicken Sie auf einen Text, um ihn zu ändern. Noch ist nichts geschrieben.",
+    "writeAll": "{{count}} Folien schreiben",
+    "needTitle": "Geben Sie dieser Folie zuerst einen Titel.",
+    "open": "Folie {{n}} öffnen und selbst schreiben",
+    "moveSlide": "Folie {{n}} verschieben",
+    "moveHint": "Ziehen zum Verschieben, klicken für mehr",
+    "addAfter": "Folie darunter einfügen"
   },
   "layouts": {
     "title": "Titel",
@@ -684,6 +686,7 @@
     "outlineReady": "Die Gliederung hat {{count}} Folien. Prüfen Sie sie oder schreiben Sie die Folien jetzt.",
     "written": "Ihre {{count}} Folien sind fertig. Klicken Sie auf eine Folie, um sie zu bearbeiten, oder sagen Sie mir, was sich ändern soll.",
     "stopped": "Angehalten. Was bisher geschrieben wurde, bleibt erhalten.",
+    "stoppedEarly": "Angehalten. Es wurde nichts geändert.",
     "proposal": "Hier ist die neue Fassung. Nichts ändert sich, bis Sie sie übernehmen.",
     "accept": "Übernehmen",
     "applied": "Übernommen. Sie können es rückgängig machen.",
@@ -708,7 +711,9 @@
     "send": "Senden",
     "chosenText": "Gewählter Text auf Folie {{n}}",
     "wholeSlide": "Ganze Folie verwenden",
-    "modelLoading": "Ihr Modell wird geladen. Sie können Ihre Nachricht schon schreiben und senden, sobald es bereit ist."
+    "modelLoading": "Ihr Modell wird geladen. Sobald es bereit ist, können Sie beginnen.",
+    "modelFailed": "Das Modell ist nicht gestartet: {{error}}",
+    "moreModels": "Weitere Modelle…"
   },
   "slide": {
     "saved": "Gespeichert",
@@ -789,14 +794,13 @@
     "crowded": "Zu voll: Der Export geht auf einer weiteren Folie weiter",
     "layoutOf": "Layout von Folie {{n}}",
     "themeOfAll": "Design aller Folien",
-    "outlineHint": "Prüfe den Plan: Folien umbenennen, verschieben oder entfernen. Lass sie dann schreiben, oder klicke auf eine Folie, um sie selbst zu schreiben.",
     "emptyTitle": "Wie möchten Sie anfangen?",
     "startAsk": "Den Assistenten fragen",
-    "startAskBody": "Beschreibe das Thema, und er plant die Folien.",
+    "startAskBody": "Beschreiben Sie das Thema, und er plant die Folien.",
     "startAdd": "Folie hinzufügen",
     "startAddBody": "Selbst schreiben, Folie für Folie.",
     "startLook": "Aussehen wählen",
-    "startLookBody": "Wähle das Design für alle Folien."
+    "startLookBody": "Wählen Sie das Design für alle Folien."
   },
   "trouble": {
     "undo": "Das konnte nicht rückgängig gemacht werden.",
@@ -821,5 +825,33 @@
     "ideas": "Ideen zur Formulierung",
     "stale": "Die Folien haben sich seit der Prüfung geändert.",
     "checkAgain": "Erneut prüfen"
+  },
+  "setup": {
+    "placeholder": "Das Thema, das Publikum und alles, was vorkommen muss",
+    "plan": "Gliederung planen",
+    "blank": "Leer beginnen",
+    "ideas": "Oder eines davon ausprobieren",
+    "examples": "Beispiele",
+    "fromTemplate": "{{count}}, aus der Vorlage",
+    "look": "Auswählen nach",
+    "templates": "Vorlagen",
+    "themes": "Designs",
+    "noTemplate": "Ohne Vorlage",
+    "noTemplateHint": "Der Aufbau richtet sich nach Ihrem Thema.",
+    "example": "Beispielfolien",
+    "seeAll": "Alle Folien ansehen",
+    "preview": "Folien ansehen",
+    "previewFailed": "Die Vorschau konnte nicht angezeigt werden. Sie können ohne sie beginnen.",
+    "looksFailed": "Vorlagen und Designs konnten nicht geladen werden. Sie können ohne sie beginnen.",
+    "noModel": "Wählen Sie ein KI-Modell, um die Gliederung zu planen. Leer beginnen können Sie auch ohne.",
+    "failed": "Die Präsentation konnte nicht erstellt werden."
+  },
+  "sources": {
+    "add": "Quellen hinzufügen",
+    "count": "Quellen: {{count}}",
+    "search": "Dokumente durchsuchen",
+    "all": "Alle auswählen",
+    "none": "Abwählen",
+    "noMatch": "Kein Dokument heißt so."
   }
 }

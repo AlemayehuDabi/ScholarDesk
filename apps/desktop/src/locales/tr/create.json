@@ -38,7 +38,6 @@
     "outline": "Taslak",
     "design": "Tasarım",
     "template": "Şablon",
-    "blankDeck": "Boş bir taslakla başlayın.",
     "privacy": "Bu bilgisayarda yazılır. Belgeleriniz asla dışarı çıkmaz.",
     "untitledDeck": "Adsız sunum",
     "untitledDoc": "Adsız belge",
@@ -49,16 +48,12 @@
     "startBlank": "Ya da boş başlayıp kendiniz yazın",
     "startWith": "Bir şablonla başlayın",
     "seeAll": "Tümünü gör",
-    "slides": "{{count}} slayt",
     "words": "Yaklaşık {{count}} kelime",
     "remove": "Kaldır",
     "noOutline": "Henüz taslak yok",
-    "noOutlineDeck": "Fikrinizi Asistan sekmesinde tanımlayın, taslak burada görünür.",
     "noOutlineDoc": "İhtiyacınızı Asistan sekmesinde tanımlayın, bölümler burada görünür.",
     "canvas": "Tuval",
     "slideStrip": "Slaytlar",
-    "emptyDeck": "Slaytlarınız burada görünür",
-    "emptyDeckBody": "Başlamak için fikrinizi tanımlayın ve bir tema seçin.",
     "emptyDoc": "Sayfalarınız burada görünür",
     "emptyDocBody": "Soldan bir şablon seçin ya da yalnızca ihtiyacınızı tanımlayın.",
     "describeOnLeft": "Konusunu solda tanımlayın.",
@@ -66,7 +61,7 @@
     "describeDoc": "İhtiyacınızı tanımlayın, örneğin “enzim etkinliği üzerine bir laboratuvar raporu”",
     "working": "Üzerinde çalışılıyor",
     "outlineReady": "Taslağınızda {{count}} slayt var",
-    "outlineReadyBody": "Taslak sekmesinde kontrol edin: slaytları yeniden adlandırın, sıralayın veya kaldırın. Sonra yazdırın.",
+    "outlineReadyBody": "Slaytları yeniden adlandırın, sıralayın veya kaldırın, sonra yazdırın.",
     "reviewOutline": "Taslağı incele",
     "writeSlides": "Slaytları yaz",
     "writeRest": "Kalanını yaz",
@@ -78,8 +73,7 @@
       "document1": "Enzim etkinliği ve sıcaklık üzerine bir laboratuvar raporu",
       "document2": "Sosyal medyanın demokrasiye yardım edip etmediği üzerine bir deneme",
       "document3": "Kıdemsiz veri analisti pozisyonu için tek sayfalık özgeçmiş"
-    },
-    "templatePreviewNote": "{{name}}: her biri kendi düzeni, görünümü ve resimleriyle {{count}} slayt. Konunuzu soldan anlatın, slaytlar ona göre yazılsın."
+    }
   },
   "kinds": {
     "document": "Belge",
@@ -298,7 +292,15 @@
       "outline": "Planlandı"
     },
     "failed": "{{count}} bölüm yazılamadı. Tekrar deneyin.",
-    "genError": "Bir sorun oluştu: {{error}}"
+    "genError": "Bir sorun oluştu: {{error}}",
+    "check": "Taslağı gözden geçirin",
+    "checkHint": "Değiştirmek için bir metne tıklayın. Henüz hiçbir şey yazılmadı.",
+    "writeAll": "{{count}} slaytı yaz",
+    "needTitle": "Önce bu slayta bir başlık verin.",
+    "open": "Kendiniz yazmak için {{n}}. slaytı açın",
+    "moveSlide": "{{n}}. slaytı taşı",
+    "moveHint": "Taşımak için sürükleyin, diğerleri için tıklayın",
+    "addAfter": "Altına slayt ekle"
   },
   "layouts": {
     "title": "Başlık",
@@ -684,6 +686,7 @@
     "outlineReady": "Taslakta {{count}} slayt var. Gözden geçirin ya da slaytları şimdi yazın.",
     "written": "{{count}} slaydınız hazır. Düzenlemek için bir slayda tıklayın ya da neyi değiştireceğimi söyleyin.",
     "stopped": "Durduruldu. Şimdiye kadar yazılanlar korunuyor.",
+    "stoppedEarly": "Durduruldu. Hiçbir şey değiştirilmedi.",
     "proposal": "Yeni sürüm burada. Siz kabul edene kadar hiçbir şey değişmez.",
     "accept": "Kabul et",
     "applied": "Uygulandı. Geri alabilirsiniz.",
@@ -708,7 +711,9 @@
     "send": "Gönder",
     "chosenText": "{{n}}. slaytta seçilen metin",
     "wholeSlide": "Slaytın tamamını kullan",
-    "modelLoading": "Modeliniz yükleniyor. İletinizi şimdiden yazabilir, model hazır olunca gönderebilirsiniz."
+    "modelLoading": "Modeliniz yükleniyor. Hazır olur olmaz başlayabilirsiniz.",
+    "modelFailed": "Model başlatılamadı: {{error}}",
+    "moreModels": "Diğer modeller…"
   },
   "slide": {
     "saved": "Kaydedildi",
@@ -789,7 +794,6 @@
     "crowded": "Çok dolu: dışa aktarma başka bir slaytta sürer",
     "layoutOf": "{{n}}. slaytın düzeni",
     "themeOfAll": "Tüm slaytların teması",
-    "outlineHint": "Planı gözden geçirin: slaytları yeniden adlandırın, sıralayın veya kaldırın. Sonra yazdırın ya da kendiniz yazmak için bir slayta tıklayın.",
     "emptyTitle": "Nasıl başlamak istersiniz?",
     "startAsk": "Asistana sor",
     "startAskBody": "Konuyu anlatın, slaytları o planlasın.",
@@ -821,5 +825,33 @@
     "ideas": "İfade önerileri",
     "stale": "Slaytlar denetimden sonra değişti.",
     "checkAgain": "Yeniden denetle"
+  },
+  "setup": {
+    "placeholder": "Konu, kimler için olduğu ve mutlaka yer alması gerekenler",
+    "plan": "Taslağı planla",
+    "blank": "Boş başla",
+    "ideas": "Ya da bunlardan birini deneyin",
+    "examples": "Örnekler",
+    "fromTemplate": "{{count}}, şablondan",
+    "look": "Şuna göre seç",
+    "templates": "Şablonlar",
+    "themes": "Temalar",
+    "noTemplate": "Şablon yok",
+    "noTemplateHint": "Yapı konunuza göre belirlenir.",
+    "example": "Örnek slaytlar",
+    "seeAll": "Tüm slaytları gör",
+    "preview": "Slaytları önizle",
+    "previewFailed": "Önizleme gösterilemedi. Onsuz da başlayabilirsiniz.",
+    "looksFailed": "Şablonlar ve temalar yüklenemedi. Onlarsız da başlayabilirsiniz.",
+    "noModel": "Taslağı planlamak için bir yapay zekâ modeli seçin. Model olmadan da boş başlayabilirsiniz.",
+    "failed": "Sunum oluşturulamadı."
+  },
+  "sources": {
+    "add": "Kaynak ekle",
+    "count": "Kaynaklar: {{count}}",
+    "search": "Belgelerinizde arayın",
+    "all": "Tümünü seç",
+    "none": "Temizle",
+    "noMatch": "Bu adda bir belge yok."
   }
 }

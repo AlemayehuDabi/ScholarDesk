@@ -38,7 +38,6 @@
     "outline": "개요",
     "design": "디자인",
     "template": "템플릿",
-    "blankDeck": "빈 개요로 시작합니다.",
     "privacy": "이 컴퓨터에서 작성됩니다. 문서는 절대 밖으로 나가지 않습니다.",
     "untitledDeck": "제목 없는 프레젠테이션",
     "untitledDoc": "제목 없는 문서",
@@ -49,16 +48,12 @@
     "startBlank": "또는 빈 문서로 시작해 직접 쓰기",
     "startWith": "템플릿으로 시작",
     "seeAll": "모두 보기",
-    "slides": "슬라이드 {{count}}장",
     "words": "약 {{count}}단어",
     "remove": "제거",
     "noOutline": "아직 개요가 없습니다",
-    "noOutlineDeck": "어시스턴트 탭에서 아이디어를 설명하면 여기에 개요가 나타납니다.",
     "noOutlineDoc": "어시스턴트 탭에서 필요한 내용을 설명하면 여기에 섹션이 나타납니다.",
     "canvas": "캔버스",
     "slideStrip": "슬라이드",
-    "emptyDeck": "슬라이드가 여기에 나타납니다",
-    "emptyDeckBody": "아이디어를 설명하고 테마를 골라 시작하세요.",
     "emptyDoc": "페이지가 여기에 나타납니다",
     "emptyDocBody": "왼쪽에서 템플릿을 고르거나 필요한 내용을 설명하세요.",
     "describeOnLeft": "왼쪽에서 주제를 설명하세요.",
@@ -66,7 +61,7 @@
     "describeDoc": "필요한 내용을 설명하세요. 예: “효소 활성에 관한 실험 보고서”",
     "working": "작업 중",
     "outlineReady": "개요에 슬라이드가 {{count}}장 있습니다",
-    "outlineReadyBody": "개요 탭에서 확인하세요. 슬라이드 이름을 바꾸거나 순서를 바꾸거나 삭제한 뒤 작성하세요.",
+    "outlineReadyBody": "슬라이드 이름과 순서를 바꾸거나 삭제한 다음 작성하세요.",
     "reviewOutline": "개요 검토",
     "writeSlides": "슬라이드 작성",
     "writeRest": "나머지 작성",
@@ -78,8 +73,7 @@
       "document1": "효소 활성과 온도에 관한 실험 보고서",
       "document2": "소셜 미디어가 민주주의에 도움이 되는가에 관한 에세이",
       "document3": "주니어 데이터 분석가 지원용 한 페이지 이력서"
-    },
-    "templatePreviewNote": "{{name}}: 레이아웃, 디자인, 사진을 갖춘 슬라이드 {{count}}장. 왼쪽에 주제를 설명하면 그에 맞게 작성됩니다."
+    }
   },
   "kinds": {
     "document": "문서",
@@ -298,7 +292,15 @@
       "outline": "계획됨"
     },
     "failed": "{{count}}개 부분을 작성하지 못했어요. 다시 시도하세요.",
-    "genError": "문제가 발생했어요: {{error}}"
+    "genError": "문제가 발생했어요: {{error}}",
+    "check": "개요 확인",
+    "checkHint": "텍스트를 클릭해 바꿀 수 있습니다. 아직 작성된 내용은 없습니다.",
+    "writeAll": "슬라이드 {{count}}장 작성",
+    "needTitle": "먼저 이 슬라이드에 제목을 붙이세요.",
+    "open": "슬라이드 {{n}} 열어 직접 작성",
+    "moveSlide": "슬라이드 {{n}} 이동",
+    "moveHint": "끌어서 이동, 클릭하면 더 보기",
+    "addAfter": "아래에 슬라이드 추가"
   },
   "layouts": {
     "title": "제목",
@@ -684,6 +686,7 @@
     "outlineReady": "개요에 슬라이드가 {{count}}장 있습니다. 확인하거나 지금 슬라이드를 작성하세요.",
     "written": "슬라이드 {{count}}장이 준비되었습니다. 슬라이드를 클릭해 편집하거나 무엇을 바꿀지 알려 주세요.",
     "stopped": "중지했습니다. 지금까지 작성한 내용은 유지됩니다.",
+    "stoppedEarly": "중지했습니다. 변경된 내용은 없습니다.",
     "proposal": "새 버전입니다. 수락하기 전에는 아무것도 바뀌지 않습니다.",
     "accept": "수락",
     "applied": "적용했습니다. 실행 취소할 수 있습니다.",
@@ -708,7 +711,9 @@
     "send": "보내기",
     "chosenText": "슬라이드 {{n}}에서 고른 텍스트",
     "wholeSlide": "슬라이드 전체 사용",
-    "modelLoading": "모델을 불러오는 중입니다. 메시지를 미리 쓰고 모델이 준비되면 보내세요."
+    "modelLoading": "모델을 불러오는 중입니다. 준비되면 바로 시작할 수 있습니다.",
+    "modelFailed": "모델이 시작되지 않았습니다: {{error}}",
+    "moreModels": "다른 모델…"
   },
   "slide": {
     "saved": "저장됨",
@@ -789,7 +794,6 @@
     "crowded": "내용이 너무 많음: 내보내면 다음 슬라이드로 이어집니다",
     "layoutOf": "슬라이드 {{n}} 레이아웃",
     "themeOfAll": "모든 슬라이드의 테마",
-    "outlineHint": "계획을 확인하세요. 슬라이드의 이름이나 순서를 바꾸거나 제거한 다음 작성하세요. 직접 쓰려면 슬라이드를 클릭하세요.",
     "emptyTitle": "어떻게 시작할까요?",
     "startAsk": "도우미에게 요청",
     "startAskBody": "주제를 설명하면 슬라이드를 계획해 줍니다.",
@@ -821,5 +825,33 @@
     "ideas": "표현 제안",
     "stale": "검사한 뒤에 슬라이드가 바뀌었습니다.",
     "checkAgain": "다시 검사"
+  },
+  "setup": {
+    "placeholder": "주제, 대상, 꼭 다뤄야 할 내용",
+    "plan": "개요 짜기",
+    "blank": "빈 상태로 시작",
+    "ideas": "또는 아래 예시로 시작해 보세요",
+    "examples": "예시",
+    "fromTemplate": "{{count}}장, 템플릿 기준",
+    "look": "선택 기준",
+    "templates": "템플릿",
+    "themes": "테마",
+    "noTemplate": "템플릿 없음",
+    "noTemplateHint": "구성은 주제에 맞춰집니다.",
+    "example": "예시 슬라이드",
+    "seeAll": "모든 슬라이드 보기",
+    "preview": "슬라이드 미리보기",
+    "previewFailed": "미리보기를 표시하지 못했습니다. 없이도 시작할 수 있습니다.",
+    "looksFailed": "템플릿과 테마를 불러오지 못했습니다. 없이도 시작할 수 있습니다.",
+    "noModel": "개요를 짜려면 AI 모델을 선택하세요. 모델 없이도 빈 상태로 시작할 수 있습니다.",
+    "failed": "프레젠테이션을 만들지 못했습니다."
+  },
+  "sources": {
+    "add": "자료 추가",
+    "count": "자료: {{count}}",
+    "search": "문서 검색",
+    "all": "모두 선택",
+    "none": "선택 해제",
+    "noMatch": "해당 이름의 문서가 없습니다."
   }
 }

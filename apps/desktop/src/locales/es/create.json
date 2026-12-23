@@ -38,7 +38,6 @@
     "outline": "Esquema",
     "design": "Diseño",
     "template": "Plantilla",
-    "blankDeck": "Empieza con un esquema vacío.",
     "privacy": "Escrito en este equipo. Tus documentos nunca salen de él.",
     "untitledDeck": "Presentación sin título",
     "untitledDoc": "Documento sin título",
@@ -49,16 +48,12 @@
     "startBlank": "O empieza en blanco y escríbelo tú",
     "startWith": "Empieza con una plantilla",
     "seeAll": "Ver todo",
-    "slides": "{{count}} diapositivas",
     "words": "Unas {{count}} palabras",
     "remove": "Quitar",
     "noOutline": "Aún no hay esquema",
-    "noOutlineDeck": "Describe tu idea en la pestaña Asistente y el esquema aparecerá aquí.",
     "noOutlineDoc": "Describe lo que necesitas en la pestaña Asistente y las secciones aparecerán aquí.",
     "canvas": "Lienzo",
     "slideStrip": "Diapositivas",
-    "emptyDeck": "Tus diapositivas aparecerán aquí",
-    "emptyDeckBody": "Describe tu idea y elige un tema para empezar.",
     "emptyDoc": "Tus páginas aparecerán aquí",
     "emptyDocBody": "Elige una plantilla a la izquierda o simplemente describe lo que necesitas.",
     "describeOnLeft": "Describe el tema a la izquierda.",
@@ -66,7 +61,7 @@
     "describeDoc": "Describe lo que necesitas, por ejemplo «un informe de laboratorio sobre actividad enzimática»",
     "working": "Trabajando en ello",
     "outlineReady": "Tu esquema tiene {{count}} diapositivas",
-    "outlineReadyBody": "Revísalo en Esquema: cambia nombres, reordena o quita diapositivas. Después escríbelas.",
+    "outlineReadyBody": "Cambia el nombre, el orden o quita diapositivas y después escríbelas.",
     "reviewOutline": "Revisar el esquema",
     "writeSlides": "Escribir las diapositivas",
     "writeRest": "Escribir el resto",
@@ -78,8 +73,7 @@
       "document1": "Un informe de laboratorio sobre la actividad enzimática y la temperatura",
       "document2": "Un ensayo sobre si las redes sociales ayudan a la democracia",
       "document3": "Un currículum de una página para un puesto de analista de datos júnior"
-    },
-    "templatePreviewNote": "{{name}}: {{count}} diapositivas, cada una con su composición, estilo e imágenes. Describe tu tema a la izquierda y se escribirán para él."
+    }
   },
   "kinds": {
     "document": "Documento",
@@ -298,7 +292,15 @@
       "outline": "Planificado"
     },
     "failed": "No se pudieron escribir {{count}} parte(s). Inténtalo de nuevo.",
-    "genError": "Algo salió mal: {{error}}"
+    "genError": "Algo salió mal: {{error}}",
+    "check": "Revisa el esquema",
+    "checkHint": "Haz clic en un texto para cambiarlo. Aún no hay nada escrito.",
+    "writeAll": "Escribir {{count}} diapositivas",
+    "needTitle": "Primero ponle un título a esta diapositiva.",
+    "open": "Abrir la diapositiva {{n}} para escribirla tú",
+    "moveSlide": "Mover la diapositiva {{n}}",
+    "moveHint": "Arrastra para mover, haz clic para más",
+    "addAfter": "Añadir una diapositiva debajo"
   },
   "layouts": {
     "title": "Título",
@@ -684,6 +686,7 @@
     "outlineReady": "El esquema tiene {{count}} diapositivas. Revísalo o escribe las diapositivas ahora.",
     "written": "Tus {{count}} diapositivas están listas. Haz clic en una para editarla o dime qué cambiar.",
     "stopped": "Detenido. Se conserva lo escrito hasta ahora.",
+    "stoppedEarly": "Detenido. No se ha cambiado nada.",
     "proposal": "Esta es la nueva versión. Nada cambia hasta que la aceptes.",
     "accept": "Aceptar",
     "applied": "Aplicado. Puedes deshacerlo.",
@@ -708,7 +711,9 @@
     "send": "Enviar",
     "chosenText": "Texto elegido en la diapositiva {{n}}",
     "wholeSlide": "Usar toda la diapositiva",
-    "modelLoading": "Tu modelo se está cargando. Puedes escribir el mensaje ahora y enviarlo cuando esté listo."
+    "modelLoading": "Tu modelo se está cargando. Podrás empezar en cuanto esté listo.",
+    "modelFailed": "El modelo no se inició: {{error}}",
+    "moreModels": "Más modelos…"
   },
   "slide": {
     "saved": "Guardado",
@@ -789,7 +794,6 @@
     "crowded": "Demasiado llena: al exportar continúa en otra diapositiva",
     "layoutOf": "Diseño de la diapositiva {{n}}",
     "themeOfAll": "Tema de todas las diapositivas",
-    "outlineHint": "Revisa el plan: renombra, reordena o quita diapositivas. Luego escríbelas, o haz clic en una para escribirla tú.",
     "emptyTitle": "¿Cómo quieres empezar?",
     "startAsk": "Preguntar al asistente",
     "startAskBody": "Describe el tema y planifica las diapositivas.",
@@ -821,5 +825,33 @@
     "ideas": "Ideas de redacción",
     "stale": "Las diapositivas han cambiado desde la revisión.",
     "checkAgain": "Revisar de nuevo"
+  },
+  "setup": {
+    "placeholder": "El tema, para quién es y todo lo que deba incluir",
+    "plan": "Preparar el esquema",
+    "blank": "Empezar en blanco",
+    "ideas": "O prueba con uno de estos",
+    "examples": "Ejemplos",
+    "fromTemplate": "{{count}}, según la plantilla",
+    "look": "Elegir por",
+    "templates": "Plantillas",
+    "themes": "Temas",
+    "noTemplate": "Sin plantilla",
+    "noTemplateHint": "La estructura sigue tu tema.",
+    "example": "Diapositivas de ejemplo",
+    "seeAll": "Ver todas las diapositivas",
+    "preview": "Vista previa de las diapositivas",
+    "previewFailed": "No se pudo mostrar la vista previa. Puedes empezar sin ella.",
+    "looksFailed": "No se pudieron cargar las plantillas ni los temas. Puedes empezar sin ellos.",
+    "noModel": "Elige un modelo de IA para preparar el esquema. Puedes empezar en blanco sin él.",
+    "failed": "No se pudo crear la presentación."
+  },
+  "sources": {
+    "add": "Añadir fuentes",
+    "count": "Fuentes: {{count}}",
+    "search": "Buscar en tus documentos",
+    "all": "Seleccionar todo",
+    "none": "Quitar",
+    "noMatch": "Ningún documento tiene ese nombre."
   }
 }

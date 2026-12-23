@@ -97,56 +97,11 @@ describe("new workspace", () => {
     expect(screen.getByLabelText("Length (words)")).toHaveTextContent("About 1500 words"); // the template's default
     expect(screen.getByRole("button", { name: "Remove: Lab report" })).toBeInTheDocument();
     await user.type(screen.getByLabelText("Describe what you want"), "Osmosis in potato cells");
-    await user.click(screen.getByRole("button", { name: "Use my documents as sources" }));
+    await user.click(screen.getByRole("button", { name: "Add sources" }));
     await user.click(await screen.findByRole("checkbox", { name: "Biology" }));
     await user.click(screen.getByRole("button", { name: "Draft the outline" }));
     await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/new1?request=Osmosis+in+potato+cells&src=d1"));
     expect(created(mock)).toMatchObject({ template_id: "lab_report", kind: "report", settings: { targetWords: 1500, tone: "formal" } });
-  });
-
-  it("creates a presentation with the chosen theme and slide count when Enter is pressed", async () => {
-    const mock = mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES, "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s9" } }));
-    renderAt("/create/new/presentation");
-    const user = userEvent.setup();
-    await user.click(await screen.findByRole("tab", { name: "Design" }));
-    await user.click(await screen.findByRole("radio", { name: "Dark slides" }));
-    await user.click(screen.getByRole("tab", { name: "Assistant" }));
-    await pickOption(user, screen.getByLabelText("Number of slides"), "16");
-    await user.type(screen.getByLabelText("Describe what you want"), "Photosynthesis{Enter}");
-    await waitFor(() => expect(created(mock)).toMatchObject({ kind: "slides", template_id: null, theme_id: "dark-slides", settings: { slideCount: 16 } }));
-    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent("/create/s9?request=Photosynthesis"));
-  });
-
-  it("can start blank, with no request for the AI", async () => {
-    const mock = mockApi(base(document(), { "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s3" } }));
-    renderAt("/create/new/presentation");
-    await userEvent.setup().click(await screen.findByRole("button", { name: "Or start blank and write it yourself" }));
-    await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent(/^\/create\/s3$/));
-    expect(created(mock)).toMatchObject({ kind: "slides" });
-  });
-
-  it("shows every theme and the slide templates in the Design tab, and saves nothing until sent", async () => {
-    const mock = mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES }));
-    renderAt("/create/new/presentation");
-    const user = userEvent.setup();
-    await user.click(await screen.findByRole("tab", { name: "Design" }));
-    const gallery = await screen.findByRole("radiogroup", { name: "Theme" });
-    expect(within(gallery).getAllByRole("radio")).toHaveLength(2);
-    await user.click(within(gallery).getByRole("radio", { name: "Bold pitch" }));
-    expect(within(gallery).getByRole("radio", { name: "Bold pitch" })).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByRole("button", { name: /Chalkboard lecture/ })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Core" })).toBeInTheDocument(); // templates are grouped by collection
-    expect(created(mock)).toBeUndefined();
-  });
-
-  it("a template picked from the start strip brings its own look, structure and settings", async () => {
-    const mock = mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES, "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s4" } }));
-    renderAt("/create/new/presentation");
-    const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: /Chalkboard lecture/ }));
-    expect(screen.getAllByRole("button", { name: /Chalkboard lecture/ })[0]).toHaveAttribute("aria-pressed", "true"); // and a chip to take it off again
-    await user.type(screen.getByLabelText("Describe what you want"), "Enzymes{Enter}");
-    await waitFor(() => expect(created(mock)).toMatchObject({ kind: "slides", template_id: "lecture_slides", theme_id: null, settings: { slideCount: 6 } }));
   });
 
   it("folds the sidebar to named icons inside a workspace", async () => {
@@ -379,27 +334,6 @@ describe("editing a written document", () => {
 });
 
 describe("slide count", () => {
-  const start = () => mockApi(base(document(), { "GET /api/v1/themes": SLIDE_THEMES, "POST /api/v1/documents": { ...document({ kind: "slides" }), id: "s9" } }));
-
-  it("follows a number typed in the prompt, and shows it in the menu before anything is made", async () => {
-    const mock = start();
-    renderAt("/create/new/presentation");
-    const user = userEvent.setup();
-    await user.type(await screen.findByLabelText("Describe what you want"), "Water cycle, 7 slides");
-    expect(screen.getByLabelText("Number of slides")).toHaveTextContent("7 slides");
-    await user.keyboard("{Enter}");
-    await waitFor(() => expect(created(mock)).toMatchObject({ settings: { slideCount: 7 } }));
-  });
-
-  it("keeps a count picked in the menu over a number in the prompt", async () => {
-    const mock = start();
-    renderAt("/create/new/presentation");
-    const user = userEvent.setup();
-    await pickOption(user, await screen.findByLabelText("Number of slides"), "16");
-    await user.type(screen.getByLabelText("Describe what you want"), "Water cycle, 7 slides{Enter}");
-    await waitFor(() => expect(created(mock)).toMatchObject({ settings: { slideCount: 16 } }));
-  });
-
   it("is saved to an empty deck when the request is typed to the assistant there", async () => {
     const empty = document({ kind: "slides", settings: { tone: "neutral", slideCount: 10 }, sections: [] });
     const mock = mockApi(base(empty, {

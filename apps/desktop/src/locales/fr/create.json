@@ -38,7 +38,6 @@
     "outline": "Plan",
     "design": "Apparence",
     "template": "Modèle",
-    "blankDeck": "Commencer avec un plan vide.",
     "privacy": "Rédigé sur cet ordinateur. Vos documents ne le quittent jamais.",
     "untitledDeck": "Présentation sans titre",
     "untitledDoc": "Document sans titre",
@@ -49,16 +48,12 @@
     "startBlank": "Ou commencez vierge et rédigez vous-même",
     "startWith": "Commencer avec un modèle",
     "seeAll": "Tout voir",
-    "slides": "{{count}} diapositives",
     "words": "Environ {{count}} mots",
     "remove": "Retirer",
     "noOutline": "Pas encore de plan",
-    "noOutlineDeck": "Décrivez votre idée dans l’onglet Assistant et le plan apparaîtra ici.",
     "noOutlineDoc": "Décrivez votre besoin dans l’onglet Assistant et les sections apparaîtront ici.",
     "canvas": "Canevas",
     "slideStrip": "Diapositives",
-    "emptyDeck": "Vos diapositives apparaîtront ici",
-    "emptyDeckBody": "Décrivez votre idée et choisissez un thème pour commencer.",
     "emptyDoc": "Vos pages apparaîtront ici",
     "emptyDocBody": "Choisissez un modèle à gauche ou décrivez simplement votre besoin.",
     "describeOnLeft": "Décrivez le sujet à gauche.",
@@ -66,7 +61,7 @@
     "describeDoc": "Décrivez votre besoin, par exemple « un rapport de TP sur l’activité enzymatique »",
     "working": "En cours",
     "outlineReady": "Votre plan compte {{count}} diapositives",
-    "outlineReadyBody": "Vérifiez-le dans Plan : renommez, réordonnez ou supprimez des diapositives. Puis rédigez-les.",
+    "outlineReadyBody": "Renommez, réordonnez ou supprimez des diapositives, puis rédigez-les.",
     "reviewOutline": "Revoir le plan",
     "writeSlides": "Rédiger les diapositives",
     "writeRest": "Rédiger le reste",
@@ -78,8 +73,7 @@
       "document1": "Un rapport de TP sur l’activité enzymatique et la température",
       "document2": "Une dissertation : les réseaux sociaux servent-ils la démocratie ?",
       "document3": "Un CV d’une page pour un poste d’analyste de données junior"
-    },
-    "templatePreviewNote": "{{name}} : {{count}} diapositives, chacune avec sa mise en page, son style et ses images. Décrivez votre sujet à gauche et elles seront rédigées pour lui."
+    }
   },
   "kinds": {
     "document": "Document",
@@ -298,7 +292,15 @@
       "outline": "Prévue"
     },
     "failed": "{{count}} partie(s) n'ont pas pu être rédigées. Réessayez.",
-    "genError": "Une erreur s'est produite : {{error}}"
+    "genError": "Une erreur s'est produite : {{error}}",
+    "check": "Vérifiez le plan",
+    "checkHint": "Cliquez sur un texte pour le modifier. Rien n'est encore rédigé.",
+    "writeAll": "Rédiger {{count}} diapositives",
+    "needTitle": "Donnez d'abord un titre à cette diapositive.",
+    "open": "Ouvrir la diapositive {{n}} pour la rédiger vous-même",
+    "moveSlide": "Déplacer la diapositive {{n}}",
+    "moveHint": "Glisser pour déplacer, cliquer pour plus d'options",
+    "addAfter": "Ajouter une diapositive dessous"
   },
   "layouts": {
     "title": "Titre",
@@ -684,6 +686,7 @@
     "outlineReady": "Le plan compte {{count}} diapositives. Vérifiez-le ou rédigez les diapositives maintenant.",
     "written": "Vos {{count}} diapositives sont prêtes. Cliquez sur une diapositive pour la modifier, ou dites-moi quoi changer.",
     "stopped": "Arrêté. Ce qui a déjà été rédigé est conservé.",
+    "stoppedEarly": "Arrêté. Rien n'a été modifié.",
     "proposal": "Voici la nouvelle version. Rien ne change tant que vous ne l’acceptez pas.",
     "accept": "Accepter",
     "applied": "Appliqué. Vous pouvez l’annuler.",
@@ -708,7 +711,9 @@
     "send": "Envoyer",
     "chosenText": "Texte choisi sur la diapositive {{n}}",
     "wholeSlide": "Utiliser toute la diapositive",
-    "modelLoading": "Votre modèle se charge. Écrivez déjà votre message et envoyez-le quand le modèle est prêt."
+    "modelLoading": "Votre modèle d'IA se charge. Vous pourrez commencer dès qu'il sera prêt.",
+    "modelFailed": "Le modèle n'a pas démarré : {{error}}",
+    "moreModels": "Plus de modèles…"
   },
   "slide": {
     "saved": "Enregistré",
@@ -789,7 +794,6 @@
     "crowded": "Trop remplie : l’export continue sur une autre diapositive",
     "layoutOf": "Disposition de la diapositive {{n}}",
     "themeOfAll": "Thème de toutes les diapositives",
-    "outlineHint": "Vérifiez le plan : renommez, déplacez ou retirez des diapositives. Puis faites-les rédiger, ou cliquez sur une diapositive pour l’écrire vous-même.",
     "emptyTitle": "Comment voulez-vous commencer ?",
     "startAsk": "Demander à l’assistant",
     "startAskBody": "Décrivez le sujet et il prépare le plan.",
@@ -821,5 +825,33 @@
     "ideas": "Idées de formulation",
     "stale": "Les diapositives ont changé depuis la vérification.",
     "checkAgain": "Vérifier à nouveau"
+  },
+  "setup": {
+    "placeholder": "Le sujet, le public, et ce qu'il faut absolument aborder",
+    "plan": "Préparer le plan",
+    "blank": "Partir de zéro",
+    "ideas": "Ou essayez l'un de ces sujets",
+    "examples": "Exemples",
+    "fromTemplate": "{{count}}, selon le modèle",
+    "look": "Choisir par",
+    "templates": "Modèles",
+    "themes": "Thèmes",
+    "noTemplate": "Sans modèle",
+    "noTemplateHint": "La structure suit votre sujet.",
+    "example": "Exemples de diapositives",
+    "seeAll": "Voir toutes les diapositives",
+    "preview": "Aperçu des diapositives",
+    "previewFailed": "L'aperçu n'a pas pu être affiché. Vous pouvez commencer sans.",
+    "looksFailed": "Les modèles et les thèmes n'ont pas pu être chargés. Vous pouvez commencer sans.",
+    "noModel": "Choisissez un modèle d'IA pour préparer le plan. Vous pouvez partir de zéro sans modèle.",
+    "failed": "La présentation n'a pas pu être créée."
+  },
+  "sources": {
+    "add": "Ajouter des sources",
+    "count": "Sources : {{count}}",
+    "search": "Rechercher dans vos documents",
+    "all": "Tout sélectionner",
+    "none": "Effacer",
+    "noMatch": "Aucun document ne porte ce nom."
   }
 }

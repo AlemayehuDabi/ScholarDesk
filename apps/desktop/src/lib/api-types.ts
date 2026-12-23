@@ -921,6 +921,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/example-slides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Example Slides
+         * @description What a new presentation can look like (D-030): a template with its sample text and pictures, or without one an
+         *     example deck, in its own look or in `theme_id`. `first` draws only the first slides. Nothing is stored; pictures
+         *     are inside the HTML.
+         */
+        get: operations["example_slides_api_v1_example_slides_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/export/formats": {
         parameters: {
             query?: never;
@@ -6121,6 +6143,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VersionInfo"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    example_slides_api_v1_example_slides_get: {
+        parameters: {
+            query?: {
+                template_id?: string | null;
+                theme_id?: string | null;
+                first?: number | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrawnSlides"];
                 };
             };
             /** @description Validation Error */

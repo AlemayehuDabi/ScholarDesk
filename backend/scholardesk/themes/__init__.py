@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from threading import Lock
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -181,11 +182,15 @@ def register_theme_dir(root: Path, *, replace: bool = False) -> list[str]:
     return ids
 
 
+_LOADING = Lock()
+
+
 def ensure_themes(extra_dir: Path | None = None) -> None:
-    if "academic" not in THEMES:
-        register_theme_dir(BUNDLED)
-    if extra_dir is not None:
-        register_theme_dir(extra_dir, replace=True)
+    with _LOADING:  # the first requests of a session come at the same time; each needs all themes
+        if "academic" not in THEMES:
+            register_theme_dir(BUNDLED)
+        if extra_dir is not None:
+            register_theme_dir(extra_dir, replace=True)
 
 
 def get_theme(theme_id: str, extra_dir: Path | None = None) -> Theme:

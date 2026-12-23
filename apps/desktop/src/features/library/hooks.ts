@@ -11,6 +11,7 @@ export interface DocRow {
   status: "queued" | "parsing" | "ocr" | "embedding" | "ready" | "error";
   error: string | null;
   warnings: string[];
+  created_at: string;
 }
 export interface Collection { id: string; name: string; project_id: string | null; doc_count: number }
 

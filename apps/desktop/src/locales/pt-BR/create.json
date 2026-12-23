@@ -38,7 +38,6 @@
     "outline": "Estrutura",
     "design": "Design",
     "template": "Modelo",
-    "blankDeck": "Comece com uma estrutura vazia.",
     "privacy": "Escrito neste computador. Seus documentos nunca saem dele.",
     "untitledDeck": "Apresentação sem título",
     "untitledDoc": "Documento sem título",
@@ -49,16 +48,12 @@
     "startBlank": "Ou comece em branco e escreva você mesmo",
     "startWith": "Comece com um modelo",
     "seeAll": "Ver todos",
-    "slides": "{{count}} slides",
     "words": "Cerca de {{count}} palavras",
     "remove": "Remover",
     "noOutline": "Ainda sem estrutura",
-    "noOutlineDeck": "Descreva sua ideia na aba Assistente e a estrutura aparece aqui.",
     "noOutlineDoc": "Descreva o que você precisa na aba Assistente e as seções aparecem aqui.",
     "canvas": "Tela",
     "slideStrip": "Slides",
-    "emptyDeck": "Seus slides aparecem aqui",
-    "emptyDeckBody": "Descreva sua ideia e escolha um tema para começar.",
     "emptyDoc": "Suas páginas aparecem aqui",
     "emptyDocBody": "Escolha um modelo à esquerda ou apenas descreva o que você precisa.",
     "describeOnLeft": "Descreva o assunto à esquerda.",
@@ -66,7 +61,7 @@
     "describeDoc": "Descreva o que você precisa, por exemplo “um relatório de laboratório sobre atividade enzimática”",
     "working": "Trabalhando nisso",
     "outlineReady": "Sua estrutura tem {{count}} slides",
-    "outlineReadyBody": "Confira em Estrutura: renomeie, reordene ou remova slides. Depois escreva-os.",
+    "outlineReadyBody": "Renomeie, reordene ou remova slides e depois escreva-os.",
     "reviewOutline": "Revisar a estrutura",
     "writeSlides": "Escrever os slides",
     "writeRest": "Escrever o restante",
@@ -78,8 +73,7 @@
       "document1": "Um relatório de laboratório sobre atividade enzimática e temperatura",
       "document2": "Uma redação sobre se as redes sociais ajudam a democracia",
       "document3": "Um currículo de uma página para uma vaga de analista de dados júnior"
-    },
-    "templatePreviewNote": "{{name}}: {{count}} slides, cada um com seu layout, visual e imagens. Descreva seu tema à esquerda e eles serão escritos para ele."
+    }
   },
   "kinds": {
     "document": "Documento",
@@ -298,7 +292,15 @@
       "outline": "Planejado"
     },
     "failed": "{{count}} parte(s) não puderam ser escritas. Tente de novo.",
-    "genError": "Algo deu errado: {{error}}"
+    "genError": "Algo deu errado: {{error}}",
+    "check": "Revise a estrutura",
+    "checkHint": "Clique em qualquer texto para alterá-lo. Nada foi escrito ainda.",
+    "writeAll": "Escrever {{count}} slides",
+    "needTitle": "Primeiro dê um título a este slide.",
+    "open": "Abrir o slide {{n}} para escrevê-lo você mesmo",
+    "moveSlide": "Mover o slide {{n}}",
+    "moveHint": "Arraste para mover, clique para mais",
+    "addAfter": "Adicionar um slide abaixo"
   },
   "layouts": {
     "title": "Título",
@@ -684,6 +686,7 @@
     "outlineReady": "O roteiro tem {{count}} slides. Revise-o ou escreva os slides agora.",
     "written": "Seus {{count}} slides estão prontos. Clique em um slide para editá-lo ou diga o que mudar.",
     "stopped": "Interrompido. O que já foi escrito foi mantido.",
+    "stoppedEarly": "Interrompido. Nada foi alterado.",
     "proposal": "Esta é a nova versão. Nada muda até você aceitá-la.",
     "accept": "Aceitar",
     "applied": "Aplicado. Você pode desfazer.",
@@ -708,7 +711,9 @@
     "send": "Enviar",
     "chosenText": "Texto escolhido no slide {{n}}",
     "wholeSlide": "Usar o slide inteiro",
-    "modelLoading": "Seu modelo está carregando. Você pode escrever a mensagem agora e enviá-la quando ele estiver pronto."
+    "modelLoading": "Seu modelo está carregando. Você pode começar assim que ele estiver pronto.",
+    "modelFailed": "O modelo não iniciou: {{error}}",
+    "moreModels": "Mais modelos…"
   },
   "slide": {
     "saved": "Salvo",
@@ -789,7 +794,6 @@
     "crowded": "Cheio demais: a exportação continua em outro slide",
     "layoutOf": "Layout do slide {{n}}",
     "themeOfAll": "Tema de todos os slides",
-    "outlineHint": "Confira o plano: renomeie, reordene ou remova slides. Depois escreva-os, ou clique em um slide para escrevê-lo você mesmo.",
     "emptyTitle": "Como você quer começar?",
     "startAsk": "Pedir ao assistente",
     "startAskBody": "Descreva o tema e ele planeja os slides.",
@@ -821,5 +825,33 @@
     "ideas": "Ideias de redação",
     "stale": "Os slides mudaram desde a verificação.",
     "checkAgain": "Verificar de novo"
+  },
+  "setup": {
+    "placeholder": "O tema, para quem é e tudo o que precisa incluir",
+    "plan": "Planejar a estrutura",
+    "blank": "Começar em branco",
+    "ideas": "Ou experimente um destes",
+    "examples": "Exemplos",
+    "fromTemplate": "{{count}}, do modelo",
+    "look": "Escolher por",
+    "templates": "Modelos",
+    "themes": "Temas",
+    "noTemplate": "Sem modelo",
+    "noTemplateHint": "A estrutura segue o seu tema.",
+    "example": "Slides de exemplo",
+    "seeAll": "Ver todos os slides",
+    "preview": "Pré-visualizar os slides",
+    "previewFailed": "Não foi possível mostrar a prévia. Você pode começar sem ela.",
+    "looksFailed": "Não foi possível carregar os modelos e temas. Você pode começar sem eles.",
+    "noModel": "Escolha um modelo de IA para planejar a estrutura. Você pode começar em branco sem ele.",
+    "failed": "Não foi possível criar a apresentação."
+  },
+  "sources": {
+    "add": "Adicionar fontes",
+    "count": "Fontes: {{count}}",
+    "search": "Buscar nos seus documentos",
+    "all": "Selecionar tudo",
+    "none": "Limpar",
+    "noMatch": "Nenhum documento tem esse nome."
   }
 }

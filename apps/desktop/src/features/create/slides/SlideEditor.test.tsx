@@ -148,35 +148,63 @@ describe("the slide editor", () => {
 
 describe("planning and writing", () => {
   const planned = (sections = [sec("p1", "Photosynthesis", { layout: "title" }), sec("p2", "Cycle")]) => deck(sections, 1);
-  const writeButton = () => screen.findByRole("button", { name: "Write the slides" });
+  const writeButton = () => screen.findByRole("button", { name: "Write 2 slides" });
 
   it("plans first: a planned deck opens on its outline, then writes the slides", async () => {
     useUi.setState({ slidePanel: "assistant" });
     const mock = open(planned(), { "POST /api/v1/documents/doc1/generate": { jobId: "g9" }, "GET /api/v1/jobs/g9/events": sseResponse([["done", { result: { written: 2, failed: [], version: 2 } }]]) });
     const user = userEvent.setup();
-    expect(await screen.findByRole("heading", { name: "Your outline has 2 slides" })).toBeInTheDocument();
-    expect(screen.getAllByLabelText("Section title")[0]).toHaveValue("Photosynthesis");
-    expect(screen.getAllByRole("button", { name: "Write the slides" })).toHaveLength(1); // offered once, next to the outline
-    await user.click(screen.getByRole("button", { name: /^Slide 2: Cycle/ })); // a slide can be looked at first
+    expect(await screen.findByRole("heading", { name: "Check the outline" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Slide 1, Title")).toHaveValue("Photosynthesis");
+    expect(screen.getAllByRole("button", { name: /^Write/ })).toHaveLength(1); // offered once, above the outline
+    await user.click(screen.getByRole("button", { name: "Open slide 2 to write it yourself" })); // a slide can be looked at first
     await user.click(within(screen.getByRole("region", { name: "Canvas" })).getByRole("button", { name: "Review the outline" }));
-    expect(screen.getAllByLabelText("Section title")).toHaveLength(2);
-    await user.click(screen.getByRole("button", { name: /^Slide 2: Cycle/ }));
+    await user.click(screen.getByRole("button", { name: "Open slide 2 to write it yourself" }));
     await user.click(within(screen.getByRole("complementary", { name: "Assistant" })).getByRole("button", { name: "Write the slides" }));
     await waitFor(() => expect(posts(mock, "/generate")).toHaveLength(1));
     expect(await screen.findByText(/Done in \d+s/)).toBeInTheDocument(); // finished steps fold into one quiet line
     expect(screen.getByText(/Your 2 slides are ready/)).toBeInTheDocument();
   });
 
-  it("plans a request from the setup screen inside the conversation, then offers to write the slides", async () => {
-    const mock = open(deck([], 1), { "GET /api/v1/jobs/o1/events": sseResponse([["progress", { progress: 0.3, message: "Planning the structure" }], ["done", { result: { version: 2 } }]]) });
+  it("plans a request from the setup screen on the page itself, then shows the outline to check", async () => {
+    let finish: () => void = () => {};
+    const gate = new Promise<void>((r) => { finish = r; });
+    const mock = open(deck([], 1));
     mock.view.unmount();
     mock.calls.length = 0;
-    mock.routes["POST /api/v1/documents/doc1/outline"] = () => { mock.routes["GET /api/v1/documents/doc1"] = planned(); return { jobId: "o1" }; };
+    Object.assign(mock.routes, {
+      "POST /api/v1/documents/doc1/outline": () => ({ jobId: "o1" }),
+      "GET /api/v1/jobs/o1/events": () => new Response(new ReadableStream({ async start(c) { await gate; mock.routes["GET /api/v1/documents/doc1"] = planned(); c.enqueue(new TextEncoder().encode('event: done\ndata: {"result":{"version":2}}\n\n')); c.close(); } }), { status: 200, headers: { "content-type": "text/event-stream" } }),
+    });
     renderAt("/create/doc1?request=Photosynthesis%20for%20year%2010");
-    expect(await screen.findByText("Photosynthesis for year 10")).toBeInTheDocument();
-    expect(await screen.findByText("The outline has 2 slides. Check it, or write the slides now.")).toBeInTheDocument();
+    const canvas = within(await screen.findByRole("region", { name: "Canvas" }));
+    expect(await canvas.findByText("Photosynthesis for year 10")).toBeInTheDocument();
+    expect(await canvas.findByRole("button", { name: "Stop" })).toBeInTheDocument();
+    expect(screen.queryByRole("complementary", { name: "Assistant" })).not.toBeInTheDocument(); // nothing to say there yet
+    finish();
+    expect(await screen.findByRole("heading", { name: "Check the outline" })).toBeInTheDocument();
     expect(posts(mock, "/outline")).toHaveLength(1);
     expect(await writeButton()).toBeEnabled();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Assistant" })); // the request stays in the conversation
+    expect(within(await screen.findByRole("complementary", { name: "Assistant" })).getByText("Photosynthesis for year 10")).toBeInTheDocument();
+  });
+
+  it("opens the assistant when planning stopped or failed, with the request and a way to try again", async () => {
+    for (const [end, says] of [[{ error: "cancelled", cancelled: true }, "Stopped. Nothing was changed."], [{ error: "The model stopped answering." }, /The model stopped answering/]] as const) {
+      const mock = open(deck([], 1));
+      mock.view.unmount();
+      Object.assign(mock.routes, { "POST /api/v1/documents/doc1/outline": { jobId: "o2" }, "GET /api/v1/jobs/o2/events": () => sseResponse([["error", end]]) });
+      const { unmount } = renderAt("/create/doc1?request=Rivers");
+      const assistant = within(await screen.findByRole("complementary", { name: "Assistant" }));
+      expect(await assistant.findByText(says)).toBeInTheDocument();
+      expect(assistant.getByText("Rivers")).toBeInTheDocument();
+      Object.assign(mock.routes, { "GET /api/v1/documents/doc1": planned(), "GET /api/v1/jobs/o2/events": () => sseResponse([["done", { result: { version: 2 } }]]) });
+      await userEvent.setup().click(assistant.getByRole("button", { name: "Try again" }));
+      expect(await screen.findByRole("heading", { name: "Check the outline" })).toBeInTheDocument();
+      expect(posts(mock, "/outline").at(-1)!.body).toMatchObject({ request: "Rivers" });
+      unmount();
+      useUi.setState({ slidePanel: null });
+    }
   });
 
   it("fills the open slide as soon as the AI has written it, says which slide is next, and Stop stays in reach", async () => {
@@ -205,10 +233,11 @@ describe("planning and writing", () => {
       const mock = open(planned(), { "GET /api/v1/jobs/w3/events": sseResponse([["error", { error: "cancelled", cancelled: true }]]) });
       mock.routes["POST /api/v1/documents/doc1/generate"] = () => { mock.routes["GET /api/v1/documents/doc1"] = version === 1 ? planned() : deck([slide("Done"), sec("p2", "Cycle")], 2); return { jobId: "w3" }; };
       const user = userEvent.setup();
-      await user.click(await thumb(/^Slide 1:/));
+      await user.click(await screen.findByRole("button", { name: "Open slide 1 to write it yourself" }));
       const assistant = within(screen.getByRole("complementary", { name: "Assistant" }));
       await user.click(assistant.getByRole("button", { name: "Write the slides" }));
-      await assistant.findByText(/^Stopped/);
+      await assistant.findByText(version === 1 ? "Stopped. Nothing was changed." : "Stopped. What was written so far is kept.");
+      expect(assistant.queryByText(/Done in/)).not.toBeInTheDocument(); // it was not done
       expect(assistant.queryAllByRole("button", { name: "Undo" })).toHaveLength(version - 1);
       mock.view.unmount();
     }

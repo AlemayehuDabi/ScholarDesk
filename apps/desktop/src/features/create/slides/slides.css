@@ -36,6 +36,8 @@
 /* A slide's shape while it is loading or being written. */
 .sd-lines { position: absolute; inset-inline: 4.8%; top: 36%; display: grid; gap: 4.4cqw; animation: sd-breathe 1.8s ease-in-out infinite alternate; }
 .sd-lines i { height: 2.2cqw; border-radius: 1cqw; background: currentColor; opacity: 0.14; }
+/* Rows of an outline that is being planned. */
+.sd-wait { animation: sd-breathe 1.8s ease-in-out infinite alternate; }
 @keyframes sd-breathe { to { opacity: 0.45; } }
 
 .sd-list-item:not([data-now]) { content-visibility: auto; contain-intrinsic-size: auto 88px; }

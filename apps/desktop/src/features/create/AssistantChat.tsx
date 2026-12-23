@@ -1,11 +1,10 @@
-import { ArrowRight, Check, CornerUpLeft, Cpu, Feather, FoldVertical, GraduationCap, Languages, Lightbulb, Plus, RotateCcw, Sparkles, SpellCheck, TriangleAlert, UnfoldVertical, WholeWord, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, CornerUpLeft, Feather, FoldVertical, GraduationCap, Languages, Lightbulb, Plus, RotateCcw, Sparkles, SpellCheck, TriangleAlert, UnfoldVertical, WholeWord, X, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { ToolMenu } from "@/components/Menu";
 import { ToolButton } from "@/components/tools";
 import { Button } from "@/components/ui";
-import { useEngine } from "@/features/models/hooks";
+import { ChooseModel, ModelNotice, useModel } from "@/features/models/ChooseModel";
 import { ChangePairs } from "@/features/refine/ChangePairs";
 import { blockLines, blockPairs } from "@/features/refine/lines";
 import type { RefineTarget } from "@/features/refine/target";
@@ -14,7 +13,9 @@ import { useQuickActions, type useProofread, type useRefine } from "@/features/r
 import { cn } from "@/lib/cn";
 import type { Block, DocSettings, Document } from "@/lib/document";
 import { LANGUAGE_NAMES, LANGUAGES } from "@/lib/i18n";
+import { useSeconds } from "@/lib/seconds";
 import { PromptBox } from "./PromptBox";
+import { SourcePicker } from "./SourcePicker";
 import { stepKey, StyleMenu } from "./StyleMenu";
 
 /** How a writing job ended, as the editor page reports it. */
@@ -36,16 +37,9 @@ const plain = (s: string) => s.replace(/[….]+$/u, "");
 const sameWord = (a: string, b: string) => plain(a.trim()).toLocaleLowerCase() === b.toLocaleLowerCase();
 const ICONS: Record<string, LucideIcon> = { shorten: FoldVertical, expand: UnfoldVertical, simplify: Feather, formalize: GraduationCap, add_example: Lightbulb, fix_grammar: WholeWord };
 
-/** Re-renders every second while mounted: the seconds of the live line. */
-function useSeconds(since: number): number {
-  const [, setN] = useState(0);
-  useEffect(() => { const id = window.setInterval(() => setN((x) => x + 1), 1000); return () => window.clearInterval(id); }, []);
-  return Math.max(0, Math.round((Date.now() - since) / 1000));
-}
-
 /** What was done, folded into one line that opens to the list. */
 function Steps({ summary, steps }: { summary: string; steps: string[] }) {
-  if (steps.length < 2) return <p className="text-[12.5px] leading-5 text-muted">{steps[0] ? `${steps[0]}. ` : ""}{summary}</p>;
+  if (steps.length < 2) return <p className="text-[12.5px] leading-5 text-muted">{[steps[0], summary].filter(Boolean).join(". ")}</p>;
   return (
     <details className="group/steps text-[12.5px] leading-5 text-muted">
       <summary className="w-fit cursor-pointer list-none rounded-sm underline decoration-border-strong underline-offset-[3px] hover:text-text [&::-webkit-details-marker]:hidden">{summary}</summary>
@@ -60,7 +54,7 @@ function Working({ label, done, started }: { label: string; done: string[]; star
   const seconds = useSeconds(started);
   return (
     <div className="space-y-1.5">
-      {done.length > 0 && <Steps summary={done.length === 1 ? done[0] ?? "" : t("assistant.stepsDone", { first: done[0], count: done.length - 1 })} steps={done} />}
+      {done.length > 0 && <Steps summary={done.length === 1 ? "" : t("assistant.stepsDone", { first: done[0], count: done.length - 1 })} steps={done} />}
       <p className="flex items-baseline gap-2 text-[14px] leading-[21px]"><span role="status" aria-live="polite" dir="auto" className="min-w-0">{label}</span><span aria-hidden className="shrink-0 text-[12.5px] tabular-nums text-muted">{t("assistant.seconds", { count: seconds })}</span></p>
     </div>
   );
@@ -73,7 +67,7 @@ const card = "rounded-[10px] bg-surface p-3 shadow-[0_0_0_1px_var(--border)]";
 
 /** The presentation's assistant: one conversation for planning, writing, changing and proofreading. Every change is
  *  shown first, on the slide and here as old and new lines, and can be undone after it is accepted. */
-export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = false, activity, locked, rf, pf, autoRequest, onAutoRequestUsed, onOutline, onWrite, onStop, onRestore, onReviewOutline, onSettings, onShow }: {
+export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = false, activity, locked, sources, onSources, rf, pf, autoRequest, onAutoRequestUsed, onOutline, onWrite, onStop, onRestore, onReviewOutline, onSettings, onShow }: {
   ref?: Ref<AssistantHandle>;
   doc: Document;
   /** The current slide, as a refine target. */
@@ -85,6 +79,8 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
   /** The writing job's current message (planning, writing slide n), or null. */
   activity: string | null;
   locked: boolean;
+  /** Documents of the Library that planning and writing take facts from. */
+  sources: string[]; onSources: (ids: string[]) => void;
   rf: ReturnType<typeof useRefine>;
   pf: ReturnType<typeof useProofread>;
   autoRequest: string | null;
@@ -99,10 +95,8 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
   onShow: (sectionId: string) => void;
 }) {
   const { t } = useTranslation("create");
-  const navigate = useNavigate();
   const actions = useQuickActions();
-  const engine = useEngine();
-  const noModel = !!engine.data && !engine.data.model_id && !engine.data.running, loading = noModel && !!engine.data?.loading;
+  const model = useModel(), noModel = model.none;
   const [log, setLog] = useState<Entry[]>([]);
   const [draft, setDraft] = useState("");
   const [controls, setControls] = useState<Controls>(NO_CONTROLS);
@@ -153,7 +147,11 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
   const afterJob = (o: JobOutcome, before: number, kind: "outline" | "write", since: number, again: () => void) => {
     const { steps, seconds } = finished(kind === "outline" ? t("outline.planning") : t("outline.writing"), since);
     const d = o.doc ?? docRef.current; // the page has not re-rendered yet when the job's promise resolves
-    if (o.status === "cancelled") { push({ kind: "reply", text: t("assistant.stopped"), steps, seconds, tone: "note", undoTo: d.version > before ? before : undefined }); return; } // nothing saved: nothing to undo
+    if (o.status === "cancelled") { // the last step was not finished; when nothing was saved there is nothing to undo
+      const some = d.version > before;
+      push({ kind: "reply", text: t(some ? "assistant.stopped" : "assistant.stoppedEarly"), steps: steps.slice(0, -1), seconds: 0, tone: "note", undoTo: some ? before : undefined, again: kind === "outline" ? again : undefined });
+      return;
+    }
     if (o.status === "error") { push({ kind: "reply", text: t("outline.genError", { error: o.error ?? "" }), steps: [], seconds, tone: "error", again }); return; }
     if (kind === "outline") push({ kind: "reply", text: t("assistant.outlineReady", { count: d.sections.length }), steps, seconds, undoTo: before, outline: true });
     else push({ kind: "reply", text: o.failedParts ? t("outline.failed", { count: o.failedParts }) : t("assistant.written", { count: d.sections.length }), steps, seconds, undoTo: before, tone: o.failedParts ? "error" : undefined });
@@ -253,7 +251,7 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
   const lastUndo = log.findLast((e) => e.kind === "reply" && e.undoTo !== undefined)?.id;
   const lastEntry = log.at(-1);
   const empty = log.length === 0 && !busy && !answer && !rf.problem && !pf.problem;
-  const choose = !loading && <Button size="sm" onClick={() => navigate("/models")}>{t("assistant.chooseModel")}</Button>;
+  const choose = !model.loading && <ChooseModel model={model} />;
 
   const issue = (s: Suggestion) => {
     const n = numberOf(s.sectionId), kind = t(`proofread.kind.${s.kind}`);
@@ -318,7 +316,7 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
           </div>
         ) : (
           <div key={e.id} className="space-y-1.5">
-            {e.steps.length > 0 && <Steps summary={t("assistant.doneIn", { count: e.seconds })} steps={e.steps} />}
+            {e.steps.length > 0 && <Steps summary={e.seconds ? t("assistant.doneIn", { count: e.seconds }) : e.steps.length > 1 ? t("assistant.stepsDone", { first: e.steps[0], count: e.steps.length - 1 }) : ""} steps={e.steps} />}
             <p dir="auto" className={cn("[overflow-wrap:anywhere]", e.tone === "error" ? "text-[14px] leading-[21px] text-danger" : e.tone === "note" ? "text-[13px] leading-5 text-muted" : "text-[14px] leading-[21px]")}>{e.text}</p>
             <div className="flex flex-wrap gap-2 empty:hidden">
               {e.outline && e === lastEntry && planned && !reviewing && !busy && <><Button size="sm" onClick={() => void write()}>{t("studio.writeSlides")}</Button><Button size="sm" variant="ghost" onClick={onReviewOutline}>{t("studio.reviewOutline")}</Button></>}
@@ -373,18 +371,15 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
             </div>
           </div>
         ) : !empty && idle && <div role="toolbar" aria-label={t("refine.quick")} className="flex flex-wrap items-center">{quick.map((a) => <ToolButton key={a.key} icon={a.icon} label={a.name} side="top" onClick={a.run} />)}{translateMenu(false)}</div>}
-        {loading && !busy && <p role="status" className="flex items-center gap-2 px-1 text-[13px] leading-[19px] text-muted"><Cpu aria-hidden className="size-4 shrink-0 text-brass-ink" />{t("assistant.modelLoading")}</p>}
-        {noModel && !loading && !busy && (
-          <div role="status" className="flex items-start gap-2.5 rounded-[10px] bg-brass-wash p-3 text-[13px] leading-[19px]"><Cpu aria-hidden className="mt-px size-4 shrink-0 text-brass-ink" /><div className="space-y-2"><p>{t("assistant.noModel")}</p>{choose}</div></div>
-        )}
+        {!busy && !reviewing && <ModelNotice model={model} text={t("assistant.noModel")}><ChooseModel model={model} /></ModelNotice>}
         <PromptBox
           ref={box} value={draft} onChange={setDraft} onSend={send} onStop={stop} busy={busy} disabled={locked || noModel}
           label={written ? t("assistant.placeholderSlide") : t("studio.describeDeck")} sendLabel={t("assistant.send")} stopLabel={t("outline.stop")}
           about={written && (chosen
             ? <span className="inline-flex min-w-0 items-center gap-1 rounded-tool bg-brass-wash ps-2 text-brass-ink"><span className="truncate">{t("assistant.chosenText", { n: slideNumber })}</span><button type="button" aria-label={t("assistant.wholeSlide")} onClick={() => setPart(null)} className="grid size-5 shrink-0 place-items-center rounded-tool hover:text-text"><X aria-hidden className="size-3.5" /></button></span>
             : about && <span className="truncate" dir="auto">{about}</span>)}
-          tools={<StyleMenu controls={controls} onControls={setControls} settings={doc.settings} onSettings={onSettings} written={written} planned={doc.sections.length > 0} disabled={locked}
-            onApply={idle ? () => refine([controls.formality ? t(`refine.formalitySteps.${stepKey(controls.formality)}`) : "", controls.length ? t(`refine.lengthSteps.${stepKey(controls.length)}`) : "", controls.level ? t(`levels.${controls.level}`) : ""].filter(Boolean).join(", "), {}) : null} />}
+          tools={<>{(!written || doc.sections.some((s) => s.status === "outline")) && <SourcePicker compact chosen={sources} onChange={onSources} disabled={locked} />}<StyleMenu controls={controls} onControls={setControls} settings={doc.settings} onSettings={onSettings} written={written} planned={doc.sections.length > 0} disabled={locked}
+            onApply={idle ? () => refine([controls.formality ? t(`refine.formalitySteps.${stepKey(controls.formality)}`) : "", controls.length ? t(`refine.lengthSteps.${stepKey(controls.length)}`) : "", controls.level ? t(`levels.${controls.level}`) : ""].filter(Boolean).join(", "), {}) : null} /></>}
         />
       </div>
     </div>

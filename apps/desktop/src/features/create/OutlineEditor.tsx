@@ -2,18 +2,14 @@ import { Select } from "@/components/Select";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui";
-import { newId, type Section, type SlideLayout } from "@/lib/document";
+import { newId, type Section } from "@/lib/document";
 
-export const LAYOUTS: SlideLayout[] = [
-  "title", "title_bullets", "agenda", "section_header", "two_column", "image_text", "image_full", "gallery", "chart", "table",
-  "big_number", "kpis", "steps", "cards", "timeline", "quote", "statement", "closing",
-];
 const field = "rounded-lg border border-border-strong bg-surface px-2.5 py-1.5 text-sm disabled:opacity-60";
 
-/** The plan before writing: rename, reorder, add or remove parts. Edits flow through the normal autosave path. */
-export function OutlineEditor({ sections, slides, editable, onChange }: {
+/** A document's plan before writing: rename, reorder, add or remove parts. Edits flow through the normal autosave path.
+ *  (A presentation has a page of its own: slides/OutlinePage.) */
+export function OutlineEditor({ sections, editable, onChange }: {
   sections: Section[];
-  slides: boolean;
   editable: boolean;
   onChange: (next: Section[]) => void;
 }) {
@@ -26,7 +22,7 @@ export function OutlineEditor({ sections, slides, editable, onChange }: {
     [next[i], next[j]] = [next[j]!, next[i]!];
     onChange(next);
   };
-  const add = () => onChange([...sections, { id: newId(), title: "", level: 1, layout: slides ? "title_bullets" : null, blocks: [], notes: null, status: "outline", intent: "" }]);
+  const add = () => onChange([...sections, { id: newId(), title: "", level: 1, layout: null, blocks: [], notes: null, status: "outline", intent: "" }]);
   return (
     <div className="space-y-3">
       {sections.length === 0 && <p className="rounded-xl border border-dashed border-border-strong px-4 py-6 text-center text-sm text-muted">{t("outline.empty")}</p>}
@@ -39,19 +35,11 @@ export function OutlineEditor({ sections, slides, editable, onChange }: {
                 <input aria-label={t("outline.sectionTitle")} placeholder={t("outline.sectionTitle")} disabled={!editable} value={s.title} onChange={(e) => patch(s.id, { title: e.target.value })} className={`${field} title-serif w-full text-[1.05rem]`} />
                 <input aria-label={t("outline.intent")} placeholder={t("outline.intent")} disabled={!editable} value={s.intent} onChange={(e) => patch(s.id, { intent: e.target.value })} className={`${field} w-full text-muted`} />
               </div>
-              {slides ? (
-                <Select
-                  aria-label={t("editor.layout")} disabled={!editable} value={s.layout ?? "title_bullets"}
-                  onChange={(layout) => patch(s.id, { layout: layout as SlideLayout })}
-                  options={LAYOUTS.map((l) => ({ value: l as string, label: t(`layouts.${l}`) }))}
-                />
-              ) : (
-                <Select
-                  aria-label={t("outline.level")} disabled={!editable} value={String(s.level)}
-                  onChange={(l) => patch(s.id, { level: Number(l) as 1 | 2 | 3 })}
-                  options={[1, 2, 3].map((l) => ({ value: String(l), label: `H${l}` }))}
-                />
-              )}
+              <Select
+                aria-label={t("outline.level")} disabled={!editable} value={String(s.level)}
+                onChange={(l) => patch(s.id, { level: Number(l) as 1 | 2 | 3 })}
+                options={[1, 2, 3].map((l) => ({ value: String(l), label: `H${l}` }))}
+              />
               <div className="flex">
                 <Button size="icon" variant="ghost" aria-label={`${t("outline.moveUp")}: ${s.title || i + 1}`} disabled={!editable || i === 0} onClick={() => move(i, -1)}><ArrowUp className="size-4" /></Button>
                 <Button size="icon" variant="ghost" aria-label={`${t("outline.moveDown")}: ${s.title || i + 1}`} disabled={!editable || i === sections.length - 1} onClick={() => move(i, 1)}><ArrowDown className="size-4" /></Button>
@@ -61,7 +49,7 @@ export function OutlineEditor({ sections, slides, editable, onChange }: {
           </li>
         ))}
       </ol>
-      <Button variant="secondary" size="sm" disabled={!editable} onClick={add}><Plus className="size-4" aria-hidden />{slides ? t("outline.addSlide") : t("outline.add")}</Button>
+      <Button variant="secondary" size="sm" disabled={!editable} onClick={add}><Plus className="size-4" aria-hidden />{t("outline.add")}</Button>
     </div>
   );
 }

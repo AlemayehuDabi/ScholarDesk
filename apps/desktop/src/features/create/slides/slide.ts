@@ -1,7 +1,12 @@
 import type { Proposal } from "@/features/refine/types";
 import type { TFunction } from "i18next";
-import { newId, type Block, type Section } from "@/lib/document";
+import { newId, type Block, type Section, type SlideLayout } from "@/lib/document";
 import type { TextKind } from "./text";
+
+export const LAYOUTS: SlideLayout[] = [
+  "title", "title_bullets", "agenda", "section_header", "two_column", "image_text", "image_full", "gallery", "chart", "table",
+  "big_number", "kpis", "steps", "cards", "timeline", "quote", "statement", "closing",
+];
 
 export const newSlide = (): Section => ({ id: newId(), title: "", level: 1, layout: "title_bullets", blocks: [], notes: null, status: "outline", intent: "" });
 /** A copy of a slide with fresh ids (section and blocks), since ids must stay unique in a document. */

@@ -2,7 +2,7 @@ import { useRef, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
 import type { SlideLayout } from "@/lib/document";
-import { LAYOUTS } from "../OutlineEditor";
+import { LAYOUTS } from "./slide";
 
 /* Each layout as a sketch on a 64 x 36 sheet: `a` is its strongest part, `m` the rest. */
 const r = (x: number, y: number, w: number, h: number, a = false, round = 1) => <rect key={`${x}-${y}-${w}`} x={x} y={y} width={w} height={h} rx={round} className={a ? "fill-accent" : "fill-muted opacity-45"} />;

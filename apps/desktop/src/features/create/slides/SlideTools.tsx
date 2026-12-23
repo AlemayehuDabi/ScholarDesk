@@ -8,6 +8,7 @@ import { useQuickActions } from "@/features/refine/useRefine";
 import { ToolMenu, type MenuItems } from "@/components/Menu";
 import { ToolButton, ToolSeparator } from "@/components/tools";
 import type { Block, ChartSpec, SlideLayout } from "@/lib/document";
+import { useSeconds } from "@/lib/seconds";
 import type { TableChange } from "./fields";
 import { LayoutPicker } from "./LayoutPicker";
 import { KIND_ICONS, KIND_LABELS, type InsertKind } from "./SlideSlashMenu";
@@ -147,7 +148,9 @@ export function PictureTools({ picture, busy, onReplace, onChange, onDelete }: {
 }
 
 /** The AI is writing: what it is doing, how far it is, and Stop. */
-export function WritingTools({ label, progress, onStop }: { label: string; /** From 0 to 1, or null when nothing says how far it is. */ progress: number | null; onStop: () => void }) {
+const Seconds = ({ since }: { since: number }) => { const { t } = useTranslation("create"); return <span aria-hidden className="shrink-0 text-[12.5px] tabular-nums text-muted">{t("assistant.seconds", { count: useSeconds(since) })}</span>; };
+
+export function WritingTools({ label, progress, since, onStop }: { label: string; /** From 0 to 1, or null when nothing says how far it is. */ progress: number | null; /** Show how long it has been going on. */ since?: number; onStop: () => void }) {
   const { t } = useTranslation("create");
   const turn = 2 * Math.PI * 8, asked = useRef(false);
   const [stopping, setStopping] = useState(false);
@@ -158,6 +161,7 @@ export function WritingTools({ label, progress, onStop }: { label: string; /** F
         <circle cx="10" cy="10" r="8" fill="none" strokeWidth="3" strokeLinecap="round" className="stroke-brass transition-[stroke-dashoffset] duration-500" strokeDasharray={turn} strokeDashoffset={turn * (1 - Math.max(0.04, Math.min(1, progress)))} />
       </svg>}
       <span role="status" aria-live="polite" dir="auto" className="min-w-0 truncate text-[13.5px]">{stopping ? t("slide.stopping") : label}</span>
+      {since !== undefined && <Seconds since={since} />}
       <ToolButton icon={Square} label={t("outline.stop")} showLabel disabled={stopping} className="[&_svg]:size-3 [&_svg]:fill-current shadow-[inset_0_0_0_1px_var(--border-strong)]" onClick={() => { if (asked.current) return; asked.current = true; setStopping(true); onStop(); }} />
     </div>
   );

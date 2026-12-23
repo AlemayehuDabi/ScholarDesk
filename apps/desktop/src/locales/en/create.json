@@ -38,7 +38,6 @@
     "outline": "Outline",
     "design": "Design",
     "template": "Template",
-    "blankDeck": "Start from an empty outline.",
     "privacy": "Written on this computer. Your documents never leave it.",
     "untitledDeck": "Untitled presentation",
     "untitledDoc": "Untitled document",
@@ -49,16 +48,12 @@
     "startBlank": "Or start blank and write it yourself",
     "startWith": "Start with a template",
     "seeAll": "See all",
-    "slides": "{{count}} slides",
     "words": "About {{count}} words",
     "remove": "Remove",
     "noOutline": "No outline yet",
-    "noOutlineDeck": "Describe your idea in the Assistant tab and the outline appears here.",
     "noOutlineDoc": "Describe what you need in the Assistant tab and the sections appear here.",
     "canvas": "Canvas",
     "slideStrip": "Slides",
-    "emptyDeck": "Your slides appear here",
-    "emptyDeckBody": "Describe your idea and pick a theme to begin.",
     "emptyDoc": "Your pages appear here",
     "emptyDocBody": "Pick a template on the left, or just describe what you need.",
     "describeOnLeft": "Describe what it is about on the left.",
@@ -66,7 +61,7 @@
     "describeDoc": "Describe what you need, for example “a lab report on enzyme activity”",
     "working": "Working on it",
     "outlineReady": "Your outline has {{count}} slides",
-    "outlineReadyBody": "Check it in Outline: rename, reorder or remove slides. Then write them.",
+    "outlineReadyBody": "Rename, reorder or remove slides, then write them.",
     "reviewOutline": "Review the outline",
     "writeSlides": "Write the slides",
     "writeRest": "Write the rest",
@@ -78,8 +73,7 @@
       "document1": "A lab report on enzyme activity and temperature",
       "document2": "An essay on whether social media helps democracy",
       "document3": "A one-page CV for a junior data analyst role"
-    },
-    "templatePreviewNote": "{{name}}: {{count}} slides, each with its layout, look and pictures. Describe your topic on the left and they are written for it."
+    }
   },
   "kinds": {
     "document": "Document",
@@ -298,7 +292,15 @@
       "outline": "Planned"
     },
     "failed": "{{count}} part(s) could not be written. Try again.",
-    "genError": "Something went wrong: {{error}}"
+    "genError": "Something went wrong: {{error}}",
+    "check": "Check the outline",
+    "checkHint": "Click any text to change it. Nothing is written yet.",
+    "writeAll": "Write {{count}} slides",
+    "needTitle": "Give this slide a title first.",
+    "open": "Open slide {{n}} to write it yourself",
+    "moveSlide": "Move slide {{n}}",
+    "moveHint": "Drag to move, click for more",
+    "addAfter": "Add a slide below"
   },
   "layouts": {
     "title": "Title",
@@ -684,6 +686,7 @@
     "outlineReady": "The outline has {{count}} slides. Check it, or write the slides now.",
     "written": "Your {{count}} slides are ready. Click a slide to edit it, or tell me what to change.",
     "stopped": "Stopped. What was written so far is kept.",
+    "stoppedEarly": "Stopped. Nothing was changed.",
     "proposal": "Here is the new version. Nothing changes until you accept it.",
     "accept": "Accept",
     "applied": "Applied. You can undo it.",
@@ -708,7 +711,9 @@
     "send": "Send",
     "chosenText": "Chosen text on slide {{n}}",
     "wholeSlide": "Use the whole slide",
-    "modelLoading": "Your model is loading. You can write your message now and send it when the model is ready."
+    "modelLoading": "Your model is loading. You can start as soon as it is ready.",
+    "modelFailed": "The model did not start: {{error}}",
+    "moreModels": "More models…"
   },
   "slide": {
     "saved": "Saved",
@@ -789,7 +794,6 @@
     "crowded": "Too full: exports continue on another slide",
     "layoutOf": "Layout of slide {{n}}",
     "themeOfAll": "Theme of all slides",
-    "outlineHint": "Check the plan: rename, reorder or remove slides. Then write them, or click a slide to write it yourself.",
     "emptyTitle": "How do you want to start?",
     "startAsk": "Ask the assistant",
     "startAskBody": "Describe the topic and it plans the slides.",
@@ -821,5 +825,33 @@
     "ideas": "Wording ideas",
     "stale": "The slides changed since they were checked.",
     "checkAgain": "Check again"
+  },
+  "setup": {
+    "placeholder": "The topic, who it is for, and anything it must cover",
+    "plan": "Plan the outline",
+    "blank": "Start blank",
+    "ideas": "Or try one of these",
+    "examples": "Examples",
+    "fromTemplate": "{{count}}, from the template",
+    "look": "Choose by",
+    "templates": "Templates",
+    "themes": "Themes",
+    "noTemplate": "No template",
+    "noTemplateHint": "The structure follows your topic.",
+    "example": "Example slides",
+    "seeAll": "See all slides",
+    "preview": "Preview the slides",
+    "previewFailed": "The preview could not be drawn. You can start without it.",
+    "looksFailed": "The templates and themes could not be loaded. You can start without them.",
+    "noModel": "Choose a model to plan the outline. You can start blank without one.",
+    "failed": "The presentation could not be created."
+  },
+  "sources": {
+    "add": "Add sources",
+    "count": "Sources: {{count}}",
+    "search": "Search your documents",
+    "all": "Select all",
+    "none": "Clear",
+    "noMatch": "No document has that name."
   }
 }

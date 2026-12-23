@@ -30,6 +30,13 @@ export function drawSlides({ body }: { body: unknown }): unknown {
   };
 }
 
+/** Stands in for `GET /example-slides`: three slides that say which template and theme they show. */
+export function exampleSlides({ url }: { url: URL }): unknown {
+  const q = url.searchParams, theme_id = q.get("theme_id") ?? (q.get("template_id") ? "dark-slides" : "bold-pitch");
+  const sections = ["One", "Two", "Three"].slice(0, Number(q.get("first") ?? 3)).map((x) => ({ id: x, title: `${q.get("template_id") ?? "example"} in ${theme_id}: ${x}`, blocks: [] }));
+  return drawSlides({ body: { sections, ids: sections.map((x) => x.id), theme_id } });
+}
+
 /** What the open slide shows: the drawing, with the text being typed in place of what it covers. */
 export function slideText(): string {
   const canvas = document.querySelector(".sd-canvas");

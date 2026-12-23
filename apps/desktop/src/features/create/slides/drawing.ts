@@ -20,7 +20,7 @@ export function slideKeys(doc: Document, sections: Section[]): string[] {
 
 const fonts = new Map<string, Promise<void>>();
 /** Load the bundled fonts of a deck, so its slides look the same on a computer that does not have them. */
-function loadFonts(list: SlideFont[]): void {
+export function loadFonts(list: SlideFont[]): void {
   if (typeof FontFace === "undefined") return;
   for (const f of list) {
     if (fonts.has(f.file)) continue;

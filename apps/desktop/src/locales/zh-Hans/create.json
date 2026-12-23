@@ -1,6 +1,6 @@
 {
   "hub": {
-    "title": "你要创建什么？",
+    "title": "您要创建什么？",
     "subtitle": "ScholarDesk 可撰写两类作品。选择其一，描述内容，选择模板，然后编辑结果。",
     "carousel": "作品类型",
     "slideLabel": "{{name}}，第 {{n}} 个，共 {{total}} 个",
@@ -14,7 +14,7 @@
       "cta": "新建演示文稿"
     },
     "document": {
-      "body": "报告、论文、简历、信函等，带标题、表格、图表和来自你自己文件的引用。",
+      "body": "报告、论文、简历、信函等，带标题、表格、图表和来自您自己文件的引用。",
       "cta": "新建文档"
     },
     "sample": {
@@ -38,35 +38,30 @@
     "outline": "大纲",
     "design": "设计",
     "template": "模板",
-    "blankDeck": "从空白大纲开始。",
-    "privacy": "在这台电脑上撰写。你的文档绝不会离开它。",
+    "privacy": "在这台电脑上撰写。您的文档绝不会离开它。",
     "untitledDeck": "未命名演示文稿",
     "untitledDoc": "未命名文档",
     "notSaved": "尚未保存",
-    "helloDeck": "你的演示文稿是关于什么的？",
-    "helloDoc": "你需要写什么？",
-    "helloBody": "用一句话描述。你可以选择模板、添加自己的文档作为来源，之后随时修改。",
+    "helloDeck": "您的演示文稿是关于什么的？",
+    "helloDoc": "您需要写什么？",
+    "helloBody": "用一句话描述。您可以选择模板、添加自己的文档作为来源，之后随时修改。",
     "startBlank": "或从空白开始自己写",
     "startWith": "从模板开始",
     "seeAll": "查看全部",
-    "slides": "{{count}} 张幻灯片",
     "words": "约 {{count}} 字",
     "remove": "移除",
     "noOutline": "还没有大纲",
-    "noOutlineDeck": "在“助手”标签中描述你的想法，大纲会显示在这里。",
-    "noOutlineDoc": "在“助手”标签中描述你的需求，章节会显示在这里。",
+    "noOutlineDoc": "在“助手”标签中描述您的需求，章节会显示在这里。",
     "canvas": "画布",
     "slideStrip": "幻灯片",
-    "emptyDeck": "你的幻灯片会显示在这里",
-    "emptyDeckBody": "描述你的想法并选择主题即可开始。",
-    "emptyDoc": "你的页面会显示在这里",
-    "emptyDocBody": "在左侧选择模板，或直接描述你的需求。",
+    "emptyDoc": "您的页面会显示在这里",
+    "emptyDocBody": "在左侧选择模板，或直接描述您的需求。",
     "describeOnLeft": "在左侧描述主题。",
-    "describeDeck": "描述你的想法",
-    "describeDoc": "描述你的需求，例如“一份关于酶活性的实验报告”",
+    "describeDeck": "描述您的想法",
+    "describeDoc": "描述您的需求，例如“一份关于酶活性的实验报告”",
     "working": "正在处理",
-    "outlineReady": "你的大纲有 {{count}} 张幻灯片",
-    "outlineReadyBody": "在“大纲”中检查：重命名、调整顺序或删除幻灯片，然后撰写。",
+    "outlineReady": "您的大纲有 {{count}} 张幻灯片",
+    "outlineReadyBody": "重命名、调整顺序或删除幻灯片，然后撰写内容。",
     "reviewOutline": "查看大纲",
     "writeSlides": "撰写幻灯片",
     "writeRest": "撰写其余部分",
@@ -78,8 +73,7 @@
       "document1": "关于酶活性与温度的实验报告",
       "document2": "关于社交媒体是否有助于民主的论文",
       "document3": "应聘初级数据分析师的一页简历"
-    },
-    "templatePreviewNote": "{{name}}：{{count}} 页幻灯片，每页都有版式、外观和图片。在左侧描述你的主题，内容会据此写成。"
+    }
   },
   "kinds": {
     "document": "文档",
@@ -195,7 +189,7 @@
     },
     "project_pitch": {
       "label": "项目路演",
-      "description": "柔和光晕上的深色卡片，助你打动基金评审或路演现场。"
+      "description": "柔和光晕上的深色卡片，助您打动基金评审或路演现场。"
     },
     "journal_club": {
       "label": "文献研讨会",
@@ -273,7 +267,7 @@
     "dataAs": "插入为",
     "dataFile": "打开 CSV 文件",
     "dataPreview": "幻灯片将是这个样子。",
-    "dataPreviewEmpty": "你的数据会显示在这里的幻灯片上。",
+    "dataPreviewEmpty": "您的数据会显示在这里的幻灯片上。",
     "dataInsertTable": "插入表格",
     "dataInsertChart": "插入图表"
   },
@@ -298,7 +292,15 @@
       "outline": "已规划"
     },
     "failed": "有 {{count}} 个部分未能写成。请重试。",
-    "genError": "出了点问题：{{error}}"
+    "genError": "出了点问题：{{error}}",
+    "check": "检查大纲",
+    "checkHint": "点击任意文字即可修改。目前尚未撰写内容。",
+    "writeAll": "撰写 {{count}} 张幻灯片",
+    "needTitle": "请先为这张幻灯片添加标题。",
+    "open": "打开第 {{n}} 张幻灯片自行撰写",
+    "moveSlide": "移动第 {{n}} 张幻灯片",
+    "moveHint": "拖动以移动，点击查看更多",
+    "addAfter": "在下方添加幻灯片"
   },
   "layouts": {
     "title": "标题",
@@ -684,7 +686,8 @@
     "outlineReady": "大纲共有 {{count}} 张幻灯片。检查一下，或者现在就撰写。",
     "written": "{{count}} 张幻灯片已就绪。点击幻灯片即可编辑，或告诉我要改什么。",
     "stopped": "已停止。已写好的内容会保留。",
-    "proposal": "这是新版本。在你接受之前，什么都不会改变。",
+    "stoppedEarly": "已停止。没有任何更改。",
+    "proposal": "这是新版本。在您接受之前，什么都不会改变。",
     "accept": "接受",
     "applied": "已应用，可以撤销。",
     "discarded": "已放弃，未做任何更改。",
@@ -708,15 +711,17 @@
     "send": "发送",
     "chosenText": "第 {{n}} 张幻灯片上选中的文字",
     "wholeSlide": "使用整张幻灯片",
-    "modelLoading": "模型正在加载。你可以现在就写好消息，等模型就绪后再发送。"
+    "modelLoading": "模型正在加载，就绪后即可开始。",
+    "modelFailed": "模型未能启动：{{error}}",
+    "moreModels": "更多模型…"
   },
   "slide": {
     "saved": "已保存",
     "notSaved": "未保存",
-    "saveFailed": "无法保存你的更改。保存成功之前，更改会保留在这里。",
+    "saveFailed": "无法保存您的更改。保存成功之前，更改会保留在这里。",
     "tryAgain": "重试",
     "notOpened": "无法打开此演示文稿。",
-    "notDrawn": "无法绘制幻灯片。你的文字是安全的。",
+    "notDrawn": "无法绘制幻灯片。您的文字是安全的。",
     "opening": "正在打开演示文稿…",
     "closePanel": "关闭面板",
     "previous": "上一张幻灯片",
@@ -789,8 +794,7 @@
     "crowded": "内容过多：导出时会延续到另一张幻灯片",
     "layoutOf": "第 {{n}} 张幻灯片的版式",
     "themeOfAll": "所有幻灯片的主题",
-    "outlineHint": "检查计划：重命名、调整顺序或移除幻灯片。然后开始撰写，或单击某张幻灯片自己写。",
-    "emptyTitle": "你想怎样开始？",
+    "emptyTitle": "您想怎样开始？",
     "startAsk": "询问助手",
     "startAskBody": "描述主题，助手会规划幻灯片。",
     "startAdd": "添加幻灯片",
@@ -821,5 +825,33 @@
     "ideas": "措辞建议",
     "stale": "检查之后幻灯片已更改。",
     "checkAgain": "重新检查"
+  },
+  "setup": {
+    "placeholder": "主题、受众以及必须涵盖的内容",
+    "plan": "规划大纲",
+    "blank": "从空白开始",
+    "ideas": "或者试试这些主题",
+    "examples": "示例",
+    "fromTemplate": "{{count}} 张，由模板决定",
+    "look": "选择方式",
+    "templates": "模板",
+    "themes": "主题",
+    "noTemplate": "不使用模板",
+    "noTemplateHint": "结构依据您的主题而定。",
+    "example": "示例幻灯片",
+    "seeAll": "查看全部幻灯片",
+    "preview": "预览幻灯片",
+    "previewFailed": "无法显示预览。您也可以直接开始。",
+    "looksFailed": "无法加载模板和主题。您也可以直接开始。",
+    "noModel": "请选择一个 AI 模型来规划大纲。没有模型也可以从空白开始。",
+    "failed": "无法创建演示文稿。"
+  },
+  "sources": {
+    "add": "添加来源",
+    "count": "来源：{{count}}",
+    "search": "搜索您的文档",
+    "all": "全选",
+    "none": "清除",
+    "noMatch": "没有同名文档。"
   }
 }

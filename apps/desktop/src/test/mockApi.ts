@@ -1,6 +1,7 @@
 import { vi } from "vitest";
 import { resetApiClientForTests } from "@/lib/api";
 import { setBackendInfoForTests } from "@/lib/backend";
+import { exampleSlides } from "./drawSlides";
 
 export const SETTINGS = {
   language: "en", theme: "system", text_scale: 1, dyslexia_font: false, online_enabled: true, contact_email: "",
@@ -38,6 +39,7 @@ export function mockApi(overrides: Record<string, Handler> = {}): Mock {
       "GET /api/v1/models/catalog": [MODEL],
       "GET /api/v1/models/installed": [],
       "GET /api/v1/models/engine": { found: true, path: "/x", running: true, model_id: "qwen3-4b-q4km", loading: null, log_tail: "", backends: [] },
+      "GET /api/v1/example-slides": exampleSlides,
       "GET /api/v1/chats": [],
       "GET /api/v1/library": [],
       "GET /api/v1/collections": [],

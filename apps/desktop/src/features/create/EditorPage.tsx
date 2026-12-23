@@ -44,6 +44,7 @@ function OpenWork({ docId }: { docId: string }) {
 
   const { startOutline } = session;
   const used = useCallback(() => { const next = new URLSearchParams(params); next.delete("request"); setParams(next, { replace: true }); }, [params, setParams]);
+  const pickSources = useCallback((ids: string[]) => { const next = new URLSearchParams(params); if (ids.length) next.set("src", ids.join(",")); else next.delete("src"); setParams(next, { replace: true }); }, [params, setParams]);
   // Documents created from the gallery arrive with ?request=… : plan them right away, once. (The slide editor's
   // assistant plans a deck, so that the request shows in the conversation.)
   const started = useRef(false);
@@ -59,7 +60,7 @@ function OpenWork({ docId }: { docId: string }) {
   if (!local) return <div className="p-8 text-muted" role="status">…</div>;
   return (
     <DocumentIdContext.Provider value={docId}>
-      {slides ? <SlideEditor session={session} doc={local} sources={sources} request={request} onRequestUsed={used} /> : <DocumentWorkspace session={session} local={local} />}
+      {slides ? <SlideEditor session={session} doc={local} sources={sources} onSources={pickSources} request={request} onRequestUsed={used} /> : <DocumentWorkspace session={session} local={local} />}
     </DocumentIdContext.Provider>
   );
 }
@@ -173,7 +174,7 @@ function DocumentWorkspace({ session, local }: { session: DocumentSession; local
         {planned ? (
           <div className="mx-auto max-w-3xl space-y-5 px-6 py-8">
             <div><h2 className="title-serif text-[1.5rem]">{t("outline.title")}</h2><p className="mt-1 text-[15px] text-muted">{t("outline.hint")}</p></div>
-            <OutlineEditor sections={local.sections} slides={false} editable={!locked} onChange={(sections) => edit({ ...local, sections })} />
+            <OutlineEditor sections={local.sections} editable={!locked} onChange={(sections) => edit({ ...local, sections })} />
             <Button size="lg" disabled={locked || local.sections.length === 0 || local.sections.some((s) => !s.title.trim())} onClick={() => void startWrite()}>{busy ? t("outline.writing") : t("outline.write")}</Button>
           </div>
         ) : (

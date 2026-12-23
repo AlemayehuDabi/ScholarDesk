@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import re
+import subprocess
+import sys
 from collections.abc import Iterator
 from itertools import combinations
 from pathlib import Path
@@ -491,6 +493,35 @@ def test_slide_fonts_come_from_the_app_and_only_presentations_have_slides(api: T
     assert api.post(f"{A}/documents/{'0' * 32}/slides", json={}).status_code == 404
 
 
+def test_example_slides_show_a_template_or_a_theme_before_anything_is_created(
+    api: TestClient,
+) -> None:
+    def get(**params: object) -> dict[str, Any]:
+        r = api.get(f"{A}/example-slides", params=params)  # type: ignore[arg-type]
+        assert r.status_code == 200, r.text
+        out: dict[str, Any] = r.json()
+        return out
+
+    sizes = {t["id"]: len(t["sections"]) for t in api.get(f"{A}/templates").json()}
+    story = get(template_id="documentary")
+    assert story["theme_id"] == "reel" and len(story["slides"]) == sizes["documentary"]
+    html = "".join(s["html"] for s in story["slides"])
+    assert "After the Flood" in html and 'src="data:image/jpeg' in html  # nothing left to fetch
+    assert "data-ref" not in html and "data-asset" not in html
+    # the same slides in another look, only the first one
+    one = get(template_id="documentary", theme_id="chalk", first=1)
+    assert one["theme_id"] == "chalk" and len(one["slides"]) == 1
+    assert "After the Flood" in one["slides"][0]["html"]
+    # without a template: an example deck in the look a new deck gets, or in the chosen one
+    new = api.post(f"{A}/documents", json={"kind": "slides"}).json()
+    assert get(first=1)["theme_id"] == new["themeId"]
+    assert get(theme_id="atlas")["theme_id"] == "atlas"
+    assert len(api.get(f"{A}/documents").json()) == 1  # only the deck made above
+    assert api.get(f"{A}/example-slides?template_id=nope").status_code == 404
+    assert api.get(f"{A}/example-slides?template_id=lab_report").status_code == 422
+    assert api.get(f"{A}/example-slides?theme_id=nope").status_code in (400, 404, 422)
+
+
 def test_empty_parts_of_a_slide_can_be_clicked_on_the_canvas_and_are_never_exported(
     api: TestClient,
 ) -> None:
@@ -527,3 +558,15 @@ def test_a_bold_start_is_the_big_part_of_a_key_figure_even_when_it_is_a_word() -
     assert split_number("Birds: they fly") == ("", "Birds: they fly")
     assert split_number("120 million people") == ("120", "million people")  # not "120 m"
     assert split_number("5x faster") == ("5x", "faster")
+
+
+def test_themes_are_loaded_once_when_the_first_requests_come_together() -> None:
+    code = """
+from concurrent.futures import ThreadPoolExecutor
+from scholardesk.themes import get_theme
+names = ["atlas", "chalk", "academic", "bold-pitch"] * 4
+with ThreadPoolExecutor(16) as pool:
+    print([t.id for t in pool.map(get_theme, names)] == names)
+"""
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    assert done.stdout.strip() == "True", done.stderr[-600:]
