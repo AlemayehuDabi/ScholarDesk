@@ -24,5 +24,9 @@ test-results/
 # build outputs
 apps/desktop/src-tauri/binaries/*
 !apps/desktop/src-tauri/binaries/.gitkeep
+# The built engine goes in binaries/engine/; the folder itself must exist for the desktop app to compile.
+!apps/desktop/src-tauri/binaries/engine/
+apps/desktop/src-tauri/binaries/engine/*
+!apps/desktop/src-tauri/binaries/engine/.gitkeep
 apps/desktop/src-tauri/gen/
 backend/openapi.json.tmp
