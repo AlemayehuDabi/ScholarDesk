@@ -4,7 +4,7 @@ import type { JSONContent } from "@tiptap/core";
 import { newId, type Block, type Document, type Section } from "@/lib/document";
 
 // -- inline RichText <-> ProseMirror inline nodes -------------------------------------------------------
-const TOKEN = /(\[@cite:[A-Za-z0-9_-]+\]|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g;
+const TOKEN = /(\[@cite:[A-Za-z0-9_-]+\]|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g;
 
 export function richToInline(text: string): JSONContent[] {
   if (!text) return [];
@@ -15,6 +15,7 @@ export function richToInline(text: string): JSONContent[] {
     const at = m.index ?? 0;
     if (at > last) out.push({ type: "text", text: text.slice(last, at) });
     if (tok.startsWith("[@cite:")) out.push({ type: "cite", attrs: { refId: tok.slice(7, -1) } });
+    else if (tok.startsWith("***")) out.push({ type: "text", text: tok.slice(3, -3), marks: [{ type: "bold" }, { type: "italic" }] });
     else if (tok.startsWith("**")) out.push({ type: "text", text: tok.slice(2, -2), marks: [{ type: "bold" }] });
     else if (tok.startsWith("`")) out.push({ type: "text", text: tok.slice(1, -1), marks: [{ type: "code" }] });
     else out.push({ type: "text", text: tok.slice(1, -1), marks: [{ type: "italic" }] });
@@ -31,11 +32,11 @@ export function inlineToRich(nodes: JSONContent[] | undefined): string {
       if (n.type === "hardBreak") return " ";
       const t = n.text ?? "";
       const marks = new Set((n.marks ?? []).map((m) => m.type));
-      if (marks.has("code")) return `\`${t}\``;
-      if (marks.has("bold") && marks.has("italic")) return `***${t}***`;
-      if (marks.has("bold")) return `**${t}**`;
-      if (marks.has("italic")) return `*${t}*`;
-      return t;
+      const sign = marks.has("code") ? "`" : marks.has("bold") && marks.has("italic") ? "***" : marks.has("bold") ? "**" : marks.has("italic") ? "*" : "";
+      if (!sign || !t.trim()) return t;
+      // the signs hug the words: "**two **" would not be read as bold
+      const [, before = "", words = "", after = ""] = /^(\s*)([\s\S]*?)(\s*)$/.exec(t) ?? [];
+      return `${before}${sign}${words}${sign}${after}`;
     })
     .join("");
 }
@@ -96,25 +97,24 @@ export function nodesToBlocks(nodes: JSONContent[], taken: Set<string> = new Set
   return out;
 }
 
-// -- whole sections (slide editor: one editor per slide) ---------------------------------------------------
-export const sectionToContent = (s: Section): JSONContent => ({ type: "doc", content: s.blocks.length ? s.blocks.map(blockToNode) : [{ type: "paragraph" }] });
-export const contentToBlocks = (doc: JSONContent): Block[] => nodesToBlocks(doc.content ?? []);
-
 // -- whole documents (document editor: sections are `sectionTitle` nodes followed by their blocks) -----------
+const line = (): JSONContent => ({ type: "paragraph", attrs: { blockId: newId() } });
+const isEmpty = (b: Block | undefined): boolean => b?.type === "paragraph" && !b.text;
+
+/** Every document starts with a section title. A section that is not written yet gets an empty line to write on. */
 export function docToContent(doc: Document): JSONContent {
-  const content: JSONContent[] = [];
-  for (const s of doc.sections) {
-    content.push({ type: "sectionTitle", attrs: { sectionId: s.id, level: s.level, status: s.status }, content: s.title ? [{ type: "text", text: s.title }] : [] });
-    content.push(...s.blocks.map(blockToNode));
-  }
-  return { type: "doc", content: content.length ? content : [{ type: "sectionTitle", attrs: { sectionId: newId(), level: 1, status: "outline" } }] };
+  const content = doc.sections.flatMap((s): JSONContent[] => [
+    { type: "sectionTitle", attrs: { sectionId: s.id, level: s.level }, content: richToInline(s.title) },
+    ...(s.blocks.length || s.status === "done" ? s.blocks.map(blockToNode) : [line()]),
+  ]);
+  return { type: "doc", content: content.length ? content : [{ type: "sectionTitle", attrs: { sectionId: newId(), level: 1 } }, line()] };
 }
 
 export function contentToSections(content: JSONContent, prev: Document): Section[] {
   const prevById = new Map(prev.sections.map((s) => [s.id, s]));
   const sections: Section[] = [];
   const takenSections = new Set<string>();
-  const takenBlocks = new Set<string>();
+  const takenBlocks = new Set<string>(), known = new Set(prev.sections.flatMap((s) => s.blocks.map((b) => b.id)));
   let current: Section | null = null;
   for (const n of content.content ?? []) {
     if (n.type === "sectionTitle") {
@@ -135,22 +135,25 @@ export function contentToSections(content: JSONContent, prev: Document): Section
       current.blocks.push(...nodesToBlocks([n], takenBlocks));
     }
   }
+  // empty lines at the end of a section are where the caret was, not text: a planned section stays planned
+  for (const s of sections) while (isEmpty(s.blocks.at(-1)) && !known.has(s.blocks.at(-1)!.id)) s.blocks.pop();
   return sections.map((s) => ({ ...s, status: s.blocks.length ? "done" : (prevById.get(s.id)?.status ?? "outline") }));
 }
 
-export function emptyBlock(type: Block["type"]): Block {
+/** A new block, ready to be filled in. A chart starts with numbers, so that there is something to see. */
+export function emptyBlock(type: Block["type"], name: (kind: "category" | "series", n: number) => string = (_, n) => String(n)): Block {
   const id = newId();
   switch (type) {
     case "paragraph": return { id, type, text: "" };
     case "heading": return { id, type, level: 2, text: "" };
     case "bullets": return { id, type, ordered: false, items: [""] };
     case "quote": return { id, type, text: "", source: null };
-    case "table": return { id, type, caption: null, header: ["Column 1", "Column 2"], rows: [["", ""]] };
-    case "chart": return { id, type, caption: null, chart: { type: "bar", categories: ["A", "B"], series: [{ name: "Series 1", values: [1, 2] }] } };
+    case "table": return { id, type, caption: null, header: ["", "", ""], rows: [["", "", ""], ["", "", ""]] };
+    case "chart": return { id, type, caption: null, chart: { type: "bar", categories: [1, 2, 3].map((n) => name("category", n)), series: [{ name: name("series", 1), values: [3, 5, 4] }] } };
     case "diagram": return { id, type, caption: null, mermaid: "graph TD;\n  A-->B;" };
     case "image": return { id, type, assetId: "", caption: null, alt: "" };
     case "callout": return { id, type, variant: "info", text: "" };
-    case "equation": return { id, type, latex: "E = mc^2" };
+    case "equation": return { id, type, latex: "" };
     case "page_break": return { id, type };
   }
 }

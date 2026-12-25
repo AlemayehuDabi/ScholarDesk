@@ -15,6 +15,7 @@ from typing import Any, Protocol
 
 from scholardesk import errors
 from scholardesk.errors import UserError
+from scholardesk.llm.client import Cancelled
 from scholardesk.storage.db import Database
 
 EVENT_KINDS = ("progress", "token", "op", "done", "error")
@@ -125,7 +126,7 @@ class JobManager:
         self._persist(job)
         try:
             result = fn(ctx)
-        except JobCancelled:
+        except (JobCancelled, Cancelled):  # stopped between steps, or while the model was answering
             self._finish(job, "cancelled")
         except Exception as exc:  # noqa: BLE001 - job boundary: report everything
             job.error = (

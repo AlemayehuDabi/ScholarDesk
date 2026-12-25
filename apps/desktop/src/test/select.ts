@@ -14,3 +14,9 @@ export async function pickOption(user: UserEvent, trigger: HTMLElement, value: s
   });
   await user.click(option!);
 }
+
+/** Open an Astryx menu by its trigger's name and choose the radio row named `item`. */
+export async function pickMenuItem(user: UserEvent, trigger: RegExp | string, item: string): Promise<void> {
+  await user.click(screen.getByRole("button", { name: trigger }));
+  await user.click(await screen.findByRole("menuitemradio", { name: item }));
+}

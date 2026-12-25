@@ -49,6 +49,54 @@
   line-height: 1.2;
   letter-spacing: -0.012em;
 }
+/* A section's label: small capitals in mono, an optional chapter number in brass before it. */
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.9em;
+  margin-bottom: 22px;
+  font: 500 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.eyebrow b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-brass-ink);
+}
+.eyebrow b::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+.cloth .eyebrow {
+  color: var(--color-cloth-muted);
+}
+/* Foil is for bookcloth only: brass-bright fails contrast on paper. */
+.cloth .eyebrow b,
+.cloth .eyebrow-foil {
+  color: var(--color-brass-bright);
+}
+.stack > .eyebrow {
+  margin-bottom: 0;
+}
+/* Spaced capitals mean nothing in these scripts (Arabic already drops all tracking),
+   and their letters need a larger size than Latin small capitals to stay readable. */
+:is(:lang(zh), :lang(ja), :lang(ko), :lang(hi))
+  :is(.eyebrow, .data-table thead th, .versus thead th, .site-footer h4, .footer-bottom) {
+  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
+}
+:lang(ar) :is(.eyebrow, .data-table thead th, .versus thead th, .site-footer h4, .footer-bottom) {
+  font-size: 0.875rem;
+}
 .lead {
   font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
   line-height: 1.52;
@@ -387,7 +435,7 @@ button.chip:hover {
   letter-spacing: -0.008em;
 }
 .faq summary .icon {
-  color: var(--color-brass);
+  color: var(--color-brass-ink);
   transition: transform 0.25s var(--ease-page);
 }
 .faq details[open] summary .icon {
@@ -427,7 +475,9 @@ button.chip:hover {
 .data-table thead th {
   border: 0;
   color: var(--color-muted);
-  font-size: 0.9375rem;
+  font: 500 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   padding-top: 0;
 }
 .data-table tr:last-child > * {

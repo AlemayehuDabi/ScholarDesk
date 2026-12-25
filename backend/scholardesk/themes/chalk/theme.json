@@ -1,0 +1,88 @@
+{
+  "id": "chalk",
+  "name": "Chalk",
+  "description": "A dark green board with chalk-yellow highlights.",
+  "bestFor": "Lectures",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#1d2a29",
+    "text": "#eef0e6",
+    "muted": "#a3b5ac",
+    "accent": "#f3d36b",
+    "accent2": "#7fd1c1",
+    "heading": "#ffffff",
+    "rule": "#4b5653",
+    "tableHeader": "#f3d36b",
+    "tableHeaderText": "#111111",
+    "tableStripe": "#323e3c",
+    "codeBg": "#2c3836",
+    "callout": {
+      "info": "#1e3140",
+      "warning": "#342a29",
+      "tip": "#1c392d"
+    },
+    "chart": [
+      "#f3d36b",
+      "#7fd1c1",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#1d2a29",
+    "text": "#eef0e6",
+    "title": "#ffffff",
+    "accent": "#f3d36b",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#263735",
+    "decorColor": "#7fd1c1",
+    "decor": "none",
+    "kicker": true,
+    "titleRule": true,
+    "radius": 10,
+    "cardStyle": "outline"
+  }
+}

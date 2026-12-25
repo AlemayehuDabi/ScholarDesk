@@ -1,6 +1,8 @@
 /** Document JSON (IMPLEMENTATION §4.1). The backend model is the source of truth; these mirror it. */
 export type DocKind = "report" | "essay" | "slides" | "cv" | "letter" | "notes" | "lesson_plan" | "proposal" | "minutes" | "custom";
-export type SlideLayout = "title" | "title_bullets" | "two_column" | "image_text" | "chart" | "quote" | "section_header" | "table";
+export type SlideLayout = "title" | "title_bullets" | "two_column" | "image_text" | "chart" | "quote" | "section_header" | "table"
+  // D-024: template layouts; their content is read from ordinary blocks ("**Head**: body" items, a heading for a big number)
+  | "agenda" | "statement" | "big_number" | "kpis" | "steps" | "cards" | "timeline" | "image_full" | "gallery" | "closing";
 export type SectionStatus = "outline" | "generating" | "done";
 
 export interface ChartSpec {
@@ -129,7 +131,8 @@ export function diffDocument(prev: Document, next: Document): DocOp[] {
       ops.push({ op: "move_section", sectionId: s.id, toIndex: i });
     }
   });
-  if (prev.title !== next.title) ops.push({ op: "set_meta", patch: { title: next.title } });
+  const meta = { ...(prev.title !== next.title && { title: next.title }), ...(!same(prev.authors ?? [], next.authors ?? []) && { authors: next.authors ?? [] }) };
+  if (Object.keys(meta).length) ops.push({ op: "set_meta", patch: meta });
   return ops;
 }
 

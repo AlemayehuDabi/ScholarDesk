@@ -1,7 +1,6 @@
 {
   "app": {
-    "name": "ScholarDesk",
-    "tagline": "Atelier d'étude et d'écriture privé et hors ligne"
+    "name": "ScholarDesk"
   },
   "nav": {
     "home": "Accueil",
@@ -13,8 +12,13 @@
     "packs": "Packs de connaissances",
     "settings": "Paramètres",
     "chat": "Discussion",
-    "recent": "Récents",
-    "system": "Sur cet ordinateur"
+    "system": "Sur cet ordinateur",
+    "search": "Rechercher",
+    "newChat": "Nouvelle discussion",
+    "recentIn": "Récents dans {{area}}",
+    "menu": "Menu",
+    "collapse": "Réduire le menu",
+    "expand": "Développer le menu"
   },
   "actions": {
     "commandPalette": "Rechercher une action…",
@@ -30,7 +34,9 @@
     "redo": "Rétablir",
     "send": "Envoyer",
     "back": "Retour",
-    "next": "Suivant"
+    "next": "Suivant",
+    "more": "Plus",
+    "clear": "Effacer"
   },
   "status": {
     "backendOk": "Moteur prêt",
@@ -38,7 +44,13 @@
     "connecting": "Démarrage du moteur…",
     "offline": "Mode hors ligne",
     "online": "Recherche en ligne activée",
-    "private": "Rien ne quitte cet ordinateur"
+    "private": "Rien ne quitte cet ordinateur",
+    "onlineShort": "En ligne",
+    "seconds": "{{count}} s",
+    "offlineShort": "Hors ligne",
+    "noConnection": "Pas d'internet",
+    "noConnectionHelp": "La recherche en ligne est activée, mais cet ordinateur n'a pas de connexion internet.",
+    "downHelp": "Le moteur sur cet ordinateur ne répond pas. Si cela dure, fermez ScholarDesk puis rouvrez-le."
   },
   "settings": {
     "title": "Paramètres",
@@ -50,63 +62,97 @@
     "textSize": "Taille du texte",
     "dyslexiaFont": "Police adaptée à la dyslexie",
     "online": "Recherche en ligne",
-    "onlineHelp": "Désactivée par défaut. Seules les requêtes de recherche sortent ; vos documents ne quittent jamais cet appareil.",
+    "onlineHelp": "Seuls vos mots de recherche et les titres ou DOI des articles que vous cherchez sont envoyés. Vos documents ne quittent jamais cet ordinateur.",
     "contactEmail": "Adresse e-mail de contact (facultatif)",
-    "contactEmailHelp": "Certaines bases gratuites demandent une adresse de contact pour vous joindre si un programme se comporte mal. Elle n’est envoyée que si la recherche en ligne est activée."
+    "contactEmailHelp": "Envoyée avec les recherches, pour qu’une base gratuite puisse vous joindre en cas de problème. Nécessaire pour les PDF gratuits d’Unpaywall."
   },
   "home": {
-    "welcome": "Sur quoi travaillez-vous aujourd'hui ?",
     "recentTitle": "Reprendre là où vous en étiez",
-    "startTitle": "Commencer quelque chose",
+    "startTitle": "Commencer quelque chose de nouveau",
     "todayTitle": "Aujourd'hui",
     "studyDashboard": "Tableau d'étude",
-    "cardsDue": "cartes à réviser",
-    "dueHint": "Une courte séance les garde en mémoire.",
     "noneDue": "Rien à réviser aujourd'hui.",
     "startReview": "Commencer la révision",
-    "streak": "{{count}} jours d'étude de suite",
     "greeting": {
       "morning": "Bonjour.",
       "afternoon": "Bon après-midi.",
       "evening": "Bonsoir."
     },
     "askLabel": "Interroger votre bibliothèque",
-    "askPlaceholder": "Posez une question sur vos documents…",
-    "askHint": "Les réponses citent la page d'où elles viennent.",
+    "askPlaceholder": "Posez une question à vos documents…",
+    "askHint": "Les réponses viennent de vos documents et indiquent la page d'origine.",
     "ask": "Demander",
     "suggestions": "Questions suggérées",
     "chatRow": "Discussion",
-    "tileDocTitle": "Rédiger un document",
-    "tileDocBody": "Rapport, dissertation ou chapitre de thèse à partir d'une consigne",
-    "tileSlidesTitle": "Diaporama depuis un PDF",
-    "tileSlidesBody": "Transformez un chapitre en diaporama avec notes de l'orateur",
+    "tileDocTitle": "Nouveau document",
+    "tileSlidesTitle": "Nouvelle présentation",
     "tileCardsTitle": "Créer des cartes",
-    "tileCardsBody": "À partir d'un document, d'un chapitre ou de vos surlignages",
     "tileMatrixTitle": "Comparer des articles",
-    "tileMatrixBody": "Construisez une matrice de littérature sur plusieurs articles",
-    "weakest": "Sujet le plus faible : {{topic}}",
-    "lastWeek": "7 derniers jours"
+    "lastWeek": "Révisions des 7 derniers jours",
+    "noModel": "Aucun modèle n'est actif : les questions ne peuvent pas encore recevoir de réponse.",
+    "recentLoading": "Chargement de vos travaux récents",
+    "recentFailed": "Une partie de vos travaux récents n'a pas pu être chargée.",
+    "todayLoading": "Chargement de la révision du jour",
+    "todayFailed": "Votre aperçu d'étude n'a pas pu être chargé.",
+    "due_zero": "{{count}} cartes à réviser",
+    "due_one": "{{count}} carte à réviser",
+    "due_two": "2 cartes à réviser",
+    "due_few": "{{count}} cartes à réviser",
+    "due_many": "{{count}} cartes à réviser",
+    "due_other": "{{count}} cartes à réviser",
+    "startsWith_zero": "Commence par « {{deck}} », {{count}} cartes.",
+    "startsWith_one": "Commence par « {{deck}} », {{count}} carte.",
+    "startsWith_two": "Commence par « {{deck}} », 2 cartes.",
+    "startsWith_few": "Commence par « {{deck}} », {{count}} cartes.",
+    "startsWith_many": "Commence par « {{deck}} », {{count}} cartes.",
+    "startsWith_other": "Commence par « {{deck}} », {{count}} cartes.",
+    "reviewed_zero": "Vous avez fait {{count}} révisions aujourd'hui.",
+    "reviewed_one": "Vous avez fait {{count}} révision aujourd'hui.",
+    "reviewed_two": "Vous avez fait 2 révisions aujourd'hui.",
+    "reviewed_few": "Vous avez fait {{count}} révisions aujourd'hui.",
+    "reviewed_many": "Vous avez fait {{count}} révisions aujourd'hui.",
+    "reviewed_other": "Vous avez fait {{count}} révisions aujourd'hui.",
+    "noCards": "Aucune carte pour l'instant.",
+    "makeCards": "Créer des cartes à partir de vos documents",
+    "weakTopic": "Sujet le plus faible",
+    "average": "Score moyen",
+    "noReviews": "Aucune révision ces 7 derniers jours.",
+    "streak_zero": "Vous avez étudié {{count}} jours de suite.",
+    "streak_one": "Vous avez étudié {{count}} jour de suite.",
+    "streak_two": "Vous avez étudié 2 jours de suite.",
+    "streak_few": "Vous avez étudié {{count}} jours de suite.",
+    "streak_many": "Vous avez étudié {{count}} jours de suite.",
+    "streak_other": "Vous avez étudié {{count}} jours de suite.",
+    "firstTitle": "Pour commencer",
+    "firstDocs": "Ajoutez vos documents",
+    "firstDocsBody": "PDF, fichiers Word, diapositives ou photos de pages. Les réponses et les cartes en sont tirées.",
+    "firstDocsAction": "Ajouter des documents",
+    "firstModel": "Choisissez un modèle",
+    "firstModelBody": "Il fonctionne sur cet ordinateur et rédige les réponses.",
+    "firstModelAction": "Ouvrir les modèles",
+    "firstModelDone": "Un modèle est prêt.",
+    "firstDone": "Fait",
+    "recentEmpty": "Vos présentations, documents et discussions apparaissent ici."
   },
   "errors": {
     "generic": "Une erreur s'est produite.",
-    "notFound": "Page introuvable"
+    "notFound": "Page introuvable",
+    "load": "Impossible de charger cet élément.",
+    "notFoundHelp": "La page a peut-être été déplacée ou supprimée.",
+    "goHome": "Aller à l’accueil"
   },
   "palette": {
-    "title": "Palette de commandes",
-    "placeholder": "Saisissez une commande…",
-    "empty": "Aucune action correspondante",
+    "title": "Trouver une page ou une action",
+    "placeholder": "Trouver une page ou une action…",
+    "empty": "Rien ne correspond à « {{query}} ».",
     "groups": {
       "navigate": "Aller à",
       "view": "Affichage",
       "chat": "Discussion",
       "language": "Langue"
     },
-    "toggleTheme": "Basculer le mode sombre",
-    "toggleSidebar": "Afficher/masquer la barre latérale",
-    "toggleRightPanel": "Afficher/masquer le panneau latéral",
+    "toggleRightPanel": "Afficher ou masquer le panneau latéral",
     "newChat": "Nouvelle discussion",
-    "goTo": "Aller à {{page}}",
-    "switchTo": "Changer la langue en {{language}}",
     "lang": {
       "en": "Changer la langue en English",
       "fr": "Changer la langue en Français",
@@ -120,6 +166,11 @@
       "ko": "Changer la langue en 한국어",
       "zh-Hans": "Changer la langue en 简体中文",
       "ja": "Changer la langue en 日本語"
-    }
+    },
+    "emptyHint": "Cette recherche trouve des pages et des actions. Pour chercher dans vos documents, ouvrez la Bibliothèque.",
+    "darkTheme": "Passer au thème sombre",
+    "lightTheme": "Passer au thème clair",
+    "openMenu": "Ouvrir le menu",
+    "current": "Utilisée"
   }
 }

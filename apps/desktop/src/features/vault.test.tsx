@@ -31,11 +31,34 @@ describe("app lock", () => {
     await user.type(screen.getByLabelText("Passphrase"), "wrong");
     await user.click(screen.getByRole("button", { name: "Unlock" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("not right");
-    await user.clear(screen.getByLabelText("Passphrase"));
+    const field = screen.getByLabelText("Passphrase");
+    expect(field).toHaveValue("wrong"); // what was typed stays, with the keyboard still in it
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    await user.click(screen.getByRole("button", { name: "Show passphrase" }));
+    expect(field).toHaveAttribute("type", "text");
+    await user.clear(field);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     await user.type(screen.getByLabelText("Passphrase"), "right pass");
     await user.click(screen.getByRole("button", { name: "Unlock" }));
     await waitFor(() => expect(screen.queryByRole("heading", { name: "ScholarDesk is locked" })).not.toBeInTheDocument());
     expect(mock.calls.filter((c) => c.path === "/api/v1/vault/unlock").length).toBe(2);
+  });
+
+  it("says when the engine does not answer and can be tried again", async () => {
+    mockApi({ "GET /api/v1/vault/status": ST({ locked: true }), "POST /api/v1/vault/unlock": () => { throw new TypeError("Failed to fetch"); } });
+    renderUi(<Gate />);
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText("Passphrase"), "right pass{Enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("is not answering");
+    expect(screen.getByRole("button", { name: "Unlock" })).toBeEnabled();
+  });
+
+  it("says it in words when the refusal is not a sentence", async () => {
+    mockApi({ "GET /api/v1/vault/status": ST({ locked: true }), "POST /api/v1/vault/unlock": () => new Response(JSON.stringify({ detail: [{ msg: "too long" }] }), { status: 422, headers: { "content-type": "application/json" } }) });
+    renderUi(<Gate />);
+    await userEvent.setup().type(await screen.findByLabelText("Passphrase"), "right pass{Enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not unlock. Try again.");
   });
 
   it("locks by itself after the idle time", async () => {

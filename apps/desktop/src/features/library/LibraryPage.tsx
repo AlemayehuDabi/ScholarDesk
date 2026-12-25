@@ -1,215 +1,255 @@
-import { useQuery } from "@tanstack/react-query";
-import { FolderPlus, Library, Search, Trash2, Upload } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Plus, X } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { Badge, Button, Card, PageHeader, ProgressBar } from "@/components/ui";
+import { SearchBox } from "@/components/fields";
+import { FileGlyph } from "@/components/FileGlyph";
+import { Empty, Failed, Loading, Page, PageBar, useConfirm, Working } from "@/components/page";
+import { Notice, Tip, ToolButton } from "@/components/tools";
+import { Button } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
-import { cn } from "@/lib/cn";
-import { useJob } from "@/lib/jobs";
-import { streamJob } from "@/lib/sse";
-import { uploadFile } from "@/lib/upload";
-import { useCollections, useDocs, useEmbeddingStatus, useRefreshLibrary, useSupported, type DocRow } from "./hooks";
+import { useWidth } from "@/lib/width";
+import { isolate } from "@/lib/bidi";
+import { NARROW, useUi } from "@/stores/ui";
+import { CollectionMenu, Collections, NewCollection } from "./Collections";
+import { DocList, type DocActions } from "./DocList";
+import { useCollections, useDocs, useRefreshLibrary, useSupported, type Collection, type DocRow } from "./hooks";
+import { Results } from "./Results";
+import { SearchModel } from "./SearchModel";
+import { list, listed, shorten } from "./text";
+import { addFiles, forget, letGo, place, readAgain, resume, useWork, type Incoming, type LeftOut } from "./work";
 
-interface SearchHit { chunkId: string; docId: string; title: string; page: number | null; slide: number | null; heading: string; text: string }
+/** The width the page has at the person's text size. The app's menu takes 240px, or 60. */
+function useSpace(): number {
+  const open = useUi((s) => s.sidebarOpen), scale = useUi((s) => s.textScale), width = useWidth();
+  return width / scale - (open && width >= NARROW ? 240 : 60);
+}
 
+const sought = (query: string) => (query.trim().length > 1 ? query.trim() : "");
+/** What is looked for: a moment after the last letter, and nothing at once when the field is emptied. */
+function useSought(): string {
+  const [q, setQ] = useState(() => sought(useWork.getState().query));
+  useEffect(() => {
+    let id: ReturnType<typeof setTimeout> | undefined;
+    const stop = useWork.subscribe(({ query }, was) => {
+      if (query === was.query) return;
+      clearTimeout(id);
+      if (sought(query)) id = setTimeout(() => setQ(sought(query)), 300); else setQ("");
+    });
+    return () => { stop(); clearTimeout(id); };
+  }, []);
+  return q;
+}
+const search = (query: string) => useWork.setState({ query });
+
+/** The field alone follows the letters, so typing does not draw the rows and collections again. */
+const Find = ({ label, hint }: { label: string; hint?: string }) => <SearchBox label={label} placeholder={hint} value={useWork((s) => s.query)} onChange={search} className="w-[clamp(9rem,100vw_-_40rem,20rem)] [&_input]:text-ellipsis" />;
+
+/** The files of a drop. A folder comes as an odd empty file, so the browser is asked what each thing is. */
+const dropped = (of: DataTransfer): Incoming[] => {
+  const entries = [...(of.items ?? [])].filter((i) => i.kind === "file").map((i) => i.webkitGetAsEntry?.()?.isDirectory);
+  return [...of.files].map((file, i) => ({ file, folder: !!entries[i] }));
+};
+
+/** What did not go in: one sentence for each reason, however many files there were. It stays until it is closed. */
+function LeftOuts({ files, reads, onRetry }: { files: LeftOut[]; reads: string; onRetry: (again: LeftOut[]) => void }) {
+  const { t, i18n } = useTranslation("library");
+  const of = (why: LeftOut["why"]) => files.filter((x) => x.why === why);
+  /** "a.pdf, b.pdf, c.pdf and 7 more". */
+  const names = (some: LeftOut[]) => { const few = some.length > 4 ? some.slice(0, 3) : some, rest = some.length - few.length; return [...few.map((x) => isolate(shorten(x.name))), ...(rest ? [t("left.more", { n: rest })] : [])]; };
+  const out = (some: LeftOut[]) => t("left.out", { names: list(names(some), i18n.language) });
+  const close = (gone: LeftOut[]) => useWork.setState((s) => ({ leftOut: s.leftOut.filter((x) => !gone.includes(x)) }));
+  const x = (gone: LeftOut[]) => <span className="flex self-start"><ToolButton icon={X} label={t("common:actions.close")} onClick={() => close(gone)} /></span>;
+  const kinds = of("kind"), folders = of("folder"), there = of("there"), trouble = of("trouble"), calm = [...kinds, ...folders, ...there], into = there[0]?.into;
+  let n = 0; // which of the names a part is
+  return (
+    <>
+      {trouble.length > 0 && (
+        <Notice tone="danger" action={<><Button size="sm" variant="secondary" onClick={() => { close(trouble); onRetry(trouble); }}>{t("common:actions.retry")}</Button>{x(trouble)}</>}>
+          <span className="[overflow-wrap:anywhere]">{out(trouble)} {trouble[0]!.reason ?? t("left.noAnswer")}</span>
+        </Notice>
+      )}
+      {calm.length > 0 && (
+        <Notice action={x(calm)}>
+          <span className="block space-y-1 [overflow-wrap:anywhere]">
+            {kinds.length > 0 && <span className="block">{out(kinds)} {reads}</span>}
+            {folders.length > 0 && <span className="block">{out(folders)} {t("left.folders")}</span>}
+            {there.length > 0 && (
+              <span className="block">{into ? t("left.thereIn", { name: isolate(into.name) }) : t("left.there")} {listed(names(there), i18n.language).map((p, i) => {
+                const id = p.type === "element" ? there[n++]?.docId : undefined, last = p.type === "element" && there.length > 4 && n === 4; // "7 more" leads nowhere
+                return id && !last ? <Link key={i} to={`/reader/${id}`} className="underline decoration-brass underline-offset-[3px]">{p.value}</Link> : p.value;
+              })}</span>
+            )}
+          </span>
+        </Notice>
+      )}
+    </>
+  );
+}
+
+/** The files on their way in. Said only when it takes more than a moment, so one small file does not make the page jump. */
+function Adding() {
+  const { t } = useTranslation("library");
+  const adding = useWork((s) => s.adding), busy = !!adding, [late, setLate] = useState(false);
+  useEffect(() => { if (!busy) return; const id = setTimeout(() => setLate(true), 400); return () => { clearTimeout(id); setLate(false); }; }, [busy]);
+  if (!adding || !late) return null;
+  const { n, of, name } = adding;
+  return <Working className="border-b border-border px-(--edge) pb-3 pt-2" label={of > 1 ? t("addingOf", { n, of, name: isolate(shorten(name)) }) : t("adding", { name: isolate(shorten(name)) })} value={(n - 0.5) / of} />;
+}
+
+/** The library: what the person has, newest first, by collection. Adding, searching and what goes on in the background
+ *  stand around the documents and never push them away. */
 export function LibraryPage() {
   const { t } = useTranslation("library");
-  const navigate = useNavigate();
-  const [collectionId, setCollectionId] = useState<string | null>(null);
-  const docs = useDocs(collectionId);
-  const collections = useCollections();
-  const supported = useSupported();
-  const embedding = useEmbeddingStatus();
-  const refresh = useRefreshLibrary();
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [progress, setProgress] = useState<Record<string, { p: number; m: string }>>({});
-  const [notice, setNotice] = useState<string | null>(null);
-  const [dragging, setDragging] = useState(false);
-  const [newName, setNewName] = useState("");
-  const [query, setQuery] = useState("");
-  const embedJob = useJob();
+  const navigate = useNavigate(), qc = useQueryClient(), refresh = useRefreshLibrary(), space = useSpace();
+  const room = space >= 740; // for the collections beside the documents: any window at normal text size
+  const collection = useWork((s) => s.collection), leftOut = useWork((s) => s.leftOut), q = useSought();
+  const all = useDocs(null), collections = useCollections(), supported = useSupported();
+  const open = collections.data?.find((c) => c.id === collection) ?? null;
+  const here = collections.isSuccess && !open ? null : collection; // it may have been deleted since
+  const docs = useDocs(here), rows = docs.data, nothing = all.data?.length === 0;
+  const [naming, setNaming] = useState(false);
+  const [leaving, setLeaving] = useState<string | null>(null); // the document being deleted
+  const [trouble, setTrouble] = useState<ReactNode>(null);
+  const [ask, asking] = useConfirm();
+  const files = useRef<HTMLInputElement>(null), page = useRef<HTMLDivElement>(null), scroller = useRef<HTMLDivElement>(null);
 
-  const addFiles = async (files: FileList | File[]) => {
-    for (const file of Array.from(files)) {
+  const searching = !!q && !nothing;
+  const go = (id: string | null) => { useWork.setState({ collection: id }); setTrouble(null); };
+
+  // back at the place the list was left at, once its rows are there; another collection or search starts at the top
+  const shown = searching ? `?${q}` : (here ?? ""), last = useRef(shown), loaded = !!rows;
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!el || !loaded) return;
+    if (last.current !== shown) place.top = 0;
+    last.current = shown;
+    el.scrollTop = place.top;
+  }, [shown, loaded]);
+
+  useLayoutEffect(() => resume(refresh), [refresh]); // before the first rows are drawn
+
+  const add = useCallback((some: Incoming[], into: Pick<Collection, "id" | "name"> | null, again?: boolean) => {
+    if (some.length === 0) return;
+    search(""); // the list is where they appear, at its top
+    scroller.current?.scrollTo?.({ top: 0 });
+    void addFiles(some, into, supported.data?.extensions, refresh, again);
+  }, [refresh, supported.data]);
+
+  const row = (id: string | undefined) => page.current?.querySelector<HTMLElement>(`[data-doc="${id}"]`)?.querySelector<HTMLElement>("a, button");
+  const on = useMemo<DocActions>(() => ({
+    onAsk: (d) => navigate(`/chat?mode=qa&doc=${d.id}`),
+    onRetry: (d) => { setTrouble(null); readAgain(d.id, refresh).catch(() => setTrouble(t("retryFailed", { name: isolate(d.title) }))); },
+    onDelete: (d) => void (async () => {
+      const full = d.title || d.original_name || "", name = isolate(full);
+      if (!(await ask({ title: t("deleteDoc.title", { name: isolate(full) }), body: [d.status === "ready" ? t("deleteDoc.marks") : "", t("deleteDoc.files")].filter(Boolean).join(" "), action: t("deleteDoc.action"), danger: true }))) return;
+      setTrouble(null);
+      setLeaving(d.id);
       try {
-        setNotice(t("uploading", { name: file.name }));
-        const r = await uploadFile(file, collectionId);
-        if (r.duplicate) setNotice(t("duplicate", { name: file.name }));
-        else setNotice(null);
+        unwrap(await (await api()).DELETE("/api/v1/library/{doc_id}", { params: { path: { doc_id: d.id } } }));
+        const of = qc.getQueryData<DocRow[]>(["library", useWork.getState().collection]) ?? [], at = of.findIndex((x) => x.id === d.id), next = of[at + 1] ?? of[at - 1];
+        letGo(d.id);
         await refresh();
-        if (r.jobId) {
-          void streamJob(r.jobId, {
-            onProgress: (p, m) => setProgress((s) => ({ ...s, [r.docId]: { p, m } })),
-            onDone: () => void refresh(),
-            onError: () => void refresh(),
-          }).finally(() => { setProgress((s) => Object.fromEntries(Object.entries(s).filter(([k]) => k !== r.docId))); void refresh(); });
-        }
-      } catch (e) {
-        setNotice(e instanceof Error ? e.message : t("unsupported", { name: file.name }));
-      }
-    }
+        // the keyboard goes on from the row that took its place, or from the button that adds the next one
+        requestAnimationFrame(() => (row(next?.id) ?? page.current?.querySelector<HTMLElement>("[data-add]"))?.focus());
+      } catch { setTrouble(t("notDeleted", { name })); }
+      setLeaving(null);
+    })(),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ask` only sets state
+  }), [navigate, qc, refresh, t]);
+
+  const erase = async (c: Collection) => {
+    if (!(await ask({ title: t("deleteCollection.title", { name: isolate(c.name) }), body: t("deleteCollection.body"), action: t("deleteCollection.action"), danger: true }))) return;
+    setTrouble(null);
+    try {
+      unwrap(await (await api()).DELETE("/api/v1/collections/{cid}", { params: { path: { cid: c.id } } }));
+      forget(c.id);
+      if (collection === c.id) go(null);
+      await refresh();
+      requestAnimationFrame(() => page.current?.querySelector<HTMLElement>("[data-collection]")?.focus());
+    } catch { setTrouble(t("notDeleted", { name: isolate(c.name) })); }
+  };
+  const made = (c: Collection | null) => {
+    setNaming(false);
+    if (!room) requestAnimationFrame(() => page.current?.querySelector<HTMLElement>("[data-shelf] [aria-haspopup=menu]")?.focus());
+    if (!c) return;
+    qc.setQueryData<Collection[]>(["collections"], (all) => [...(all ?? []), c]); // so it opens at once
+    go(c.id);
+    void refresh();
   };
 
-  const remove = async (d: DocRow) => {
-    if (!window.confirm(t("confirmDelete", { name: d.title }))) return;
-    await (await api()).DELETE("/api/v1/library/{doc_id}", { params: { path: { doc_id: d.id } } });
-    void refresh();
+  // Files can be dropped anywhere on the page. Entering a part of it counts up and leaving counts down, so moving over
+  // the rows does not make the answer flicker.
+  const [over, setOver] = useState(false), depth = useRef(0);
+  const holds = (e: DragEvent) => e.dataTransfer.types.includes("Files");
+  const drop = {
+    onDragEnter: (e: DragEvent) => { if (!holds(e)) return; e.preventDefault(); depth.current += 1; setOver(true); },
+    onDragOver: (e: DragEvent) => { if (!holds(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; },
+    onDragLeave: (e: DragEvent) => { if (!holds(e)) return; depth.current = Math.max(0, depth.current - 1); if (depth.current === 0) setOver(false); },
+    onDrop: (e: DragEvent) => { if (!holds(e)) return; e.preventDefault(); depth.current = 0; setOver(false); add(dropped(e.dataTransfer), open); },
   };
-  const reingest = async (d: DocRow) => {
-    await (await api()).POST("/api/v1/library/{doc_id}/reingest", { params: { path: { doc_id: d.id } } });
-    void refresh();
-  };
-  const createCollection = async () => {
-    if (!newName.trim()) return;
-    await (await api()).POST("/api/v1/collections", { body: { name: newName.trim(), project_id: null } });
-    setNewName("");
-    void refresh();
-  };
-  const deleteCollection = async (id: string) => {
-    await (await api()).DELETE("/api/v1/collections/{cid}", { params: { path: { cid: id } } });
-    if (collectionId === id) setCollectionId(null);
-    void refresh();
-  };
-  const ask = (d: DocRow) => navigate(`/chat?mode=qa&doc=${d.id}`);
-  const downloadEmbedding = () => void embedJob.run(async () => unwrap(await (await api()).POST("/api/v1/models/embedding/download")).jobId).then(() => embedding.refetch());
 
-  // debounced hybrid search across the whole library (or the selected collection)
-  const [debounced, setDebounced] = useState("");
-  useEffect(() => { const id = setTimeout(() => setDebounced(query.trim()), 300); return () => clearTimeout(id); }, [query]);
-  const results = useQuery({
-    queryKey: ["library-search", debounced, collectionId], enabled: debounced.length > 1,
-    queryFn: async () => unwrap(await (await api()).GET("/api/v1/library/search", { params: { query: { q: debounced, collection_id: collectionId, limit: 8 } } })) as unknown as { hits: SearchHit[] },
-  });
+  const noScans = supported.data && !supported.data.ocr.available && t("noScans"), reads = t(noScans ? "readsText" : "reads");
+  const choose = () => files.current?.click();
+  const shelf = { all: all.data?.length, collections: collections.data ?? [], open, onOpen: go, onDelete: (c: Collection) => void erase(c) };
+  const bar = (
+    <PageBar title={t("title")}>
+      {/* with no room for a sentence the field says "Search": the collection is named right under it */}
+      {!nothing && <Find label={open ? t("searchIn", { name: isolate(open.name) }) : t("searchAll")} hint={room ? undefined : t("common:nav.search")} />}
+      <input ref={files} type="file" multiple hidden aria-label={t("upload")} accept={supported.data?.extensions.join(",")} onChange={(e) => { add([...(e.target.files ?? [])].map((file) => ({ file })), open); e.target.value = ""; }} />
+      <Tip label={reads}><Button data-add onClick={choose}><Plus aria-hidden />{t("upload")}</Button></Tip>
+    </PageBar>
+  );
 
-  const list = docs.data ?? [];
   return (
-    <div className="flex h-full">
-      <aside aria-label={t("collections")} className="hidden w-60 shrink-0 flex-col gap-0.5 border-e border-border p-3 pt-9 md:flex">
-        <h2 className="px-2.5 pb-1.5 text-xs font-medium text-muted">{t("collections")}</h2>
-        <button type="button" onClick={() => setCollectionId(null)} className={cn("flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-start text-sm text-text-2 hover:bg-surface-2", collectionId === null && "border border-border bg-surface font-medium text-text")}>
-          <Library className="size-4 shrink-0 text-muted" aria-hidden />{t("allDocuments")}
-        </button>
-        {collections.data?.map((c) => (
-          <div key={c.id} className="group flex items-center">
-            <button type="button" onClick={() => setCollectionId(c.id)} className={cn("flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-start text-sm text-text-2 hover:bg-surface-2", collectionId === c.id && "border border-border bg-surface font-medium text-text")}>
-              <span className="size-2 shrink-0 rounded-sm bg-brass" aria-hidden />
-              <span className="truncate" dir="auto">{c.name}</span>
-              <span className="ms-auto text-xs tabular-nums text-muted">({c.doc_count})</span>
-            </button>
-            <button type="button" aria-label={`${t("deleteCollection")}: ${c.name}`} onClick={() => void deleteCollection(c.id)} className="p-1 text-muted opacity-0 hover:text-danger focus:opacity-100 group-hover:opacity-100">
-              <Trash2 className="size-3.5" />
-            </button>
+    <div ref={page} className="relative h-full" {...drop}>
+      <Page flush className="flex-row" bar={bar}>
+        {room && <Collections {...shelf} naming={naming} failed={collections.isError && !collections.data} onNaming={setNaming} onMade={made} onRetry={() => void collections.refetch()} />}
+        {/* the lines above and below the documents begin and end where the rows do, also in a window wider than those */}
+        <div className="flex min-w-0 flex-1 flex-col [--edge:max(28px,calc((100%_-_1080px)/2_+_28px))] max-[1000px]:[--edge:20px]">
+          {/* without the column the choice stands above the documents; a new collection is named in its place */}
+          {!room && (
+            <div data-shelf className="flex min-h-12 shrink-0 items-center border-b border-border px-(--edge) py-2">
+              {naming ? <NewCollection onDone={made} className="min-w-0 flex-1 flex-nowrap [&_input]:flex-[0_1_320px]" /> : <CollectionMenu {...shelf} onNew={() => setNaming(true)} />}
+            </div>
+          )}
+          <Adding />
+          <div className="[&>div]:px-(--edge)">
+            {trouble && <Notice tone="danger" action={<ToolButton icon={X} label={t("common:actions.close")} onClick={() => setTrouble(null)} />}><span className="[overflow-wrap:anywhere]">{trouble}</span></Notice>}
+            {/* with no column to say it in, the collections menu would only look empty */}
+            {!room && collections.isError && !collections.data && <Notice tone="danger" action={<Button size="sm" variant="secondary" onClick={() => void collections.refetch()}>{t("common:actions.retry")}</Button>}>{t("collectionsFailed")}</Notice>}
+            <LeftOuts files={leftOut} reads={reads} onRetry={(again) => again.forEach((x) => add(x.file ? [{ file: x.file }] : [], x.into ?? null, true))} />
           </div>
-        ))}
-        <form className="mt-3 flex gap-1.5" onSubmit={(e) => { e.preventDefault(); void createCollection(); }}>
-          <input aria-label={t("collectionName")} placeholder={t("newCollection")} value={newName} onChange={(e) => setNewName(e.target.value)} className="h-8 min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-2.5 text-sm" />
-          <Button size="icon" variant="secondary" type="submit" aria-label={t("create")} className="size-8"><FolderPlus className="size-4" /></Button>
-        </form>
-      </aside>
-
-      <section
-        className={cn("min-w-0 flex-1 overflow-y-auto px-10 pb-20 pt-9", dragging && "bg-surface-2")}
-        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => { e.preventDefault(); setDragging(false); void addFiles(e.dataTransfer.files); }}
-      >
-        <div className="mx-auto max-w-[1000px] space-y-4">
-          <PageHeader
-            className="mb-5"
-            title={t("title")} description={t("subtitle")}
-            actions={
-              <>
-                <input ref={fileInput} type="file" multiple hidden aria-label={t("upload")} accept={supported.data?.extensions.join(",")} onChange={(e) => { if (e.target.files) void addFiles(e.target.files); e.target.value = ""; }} />
-                <Button onClick={() => fileInput.current?.click()}><Upload aria-hidden />{t("upload")}</Button>
-              </>
-            }
-          />
-          <div className="flex items-center gap-3.5 rounded-xl border border-dashed border-border-strong px-[18px] py-3.5">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-text-2"><Upload className="size-4" aria-hidden /></span>
-            <div className="min-w-0">
-              <p className="text-[15px] font-medium">{t("dropHere")}</p>
-              <p className="text-[13px] text-muted">{t("supported")}</p>
+          <div ref={scroller} onScroll={(e) => { place.top = e.currentTarget.scrollTop; }} className="min-h-0 flex-1 overflow-y-auto">
+            <div className="mx-auto max-w-[1080px] px-5 pb-12 max-[1000px]:px-3">
+              {searching ? <div className="pt-5"><Results q={q} collection={open} onClear={() => search("")} onAll={() => go(null)} /></div>
+                : docs.isError && !rows ? <div className="pt-6"><Failed onRetry={() => void docs.refetch()}>{t("listFailed")}</Failed></div>
+                : !rows ? <Loading label={t("loading")} className="mt-9" />
+                : rows.length === 0 ? (open ? <Empty title={t("bare.title", { name: isolate(open.name) })} body={t("bare.body")} className="[&>h2]:max-w-full [&>h2]:[overflow-wrap:anywhere] [&>p]:text-balance" action={<Button variant="secondary" onClick={choose}>{t("first.choose")}</Button>} /> : (
+                  <div onClick={choose} className="mx-auto mt-[min(9vh,72px)] flex max-w-[600px] cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-border-strong px-8 py-12 text-center transition-colors hover:border-brass">
+                    <span aria-hidden className="flex gap-2">{["a.pdf", "a.docx", "a.pptx", "a.epub", "a.md", ...(noScans ? [] : ["a.jpg"])].map((f) => <FileGlyph key={f} name={f} />)}</span>
+                    <h2 className="title-serif mt-5 text-[1.4375rem] leading-8">{t("first.title")}</h2>
+                    <p className="mt-1.5 max-w-[46ch] text-[0.875rem] leading-[1.3125rem] text-muted">{t("first.body")} {reads}</p>
+                    {noScans && <p className="mt-2 max-w-[46ch] text-[0.8125rem] leading-[1.1875rem] text-muted">{noScans}</p>}
+                    <Button variant="secondary" className="mt-6" onClick={(e) => { e.stopPropagation(); choose(); }}>{t("first.choose")}</Button>
+                  </div>
+                ))
+                : <><DocList docs={rows} leaving={leaving} on={on} /><p className="px-2 pt-4 text-[0.78125rem] leading-[1.125rem] text-muted">{t("dropAnywhere")} {reads} {noScans}</p></>}
             </div>
           </div>
-
-          {embedding.data && !embedding.data.installed && (
-            <Card className="flex flex-wrap items-center gap-3 border-brass-rule bg-brass-wash p-3 text-sm" role="note">
-              <span className="min-w-0 flex-1">{t("embedBanner")}</span>
-              {embedJob.state.status === "running" ? (
-                <div className="w-48"><ProgressBar value={embedJob.state.progress} label={embedJob.state.message} /></div>
-              ) : (
-                <Button size="sm" onClick={downloadEmbedding}>{t("embedButton")}</Button>
-              )}
-            </Card>
-          )}
-          {supported.data && !supported.data.ocr.available && <p className="text-xs text-muted">{t("ocrMissing")}</p>}
-          {notice && <div role="status" className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm">{notice}</div>}
-
-          <label className="relative block">
-            <Search className="pointer-events-none absolute start-3 top-[11px] size-4 text-muted" aria-hidden />
-            <input type="search" aria-label={t("search")} placeholder={t("search")} value={query} onChange={(e) => setQuery(e.target.value)} className="h-9 w-full rounded-lg border border-border-strong bg-surface pe-3 ps-9 text-sm" />
-          </label>
-
-          {debounced.length > 1 ? (
-            <section aria-label={t("searchResults")} className="space-y-2">
-              {results.data?.hits.length === 0 && <p className="text-muted">{t("noResults")}</p>}
-              {results.data?.hits.map((h) => (
-                <Link key={h.chunkId} to={`/reader/${h.docId}?${new URLSearchParams({ ...(h.slide ?? h.page ? { page: String(h.slide ?? h.page) } : {}), hl: h.chunkId })}`} className="block rounded-xl border border-border bg-surface p-3.5 hover:border-border-strong">
-                  <div className="mb-1 flex items-center gap-2 text-xs text-muted">
-                    <span className="font-medium text-text">{h.title}</span>
-                    {h.slide != null ? t("slide", { n: h.slide }) : h.page != null ? t("page", { n: h.page }) : h.heading}
-                  </div>
-                  <p className="read line-clamp-3 text-[15px]">{h.text}</p>
-                </Link>
-              ))}
-            </section>
-          ) : list.length === 0 ? (
-            <Card className="py-12 text-center text-muted">{docs.isSuccess ? t("empty") : ""}</Card>
-          ) : (
-            <ul className="overflow-hidden rounded-xl border border-border bg-surface">
-              {list.map((d) => <DocItem key={d.id} d={d} live={progress[d.id]} onAsk={() => ask(d)} onDelete={() => void remove(d)} onRetry={() => void reingest(d)} />)}
-            </ul>
-          )}
+          <SearchModel />
         </div>
-      </section>
+      </Page>
+      {over && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-bar z-30 bg-bg p-3 transition-opacity duration-150 starting:opacity-0">
+          <div className="flex h-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-brass px-8 text-center">
+            <p role="status" className="title-serif max-w-[30ch] text-[1.625rem] leading-9 [overflow-wrap:anywhere]">{open ? t("over.in", { name: isolate(open.name) }) : t("over.all")}</p>
+            <p className="mt-2 max-w-[52ch] text-balance text-[0.875rem] leading-[1.3125rem] text-text-2">{reads} {noScans}</p>
+          </div>
+        </div>
+      )}
+      {asking}
     </div>
-  );
-}
-
-const GLYPH: Record<string, string> = { pdf: "bg-[#a5463b]", docx: "bg-[#335c94]", doc: "bg-[#335c94]", pptx: "bg-[#b8693a]", ppt: "bg-[#b8693a]", epub: "bg-[#5b6e4a]", jpg: "bg-[#6b5a8e]", jpeg: "bg-[#6b5a8e]", png: "bg-[#6b5a8e]" };
-
-/** A small document glyph, coloured by file type. */
-function FileGlyph({ name }: { name: string }) {
-  const ext = (name.split(".").pop() ?? "").toLowerCase();
-  return (
-    <span aria-hidden className={cn("grid h-9 w-[30px] shrink-0 place-items-end justify-items-center rounded-s-[3px] rounded-e-lg pb-1 text-[9.5px] font-semibold uppercase leading-none text-white", GLYPH[ext] ?? "bg-[#4d5a56]")}>
-      {ext.slice(0, 4)}
-    </span>
-  );
-}
-
-function DocItem({ d, live, onAsk, onDelete, onRetry }: { d: DocRow; live?: { p: number; m: string }; onAsk: () => void; onDelete: () => void; onRetry: () => void }) {
-  const { t } = useTranslation("library");
-  const busy = d.status !== "ready" && d.status !== "error";
-  return (
-    <li className="flex items-start gap-3.5 border-t border-border px-[18px] py-3 first:border-t-0 hover:bg-surface-2">
-      <FileGlyph name={d.original_name ?? d.title} />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          {d.status === "ready" ? <Link to={`/reader/${d.id}`} className="truncate font-medium hover:underline" dir="auto">{d.title}</Link> : <span className="truncate font-medium">{d.title}</span>}
-          <Badge tone={d.status === "error" ? "danger" : d.status === "ready" ? "ok" : "neutral"}>{t(`status.${d.status}`)}</Badge>
-        </div>
-        <div className="text-[13px] text-muted">{d.original_name}{d.pages ? ` · ${t("pages", { count: d.pages })}` : ""}</div>
-        {busy && <div className="mt-2 max-w-sm" role="status"><div className="mb-1 text-xs text-muted">{live?.m ?? t(`status.${d.status}`)}</div><ProgressBar value={live?.p ?? 0.05} label={t(`status.${d.status}`)} /></div>}
-        {d.status === "error" && <p role="alert" className="mt-1 text-sm text-danger">{d.error}</p>}
-        {d.warnings.map((w) => <p key={w} className="mt-1 text-xs text-muted">{t("warning")}: {w}</p>)}
-      </div>
-      <div className="flex shrink-0 items-center gap-1">
-        {d.status === "ready" && <Button size="sm" variant="secondary" onClick={onAsk}>{t("ask")}</Button>}
-        {d.status === "error" && <Button size="sm" variant="secondary" onClick={onRetry}>{t("reingest")}</Button>}
-        <Button size="icon" variant="ghost" className="size-8" aria-label={`${t("delete")} ${d.title}`} onClick={onDelete}><Trash2 className="size-4" /></Button>
-      </div>
-    </li>
   );
 }

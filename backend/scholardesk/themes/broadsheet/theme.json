@@ -1,0 +1,87 @@
+{
+  "id": "broadsheet",
+  "name": "Broadsheet",
+  "description": "Newsprint, serif headlines and column rules.",
+  "bestFor": "Journal clubs",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#f3efe6",
+    "text": "#141414",
+    "muted": "#5a5751",
+    "accent": "#b0501a",
+    "accent2": "#141414",
+    "heading": "#141414",
+    "rule": "#c2bfb8",
+    "tableHeader": "#b0501a",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#e6e2d9",
+    "codeBg": "#e3e0d7",
+    "callout": {
+      "info": "#dadee7",
+      "warning": "#f0d7cf",
+      "tip": "#d8e6d3"
+    },
+    "chart": [
+      "#b0501a",
+      "#141414",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "rule",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#f3efe6",
+    "text": "#141414",
+    "title": "#141414",
+    "accent": "#b0501a",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#e8e1d2",
+    "decorColor": "#141414",
+    "decor": "rules",
+    "kicker": true,
+    "radius": 0,
+    "cardStyle": "line"
+  }
+}

@@ -6,11 +6,12 @@ DocOps, so each step is a version that can be undone and the document is never l
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from typing import Any
 
 from scholardesk.api.deps import AppContext
 from scholardesk.create.schemas import outline_schema, writer_schema
-from scholardesk.docmodel.blocks import cites_in, new_id, strip_markup
+from scholardesk.docmodel.blocks import ImageBlock, cites_in, new_id, strip_markup
 from scholardesk.docmodel.model import Document, Section, parse_block
 from scholardesk.docmodel.ops import apply_ops, parse_ops
 from scholardesk.docmodel.store import DocumentStore
@@ -44,7 +45,7 @@ def planned_sections(doc: Document) -> tuple[int, int]:
     """(min, max) number of sections to ask for, from the slide count or word target."""
     if doc.kind == "slides":
         n = doc.settings.slideCount or 10
-        return max(2, n - 1), n + 1
+        return n, n  # a slide count is a promise: exactly what was asked for
     words = doc.settings.targetWords or 1200
     n = max(3, min(10, round(words / 350)))
     return max(2, n - 1), n + 2
@@ -72,6 +73,16 @@ def _sections_ops(
     return parse_ops(raw)
 
 
+def template_slots(doc: Document) -> list[Section]:
+    """The sections of a document fresh from a template: two or more, none written yet, only pictures inside."""
+    secs = doc.sections
+    if len(secs) < 2 or any(
+        x.status != "outline" or any(not isinstance(b, ImageBlock) for b in x.blocks) for x in secs
+    ):
+        return []
+    return list(secs) if any(x.layout or x.blocks for x in secs) else []
+
+
 # -- plan ------------------------------------------------------------------------------------------------
 def generate_outline(
     ctx: AppContext,
@@ -92,36 +103,49 @@ def generate_outline(
         job.progress(0.1, "Reading your sources")
         context = _source_overview(ctx, scope)
     s = doc.settings
+    # D-024: a document made from a template keeps its slots (order, layouts, pictures); the model only fits the
+    # titles and intents to the request
+    template = template_slots(doc)
+    if template:
+        lo = hi = len(template)
     system = render(
         "outline",
         language=language,
         kind=doc.kind,
         request=request,
-        count=f"{lo} to {hi}",
+        count=str(lo) if lo == hi else f"{lo} to {hi}",
         tone=s.tone or DEFAULTS["tone"],
         reading_level=s.readingLevel or DEFAULTS["readingLevel"],
         has_sources=bool(context),
+        structure=[
+            x.title + (f' (layout "{x.layout}")' if x.layout else "") + f": {x.intent or x.title}"
+            for x in template
+        ],
     )
     user = f"Source material:\n\n{context}\n\nRequest: {request}" if context else request
     job.progress(0.3, "Planning the structure")
     out = llm.json(
         [{"role": "system", "content": system}, {"role": "user", "content": user}],
         outline_schema(slide=slide, min_sections=lo, max_sections=hi),
-        max_tokens=1200,
+        max_tokens=max(1200, 100 * hi),  # a long deck must fit, or its JSON is cut off
+        should_stop=lambda: job.cancelled,
     )
+    job.check_cancelled()  # stopped just as the answer arrived: the document must not change
     sections: list[Section] = []
     for i, item in enumerate(out["sections"]):
         layout = item.get("layout") if slide else None
         if slide and i == 0:
             layout = "title"
+        slot = template[i] if i < len(template) else None
         sections.append(
             Section(
                 id=new_id(),
-                title=item["title"].strip(),
-                level=int(item["level"]),
-                layout=layout,
+                title=item["title"].strip() or (slot.title if slot else ""),
+                level=slot.level if slot else int(item["level"]),
+                layout=slot.layout if slot else layout,
                 intent=item["intent"].strip(),
                 status="outline",
+                blocks=[b for b in slot.blocks if isinstance(b, ImageBlock)] if slot else [],
             )
         )
     new_doc = store.apply(
@@ -183,7 +207,9 @@ def _rich(block: dict[str, Any], fn: Any) -> dict[str, Any]:
     return block
 
 
-def _fallback_blocks(llm: Any, messages: list[dict[str, str]]) -> list[dict[str, Any]]:
+def _fallback_blocks(
+    llm: Any, messages: list[dict[str, str]], should_stop: Callable[[], bool] | None
+) -> list[dict[str, Any]]:
     """If structured output fails twice: ask for plain prose and make paragraph blocks of it."""
     text = llm.chat(
         messages[:-1]
@@ -194,6 +220,7 @@ def _fallback_blocks(llm: Any, messages: list[dict[str, str]]) -> list[dict[str,
             }
         ],
         max_tokens=900,
+        should_stop=should_stop,
     ).strip()
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     return [{"type": "paragraph", "text": p} for p in paras[:6]]
@@ -206,8 +233,10 @@ def write_section(
     previous: str,
     scope: Scope | None,
     language: str,
+    should_stop: Callable[[], bool] | None = None,
 ) -> tuple[Section, list[dict[str, Any]], str | None]:
-    """Returns (written section, new bibliography entries, warning). Raises LLMError only if every attempt failed."""
+    """Returns (written section, new bibliography entries, warning). Raises LLMError only if every attempt failed,
+    and Cancelled when stopped."""
     llm = _llm(ctx)
     slide = doc.kind == "slides"
     s = doc.settings
@@ -246,10 +275,15 @@ def write_section(
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     warning: str | None = None
     try:
-        out = llm.json(messages, writer_schema(slide=slide), max_tokens=min(2200, words * 3 + 400))
+        out = llm.json(
+            messages,
+            writer_schema(slide=slide),
+            max_tokens=min(2200, words * 3 + 400),
+            should_stop=should_stop,
+        )
         raw_blocks, notes = out["blocks"], out.get("notes")
     except LLMError:
-        raw_blocks, notes = _fallback_blocks(llm, messages), None
+        raw_blocks, notes = _fallback_blocks(llm, messages, should_stop), None
         warning = "The model did not follow the structure, so this part is plain text."
     refs: dict[str, dict[str, Any]] = {}
     blocks = []
@@ -262,6 +296,9 @@ def write_section(
             warning = warning or "Some blocks were dropped because they were not valid."
     if not blocks:
         raise LLMError("The model returned nothing usable for this section.")
+    blocks += [
+        b for b in section.blocks if isinstance(b, ImageBlock)
+    ]  # the section's pictures stay
     written = section.model_copy(
         update={"blocks": blocks, "notes": (notes or "").strip() or section.notes, "status": "done"}
     )
@@ -301,7 +338,9 @@ def generate_sections(
             else ""
         )
         try:
-            sec, new_refs, warning = write_section(ctx, doc, current, previous, scope, language)
+            sec, new_refs, warning = write_section(
+                ctx, doc, current, previous, scope, language, lambda: job.cancelled
+            )
         except LLMError as exc:
             failed.append({"sectionId": target.id, "error": str(exc)})
             job.op({"op": "section_status", "sectionId": target.id, "status": "outline"})

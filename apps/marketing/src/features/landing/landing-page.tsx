@@ -1,6 +1,7 @@
 import { Hero } from "@/features/landing/hero/hero";
 import { Ask } from "@/features/landing/sections/ask";
 import { Classroom } from "@/features/landing/sections/classroom";
+import { Contents } from "@/features/landing/sections/contents";
 import { Create } from "@/features/landing/sections/create";
 import { Facts } from "@/features/landing/sections/facts";
 import { Languages } from "@/features/landing/sections/languages";
@@ -20,6 +21,7 @@ const SECTIONS = [
   Hero,
   Facts,
   Problem,
+  Contents,
   Create,
   Refine,
   Ask,

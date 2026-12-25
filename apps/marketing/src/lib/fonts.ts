@@ -38,6 +38,23 @@ const plex = localFont({
   ],
 });
 
+/* Labels and folios. Latin only: other scripts fall back to the sans. */
+const plexMono = localFont({
+  variable: "--font-plex-mono",
+  adjustFontFallback: false,
+  preload: false,
+  src: [
+    {
+      path: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+      weight: "400",
+    },
+    {
+      path: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
+      weight: "500",
+    },
+  ],
+});
+
 /* Arabic files are only fetched by pages that contain Arabic letters.
    The range is written out twice because next/font reads its options as literals. */
 const naskh = localFont({
@@ -86,6 +103,6 @@ const plexArabic = localFont({
   ],
 });
 
-export const fontVariables = [newsreader, plex, naskh, plexArabic]
+export const fontVariables = [newsreader, plex, plexMono, naskh, plexArabic]
   .map((font) => font.variable)
   .join(" ");

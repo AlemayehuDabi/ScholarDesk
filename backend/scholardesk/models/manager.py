@@ -81,6 +81,7 @@ class EngineStatus(BaseModel):
     path: str | None = None
     running: bool = False
     model_id: str | None = None
+    loading: str | None = None  # the model being loaded now, also right after the app starts
     log_tail: str = ""
     backends: list[BackendView] = []
 
@@ -106,6 +107,7 @@ class ModelManager:
         self._lock = threading.RLock()
         self._state_path = settings.models_dir / "installed.json"
         self.active_backend: str | None = None
+        self.loading: str | None = None
 
     def backend(self, key: str) -> LLMBackend:
         with self._lock:
@@ -232,6 +234,7 @@ class ModelManager:
             path=default.path if default else None,
             running=bool(active and active.running),
             model_id=self.llm.model_id,
+            loading=self.loading,
             log_tail=active.log_tail() if active else "",
             backends=views,
         )
@@ -337,6 +340,13 @@ class ModelManager:
         return spec, meta.get("backend", "llama-server")
 
     def activate(self, model_id: str, ctx: JobContext | None = None) -> dict[str, str]:
+        self.loading = model_id
+        try:
+            return self._activate(model_id, ctx)
+        finally:
+            self.loading = None
+
+    def _activate(self, model_id: str, ctx: JobContext | None) -> dict[str, str]:
         spec, key = self._spec(model_id)
         hw = self.hardware()
         if spec.path is not None:

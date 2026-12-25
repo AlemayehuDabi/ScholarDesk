@@ -707,7 +707,17 @@
                   "chart",
                   "quote",
                   "section_header",
-                  "table"
+                  "table",
+                  "agenda",
+                  "statement",
+                  "big_number",
+                  "kpis",
+                  "steps",
+                  "cards",
+                  "timeline",
+                  "image_full",
+                  "gallery",
+                  "closing"
                 ],
                 "type": "string"
               },

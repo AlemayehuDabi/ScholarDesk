@@ -112,6 +112,15 @@ def test_import_from_a_usb_path_then_list_and_remove(api: TestClient, zim_file: 
     assert api.delete(f"{A}/packs/local-bio-test").status_code == 422
 
 
+def test_a_damaged_pack_file_is_listed_and_can_be_removed(api: TestClient) -> None:
+    broken = api.ctx.settings.packs_dir / "half.zim"  # type: ignore[attr-defined]
+    broken.write_bytes(b"cut off while it was being copied" * 50)
+    [pack] = api.get(f"{A}/packs/installed").json()
+    assert pack["id"] == "local-half" and pack["broken"]
+    assert api.delete(f"{A}/packs/local-half").json() == {"ok": True}
+    assert not broken.exists() and api.get(f"{A}/packs/installed").json() == []
+
+
 def test_import_rejects_bad_files_and_relative_paths(api: TestClient, tmp_path: Path) -> None:
     junk = tmp_path / "junk.zim"
     junk.write_bytes(b"this is not a zim file" * 100)

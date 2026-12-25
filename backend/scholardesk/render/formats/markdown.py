@@ -131,8 +131,14 @@ class MarkdownRenderer:
                 if b.caption:
                     out += [f"*{esc(b.caption)}*", ""]
             elif isinstance(b, ImageBlock):
-                ctx.warn("Images are not embedded in Markdown exports.")
-                out += [f"![{esc(b.alt)}]()", ""]
+                # Markdown is one text file: pictures go in by reference. Export to HTML, Word or PDF to embed them.
+                if b.assetId:
+                    ctx.warn(
+                        "Pictures are not inside Markdown files; export to HTML, Word or PDF to include them."
+                    )
+                out += [f"![{esc(b.alt)}]({esc(b.assetId)})", ""]
+                if b.caption:
+                    out += [f"*{esc(b.caption)}*", ""]
             elif isinstance(b, EquationBlock):
                 out += ["$$", b.latex, "$$", ""]
             elif isinstance(b, PageBreakBlock):

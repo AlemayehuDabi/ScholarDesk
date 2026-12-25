@@ -4,21 +4,13 @@ registered with writable=True is automatically something the model can write."""
 from __future__ import annotations
 
 import copy
-from typing import Any
+from typing import Any, get_args
 
 from scholardesk.docmodel.blocks import BLOCKS
+from scholardesk.docmodel.model import SlideLayout
 
-SLIDE_BLOCKS = ("bullets", "paragraph", "table", "chart", "quote")
-SLIDE_LAYOUTS = [
-    "title",
-    "title_bullets",
-    "two_column",
-    "image_text",
-    "chart",
-    "quote",
-    "section_header",
-    "table",
-]
+SLIDE_BLOCKS = ("bullets", "paragraph", "heading", "table", "chart", "quote")
+SLIDE_LAYOUTS = list(get_args(SlideLayout))
 
 
 def _inline(schema: dict[str, Any], defs: dict[str, Any]) -> Any:

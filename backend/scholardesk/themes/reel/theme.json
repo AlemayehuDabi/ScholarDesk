@@ -1,0 +1,87 @@
+{
+  "id": "reel",
+  "name": "Reel",
+  "description": "Black frames, full-bleed photographs and warm amber type.",
+  "bestFor": "Documentary stories",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#07080a",
+    "text": "#efe6d6",
+    "muted": "#a59c8d",
+    "accent": "#e2a85a",
+    "accent2": "#efe6d6",
+    "heading": "#fbf4e8",
+    "rule": "#3a3937",
+    "tableHeader": "#e2a85a",
+    "tableHeaderText": "#111111",
+    "tableStripe": "#1e1e1e",
+    "codeBg": "#171818",
+    "callout": {
+      "info": "#0b1325",
+      "warning": "#210c0d",
+      "tip": "#091b12"
+    },
+    "chart": [
+      "#e2a85a",
+      "#efe6d6",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#07080a",
+    "text": "#efe6d6",
+    "title": "#fbf4e8",
+    "accent": "#e2a85a",
+    "accentBar": "none",
+    "titleSize": 40,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#15171b",
+    "decorColor": "#efe6d6",
+    "decor": "band",
+    "radius": 0,
+    "cardStyle": "line",
+    "scrim": 0.65
+  }
+}

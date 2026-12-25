@@ -1,37 +1,45 @@
-/* Bookcloth cover, cool paper inside, brass only where it means something.
-   The same palette as the desktop app. Every token is also a Tailwind utility (bg-cloth, text-ink…). */
+/* The Bound Edition: bookcloth cover, warm paper inside, brass only where it marks something true
+   (a citation, the cited page, the one main action). Every token is also a Tailwind utility (bg-cloth, text-ink…).
+   Contrast: ink/paper 15.8, ink-soft/paper 9.1, muted/paper 5.4, brass-ink/paper 5.9,
+   cloth-text/cloth 10.1, cloth-muted/cloth 6.0, brass-bright/cloth 6.0. Never brass-bright text on paper. */
 @theme static {
   --color-cloth: #1f3d35;
   --color-cloth-deep: #183029;
-  --color-cloth-raised: #284a41;
-  --color-cloth-rule: #37594f;
-  --color-cloth-text: #e8efeb;
+  --color-cloth-spine: #13261f;
+  --color-cloth-night: #0e1c17;
+  --color-cloth-raised: #2b4c42;
+  --color-cloth-rule: #3c6054;
+  --color-cloth-text: #e9efeb;
   --color-cloth-muted: #a9bdb5;
 
-  --color-paper: #f4f5f2;
+  --color-paper: #f6f3ec;
   --color-leaf: #fff;
-  --color-mist: #e8ebe6;
-  --color-rule: #d9ded7;
-  --color-rule-strong: #c3cbc3;
+  --color-leaf-warm: #fbf8f1;
+  --color-mist: #ece8de;
+  --color-rule: #dcd7ca;
+  --color-rule-strong: #c5c0b1;
 
-  --color-ink: #16201c;
-  --color-ink-soft: #3a4541;
-  --color-muted: #5f6a65;
+  --color-ink: #141b18;
+  --color-ink-soft: #3a4440;
+  --color-muted: #5c6661;
 
   --color-brass: #b48a3a;
-  --color-brass-bright: #d4ad5f;
+  --color-brass-bright: #d9b46a;
   --color-brass-ink: #76591b;
-  --color-brass-wash: #f6eed9;
+  --color-brass-wash: #f5ecd6;
   --color-brass-rule: #e3d0a3;
 
   --color-ok: #2c7650;
-  --color-ok-wash: #e1efe6;
+  --color-ok-wash: #e3efe6;
   --color-bad: #a8322a;
   --color-bad-wash: #f8e6e3;
+  --color-focus: #2f5ba0;
 
   --font-serif: var(--font-newsreader), var(--font-naskh), Georgia, serif;
   --font-sans:
     var(--font-plex), var(--font-plex-arabic), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Labels, folios and figures only, never running text. Other scripts fall back to the sans. */
+  --font-mono: var(--font-plex-mono), var(--font-sans), ui-monospace, monospace;
 
   --spacing-gutter: clamp(20px, 4.2vw, 60px);
   --spacing-section: clamp(84px, 10.5vw, 164px);
@@ -40,6 +48,7 @@
   --shadow-lift:
     0 1px 1px rgba(20, 40, 34, 0.05), 0 10px 24px -8px rgba(20, 40, 34, 0.16),
     0 36px 72px -28px rgba(20, 40, 34, 0.34);
+  --shadow-leaf: 0 1px 2px rgba(20, 40, 34, 0.06), 0 8px 20px -8px rgba(20, 40, 34, 0.18);
   --ease-page: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -51,4 +60,9 @@
 :root:lang(ar) {
   --font-serif: var(--font-naskh), var(--font-newsreader), Georgia, serif;
   --font-sans: var(--font-plex-arabic), var(--font-plex), system-ui, sans-serif;
+}
+
+/* Plex Mono only covers Latin (and its spaces are wide), so other scripts set labels in the sans. */
+:root:is(:lang(ar), :lang(ru), :lang(hi), :lang(zh), :lang(ja), :lang(ko)) {
+  --font-mono: var(--font-sans);
 }

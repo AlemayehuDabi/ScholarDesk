@@ -1,0 +1,88 @@
+{
+  "id": "plan",
+  "name": "Plan",
+  "description": "Concrete grey on a blueprint grid, with brass details.",
+  "bestFor": "Architecture and design projects",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#e8e6e1",
+    "text": "#1d1e20",
+    "muted": "#64666a",
+    "accent": "#816120",
+    "accent2": "#1d1e20",
+    "heading": "#1d1e20",
+    "rule": "#bbbab7",
+    "tableHeader": "#816120",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#dcdad5",
+    "codeBg": "#dad8d3",
+    "callout": {
+      "info": "#d1d6e2",
+      "warning": "#e7cfcb",
+      "tip": "#cfdecf"
+    },
+    "chart": [
+      "#b88a2e",
+      "#1d1e20",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#e8e6e1",
+    "text": "#1d1e20",
+    "title": "#1d1e20",
+    "accent": "#b88a2e",
+    "accentBar": "none",
+    "titleSize": 34,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#dcd9d2",
+    "decorColor": "#1d1e20",
+    "decor": "grid",
+    "kicker": true,
+    "titleCase": "upper",
+    "radius": 0,
+    "cardStyle": "outline"
+  }
+}

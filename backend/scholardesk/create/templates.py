@@ -3,10 +3,17 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
 from scholardesk.docmodel.blocks import new_id
-from scholardesk.docmodel.model import DocKind, DocSettings, Document, Section, SlideLayout
+from scholardesk.docmodel.model import (
+    DocKind,
+    DocSettings,
+    Document,
+    Section,
+    SlideLayout,
+    parse_block,
+)
 from scholardesk.registry import Registry, registry
 
 
@@ -16,6 +23,10 @@ class Slot:
     intent: str
     level: int = 1
     layout: SlideLayout | None = None
+    # D-024: what the slot looks like filled in. `sample` blocks (no ids) and `example` (a title) are shown in the
+    # gallery preview; only the sample pictures are copied into a new document, as replaceable images.
+    example: str = ""
+    sample: tuple[dict[str, Any], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -27,6 +38,9 @@ class Template:
     slots: tuple[Slot, ...]
     settings: dict[str, Any] = field(default_factory=dict)
     theme: str | None = None
+    collection: Literal["classic", "core", "studio"] = "classic"
+    audience: Literal["research", "teaching", "students", "work"] = "research"
+    example: str = ""  # the preview's document title
 
 
 TEMPLATES: Registry[Template] = registry("templates")
@@ -43,18 +57,77 @@ _t(
         "report",
         "Aim, method, results and discussion of an experiment.",
         (
-            Slot("Abstract", "A 3-4 sentence summary of the aim, method and main finding."),
-            Slot("Introduction", "Background and the aim or hypothesis of the experiment."),
+            Slot(
+                "Abstract",
+                "A 3-4 sentence summary of the aim, method and main finding.",
+                sample=(
+                    {
+                        "type": "paragraph",
+                        "text": "We measured how fast crystal violet fades in sodium hydroxide using absorbance at 590 nm. The reaction was pseudo-first-order in dye. The rate constant was 0.031 ± 0.002 s⁻¹ at 22 °C, within 6% of the published value.",
+                    },
+                ),
+            ),
+            Slot(
+                "Introduction",
+                "Background and the aim or hypothesis of the experiment.",
+                sample=(
+                    {
+                        "type": "paragraph",
+                        "text": "Crystal violet reacts with hydroxide ions to form a colourless product. Because the dye absorbs strongly at 590 nm, its concentration can be followed with a spectrophotometer, and the rate law found from how the absorbance falls over time.",
+                    },
+                ),
+            ),
             Slot(
                 "Materials and method",
                 "What was used and the steps followed, so another person could repeat it.",
+                sample=(
+                    {
+                        "type": "bullets",
+                        "items": [
+                            "2.5 × 10⁻⁵ M crystal violet, 0.10 M NaOH",
+                            "Spectrophotometer set to 590 nm",
+                            "Readings every 15 s for 5 minutes, three trials",
+                        ],
+                    },
+                ),
             ),
-            Slot("Results", "What was observed or measured; present data in a table or chart."),
+            Slot(
+                "Results",
+                "What was observed or measured; present data in a table or chart.",
+                sample=(
+                    {
+                        "type": "table",
+                        "caption": "Rate constants from three trials",
+                        "header": ["Trial", "k (s⁻¹)", "R²"],
+                        "rows": [
+                            ["1", "0.030", "0.998"],
+                            ["2", "0.033", "0.997"],
+                            ["3", "0.031", "0.999"],
+                            ["Mean", "0.031", "—"],
+                        ],
+                    },
+                ),
+            ),
             Slot(
                 "Discussion",
                 "What the results mean, sources of error and how they compare with theory.",
+                sample=(
+                    {
+                        "type": "paragraph",
+                        "text": "The plot of ln(A) against time was linear in every trial, which supports a first-order dependence on the dye. The small spread between trials most likely comes from temperature drift in the cuvette.",
+                    },
+                ),
             ),
-            Slot("Conclusion", "Whether the aim was met, in two or three sentences."),
+            Slot(
+                "Conclusion",
+                "Whether the aim was met, in two or three sentences.",
+                sample=(
+                    {
+                        "type": "paragraph",
+                        "text": "The reaction is first order in crystal violet, with k = 0.031 s⁻¹ at 22 °C.",
+                    },
+                ),
+            ),
         ),
         {
             "tone": "formal",
@@ -62,7 +135,10 @@ _t(
             "targetWords": 1500,
             "citationStyle": "apa",
         },
-        "academic",
+        "lab",
+        collection="core",
+        audience="students",
+        example="The rate constant of crystal violet fading",
     )
 )
 _t(
@@ -237,37 +313,31 @@ _t(
         "minimal",
     )
 )
-_t(
-    Template(
-        "lecture_slides",
-        "Lecture slides",
-        "slides",
-        "A teaching deck with speaker notes.",
-        (
-            Slot("Title", "Title and subtitle for the lecture.", layout="title"),
-            Slot(
-                "Why this matters",
-                "Motivate the topic with a question or short story.",
-                layout="title_bullets",
-            ),
-            Slot(
-                "Key concept 1",
-                "The first main idea with a simple explanation.",
-                layout="title_bullets",
-            ),
-            Slot("Key concept 2", "The second main idea.", layout="title_bullets"),
-            Slot("Example", "A worked example or case.", layout="title_bullets"),
-            Slot("Summary", "Three take-aways.", layout="title_bullets"),
-        ),
-        {"tone": "friendly", "slideCount": 6},
-        "bold-pitch",
-    )
-)
+
+
+def _sample_images(slot: Slot) -> list[Any]:
+    """The slot's sample pictures as image blocks (they resolve to pictures bundled with the app)."""
+    out = []
+    for b in slot.sample:
+        if b.get("type") == "image":
+            out.append(
+                parse_block(
+                    {
+                        "type": "image",
+                        "id": new_id(),
+                        "assetId": b["assetId"],
+                        "alt": b.get("alt", ""),
+                    }
+                )
+            )
+    return out
 
 
 def template_to_document(
     tpl: Template, *, language: str = "en", title: str | None = None
 ) -> Document:
+    """A new document with the template's structure, layouts, look, settings and sample pictures. The text is
+    left for the user or the AI to write (sample text is in English and only shown in the preview)."""
     return Document(
         kind=tpl.kind,
         title=title or tpl.label,
@@ -282,9 +352,39 @@ def template_to_document(
                 layout=s.layout,
                 intent=s.intent,
                 status="outline",
+                blocks=_sample_images(s),
             )
             for s in tpl.slots
         ],
+    )
+
+
+def preview_document(tpl: Template, *, language: str = "en") -> Document:
+    """The template filled with its sample content, for the gallery. Never stored."""
+    sections = []
+    for s in tpl.slots:
+        blocks = [parse_block({**b, "id": new_id()}) for b in s.sample]
+        notes = None
+        sections.append(
+            Section(
+                id=new_id(),
+                title=s.example or s.title,
+                level=s.level,
+                layout=s.layout,
+                intent=s.intent,
+                status="done",
+                blocks=blocks,
+                notes=notes,
+            )
+        )
+    return Document(
+        kind=tpl.kind,
+        title=tpl.example or tpl.label,
+        language=language,
+        themeId=tpl.theme or "academic",
+        settings=DocSettings(**tpl.settings),
+        sections=sections,
+        authors=["Your Name"] if tpl.kind != "slides" else [],
     )
 
 
@@ -296,5 +396,20 @@ def describe(tpl: Template) -> dict[str, Any]:
         "description": tpl.description,
         "theme": tpl.theme,
         "settings": tpl.settings,
-        "sections": [{"title": s.title, "intent": s.intent} for s in tpl.slots],
+        "collection": tpl.collection,
+        "audience": tpl.audience,
+        "example": tpl.example,
+        "sections": [
+            {
+                "title": s.title,
+                "intent": s.intent,
+                "layout": s.layout,
+                "pictures": len(_sample_images(s)),
+            }
+            for s in tpl.slots
+        ],
     }
+
+
+# The template collection of D-024 registers itself into TEMPLATES.
+from scholardesk.create import template_library  # noqa: E402,F401

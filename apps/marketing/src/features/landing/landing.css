@@ -30,6 +30,14 @@
 .hero:lang(fr) .display-1 {
   font-size: clamp(2.4rem, 5.45vw, 5.25rem);
 }
+/* The second line is the promise: set in italic foil. Scripts without an italic stay upright. */
+.hero .display-1 span:last-child {
+  font-style: italic;
+  color: var(--color-brass-bright);
+}
+.hero:is(:lang(ar), :lang(zh), :lang(ja), :lang(ko), :lang(hi)) .display-1 span:last-child {
+  font-style: normal;
+}
 .hero-side .lead {
   margin-bottom: 26px;
 }
@@ -150,10 +158,30 @@
   }
 }
 .facts {
+  counter-reset: fact;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 32px clamp(24px, 3.4vw, 52px);
-  padding-top: clamp(56px, 6vw, 92px);
+  margin-top: clamp(56px, 6vw, 92px);
+  padding-top: 28px;
+  /* The same breath below as above, before the white band of the next section. */
+  padding-bottom: clamp(56px, 6vw, 92px);
+  border-top: 1px solid var(--color-ink);
+}
+.facts > div {
+  counter-increment: fact;
+}
+.facts > div::before {
+  content: counter(fact, lower-roman) ".";
+  display: block;
+  margin-bottom: 12px;
+  font: italic 400 1.25rem/1 var(--font-serif);
+  color: var(--color-brass-ink);
+}
+/* Roman numerals read oddly in Arabic: plain digits there, upright. */
+.facts:lang(ar) > div::before {
+  content: counter(fact) ".";
+  font-style: normal;
 }
 .facts dt {
   font: 450 1.5rem/1.2 var(--font-serif);
@@ -180,13 +208,25 @@
 }
 .versus thead th {
   border: 0;
-  padding: 0 0 16px;
-  font-size: 0.9375rem;
+  padding: 18px 0 16px;
+  vertical-align: bottom;
+  font: 500 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 .versus thead th:last-child {
-  color: var(--color-ink);
-  font-weight: 600;
+  color: var(--color-brass-ink);
+}
+/* Our column reads like a highlighted passage: warm paper, serif, a little inset. */
+.versus thead th:last-child,
+.versus td:last-child {
+  background: var(--color-leaf-warm);
+  padding-inline: 20px;
+}
+.versus thead th:last-child {
+  border-start-start-radius: 10px;
+  border-start-end-radius: 10px;
 }
 .versus tbody th {
   width: 23%;
@@ -204,6 +244,120 @@
 }
 .versus tr:last-child > * {
   border-bottom: 1px solid var(--color-rule-strong);
+}
+/* The page's table of contents, as on the canvas: number, chapter, what it covers, an arrow. */
+/* A white band between hairlines, as on the canvas; the contents below start on paper again. */
+.problem {
+  border-block: 1px solid var(--color-rule);
+}
+.contents-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.contents-head > div {
+  max-width: 720px;
+}
+.contents-all {
+  color: var(--color-brass-ink);
+  font-size: 0.9375rem;
+}
+.contents-all .arrow {
+  display: inline-block;
+  margin-inline-start: 0.35em;
+}
+.contents {
+  border-top: 1px solid var(--color-ink);
+}
+.contents a {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding: 26px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  transition: background 0.22s var(--ease-page);
+}
+.contents a:hover {
+  background: var(--color-mist);
+}
+.contents .num {
+  width: 32px;
+  font: 500 0.75rem/1 var(--font-mono);
+  color: var(--color-brass-ink);
+}
+.contents .name {
+  width: 220px;
+  font: 400 clamp(1.625rem, 3vw, 2.25rem)/1.1 var(--font-serif);
+}
+.contents .desc {
+  flex: 1 1 min(320px, 100%);
+  min-width: 0;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+.contents .arrow {
+  font: italic 400 1.375rem/1 var(--font-serif);
+  color: var(--color-brass-ink);
+  transition: transform 0.22s var(--ease-page);
+}
+.contents a:hover .arrow {
+  transform: translateX(4px);
+}
+[dir="rtl"] :is(.contents, .contents-all) .arrow {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .contents a:hover .arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+/* Every language by its own name, centred in one line of type. */
+.languages-line {
+  padding-block: clamp(72px, 8vw, 120px);
+}
+.languages-line .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+.languages-line .eyebrow {
+  justify-content: center;
+  margin: 0;
+  color: var(--color-brass-ink);
+}
+.languages-line ul {
+  max-width: 1040px;
+  /* 400, not the canvas's 300: names Newsreader can't draw fall back to a regular weight. */
+  font: 400 clamp(1.5rem, 3vw, 2.375rem)/1.5 var(--font-serif);
+  color: var(--color-ink-soft);
+  text-wrap: balance;
+}
+.languages-line li {
+  display: inline;
+  white-space: nowrap;
+}
+.languages-line li:not(:last-child)::after {
+  content: "\00a0·";
+}
+.languages-line a {
+  transition: color 0.22s;
+}
+.languages-line a.is-rtl,
+.languages-line a:hover,
+.languages-line a[aria-current] {
+  color: var(--color-ink);
+}
+.languages-line a:hover,
+.languages-line a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-brass);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 .start-steps {
   display: grid;
@@ -229,50 +383,13 @@
 .start-steps p {
   color: var(--color-ink-soft);
 }
-.screens {
-  position: relative;
-  height: clamp(420px, 52vw, 720px);
-}
-.screens .app-window {
-  position: absolute;
-  width: 62%;
-}
-.screens .app-window:nth-child(1) {
-  inset-inline-start: 0;
-  top: 0;
-}
-.screens .app-window:nth-child(2) {
-  inset-inline-start: 19%;
-  top: 16%;
-}
-.screens .app-window:nth-child(3) {
-  inset-inline-end: 0;
-  top: 32%;
-}
-.comforts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px clamp(24px, 3.4vw, 52px);
-  margin-top: clamp(44px, 5vw, 72px);
-}
-.comforts b {
-  display: block;
-  font: 450 1.3125rem/1.25 var(--font-serif);
-  margin-bottom: 5px;
-}
-.comforts p {
-  font-size: 0.9688rem;
-  color: var(--color-muted);
-  line-height: 1.5;
-}
 @media (min-width: 420px) {
   .hero .display-1 span {
     white-space: nowrap;
   }
 }
 @media (max-width: 1060px) {
-  .facts,
-  .comforts {
+  .facts {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -291,21 +408,20 @@
   .hero {
     --cloth-overlap: 330px;
   }
-  .screens {
-    height: auto;
-    display: grid;
-    gap: 18px;
-  }
-  .screens .app-window {
-    position: static;
-    width: 100%;
-  }
 }
 @media (max-width: 560px) {
-  .facts,
-  .comforts {
+  .facts {
     grid-template-columns: 1fr 1fr;
     columns: 1;
+  }
+  /* On a phone the arrow keeps to the row's corner instead of taking a line of its own. */
+  .contents a {
+    padding-inline: 4px 36px;
+  }
+  .contents .arrow {
+    position: absolute;
+    top: 30px;
+    inset-inline-end: 6px;
   }
   .facts {
     gap: 26px 20px;
@@ -327,6 +443,9 @@
     border: 0;
     padding: 2px 0;
     width: auto !important;
+  }
+  .versus td:last-child {
+    background: none;
   }
   .versus td:nth-child(2) {
     text-decoration: line-through;

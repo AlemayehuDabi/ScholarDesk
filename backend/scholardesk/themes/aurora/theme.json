@@ -1,0 +1,87 @@
+{
+  "id": "aurora",
+  "name": "Aurora",
+  "description": "Deep night blue with violet and teal glows.",
+  "bestFor": "Project pitches",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#0c0f1e",
+    "text": "#eef0ff",
+    "muted": "#a6acce",
+    "accent": "#9a8cff",
+    "accent2": "#3fd6c0",
+    "heading": "#ffffff",
+    "rule": "#3e4050",
+    "tableHeader": "#9a8cff",
+    "tableHeaderText": "#111111",
+    "tableStripe": "#232634",
+    "codeBg": "#1c1f2e",
+    "callout": {
+      "info": "#0f1937",
+      "warning": "#25121f",
+      "tip": "#0d2123"
+    },
+    "chart": [
+      "#9a8cff",
+      "#3fd6c0",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#0c0f1e",
+    "text": "#eef0ff",
+    "title": "#ffffff",
+    "accent": "#9a8cff",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#1a1e33",
+    "decorColor": "#3fd6c0",
+    "decor": "orbs",
+    "kicker": true,
+    "radius": 18,
+    "cardStyle": "outline"
+  }
+}

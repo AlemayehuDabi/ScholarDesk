@@ -1,0 +1,87 @@
+{
+  "id": "folio",
+  "name": "Folio",
+  "description": "A magazine spread: big photographs, serif headlines, rust accents.",
+  "bestFor": "Visual stories",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#f3efe7",
+    "text": "#171513",
+    "muted": "#6e665b",
+    "accent": "#bc431a",
+    "accent2": "#171513",
+    "heading": "#171513",
+    "rule": "#c3bfb8",
+    "tableHeader": "#bc431a",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#e6e2da",
+    "codeBg": "#e4e0d8",
+    "callout": {
+      "info": "#dadee7",
+      "warning": "#f0d7d0",
+      "tip": "#d8e6d4"
+    },
+    "chart": [
+      "#c0441b",
+      "#171513",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#f3efe7",
+    "text": "#171513",
+    "title": "#171513",
+    "accent": "#c0441b",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#e9e2d4",
+    "decorColor": "#171513",
+    "decor": "none",
+    "kicker": true,
+    "radius": 0,
+    "cardStyle": "line"
+  }
+}

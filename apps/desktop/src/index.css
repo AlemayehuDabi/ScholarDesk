@@ -1,4 +1,10 @@
+/* Cascade layers first, before anything names them (Astryx + Tailwind): reset lowest, Tailwind's preflight above
+   it, Astryx component and theme styles in the middle, utilities last so a className can still override. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 
 /* Fonts ship inside the app (offline-first): Newsreader for reading, IBM Plex for the interface. */
 @import "@fontsource-variable/newsreader/opsz.css";
@@ -23,9 +29,11 @@
   --binding-muted: #9fb5ad;
   --binding-rule: #31524a;
 
-  --bg: #f4f5f2;
+  --bg: #ffffff;
   --surface: #ffffff;
   --surface-2: #eceeea;
+  /* The desk a slide or page lies on: a neutral step below the surface, so the sheet is the brightest thing. */
+  --desk: #eceeea;
   --border: #dde1db;
   --border-strong: #c6cdc6;
 
@@ -42,6 +50,9 @@
   --accent: #1f3d35;
   --accent-hover: #2a4c43;
   --accent-contrast: #ffffff;
+  /* A light wash of the primary colour, for hover on navigation. */
+  --accent-wash: #e9f0ed;
+  --accent-wash-ink: #1f3d35;
 
   --danger: #a8322a;
   --danger-wash: #f9e8e5;
@@ -67,6 +78,7 @@
   --bg: #121a17;
   --surface: #18221e;
   --surface-2: #0f1613;
+  --desk: #0b110f;
   --border: #27342f;
   --border-strong: #35453f;
 
@@ -82,6 +94,8 @@
   --accent: #cfa757;
   --accent-hover: #dbb76c;
   --accent-contrast: #17130a;
+  --accent-wash: #2b2618;
+  --accent-wash-ink: #e2bf74;
 
   --danger: #e2827a;
   --danger-wash: #2f1b19;
@@ -105,6 +119,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-desk: var(--desk);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-text: var(--text);
@@ -113,6 +128,8 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-contrast: var(--accent-contrast);
+  --color-accent-wash: var(--accent-wash);
+  --color-accent-wash-ink: var(--accent-wash-ink);
   --color-brass: var(--brass);
   --color-brass-ink: var(--brass-ink);
   --color-brass-wash: var(--brass-wash);
@@ -131,6 +148,24 @@
   --font-serif: var(--font-reading);
   --shadow-raised: var(--elev-raised);
   --shadow-float: var(--elev-float);
+  /* Astryx's look for the shared controls (components/ui.tsx): soft fills instead of outlines, its control and card
+     corners. The fallbacks cover screens drawn outside the Astryx theme (onboarding, the lock screen). */
+  --color-fill: var(--color-overlay-hover, rgb(0 0 0 / 5%));
+  --color-fill-strong: var(--color-overlay-pressed, rgb(0 0 0 / 10%));
+  --color-quiet: var(--color-background-muted, var(--surface-2));
+  /* The working screens (components/tools.tsx, D-027): h-tool, h-bar, h-head, h-status, w-list, w-panel, rounded-tool. */
+  --spacing-tool: 2rem;
+  --spacing-bar: 3rem;
+  --spacing-head: 2.75rem;
+  --spacing-status: 2.25rem;
+  --spacing-list: 11rem;
+  --spacing-panel: 20rem;
+  /* The app's own menu, open and folded to icons (D-031). */
+  --spacing-menu: 15rem;
+  --spacing-rail: 3.75rem;
+  --radius-tool: 6px;
+  --radius-control: var(--radius-element, 10px);
+  --radius-card: var(--radius-container, 12px);
 }
 
 html {
@@ -170,9 +205,9 @@ body {
   content: "";
   position: absolute;
   inset-inline-start: -12px;
-  top: -3px;
-  width: 6px;
-  height: calc(100% + 10px);
+  top: 0;
+  width: 5px;
+  height: calc(100% + 5px);
   background: var(--brass);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
 }
@@ -188,15 +223,31 @@ body {
   pointer-events: none;
 }
 
+@keyframes sd-drop {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+/* Shown only when loading takes more than a moment, so a fast page never flashes. */
+.sd-late {
+  animation: sd-late 0.2s 0.25s ease-out both;
+}
+@keyframes sd-late {
+  from { opacity: 0; }
+}
 @keyframes sd-rise {
   from { opacity: 0; transform: translateY(6px) scale(0.99); }
 }
 .sd-rise {
   animation: sd-rise 0.16s ease-out;
 }
+/* A box that fills its place shows the keyboard's ring inside itself; outside, the edges around it would cut it off. */
+.sd-inside:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
 /* A field whose surrounding box shows the focus (focus-within): it must not also draw its own ring. The global
    :focus-visible rule is unlayered, so Tailwind's outline-none cannot override it. */
-.sd-bare:focus-visible {
+.sd-bare:focus-visible,
+.sd-bare [contenteditable]:focus-visible {
   outline: none;
 }
 
@@ -224,6 +275,18 @@ body {
 }
 .sd-select-content[data-side="top"] {
   animation-name: sd-pop-up;
+}
+.sd-menu-over {
+  animation: sd-slide 0.18s ease-out;
+}
+@keyframes sd-slide {
+  from { transform: translateX(-24px); opacity: 0; }
+}
+[dir="rtl"] .sd-menu-over {
+  animation-name: sd-slide-rtl;
+}
+@keyframes sd-slide-rtl {
+  from { transform: translateX(24px); opacity: 0; }
 }
 @keyframes sd-spin {
   to { transform: rotate(360deg); }

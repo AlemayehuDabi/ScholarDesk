@@ -1,80 +1,59 @@
 import type { Editor, JSONContent } from "@tiptap/core";
-import Placeholder from "@tiptap/extension-placeholder";
+import { EditorState, Selection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Document } from "@/lib/document";
-import { contentToSections, docToContent } from "./convert";
-import { BLOCK_EXTENSIONS, SectionTitle } from "./extensions";
+import { docToContent } from "./convert";
+import { DOCUMENT_EXTENSIONS } from "./extensions";
+import { documentItems } from "./items";
+import { MarksExtension, setMarks, type Marks } from "./marks";
 import { SlashMenu } from "./SlashMenu";
 import "./editor.css";
 
-const baseExtensions = (placeholder: string) => [
-  StarterKit.configure({ heading: { levels: [1, 2, 3] }, codeBlock: false }),
-  Placeholder.configure({ placeholder }),
-  ...BLOCK_EXTENSIONS,
-];
+const EXTENSIONS = [...DOCUMENT_EXTENSIONS, MarksExtension];
 
-/** The whole-document editor (reports, essays, notes...). Sections are `sectionTitle` nodes followed by
- *  their blocks. `onChange` fires after edits with the document the editor now represents. */
-export function DocumentEditor({ doc, editable, resetKey, onChange, onReady }: {
-  doc: Document;
-  editable: boolean;
-  /** Change this to replace the editor content from `doc` (after generation, undo or revert). */
-  resetKey: number;
-  onChange: (next: Document) => void;
-  onReady?: (editor: Editor) => void;
-}) {
-  const { t } = useTranslation("create");
-  const docRef = useRef(doc);
-  docRef.current = doc;
-  const editor = useEditor({
-    extensions: [...baseExtensions(t("editor.placeholder")), SectionTitle],
-    content: docToContent(doc) as JSONContent,
-    editable,
-    editorProps: { attributes: { class: "tiptap prose-doc min-h-[60vh] outline-none", "aria-label": t("editor.label"), dir: "auto" } },
-    onUpdate: ({ editor: e }) => {
-      const sections = contentToSections(e.getJSON(), docRef.current);
-      onChange({ ...docRef.current, sections });
-    },
-  });
-  useEffect(() => { if (editor) onReady?.(editor); }, [editor, onReady]);
-  // `false`: toggling read-only is not a user edit, so it must not fire onUpdate (that would trigger an autosave)
-  useEffect(() => { editor?.setEditable(editable, false); }, [editor, editable]);
-  // External changes (generation, undo, revert) replace the content without echoing back as an edit.
-  const first = useRef(true);
-  useEffect(() => {
-    if (!editor) return;
-    if (first.current) { first.current = false; return; }
-    editor.commands.setContent(docToContent(docRef.current) as JSONContent, false);
-  }, [resetKey, editor]);
-  return (<><EditorContent editor={editor} /><SlashMenu editor={editor} /></>);
+/** Put other text on the page. Nobody typed it, so it is not saved, and undo starts again from here. The caret stays near
+ *  where it was. */
+function show(editor: Editor, doc: Document): void {
+  const { state, schema } = editor, next = schema.nodeFromJSON(docToContent(doc));
+  editor.view.updateState(EditorState.create({ doc: next, plugins: state.plugins, selection: Selection.near(next.resolve(Math.min(state.selection.from, next.content.size))) }));
+  editor.emit("selectionUpdate", { editor, transaction: editor.state.tr.setMeta("shown", true) });
 }
 
-/** Editor for one slide's blocks. */
-export function SlideBlocksEditor({ sectionKey, content, editable, onChange, onReady }: {
-  sectionKey: string;
-  content: JSONContent;
+/** The text of a document on its page (reports, essays, letters…): section titles, each followed by its blocks. */
+export const DocumentEditor = memo(function DocumentEditor({ content, editable, cites, marks, onChange, onEditor }: {
+  /** What is on the page. Another object replaces it: after writing, undo, or to show an older version. */
+  content: { doc: Document };
   editable: boolean;
-  onChange: (json: JSONContent) => void;
-  onReady?: (editor: Editor) => void;
+  /** What stands in the text for each source. */
+  cites: Record<string, string>;
+  marks: Marks;
+  /** The text after something was typed or changed in it. */
+  onChange: (content: JSONContent) => void;
+  onEditor?: (editor: Editor) => void;
 }) {
   const { t } = useTranslation("create");
-  const editor = useEditor({
-    extensions: baseExtensions(t("editor.slidePlaceholder")),
-    content,
-    editable,
-    editorProps: { attributes: { class: "tiptap prose-slide outline-none", "aria-label": t("editor.slideLabel"), dir: "auto" } },
-    onUpdate: ({ editor: e }) => onChange(e.getJSON()),
-  });
-  useEffect(() => { if (editor) onReady?.(editor); }, [editor, onReady]);
-  // `false`: toggling read-only is not a user edit, so it must not fire onUpdate (that would trigger an autosave)
-  useEffect(() => { editor?.setEditable(editable, false); }, [editor, editable]);
-  const key = useRef(sectionKey);
-  useEffect(() => {
-    if (!editor) return;
-    if (key.current !== sectionKey) { key.current = sectionKey; editor.commands.setContent(content, false); }
-  }, [sectionKey, content, editor]);
-  return (<><EditorContent editor={editor} /><SlashMenu editor={editor} /></>);
-}
+  const [first] = useState(() => docToContent(content.doc)), label = t("editor.label");
+  const editorProps = useMemo(() => ({ attributes: { class: "tiptap", role: "textbox", "aria-multiline": "true", "aria-label": label } }), [label]);
+  const editor = useEditor({ immediatelyRender: true, shouldRerenderOnTransaction: false, extensions: EXTENSIONS, content: first, editable, editorProps, onUpdate: ({ editor: e }) => onChange(e.getJSON()) });
+  const items = useMemo(() => documentItems(t), [t]);
+
+  // `false`: becoming read-only is not a change to the text
+  useEffect(() => { editor.setEditable(editable, false); }, [editor, editable]);
+  useEffect(() => { onEditor?.(editor); }, [editor, onEditor]);
+  useLayoutEffect(() => {
+    const cite = editor.storage.cite as { labels: Record<string, string>; drawn: Set<() => void> };
+    cite.labels = cites;
+    for (const draw of cite.drawn) draw();
+  }, [editor, cites]);
+  const shown = useRef(content);
+  // right after React is done: the new blocks are React components themselves
+  useLayoutEffect(() => queueMicrotask(() => {
+    if (editor.isDestroyed) return;
+    setMarks(editor, marks);
+    if (shown.current !== content) { shown.current = content; show(editor, content.doc); }
+  }), [editor, content, marks]);
+
+  return <><EditorContent editor={editor} /><SlashMenu editor={editor} items={items} insertTitle="slash.group.page" /></>;
+});

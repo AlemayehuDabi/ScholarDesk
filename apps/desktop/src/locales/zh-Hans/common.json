@@ -1,7 +1,6 @@
 {
   "app": {
-    "name": "ScholarDesk",
-    "tagline": "私密的离线学习与写作工作室"
+    "name": "ScholarDesk"
   },
   "nav": {
     "home": "主页",
@@ -13,8 +12,13 @@
     "packs": "知识包",
     "settings": "设置",
     "chat": "对话",
-    "recent": "最近",
-    "system": "本机"
+    "system": "本机",
+    "search": "搜索",
+    "newChat": "新对话",
+    "recentIn": "{{area}}中的最近项目",
+    "menu": "菜单",
+    "collapse": "收起菜单",
+    "expand": "展开菜单"
   },
   "actions": {
     "commandPalette": "搜索操作…",
@@ -30,7 +34,9 @@
     "redo": "重做",
     "send": "发送",
     "back": "返回",
-    "next": "下一步"
+    "next": "下一步",
+    "more": "更多",
+    "clear": "清除"
   },
   "status": {
     "backendOk": "引擎已就绪",
@@ -38,7 +44,13 @@
     "connecting": "正在启动引擎…",
     "offline": "离线模式",
     "online": "在线研究已开启",
-    "private": "数据不会离开本机"
+    "private": "数据不会离开本机",
+    "onlineShort": "在线",
+    "seconds": "{{count}} 秒",
+    "offlineShort": "离线",
+    "noConnection": "无网络",
+    "noConnectionHelp": "在线研究已开启，但本机没有网络连接。",
+    "downHelp": "本机的引擎没有响应。如果一直如此，请关闭 ScholarDesk 后重新打开。"
   },
   "settings": {
     "title": "设置",
@@ -50,63 +62,97 @@
     "textSize": "文字大小",
     "dyslexiaFont": "阅读障碍友好字体",
     "online": "在线研究",
-    "onlineHelp": "默认关闭。只会发送搜索关键词，您的文档绝不会离开本设备。",
+    "onlineHelp": "只会发送您的搜索词，以及所查论文的标题或 DOI。您的文档绝不会离开这台电脑。",
     "contactEmail": "联系邮箱（可选）",
-    "contactEmailHelp": "部分免费数据库会要求提供联系地址，以便在程序行为异常时联系您。仅在开启在线研究时才会发送。"
+    "contactEmailHelp": "会随搜索一起发送，以便免费数据库在出现问题时联系您。获取 Unpaywall 的免费 PDF 需要填写。"
   },
   "home": {
-    "welcome": "今天要做什么？",
     "recentTitle": "继续上次的工作",
     "startTitle": "开始新的内容",
     "todayTitle": "今天",
     "studyDashboard": "学习概览",
-    "cardsDue": "张闪卡待复习",
-    "dueHint": "简短复习一下，记忆更牢固。",
     "noneDue": "今天没有待复习的内容。",
     "startReview": "开始复习",
-    "streak": "已连续学习 {{count}} 天",
     "greeting": {
       "morning": "早上好。",
       "afternoon": "下午好。",
       "evening": "晚上好。"
     },
     "askLabel": "向资料库提问",
-    "askPlaceholder": "询问有关文档的任何问题…",
-    "askHint": "回答会标明出处页码。",
+    "askPlaceholder": "向文档提一个问题…",
+    "askHint": "回答来自您的文档，并标明出处页码。",
     "ask": "提问",
     "suggestions": "推荐问题",
     "chatRow": "对话",
-    "tileDocTitle": "撰写文档",
-    "tileDocBody": "根据提示生成报告、论文或毕业论文章节",
-    "tileSlidesTitle": "由 PDF 生成幻灯片",
-    "tileSlidesBody": "将一章内容转为带演讲者备注的演示文稿",
+    "tileDocTitle": "新建文档",
+    "tileSlidesTitle": "新建演示文稿",
     "tileCardsTitle": "制作闪卡",
-    "tileCardsBody": "来自文档、章节或您的高亮内容",
     "tileMatrixTitle": "对比论文",
-    "tileMatrixBody": "为多篇论文生成文献矩阵",
-    "weakest": "最薄弱的主题：{{topic}}",
-    "lastWeek": "最近 7 天"
+    "lastWeek": "最近 7 天的复习",
+    "noModel": "没有启用的模型，暂时无法回答问题。",
+    "recentLoading": "正在加载最近的内容",
+    "recentFailed": "部分最近的内容无法加载。",
+    "todayLoading": "正在加载今天的复习",
+    "todayFailed": "无法加载学习概览。",
+    "due_zero": "{{count}} 张卡片待复习",
+    "due_one": "{{count}} 张卡片待复习",
+    "due_two": "2 张卡片待复习",
+    "due_few": "{{count}} 张卡片待复习",
+    "due_many": "{{count}} 张卡片待复习",
+    "due_other": "{{count}} 张卡片待复习",
+    "startsWith_zero": "先从“{{deck}}”开始，{{count}} 张。",
+    "startsWith_one": "先从“{{deck}}”开始，{{count}} 张。",
+    "startsWith_two": "先从“{{deck}}”开始，2 张。",
+    "startsWith_few": "先从“{{deck}}”开始，{{count}} 张。",
+    "startsWith_many": "先从“{{deck}}”开始，{{count}} 张。",
+    "startsWith_other": "先从“{{deck}}”开始，{{count}} 张。",
+    "reviewed_zero": "今天已复习 {{count}} 次。",
+    "reviewed_one": "今天已复习 {{count}} 次。",
+    "reviewed_two": "今天已复习 2 次。",
+    "reviewed_few": "今天已复习 {{count}} 次。",
+    "reviewed_many": "今天已复习 {{count}} 次。",
+    "reviewed_other": "今天已复习 {{count}} 次。",
+    "noCards": "还没有闪卡。",
+    "makeCards": "用文档制作闪卡",
+    "weakTopic": "最薄弱的主题",
+    "average": "平均得分",
+    "noReviews": "最近 7 天没有复习。",
+    "streak_zero": "您已连续学习 {{count}} 天。",
+    "streak_one": "您已连续学习 {{count}} 天。",
+    "streak_two": "您已连续学习 2 天。",
+    "streak_few": "您已连续学习 {{count}} 天。",
+    "streak_many": "您已连续学习 {{count}} 天。",
+    "streak_other": "您已连续学习 {{count}} 天。",
+    "firstTitle": "从这里开始",
+    "firstDocs": "添加您的文档",
+    "firstDocsBody": "PDF、Word 文件、幻灯片或页面照片。回答和闪卡都来自这些文件。",
+    "firstDocsAction": "添加文档",
+    "firstModel": "选择模型",
+    "firstModelBody": "它在本机运行，负责撰写回答。",
+    "firstModelAction": "打开模型",
+    "firstModelDone": "模型已就绪。",
+    "firstDone": "已完成",
+    "recentEmpty": "您的演示文稿、文档和对话会显示在这里。"
   },
   "errors": {
     "generic": "出了点问题。",
-    "notFound": "找不到页面"
+    "notFound": "找不到页面",
+    "load": "无法加载。",
+    "notFoundHelp": "该页面可能已被移动或删除。",
+    "goHome": "回到首页"
   },
   "palette": {
-    "title": "命令面板",
-    "placeholder": "输入命令…",
-    "empty": "没有匹配的操作",
+    "title": "查找页面或操作",
+    "placeholder": "查找页面或操作…",
+    "empty": "没有与“{{query}}”匹配的内容。",
     "groups": {
       "navigate": "前往",
       "view": "视图",
       "chat": "对话",
       "language": "语言"
     },
-    "toggleTheme": "切换深色模式",
-    "toggleSidebar": "切换侧边栏",
-    "toggleRightPanel": "切换侧面板",
+    "toggleRightPanel": "显示或隐藏侧面板",
     "newChat": "新对话",
-    "goTo": "前往{{page}}",
-    "switchTo": "将语言切换为{{language}}",
     "lang": {
       "en": "将语言切换为 English",
       "fr": "将语言切换为 Français",
@@ -120,6 +166,11 @@
       "ko": "将语言切换为 한국어",
       "zh-Hans": "将语言切换为 简体中文",
       "ja": "将语言切换为 日本語"
-    }
+    },
+    "emptyHint": "这里只查找页面和操作。要在文档中搜索，请打开资料库。",
+    "darkTheme": "使用深色主题",
+    "lightTheme": "使用浅色主题",
+    "openMenu": "打开菜单",
+    "current": "当前使用"
   }
 }

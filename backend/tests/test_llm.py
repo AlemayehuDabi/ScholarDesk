@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import socket
 import sys
+import threading
 from pathlib import Path
 
 import httpx
@@ -117,6 +119,47 @@ def test_json_retries_once_then_raises() -> None:
     )
     with pytest.raises(LLMError, match="valid JSON"):
         always_bad.json([{"role": "user", "content": "q"}], SCHEMA)
+
+
+def test_json_can_be_stopped_while_the_model_is_still_silent() -> None:
+    """Stop must not wait for the answer, and the server must see the connection close."""
+    asked, hung_up = threading.Event(), threading.Event()
+    listener = socket.create_server(("127.0.0.1", 0))
+
+    def serve() -> None:
+        conn, _ = listener.accept()
+        with conn:
+            conn.settimeout(20)
+            while b"json_schema" not in conn.recv(65536):
+                pass
+            asked.set()
+            try:
+                while conn.recv(65536):
+                    pass
+            except ConnectionError:
+                pass
+            hung_up.set()
+
+    threading.Thread(target=serve, daemon=True).start()
+    c = LLMClient(f"http://127.0.0.1:{listener.getsockname()[1]}")
+    try:
+        with pytest.raises(Cancelled):
+            c.json([{"role": "user", "content": "q"}], SCHEMA, should_stop=asked.is_set)
+        assert hung_up.wait(5)
+    finally:
+        listener.close()
+
+
+def test_a_stoppable_json_call_still_answers_retries_and_reports_errors(
+    runner: LlamaRunner,
+) -> None:
+    c = LLMClient(runner.base_url, runner.api_key)
+    ask = [{"role": "user", "content": "go"}]
+    assert c.json(ask, SCHEMA, should_stop=lambda: False) == {"title": "x", "n": 0}
+    with pytest.raises(Cancelled):
+        c.json(ask, SCHEMA, should_stop=lambda: True)
+    with pytest.raises(LLMError):
+        LLMClient("http://127.0.0.1:1", timeout=2).json(ask, SCHEMA, should_stop=lambda: False)
 
 
 def test_unreachable_server_is_a_clean_error() -> None:

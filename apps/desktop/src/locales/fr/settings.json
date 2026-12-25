@@ -1,5 +1,32 @@
 {
-  "subtitle": "Les réglages sont enregistrés sur cet ordinateur uniquement.",
+  "subtitle": "Les paramètres sont enregistrés sur cet ordinateur uniquement.",
   "appearance": "Apparence",
-  "sections": "Sections des réglages"
+  "sections": "Sections des paramètres",
+  "saving": "Enregistrement…",
+  "saved": "Enregistré",
+  "notSaved": "Cette modification n’a pas été enregistrée. {{error}}",
+  "systemHelp": "Comme cet ordinateur",
+  "textSizeHelp": "L’exemple ci-dessous suit le curseur.",
+  "fontHelp": "Des lettres plus faciles à distinguer, si cet ordinateur a une telle police.",
+  "sample": {
+    "label": "Exemple",
+    "title": "Comment les plantes fabriquent du sucre",
+    "text": "Les feuilles captent la lumière et stockent son énergie. Dans le cycle de Calvin, cette énergie transforme le dioxyde de carbone en sucre."
+  },
+  "languageHelp": "Les menus et les messages changent aussitôt. L’assistant répond et rédige aussi les nouveaux textes dans cette langue.",
+  "onlineIntro": "Trouve des articles, complète leurs informations et récupère les PDF gratuits. Tout le reste de ScholarDesk fonctionne sans internet.",
+  "onlineUse": "Utiliser internet pour la recherche",
+  "emailWrong": "Cette adresse e-mail est incomplète, elle n’a donc pas été enregistrée.",
+  "downloads": "Les modèles, les packs de connaissances et les mises à jour ne sont téléchargés que si vous le demandez, quel que soit votre choix ici.",
+  "updates": {
+    "title": "Mises à jour",
+    "help": "ScholarDesk ne cherche une nouvelle version que si vous le demandez.",
+    "what": "La vérification nécessite internet. Rien n’est téléchargé ni installé automatiquement.",
+    "check": "Chercher des mises à jour",
+    "checking": "Vérification…",
+    "latest": "Vous avez la dernière version.",
+    "new": "La version {{version}} est disponible.",
+    "open": "Ouvrir la page de téléchargement"
+  },
+  "noAnswer": "Le moteur ne répond pas. Réessayez ou redémarrez ScholarDesk."
 }

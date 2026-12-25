@@ -1,21 +1,22 @@
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
-import { HashRouter, useRoutes } from "react-router-dom";
+import { HashRouter, Link, useRoutes } from "react-router-dom";
+import { Empty, Page, PageBar } from "@/components/page";
+import { Button } from "@/components/ui";
 import { Onboarding } from "@/features/onboarding";
 import { loadFeatures } from "@/features/load";
 import { FEATURES } from "@/features/registry";
 import { LockScreen } from "@/features/vault/LockScreen";
 import { useIdleLock, useVaultStatus } from "@/features/vault/hooks";
-import { api } from "@/lib/api";
+import { api, unwrap } from "@/lib/api";
+import { queryDefaults } from "@/lib/query";
 import { setLanguage } from "@/lib/i18n";
 import { applyUiToDocument, useUi } from "@/stores/ui";
 import { Layout } from "./Layout";
 import { registerSystemCommands } from "./systemCommands";
 
-export const queryClient = new QueryClient({
-  defaultOptions: { queries: { staleTime: 5_000, refetchOnWindowFocus: false } },
-});
+export const queryClient = new QueryClient({ defaultOptions: queryDefaults });
 
 // Features register themselves on import (registry), the app only reads the registry.
 loadFeatures();
@@ -30,7 +31,7 @@ function UiEffects() {
 
 function NotFound() {
   const { t } = useTranslation();
-  return <div className="p-8">{t("errors.notFound")}</div>;
+  return <Page bar={<PageBar title={t("errors.notFound")} />}><Empty title={t("errors.notFound")} body={t("errors.notFoundHelp")} action={<Link to="/"><Button>{t("errors.goHome")}</Button></Link>} /></Page>;
 }
 
 export function AppRoutes() {
@@ -48,7 +49,7 @@ export function Gate() {
   const [dismissed, setDismissed] = useState(false);
   const settings = useQuery({
     queryKey: ["settings"], retry: false,
-    queryFn: async () => (await (await api()).GET("/api/v1/settings")).data,
+    queryFn: async () => unwrap(await (await api()).GET("/api/v1/settings")),
   });
   const vault = useVaultStatus();
   const qc = useQueryClient();

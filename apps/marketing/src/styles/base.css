@@ -53,9 +53,13 @@ button {
   text-align: inherit;
 }
 :focus-visible {
-  outline: 2px solid var(--color-brass);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: 4px;
+}
+/* Blue doesn't show on bookcloth, so dark surfaces ring in brass. */
+:is(.cloth, .site-footer) :focus-visible {
+  outline-color: var(--color-brass-bright);
 }
 ::selection {
   background: var(--color-brass-rule);

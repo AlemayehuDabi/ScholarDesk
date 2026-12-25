@@ -1,0 +1,87 @@
+{
+  "id": "metric",
+  "name": "Metric",
+  "description": "Calm data colours, white cards and a dot grid.",
+  "bestFor": "Data stories and surveys",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#f5f6fa",
+    "text": "#16213e",
+    "muted": "#5b6582",
+    "accent": "#3d5ad6",
+    "accent2": "#0f9d8a",
+    "heading": "#101a33",
+    "rule": "#c4c7d1",
+    "tableHeader": "#3d5ad6",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#e8e9ef",
+    "codeBg": "#e5e7ed",
+    "callout": {
+      "info": "#dce4f8",
+      "warning": "#f2dde1",
+      "tip": "#daece5"
+    },
+    "chart": [
+      "#3d5ad6",
+      "#0f9d8a",
+      "#f0a202",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#f5f6fa",
+    "text": "#16213e",
+    "title": "#101a33",
+    "accent": "#3d5ad6",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#ffffff",
+    "decorColor": "#f0a202",
+    "decor": "dots",
+    "kicker": true,
+    "radius": 14,
+    "cardStyle": "fill"
+  }
+}

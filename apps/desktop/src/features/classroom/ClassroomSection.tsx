@@ -1,27 +1,27 @@
-import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { api, unwrap } from "@/lib/api";
-import { Panel } from "../settings/parts";
+import { Failed, Loading } from "@/components/page";
+import { cn } from "@/lib/cn";
+import { Section } from "../settings/parts";
 import { HostPanel } from "./HostPanel";
 import { JoinPanel } from "./JoinPanel";
 import { useClassroom } from "./hooks";
 
-/** Settings → Classroom. Hidden when the `classroom` feature flag is switched off (D-007's cut line). */
+/** Settings → Classroom. Two halves side by side, for the teacher and for the student. Once one of them runs it has the
+ *  whole width and the other steps back. (The page leaves this out when the `classroom` flag is off, D-007.) */
 export function ClassroomSection() {
-  const { t } = useTranslation("classroom");
-  const settings = useQuery({ queryKey: ["settings"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/settings")) });
-  const status = useClassroom();
-  if (settings.data?.feature_flags?.classroom === false) return null;
-  const joined = status.data?.client.connected ?? false;
-  const hosting = status.data?.host.running ?? false;
+  const { t } = useTranslation("classroom"), status = useClassroom();
+  const hosting = status.data?.host.running, joined = status.data?.client.connected, both = !hosting && !joined;
+  const title = "title-serif mb-1 text-[1.0625rem] leading-snug";
   return (
-    <Panel title={t("title")} help={t("intro")} className="[&>div:last-child]:space-y-5">
-      {!joined && (
-        <div className="space-y-3"><h3 className="text-sm font-medium">{t("hostTitle")}</h3><HostPanel /></div>
+    <Section title={t("title")} intro={t("intro")}>
+      {!status.data ? (status.isError ? <Failed onRetry={() => void status.refetch()} /> : <Loading label={t("title")} rows={3} />) : (
+        <div className="@container">
+          <div className={cn(both && "grid border-t border-border @min-[33rem]:grid-cols-2")}>
+            {(hosting || !joined) && <div key="host" className={cn(both && "pb-7 pt-5 @min-[33rem]:pe-7")}>{both && <h3 className={title}>{t("hostTitle")}</h3>}<HostPanel /></div>}
+            {(joined || !hosting) && <div key="join" className={cn(both && "border-t border-border pt-5 @min-[33rem]:border-s @min-[33rem]:border-t-0 @min-[33rem]:ps-7")}>{both && <h3 className={title}>{t("joinTitle")}</h3>}<JoinPanel /></div>}
+          </div>
+        </div>
       )}
-      {!hosting && (
-        <div className="space-y-3 border-t border-border pt-5 first:border-t-0 first:pt-0"><h3 className="text-sm font-medium">{t("joinTitle")}</h3><JoinPanel /></div>
-      )}
-    </Panel>
+    </Section>
   );
 }

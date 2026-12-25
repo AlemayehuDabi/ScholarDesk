@@ -115,10 +115,7 @@
     "docs": "Dokumentation"
   },
   "backCover": {
-    "title": [
-      "Einmal herunterladen.",
-      "Es gehört Ihnen für immer."
-    ],
+    "title": ["Einmal herunterladen.", "Es gehört Ihnen für immer."],
     "lead": "Kostenlos für Windows, macOS und Linux. Nach der Einrichtung funktioniert es ohne Internet, so lange Sie möchten.",
     "windows": "Für Windows herunterladen"
   },
@@ -259,12 +256,7 @@
       "progress": "Frage 7 von 20",
       "question": "Warum nimmt die Photorespiration bei C3-Pflanzen an heißen, trockenen Tagen zu?",
       "optionsLabel": "Antworten",
-      "letters": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
+      "letters": ["A", "B", "C", "D"],
       "options": [
         "Dem Blatt geht das Chlorophyll aus",
         "Geschlossene Stomata lassen Sauerstoff im Blatt ansteigen",
@@ -281,7 +273,7 @@
       "closing": "Ja. Wasser wird gespalten, und das gibt die Elektronen zurück. Dabei wird auch ein Gas frei, das wir atmen. Welches? <chip>Folie 3</chip>"
     },
     "matrix": {
-      "label": "Literaturmatrix, seitlich scrollbar",
+      "label": "Literaturmatrix",
       "columns": [
         "Aufsatz",
         "Fragestellung",
@@ -364,14 +356,7 @@
     },
     "board": {
       "codeLabel": "Klassencode K 7 M, 2 Q X",
-      "names": [
-        "Amina",
-        "Yonas",
-        "Claire",
-        "Omar",
-        "Leïla",
-        "Mateo"
-      ],
+      "names": ["Amina", "Yonas", "Claire", "Omar", "Leïla", "Mateo"],
       "answering": "Erhält eine Antwort",
       "next": "Als Nächstes dran",
       "second": "Als Übernächstes dran",
@@ -392,10 +377,8 @@
   },
   "landing": {
     "hero": {
-      "title": [
-        "Fragen Sie Ihr Lehrbuch.",
-        "Sehen Sie die Seite."
-      ],
+      "title": ["Fragen Sie Ihr Lehrbuch.", "Sehen Sie die Seite."],
+      "eyebrow": "Kostenlos · Funktioniert offline · Open Source",
       "lead": "ScholarDesk ist eine App zum Lernen und Schreiben mit eingebauter KI. Sie läuft auf Ihrem eigenen Computer, funktioniert also ohne Internet, und Ihre Dateien bleiben bei Ihnen.",
       "download": "Für Windows herunterladen",
       "see": "Sehen, was es kann",
@@ -411,10 +394,7 @@
           {
             "source": "Pflanzenbiologie, Kapitel 3",
             "page": "Seite 3",
-            "running": [
-              "Pflanzenbiologie",
-              "Kapitel 3"
-            ],
+            "running": ["Pflanzenbiologie", "Kapitel 3"],
             "heading": "3.3 Der Calvin-Zyklus",
             "before": "Der Calvin-Zyklus hat drei Phasen. Bei der Kohlenstofffixierung lagert das Enzym RuBisCO Kohlendioxid an den Zucker Ribulosebisphosphat (RuBP) mit fünf Kohlenstoffatomen an. <mark>Das instabile Produkt mit sechs Kohlenstoffatomen zerfällt sofort in zwei Moleküle 3-Phosphoglycerat (3-PGA).</mark>",
             "caption": "Abbildung 3.4. Die drei Phasen des Calvin-Zyklus.",
@@ -424,10 +404,7 @@
           {
             "source": "Pflanzenbiologie, Kapitel 3",
             "page": "Seite 5",
-            "running": [
-              "Pflanzenbiologie",
-              "Kapitel 3"
-            ],
+            "running": ["Pflanzenbiologie", "Kapitel 3"],
             "heading": "3.5 C4-Pflanzen",
             "before": "C4-Pflanzen verringern die Photorespiration, indem sie die Kohlenstoffaufnahme räumlich vom Calvin-Zyklus trennen. <mark>In den Mesophyllzellen fixiert das Enzym PEP-Carboxylase Kohlendioxid in einer Verbindung mit vier Kohlenstoffatomen, dem Oxalacetat.</mark>",
             "caption": "Abbildung 3.7. Querschnitt durch ein Maisblatt. Die Bündelscheidenzellen bilden einen Ring um jede Leitbahn.",
@@ -437,10 +414,7 @@
           {
             "source": "The evolution of C4 photosynthesis",
             "page": "Seite 3",
-            "running": [
-              "M. Sandoval",
-              "Plant Evolution Review, 2004"
-            ],
+            "running": ["M. Sandoval", "Plant Evolution Review, 2004"],
             "heading": "Ergebnisse und Diskussion",
             "before": "Niedriges atmosphärisches Kohlendioxid in Verbindung mit Hitze und Trockenheit begünstigte die Entstehung der C4-Photosynthese. Die meisten Linien entstanden in den letzten 30 Millionen Jahren, nachdem die Kohlendioxidwerte gesunken waren.",
             "caption": "Abbildung 2. C4-Linien nach geschätztem Alter, in Millionen Jahren.",
@@ -451,22 +425,10 @@
         "figures": {
           "calvin": {
             "alt": "Der Calvin-Zyklus in drei Phasen",
-            "name": [
-              "Calvin-",
-              "Zyklus"
-            ],
-            "fixation": [
-              "Kohlenstofffixierung",
-              "bildet 3-PGA"
-            ],
-            "reduction": [
-              "Reduktion",
-              "verbraucht ATP"
-            ],
-            "regeneration": [
-              "Regeneration",
-              "ATP baut RuBP wieder auf"
-            ]
+            "name": ["Calvin-", "Zyklus"],
+            "fixation": ["Kohlenstofffixierung", "bildet 3-PGA"],
+            "reduction": ["Reduktion", "verbraucht ATP"],
+            "regeneration": ["Regeneration", "ATP baut RuBP wieder auf"]
           },
           "leaf": {
             "alt": "Querschnitt durch ein Maisblatt: Bündelscheidenzellen umgeben jede Leitbahn und sind von Mesophyllzellen umgeben",
@@ -500,11 +462,7 @@
     "problem": {
       "title": "Gute KI-Werkzeuge sollten nicht von einem guten Internet abhängen.",
       "lead": "Die meisten brauchen eine schnelle Verbindung, eine monatliche Zahlung und eine Kopie Ihrer Dateien. Damit bleiben viele Studierende, Lehrkräfte und Forschende außen vor.",
-      "columns": [
-        "Was",
-        "Eine typische KI-Website",
-        "ScholarDesk"
-      ],
+      "columns": ["Was", "Eine typische KI-Website", "ScholarDesk"],
       "rows": [
         {
           "label": "Verbindung",
@@ -532,6 +490,11 @@
           "ours": "Ein gestaltetes PDF, eine Word-Datei oder eine Präsentation"
         }
       ]
+    },
+    "contents": {
+      "label": "Inhalt",
+      "title": "Eine App für die ganze Aufgabe.",
+      "link": "Alle Funktionen"
     },
     "create": {
       "title": "Einmal schreiben. Auf zehn Arten einkleiden.",
@@ -672,31 +635,7 @@
       ]
     },
     "languages": {
-      "title": "English, français, العربية.",
-      "lead": "Die gesamte App ist übersetzt. Auf Arabisch ist jeder Bildschirm von rechts nach links aufgebaut.",
-      "shots": {
-        "fr": "Der ScholarDesk-Startbildschirm auf Französisch",
-        "en": "Der ScholarDesk-Startbildschirm auf Englisch",
-        "ar": "Der ScholarDesk-Startbildschirm auf Arabisch, von rechts nach links aufgebaut"
-      },
-      "comforts": [
-        {
-          "title": "Größere Schrift",
-          "body": "Skalieren Sie alles von 90 bis 150 Prozent."
-        },
-        {
-          "title": "Legasthenie-freundliche Schrift",
-          "body": "Ein Schalter, für die ganze App."
-        },
-        {
-          "title": "Nur mit der Tastatur",
-          "body": "Drücken Sie <kbd>Ctrl</kbd> <kbd>K</kbd>, und jede Aktion ist da."
-        },
-        {
-          "title": "Hell und dunkel",
-          "body": "Folgt Ihrem System, oder Sie wählen selbst."
-        }
-      ]
+      "label": "Zwölf Sprachen, auch von rechts nach links"
     },
     "openSource": {
       "title": "Open Source, damit Sie das alles prüfen können.",
@@ -822,10 +761,7 @@
     "prompt": {
       "label": "Sie schreiben",
       "text": "Ein Laborprotokoll, das die Kohlenstofffixierung bei Mais und Weizen bei steigender Temperatur vergleicht. Verwende mein PDF zu Kapitel 3 und den Aufsatz von Sandoval.",
-      "sources": [
-        "Pflanzenbiologie, Kapitel 3",
-        "The evolution of C4 photosynthesis"
-      ]
+      "sources": ["Pflanzenbiologie, Kapitel 3", "The evolution of C4 photosynthesis"]
     },
     "outline": {
       "label": "ScholarDesk schlägt vor",
@@ -1019,15 +955,7 @@
       "lead": "Sagen Sie, wie gut Sie jede Karte kannten. Schwere kommen morgen wieder, leichte in ein paar Wochen. Eine kurze Sitzung am Tag genügt.",
       "week": "Wiederholungen diese Woche",
       "chartAlt": "Wiederholungen pro Tag in dieser Woche, am höchsten am Donnerstag mit 22",
-      "days": [
-        "Do",
-        "Fr",
-        "Sa",
-        "So",
-        "Mo",
-        "Di",
-        "Heute"
-      ],
+      "days": ["Do", "Fr", "Sa", "So", "Mo", "Di", "Heute"],
       "streak": "Eine Serie von 11 Tagen und zwei Themen, die Arbeit brauchen: Photorespiration und der Calvin-Zyklus."
     },
     "exam": {
@@ -1060,12 +988,7 @@
     "tables": {
       "title": "Die Zahlen aus dem PDF holen.",
       "lead": "ScholarDesk findet die Tabellen in einem Aufsatz und macht daraus Zeilen, die Sie in einer Tabellenkalkulation öffnen können.",
-      "columns": [
-        "Temperatur",
-        "Mais (C4)",
-        "Weizen (C3)",
-        "Unterschied"
-      ],
+      "columns": ["Temperatur", "Mais (C4)", "Weizen (C3)", "Unterschied"],
       "unit": "{value} °C",
       "found": "Auf Seite 2 gefunden",
       "save": "Als CSV speichern"
@@ -1167,37 +1090,17 @@
     "travels": {
       "title": "Was durch den Raum wandert",
       "lead": "Wir möchten, dass Sie es genau wissen, deshalb hier die Übersicht.",
-      "columns": [
-        "Was",
-        "Gerät der Lernenden",
-        "Computer der Lehrkraft"
-      ],
+      "columns": ["Was", "Gerät der Lernenden", "Computer der Lehrkraft"],
       "rows": [
-        [
-          "Dateien und Bibliothek",
-          "Bleiben hier",
-          "Nie gesendet"
-        ],
-        [
-          "Dokumente, Karteikarten und Ergebnisse",
-          "Bleiben hier",
-          "Nie gesendet"
-        ],
-        [
-          "Fragen",
-          "Hier geschrieben",
-          "Gesendet, um beantwortet zu werden"
-        ],
+        ["Dateien und Bibliothek", "Bleiben hier", "Nie gesendet"],
+        ["Dokumente, Karteikarten und Ergebnisse", "Bleiben hier", "Nie gesendet"],
+        ["Fragen", "Hier geschrieben", "Gesendet, um beantwortet zu werden"],
         [
           "Kurze Passagen aus einer Datei",
           "Hier ausgewählt",
           "Gesendet mit der Frage, die sie braucht"
         ],
-        [
-          "Name der Lernenden",
-          "Hier eingegeben",
-          "In der Klassenliste angezeigt"
-        ]
+        ["Name der Lernenden", "Hier eingegeben", "In der Klassenliste angezeigt"]
       ],
       "note": "Der Klassenzimmer-Datenverkehr ist im Netzwerk nicht verschlüsselt, und jeder mit dem Code kann beitreten. Teilen Sie den Code nur mit Ihrer Klasse."
     },
@@ -1259,22 +1162,10 @@
     "needs": {
       "title": "Was Sie brauchen",
       "rows": [
-        [
-          "Arbeitsspeicher",
-          "8 GB empfohlen"
-        ],
-        [
-          "Grafikkarte",
-          "Nicht nötig, wird genutzt, falls vorhanden"
-        ],
-        [
-          "Freier Speicher",
-          "Etwa 1 GB, plus 1 bis 9 GB für ein Modell"
-        ],
-        [
-          "Internet",
-          "Nur für die Downloads"
-        ]
+        ["Arbeitsspeicher", "8 GB empfohlen"],
+        ["Grafikkarte", "Nicht nötig, wird genutzt, falls vorhanden"],
+        ["Freier Speicher", "Etwa 1 GB, plus 1 bis 9 GB für ein Modell"],
+        ["Internet", "Nur für die Downloads"]
       ]
     },
     "offline": {
@@ -1418,11 +1309,7 @@
     "menu": [
       {
         "title": "Hier beginnen",
-        "items": [
-          "Erste Schritte",
-          "Von einem USB-Stick installieren",
-          "Ein Modell wählen"
-        ]
+        "items": ["Erste Schritte", "Von einem USB-Stick installieren", "Ein Modell wählen"]
       },
       {
         "title": "Anwenden",
@@ -1435,16 +1322,11 @@
       },
       {
         "title": "In der Schule",
-        "items": [
-          "Klassenzimmer"
-        ]
+        "items": ["Klassenzimmer"]
       },
       {
         "title": "Hilfe",
-        "items": [
-          "Fehlerbehebung",
-          "Sicherungen und der Tresor"
-        ]
+        "items": ["Fehlerbehebung", "Sicherungen und der Tresor"]
       }
     ],
     "setup": {
@@ -1469,27 +1351,15 @@
     },
     "next": {
       "title": "Wie es weitergeht",
-      "columns": [
-        "Ich möchte",
-        "Öffnen"
-      ],
+      "columns": ["Ich möchte", "Öffnen"],
       "rows": [
-        [
-          "Für eine Prüfung lernen",
-          "Lernen, dann Karteikarten oder Quizze"
-        ],
+        ["Für eine Prüfung lernen", "Lernen, dann Karteikarten oder Quizze"],
         [
           "Einen Bericht, Aufsatz oder Folien schreiben",
           "Erstellen, dann beschreiben oder eine Vorlage wählen"
         ],
-        [
-          "Einen Absatz verbessern",
-          "Erstellen, den Text markieren, dann Überarbeiten"
-        ],
-        [
-          "Aufsätze vergleichen",
-          "Recherche, dann Literaturmatrix"
-        ]
+        ["Einen Absatz verbessern", "Erstellen, den Text markieren, dann Überarbeiten"],
+        ["Aufsätze vergleichen", "Recherche, dann Literaturmatrix"]
       ]
     },
     "keys": {
@@ -1534,9 +1404,7 @@
           },
           {
             "title": "Unterrichten",
-            "items": [
-              "Klassenzimmer-Modus mit Beitrittscode und fairer Warteschlange"
-            ]
+            "items": ["Klassenzimmer-Modus mit Beitrittscode und fairer Warteschlange"]
           },
           {
             "title": "Überall",
@@ -1607,19 +1475,9 @@
   "compare": {
     "title": "Ist ScholarDesk das Richtige für Sie?",
     "lead": "Es ist in manchen Dingen sehr gut und in anderen schwächer. So schneidet es im Vergleich zu den beiden Arten von Werkzeugen ab, an die die meisten Menschen zuerst denken.",
-    "columns": [
-      "Was",
-      "ScholarDesk",
-      "KI-Websites",
-      "Notiz-Apps mit KI"
-    ],
+    "columns": ["Was", "ScholarDesk", "KI-Websites", "Notiz-Apps mit KI"],
     "rows": [
-      [
-        "Funktioniert offline",
-        "<b>Ja, alles</b>",
-        "Nein",
-        "Notizen oft, die KI meist nicht"
-      ],
+      ["Funktioniert offline", "<b>Ja, alles</b>", "Nein", "Notizen oft, die KI meist nicht"],
       [
         "Kosten",
         "<b>Kostenlos</b>",
@@ -1656,18 +1514,8 @@
         "<b>Viel breiter</b>",
         "<b>Breiter</b>"
       ],
-      [
-        "Geschwindigkeit",
-        "Hängt von Ihrem Computer ab",
-        "<b>Schnell</b>",
-        "<b>Schnell</b>"
-      ],
-      [
-        "Auf Ihrem Smartphone",
-        "Nein",
-        "<b>Ja</b>",
-        "<b>Ja</b>"
-      ]
+      ["Geschwindigkeit", "Hängt von Ihrem Computer ab", "<b>Schnell</b>", "<b>Schnell</b>"],
+      ["Auf Ihrem Smartphone", "Nein", "<b>Ja</b>", "<b>Ja</b>"]
     ],
     "yes": {
       "title": "Wählen Sie ScholarDesk, wenn",
@@ -1770,11 +1618,7 @@
     },
     "built": {
       "title": "Gebaut mit",
-      "columns": [
-        "Projekt",
-        "Verwendet für",
-        "Lizenz"
-      ],
+      "columns": ["Projekt", "Verwendet für", "Lizenz"],
       "uses": {
         "llama": "Ausführen des KI-Modells",
         "typst": "Erstellen von PDFs",

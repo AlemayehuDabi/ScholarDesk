@@ -5,15 +5,17 @@ from __future__ import annotations
 import re
 import shutil
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 
 from scholardesk.api.deps import Ctx
 from scholardesk.api.registry import ROUTES, RouterSpec
 from scholardesk.api.schemas import JobRef
+from scholardesk.create.assets import AssetError, DocAssets, SampleAssets, add_asset, list_assets
+from scholardesk.create.templates import TEMPLATES, preview_document
 from scholardesk.docmodel.store import DocumentStore
 from scholardesk.errors import UserError
 from scholardesk.render import RenderError, formats_for, render_document
@@ -70,6 +72,9 @@ def themes(ctx: Ctx) -> list[dict[str, Any]]:
                     "title": t.slides.title,
                     "accent": t.slides.accent,
                     "titleBlock": t.slides.titleBlock,
+                    "surface": t.slides.surface or t.colors.tableStripe,
+                    "decor": t.slides.decor,
+                    "radius": t.slides.radius,
                 },
                 "fonts": {"body": t.fonts.body, "heading": t.fonts.heading},
             }
@@ -102,8 +107,63 @@ def preview(
         theme_id=theme_id,
         user_themes=user_themes_dir(ctx),
         citation_style=citation_style,
+        assets=DocAssets(ctx, doc_id),
     )
     return HTMLResponse(res.data.decode("utf-8"))
+
+
+THUMB_CSS = (
+    "html,body{margin:0;padding:0;background:transparent;overflow:hidden}"
+    "main{padding:0!important;margin:0!important;max-width:none!important}"
+    "header.cover{display:none}.slide{margin:0!important;max-width:none!important;border:0!important}"
+)
+
+
+@router.get("/templates/{template_id}/preview", response_class=HTMLResponse)
+def template_preview(
+    template_id: str, ctx: Ctx, theme_id: str | None = None, first: int | None = None
+) -> HTMLResponse:
+    """A template filled with its sample content and pictures, as HTML (D-024). `first` keeps only the first
+    slides or sections, for gallery thumbnails."""
+    if template_id not in TEMPLATES:
+        raise HTTPException(404, "Unknown template")
+    doc = preview_document(TEMPLATES.get(template_id))
+    if first:
+        doc = doc.model_copy(update={"sections": doc.sections[: max(1, min(first, 50))]})
+    res = render_document(
+        doc, "html", theme_id=theme_id, user_themes=user_themes_dir(ctx), assets=SampleAssets()
+    )
+    html = res.data.decode("utf-8")
+    if first:  # a gallery thumbnail: only the slides or pages, edge to edge
+        html = html.replace("</head>", f"<style>{THUMB_CSS}</style></head>", 1)
+    return HTMLResponse(html)
+
+
+@router.post("/documents/{doc_id}/assets")
+def upload_asset(doc_id: str, ctx: Ctx, file: Annotated[UploadFile, File()]) -> dict[str, Any]:
+    """Add a picture to a document. Returns its id, to put in an image block's `assetId`."""
+    DocumentStore(ctx.db).head(doc_id)  # 404 for unknown documents
+    data = file.file.read(25 * 1024 * 1024 + 1)
+    try:
+        return add_asset(ctx, doc_id, data, file.filename)
+    except AssetError as exc:
+        raise HTTPException(415, str(exc)) from exc
+
+
+@router.get("/documents/{doc_id}/assets")
+def document_assets(doc_id: str, ctx: Ctx) -> list[dict[str, Any]]:
+    return list_assets(ctx, doc_id)
+
+
+@router.get("/documents/{doc_id}/assets/{asset_id}")
+def asset_file(doc_id: str, asset_id: str, ctx: Ctx) -> FileResponse:
+    """The picture behind an image block (also `sample:<name>` pictures that come with templates)."""
+    asset = DocAssets(ctx, doc_id).get(asset_id)
+    if asset is None:
+        raise HTTPException(404, "That picture does not exist")
+    return FileResponse(
+        asset.path, media_type=asset.mime, headers={"Cache-Control": "private, max-age=86400"}
+    )
 
 
 @router.post("/documents/{doc_id}/export", response_model=JobRef)
@@ -121,6 +181,7 @@ def export(doc_id: str, body: ExportBody, ctx: Ctx) -> JobRef:
             theme_id=body.theme_id,
             user_themes=user_themes_dir(ctx),
             citation_style=body.citation_style,
+            assets=DocAssets(ctx, doc_id),
         )
         out = exports_dir(ctx)
         out.mkdir(parents=True, exist_ok=True)

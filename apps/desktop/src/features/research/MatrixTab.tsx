@@ -1,188 +1,172 @@
-import { Select } from "@/components/Select";
 import { useQueryClient } from "@tanstack/react-query";
-import { Download, RefreshCw, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Download, MoreHorizontal, Plus, Trash2, X } from "lucide-react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, ProgressBar } from "@/components/ui";
-import { api, unwrap } from "@/lib/api";
-import { useJob } from "@/lib/jobs";
-import { saveExport } from "@/lib/saveExport";
+import { useNavigate } from "react-router-dom";
+import { ToolMenu } from "@/components/Menu";
+import { Empty, Failed, Loading, useConfirm } from "@/components/page";
+import { Select } from "@/components/Select";
+import { Notice, Tip, ToolButton } from "@/components/tools";
+import { Button } from "@/components/ui";
 import { useDocs } from "@/features/library/hooks";
-import { useMatrices, useMatrix, useMatrixDefaults } from "./hooks";
-import type { Matrix, MatrixColumn, MatrixRow, SavedFile } from "./types";
+import { ChooseModel, ModelNotice, useModel } from "@/features/models/ChooseModel";
+import { api, unwrap } from "@/lib/api";
+import { saveExport } from "@/lib/saveExport";
+import { when } from "@/lib/when";
+import { useMatrices, useMatrix } from "./hooks";
+import { useKept, useKeptJob } from "@/lib/kept";
+import { useMatrixRows } from "./matrixRows";
+import { MatrixTable } from "./MatrixTable";
+import { EMPTY_FORM, NewMatrix, type Form, type Plan } from "./NewMatrix";
+import { Busy } from "./parts";
+import { ResearchFrame } from "./ResearchFrame";
+import type { MatrixRow, SavedFile } from "./types";
+import { useWhy } from "./why";
 
-const slug = (label: string, taken: Set<string>): string => {
-  const base = label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").replace(/^[0-9]+/, "");
-  let key = base ? base.slice(0, 20) : "col";
-  for (let n = 2; taken.has(key); n++) key = `${base || "col"}_${n}`.slice(0, 24);
-  return key;
-};
+/** The matrix that is being made, before the engine has given it an id. */
+const MADE = "made";
+const notices = "shrink-0 [&>div]:pe-3 [&>div]:ps-5"; // in line with what stands above and below
 
-/** Papers x questions. Every cell points at a page of the paper it came from; cells can be corrected by hand. */
+/** Papers against questions: the table is the page. Every answer leads to the page of the paper it came from and can be
+ *  corrected in its place. A matrix is made in the background, so it goes on while the person looks at something else. */
 export function MatrixTab() {
-  const { t } = useTranslation("research");
-  const qc = useQueryClient();
-  const docs = useDocs(null);
-  const defaults = useMatrixDefaults();
-  const saved = useMatrices();
-  const [picked, setPicked] = useState<Set<string>>(new Set());
-  const [name, setName] = useState("");
-  const [columns, setColumns] = useState<MatrixColumn[] | null>(null);
-  const [newCol, setNewCol] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const job = useJob();
-  const matrix = useMatrix(openId);
-  const cols = columns ?? defaults.data ?? [];
-  const ready = (docs.data ?? []).filter((d) => d.status === "ready");
+  const { t, i18n } = useTranslation("research"), why = useWhy();
+  const qc = useQueryClient(), navigate = useNavigate();
+  const docs = useDocs(null), saved = useMatrices(), model = useModel();
+  const { job, run, stop, forget } = useKeptJob<{ matrixId: string }, Plan & { known: string[] }>("matrix");
+  const [open, setOpen] = useKept<string | null>("matrix:open", null);
+  const [form, setForm] = useKept<Form>("matrix:form", EMPTY_FORM);
+  const [adding, setAdding] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [note, setNote] = useState<{ text: string; kind?: "failed" | "model"; again?: () => void } | null>(null);
+  const [ask, asking] = useConfirm();
 
-  useEffect(() => { if (!openId && saved.data?.length) setOpenId(saved.data[0]!.id); }, [saved.data, openId]);
+  const list = saved.data ?? [], plan = job.about, running = job.status === "running" && !!job.jobId;
+  // its record is there as soon as the first paper is being read
+  const madeId = job.result?.matrixId ?? (plan && job.jobId ? list.find((m) => !plan.known.includes(m.id))?.id : undefined) ?? null;
+  const wanted = open === MADE ? madeId ?? (running ? MADE : null) : open;
+  const current = wanted === MADE || list.some((m) => m.id === wanted) ? wanted : list[0]?.id ?? (running ? MADE : null);
+  const making = running && plan && (current === MADE || current === madeId) ? plan : null;
+  const matrix = useMatrix(current === MADE ? null : current);
+  const { readings, unsaved, readAgain, drop, correct, giveUp } = useMatrixRows(current ?? "");
 
-  const toggle = (id: string) => setPicked((p) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const build = async () => {
-    setNotice(null);
-    const state = await job.run(async () => unwrap(await (await api()).POST("/api/v1/research/matrix", {
-      body: { name: name.trim() || t("matrix.defaultName"), doc_ids: [...picked], columns: cols, project_id: null },
-    })).jobId);
-    if (state.status === "done") {
-      const id = (state.result as { matrixId: string }).matrixId;
-      await qc.invalidateQueries({ queryKey: ["matrices"] });
-      await qc.invalidateQueries({ queryKey: ["matrix", id] });
-      setOpenId(id);
-    }
-  };
-  const addColumn = () => {
-    const label = newCol.trim();
-    if (!label || cols.length >= 10) return;
-    setColumns([...cols, { key: slug(label, new Set(cols.map((c) => c.key))), label }]);
-    setNewCol("");
+  // each paper is in the saved table as soon as it was read
+  const step = job.at[0] ?? 0;
+  const refresh = useCallback(() => Promise.all([qc.invalidateQueries({ queryKey: ["matrices"] }), qc.invalidateQueries({ queryKey: ["matrix"] })]), [qc]);
+  useEffect(() => { if (running) void refresh(); }, [running, step, refresh]);
+  // the button that opened the window is off while a matrix is made, and Stop goes once it was pressed: the keyboard goes on from the table
+  useEffect(() => { const at = document.activeElement; if (running && (!at || at === document.body || (at as HTMLButtonElement).disabled)) document.getElementById("matrix")?.focus({ preventScroll: true }); }, [running, job.stopping]);
+
+  // what had the keyboard is gone (a notice with its buttons, a deleted matrix): it goes on from the table
+  const goOn = () => setTimeout(() => { if (document.activeElement === document.body) (document.getElementById("matrix") ?? document.getElementById("new-matrix"))?.focus({ preventScroll: true }); });
+
+  const make = async (what: Plan) => {
+    setNote(null);
+    const end = await run(async () => {
+      const { jobId } = unwrap(await (await api()).POST("/api/v1/research/matrix", { body: { name: what.name, doc_ids: what.papers.map((p) => p.id), columns: what.columns, project_id: null } }));
+      setAdding(false);
+      setOpen(MADE);
+      return jobId;
+    }, { ...what, known: list.map((m) => m.id) }, refresh);
+    if (end.status === "done") setForm((f) => ({ ...EMPTY_FORM, lines: f.lines })); // the questions are kept for the next one
+    else goOn(); // stopped or failed before its first paper: the table that had the keyboard is gone
   };
   const exportAs = async (format: "csv" | "xlsx") => {
-    if (!openId) return;
+    if (!current) return;
+    setNote(null); setExporting(true);
     try {
-      const f = unwrap(await (await api()).POST("/api/v1/research/matrices/{mid}/export-file", { params: { path: { mid: openId } }, body: { format } })) as unknown as SavedFile;
+      const f = unwrap(await (await api()).POST("/api/v1/research/matrices/{mid}/export-file", { params: { path: { mid: current } }, body: { format } })) as unknown as SavedFile;
       const where = await saveExport(f.file, f.filename, f.format);
-      if (where) setNotice(t("matrix.savedTo", { where }));
-    } catch (e) { setNotice(t("matrix.error", { error: e instanceof Error ? e.message : String(e) })); }
+      if (where) setNote({ text: t("matrix.savedTo", { where }) });
+    } catch (e) { setNote({ kind: "failed", text: t("matrix.exportFailed", { error: why(e) }), again: () => void exportAs(format) }); }
+    setExporting(false);
   };
   const remove = async () => {
-    if (!openId || !window.confirm(t("matrix.confirmDelete"))) return;
-    await (await api()).DELETE("/api/v1/research/matrices/{mid}", { params: { path: { mid: openId } } });
-    setOpenId(null);
-    await qc.invalidateQueries({ queryKey: ["matrices"] });
-  };
-
-  return (
-    <div className="space-y-6">
-      <section aria-label={t("matrix.new")} className="space-y-3 rounded-xl border border-border bg-surface p-5">
-        <h2 className="font-semibold">{t("matrix.new")}</h2>
-        <p className="text-sm text-muted">{t("matrix.intro")}</p>
-        {ready.length === 0 ? <p className="text-sm text-muted">{t("matrix.noPapers")}</p> : (
-          <ul aria-label={t("matrix.pick")} className="max-h-48 space-y-1 overflow-y-auto rounded-lg border border-border p-2.5">
-            {ready.map((d) => (
-              <li key={d.id}><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={picked.has(d.id)} onChange={() => toggle(d.id)} />{d.title}</label></li>
-            ))}
-          </ul>
-        )}
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("matrix.columns")}>
-          {cols.map((c) => (
-            <Badge key={c.key} className="gap-1">{c.label}
-              <button type="button" aria-label={t("matrix.removeColumn", { name: c.label })} disabled={cols.length <= 1} onClick={() => setColumns(cols.filter((x) => x.key !== c.key))} className="text-muted hover:text-danger">×</button>
-            </Badge>
-          ))}
-          <input aria-label={t("matrix.columnLabel")} value={newCol} onChange={(e) => setNewCol(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") addColumn(); }} placeholder={t("matrix.columnPlaceholder")} className="h-7 rounded-lg border border-border-strong bg-surface px-2 text-sm" />
-          <Button size="sm" variant="secondary" disabled={!newCol.trim() || cols.length >= 10} onClick={addColumn}>{t("matrix.addColumn")}</Button>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <input aria-label={t("matrix.name")} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("matrix.defaultName")} className="h-9 min-w-48 flex-1 rounded-lg border border-border-strong bg-surface px-3 text-sm" />
-          <Button disabled={picked.size === 0 || job.state.status === "running"} onClick={() => void build()}>{t("matrix.build", { count: picked.size })}</Button>
-        </div>
-        {job.state.status === "running" && (
-          <div role="status" aria-live="polite" className="space-y-1 text-sm"><p>{job.state.message || t("matrix.building")}</p><ProgressBar value={job.state.progress} label={t("matrix.building")} />
-            <Button size="sm" variant="secondary" onClick={() => void job.cancel()}>{t("matrix.stop")}</Button></div>
-        )}
-        {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{t("matrix.error", { error: job.state.error ?? "" })}</p>}
-      </section>
-
-      {(saved.data?.length ?? 0) > 0 && (
-        <section aria-label={t("matrix.saved")} className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="text-sm font-medium" htmlFor="matrix-pick">{t("matrix.saved")}</label>
-            <Select
-              id="matrix-pick" size="sm" className="h-8 text-sm" value={openId ?? ""} onChange={setOpenId}
-              options={saved.data!.map((m) => ({ value: m.id, label: `${m.name} (${m.rows})` }))}
-            />
-            <Button size="sm" variant="secondary" onClick={() => void exportAs("csv")}><Download className="size-4" aria-hidden />{t("matrix.exportCsv")}</Button>
-            <Button size="sm" variant="secondary" onClick={() => void exportAs("xlsx")}><Download className="size-4" aria-hidden />{t("matrix.exportXlsx")}</Button>
-            <Button size="icon" variant="ghost" aria-label={t("matrix.delete")} onClick={() => void remove()}><Trash2 className="size-4" /></Button>
-          </div>
-          {notice && <p role="status" className="text-sm text-muted">{notice}</p>}
-          {matrix.data && <MatrixTable m={matrix.data} />}
-        </section>
-      )}
-    </div>
-  );
-}
-
-function MatrixTable({ m }: { m: Matrix }) {
-  const { t } = useTranslation("research");
-  const qc = useQueryClient();
-  const [editing, setEditing] = useState<{ docId: string; key: string; text: string } | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
-  const refresh = () => qc.invalidateQueries({ queryKey: ["matrix", m.id] });
-  const saveCell = async () => {
-    if (!editing) return;
-    await (await api()).PUT("/api/v1/research/matrices/{mid}/cell", { params: { path: { mid: m.id } }, body: { doc_id: editing.docId, key: editing.key, text: editing.text } });
-    setEditing(null);
-    await refresh();
-  };
-  const redo = async (row: MatrixRow) => {
-    setBusy(row.docId);
+    const i = list.findIndex((m) => m.id === current), m = list[i];
+    if (!m || !(await ask({ title: t("matrix.confirmDelete", { name: m.name }), body: t("matrix.deleteBody"), action: t("matrix.delete"), danger: true }))) return;
+    setNote(null);
     try {
-      const id = unwrap(await (await api()).POST("/api/v1/research/matrices/{mid}/rows/{doc_id}/regenerate", { params: { path: { mid: m.id, doc_id: row.docId } } })).jobId;
-      const { streamJob } = await import("@/lib/sse");
-      await streamJob(id, {});
-    } finally { setBusy(null); await refresh(); }
+      unwrap(await (await api()).DELETE("/api/v1/research/matrices/{mid}", { params: { path: { mid: m.id } } }));
+      if (m.id === madeId) forget(); // how it ended is not said of a matrix that is gone
+      setOpen((list[i + 1] ?? list[i - 1])?.id ?? null);
+      await qc.invalidateQueries({ queryKey: ["matrices"] });
+      goOn();
+    } catch (e) { setNote({ kind: "failed", text: t("matrix.deleteFailed", { error: why(e) }), again: () => void remove() }); }
   };
-  return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
-      <table className="min-w-full border-separate border-spacing-0 text-sm">
-        <caption className="sr-only">{m.name}</caption>
-        <thead><tr>
-          <th scope="col" className="sticky start-0 z-10 border-b border-border bg-surface px-3.5 py-2.5 text-start text-[13px] font-medium text-muted">{t("matrix.paper")}</th>
-          {m.columns.map((c) => <th key={c.key} scope="col" className="border-b border-border bg-surface px-3.5 py-2.5 text-start text-[13px] font-medium text-muted">{c.label}</th>)}
-          <th scope="col" className="border-b border-border bg-surface p-2"><span className="sr-only">{t("matrix.redo")}</span></th>
-        </tr></thead>
-        <tbody>
-          {m.rows.map((r) => (
-            <tr key={r.docId} className="align-top">
-              <th scope="row" className="read sticky start-0 z-10 min-w-56 border-b border-border bg-surface px-3.5 py-3 text-start text-[1.05rem] font-medium leading-snug">{r.title}<div className="font-sans text-[13px] font-normal text-muted">{[r.authors, r.year].filter(Boolean).join(" · ")}</div></th>
-              {r.error ? <td colSpan={m.columns.length} className="border-b border-border px-3.5 py-3 text-danger" role="alert">{t("matrix.failedRow", { error: r.error })}</td>
-                : m.columns.map((c) => {
-                  const cell = r.cells[c.key];
-                  const open = editing?.docId === r.docId && editing.key === c.key;
-                  return (
-                    <td key={c.key} className="min-w-44 border-b border-border px-3.5 py-3">
-                      {open ? (
-                        <div className="space-y-1">
-                          <textarea aria-label={t("matrix.editCell", { column: c.label })} rows={3} value={editing.text} onChange={(e) => setEditing({ ...editing, text: e.target.value })} className="w-full rounded-lg border-2 border-brass bg-surface p-2" />
-                          <div className="flex gap-1"><Button size="sm" onClick={() => void saveCell()}>{t("matrix.save")}</Button><Button size="sm" variant="ghost" onClick={() => setEditing(null)}>{t("matrix.cancel")}</Button></div>
-                        </div>
-                      ) : (
-                        <button type="button" onClick={() => setEditing({ docId: r.docId, key: c.key, text: cell?.text ?? "" })} aria-label={t("matrix.editCell", { column: c.label })} className="w-full rounded text-start hover:bg-surface-2">
-                          <span className={cell?.text === "Not reported" ? "text-muted" : ""}>{cell?.text ?? ""}</span>
-                          {cell?.page ? <Badge tone="brass" className="ms-1 h-[18px] rounded px-1.5">{t("matrix.page", { n: cell.page })}</Badge> : null}
-                          {cell?.edited ? <Badge tone="outline" className="ms-1 h-[18px]">{t("matrix.edited")}</Badge> : null}
-                        </button>
-                      )}
-                    </td>
-                  );
-                })}
-              <td className="border-b border-border px-2 py-3"><Button size="icon" variant="ghost" aria-label={t("matrix.redoRow", { title: r.title })} disabled={busy === r.docId} onClick={() => void redo(r)}><RefreshCw className="size-4" /></Button></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+  const again = async (row: MatrixRow) => {
+    setNote(model.none ? { kind: "model", text: t("matrix.noModel") } : null);
+    if (model.none || (Object.values(row.cells).some((c) => c.edited) && !(await ask({ title: t("matrix.againAsk"), body: t("matrix.againBody"), action: t("matrix.again") })))) return;
+    readAgain(row.docId);
+  };
+
+  const unstarted = job.status === "error" && !job.jobId; // said in the window, or on the page if that was closed meanwhile
+  const start = <Button id="new-matrix" disabled={running} onClick={() => { setNote(null); setAdding(true); }}><Plus aria-hidden />{t("matrix.new")}</Button>;
+  const page = (children: ReactNode, actions?: ReactNode) => (
+    <ResearchFrame flush actions={actions}>
+      {children}
+      {adding && <NewMatrix form={form} onForm={setForm} model={model} starting={job.status === "running"} error={unstarted ? why(job.error) : null} onBuild={(p) => void make(p)} onClose={() => { setAdding(false); if (unstarted) forget(); }} />}
+      {asking}
+    </ResearchFrame>
+  );
+  const onward = (what: () => void) => () => { what(); goOn(); };
+  const close = (what: () => void) => <ToolButton icon={X} label={t("common:actions.close")} onClick={onward(what)} />;
+  const retry = (what: () => void) => <Button size="sm" variant="secondary" onClick={onward(what)}>{t("common:actions.retry")}</Button>;
+
+  if (!saved.data) return page(<div className="px-5 py-4">{saved.isError ? <Failed onRetry={() => void saved.refetch()} /> : <Loading label={t("tabs.matrix")} />}</div>);
+  // how the last one ended, until it was read about
+  const failure = job.status === "error" && !(unstarted && adding) && <Notice tone="danger" action={<>{plan && !madeId && retry(() => void make(plan))}{close(forget)}</>}>{t("matrix.makeFailed", { error: why(job.error) })}</Notice>;
+  if (!current) {
+    const some = docs.data?.some((d) => d.status === "ready") ?? true;
+    return page(<div className="min-h-0 flex-1 overflow-y-auto"><div className={notices}>{failure}</div><Empty title={t("matrix.firstTitle")} body={some ? t("matrix.first") : t("matrix.firstNoPapers")} action={some ? start : <Button onClick={() => navigate("/library")}>{t("matrix.toLibrary")}</Button>} /></div>);
+  }
+
+  const m = matrix.data ?? (making && !matrix.isError ? { id: "", name: making.name, columns: making.columns, rows: [] } : null);
+  const name = m?.name ?? list.find((x) => x.id === current)?.name ?? "", failed = m?.rows.filter((r) => r.error).length ?? 0;
+  const total = plan?.papers.length ?? 0, n = Math.max(1, step), read = m?.rows.length ?? 0;
+  // the others say how many papers they hold, or their date where two have one name; this one's count stands beside it
+  const more = (x: (typeof list)[number]) => (list.some((y) => y !== x && y.name === x.name) ? when(x.createdAt, i18n.language) : t("matrix.papers", { count: x.rows }));
+  const options = [...(making && !madeId ? [{ value: MADE, label: making.name }] : []), ...list.map((x) => ({ value: x.id, label: x.id === current ? x.name : `${x.name}, ${more(x)}` }))];
+  return page(
+    <>
+      <div className="flex h-12 shrink-0 items-center gap-3 border-b border-border pe-3 ps-5">
+        {options.length > 1
+          ? <Select aria-label={`${t("matrix.saved")}: ${name}`} value={current} onChange={(id) => { setNote(null); setOpen(id); }} options={options} className="title-serif -ms-2.5 h-8 max-w-[min(480px,56%)] border-transparent bg-transparent px-2.5 text-[1.0625rem] leading-6 hover:border-transparent hover:bg-fill [&>span>span]:[unicode-bidi:plaintext] [&>span]:min-w-0" />
+          : <h2 dir="auto" title={name} className="title-serif min-w-0 truncate text-[1.0625rem] leading-6">{name}</h2>}
+        {read > 0 && (
+          <p className="flex shrink-0 gap-3 text-[0.8125rem] text-muted">
+            {!making && <span>{t("matrix.papers", { count: read })}</span>}
+            {failed > 0 && <span className="text-danger">{t("matrix.unread", { count: failed })}</span>}
+          </p>
+        )}
+        {!making && (
+          <div className="ms-auto flex shrink-0 items-center gap-1">
+            {(!m || read > 0) && <ToolMenu label={t("matrix.export")} icon={Download} value={exporting ? t("matrix.exporting") : t("matrix.export")} align="end" items={[
+              { key: "xlsx", label: t("matrix.xlsx"), disabled: exporting, onSelect: () => void exportAs("xlsx") }, { key: "csv", label: t("matrix.csv"), disabled: exporting, onSelect: () => void exportAs("csv") },
+            ]} />}
+            <ToolMenu label={t("common:actions.more")} icon={MoreHorizontal} align="end" items={[{ key: "delete", label: t("matrix.delete"), icon: Trash2, danger: true, onSelect: () => void remove() }]} />
+          </div>
+        )}
+      </div>
+      {/* under the name, so that the name stays where it is when a matrix is started */}
+      {running && plan && (
+        <Busy label={job.stopping ? t("matrix.stopping") : making ? t("matrix.reading", { n, total, title: plan.papers[n - 1]?.title ?? "" }) : t("matrix.readingFor", { name: plan.name, n, total })}
+          since={job.since} value={job.progress} onStop={job.stopping ? undefined : () => void stop()} className="shrink-0 border-b border-border px-5 py-3" />
+      )}
+      <div className={notices}>
+        {failure}
+        {job.status === "cancelled" && current === madeId && read > 0 && <Notice action={close(forget)}>{t("matrix.stopped", { read, total })}</Notice>}
+        {job.status === "done" && madeId && current !== madeId && plan && <Notice action={<><Button size="sm" variant="secondary" onClick={() => { setOpen(madeId); forget(); }}>{t("matrix.open")}</Button>{close(forget)}</>}>{t("matrix.ready", { name: plan.name })}</Notice>}
+        {readings.map((r) => { // a paper that has no answers says it in its own row
+          const row = r.state === "failed" && m?.rows.find((x) => x.docId === r.docId && !x.error);
+          return row && <Notice key={r.docId} tone="danger" action={<>{retry(() => readAgain(r.docId))}{close(() => drop(r.docId))}</>}>{t("matrix.againFailed", { title: row.title, error: why(r.error) })}</Notice>;
+        })}
+        {note?.kind === "model" ? <ModelNotice model={model} text={note.text} className="rounded-none"><div className="flex gap-1"><ChooseModel model={model} /><Button size="sm" variant="ghost" onClick={onward(() => setNote(null))}>{t("common:actions.close")}</Button></div></ModelNotice>
+          : note && <Notice tone={note.kind ? "danger" : "info"} action={<>{note.again && retry(note.again)}{close(() => setNote(null))}</>}>{note.text}</Notice>}
+      </div>
+      {!m ? <div className="px-5 py-4">{matrix.isError ? <Failed onRetry={() => void matrix.refetch()} /> : <Loading label={name} />}</div>
+        : read === 0 && !making ? <Empty title={t("matrix.noRows")} body={t("matrix.noRowsHelp")} action={<Button variant="secondary" onClick={() => void remove()}>{t("matrix.delete")}</Button>} />
+        : <MatrixTable m={m} coming={making?.papers.slice(read)} making={!!making} readings={readings} unsaved={unsaved} inLibrary={(id) => docs.data?.some((d) => d.id === id) ?? true} onAgain={(row) => void again(row)} onCorrect={correct} onGiveUp={giveUp} />}
+    </>,
+    running ? <Tip label={t("matrix.oneAtATime")}>{start}</Tip> : start,
   );
 }

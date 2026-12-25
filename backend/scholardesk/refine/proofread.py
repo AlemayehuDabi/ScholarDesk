@@ -117,6 +117,7 @@ def proofread(ctx: AppContext, job: JobContext, doc_id: str, body: ProofreadBody
                 ],
                 SCHEMA,
                 max_tokens=700,
+                should_stop=lambda: job.cancelled,
             )
         except LLMError:
             failed += 1

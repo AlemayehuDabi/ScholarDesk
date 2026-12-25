@@ -17,7 +17,8 @@ import httpx
 from scholardesk.api.deps import AppContext
 from scholardesk.errors import UserError
 from scholardesk.ingest import pipeline
-from scholardesk.jobs.manager import JobContext, now_iso
+from scholardesk.jobs.manager import JobCancelled, JobContext, now_iso
+from scholardesk.llm.client import Cancelled
 from scholardesk.research import (
     PDF_RESOLVERS,
     PROVIDERS,
@@ -137,6 +138,8 @@ def search(
     return {
         "papers": [{**p.model_dump(), "csl": to_csl(p)} for p in merge(found)],
         "errors": errors,
+        # True when no provider could be reached (no internet): the UI keeps working and offers the fetch queue.
+        "offline": bool(keys) and unreachable == len(keys),
     }
 
 
@@ -310,6 +313,13 @@ def run_queue(ctx: AppContext, job: JobContext) -> dict[str, Any]:
             )
             stopped = True
             break
+        except (JobCancelled, Cancelled):
+            # Stopped by the person: the item waits for the next run instead of counting as failed.
+            ctx.db.execute(
+                "UPDATE fetch_queue SET status='pending', updated_at=? WHERE id=?",
+                (now_iso(), r["id"]),
+            )
+            raise
         except Exception as exc:  # noqa: BLE001 - one bad item must not block the others
             msg = str(exc) if isinstance(exc, UserError | PermissionError) else "This item failed."
             ctx.db.execute(

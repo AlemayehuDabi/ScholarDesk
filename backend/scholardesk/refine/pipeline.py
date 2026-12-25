@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -190,6 +191,7 @@ def _refine_one(
     controls: Controls,
     snippet: str | None,
     nudge: bool = False,
+    should_stop: Callable[[], bool] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Returns (replacement block dicts, extra info). Raises LLMError or RefineError."""
     llm = _llm(ctx)
@@ -221,7 +223,7 @@ def _refine_one(
         ask = "Your last answer was identical to the original. Actually make the requested change now."
     messages = [{"role": "system", "content": system}, {"role": "user", "content": ask}]
     if use_snippet:
-        out = llm.json(messages, SNIPPET_SCHEMA, max_tokens=700)
+        out = llm.json(messages, SNIPPET_SCHEMA, max_tokens=700, should_stop=should_stop)
         replacement = str(out["replacement"]).strip()
         if not replacement:
             raise RefineError("The model returned nothing for the selected text.")
@@ -237,7 +239,7 @@ def _refine_one(
         new = dict(original)
         new["text"] = raw_field[:at] + replacement + raw_field[at + len(str(snippet)) :]
         return [new], info
-    out = llm.json(messages, refine_schema(slide=slide), max_tokens=1600)
+    out = llm.json(messages, refine_schema(slide=slide), max_tokens=1600, should_stop=should_stop)
     return list(out["blocks"]), info
 
 
@@ -271,6 +273,7 @@ def propose(
                 instruction=instruction,
                 controls=body.controls,
                 snippet=snippet,
+                should_stop=lambda: job.cancelled,
             )
             if _same(
                 block, raw_blocks
@@ -284,6 +287,7 @@ def propose(
                     controls=body.controls,
                     snippet=snippet,
                     nudge=True,
+                    should_stop=lambda: job.cancelled,
                 )
         except (LLMError, RefineError) as exc:
             skipped.append({"blockId": block.id, "reason": "failed", "error": str(exc)})

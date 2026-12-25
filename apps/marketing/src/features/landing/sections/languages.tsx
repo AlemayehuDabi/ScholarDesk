@@ -1,27 +1,41 @@
-import { AppWindow } from "@/components/ui/app-window";
-import { SectionHead } from "@/components/ui/section-head";
-import { rich } from "@/i18n/rich";
+import { Fragment } from "react";
+import clsx from "clsx";
+import Link from "next/link";
+import { direction, LOCALE_NAMES, LOCALES } from "@/i18n/config";
 import type { PageContext } from "@/lib/page";
+import { href } from "@/lib/routes";
 
-export function Languages({ t }: PageContext) {
-  const { title, lead, shots, comforts } = t.landing.languages;
+/**
+ * Every interface language, by its own name, in one line of type. Each name opens this page
+ * in that language; the right-to-left ones are set darker, as the label promises them.
+ */
+export function Languages({ locale, t }: PageContext) {
   return (
-    <section className="section section-mist overflow-hidden" id="languages">
+    <section className="section languages-line" id="languages" aria-labelledby="languages-title">
       <div className="wrap">
-        <SectionHead title={title} lead={lead} />
-        <div className="screens">
-          <AppWindow shot="home-fr" alt={shots.fr} />
-          <AppWindow shot="home" alt={shots.en} />
-          <AppWindow shot="home-ar" alt={shots.ar} />
-        </div>
-        <div className="comforts">
-          {comforts.map((comfort) => (
-            <div key={comfort.title}>
-              <b>{comfort.title}</b>
-              <p>{rich(comfort.body)}</p>
-            </div>
+        <h2 id="languages-title" className="eyebrow">
+          {t.landing.languages.label}
+        </h2>
+        <ul>
+          {LOCALES.map((code, index) => (
+            // A real space between names, so the line can wrap there and not inside a name.
+            <Fragment key={code}>
+              {index > 0 && " "}
+              <li>
+                <Link
+                  href={href(code, "home")}
+                  hrefLang={code}
+                  lang={code}
+                  dir={direction(code)}
+                  className={clsx(direction(code) === "rtl" && "is-rtl")}
+                  aria-current={code === locale ? "true" : undefined}
+                >
+                  {LOCALE_NAMES[code]}
+                </Link>
+              </li>
+            </Fragment>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

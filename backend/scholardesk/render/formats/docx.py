@@ -296,8 +296,7 @@ class DocxBuilder:
             if b.caption:
                 self.caption(b.caption, "figure")
         elif isinstance(b, ImageBlock):
-            self.ctx.warn("Images are not embedded in exports yet.")
-            self.paragraph(b.alt or self.ctx.strings["image"], italic=True, color=c.muted)
+            self.image(b)
         elif isinstance(b, EquationBlock):
             self.ctx.warn("Equations are shown as LaTeX text in Word exports.")
             p = self.d.add_paragraph()
@@ -368,6 +367,28 @@ class DocxBuilder:
         alt = b.caption or b.chart.title or self.ctx.strings["chart"]
         pic._inline.docPr.set("descr", alt)
         pic._inline.docPr.set("title", b.chart.title or "")
+        if b.caption:
+            self.caption(b.caption, "figure")
+
+    def image(self, b: ImageBlock) -> None:
+        """A picture at the text width (smaller pictures keep their size), with alt text and a numbered caption."""
+        asset = self.ctx.asset(b.assetId)
+        if asset is None:
+            if b.assetId:
+                self.ctx.warn("A picture could not be found and is shown as a placeholder.")
+            self.paragraph(
+                f"[{b.alt or self.ctx.strings['image']}]",
+                italic=True,
+                color=self.theme.colors.muted,
+            )
+        else:
+            m = self.theme.page.margins
+            page_w = (210 if self.theme.page.size == "a4" else 215.9) - m[1] - m[3]
+            width_in = min(page_w / 25.4 / max(1, self.theme.page.columns), asset.width / 150)
+            p = self.d.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            pic = p.add_run().add_picture(str(asset.path), width=Inches(width_in))
+            pic._inline.docPr.set("descr", b.alt or b.caption or "")
         if b.caption:
             self.caption(b.caption, "figure")
 

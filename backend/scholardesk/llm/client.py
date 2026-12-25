@@ -4,6 +4,7 @@ schema-constrained and validated with one retry."""
 
 from __future__ import annotations
 
+import asyncio
 import json
 import math
 import re
@@ -24,7 +25,7 @@ class LLMError(UserError, RuntimeError):
 
 
 class Cancelled(Exception):
-    """Raised when the caller's stop callback fires mid-stream."""
+    """Raised when the caller's stop callback fires while the model is answering."""
 
 
 @runtime_checkable
@@ -37,7 +38,14 @@ class LLM(Protocol):
         **opts: Any,
     ) -> Iterator[str]: ...
     def chat(self, messages: Sequence[Message], **opts: Any) -> str: ...
-    def json(self, messages: Sequence[Message], schema: dict[str, Any], **opts: Any) -> Any: ...
+    def json(
+        self,
+        messages: Sequence[Message],
+        schema: dict[str, Any],
+        *,
+        should_stop: Callable[[], bool] | None = None,
+        **opts: Any,
+    ) -> Any: ...
     def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
     def count_tokens(self, text: str) -> int: ...
 
@@ -77,6 +85,7 @@ def context_budget(ctx_size: int, reserve_output: int = 1024, system_overhead: i
 # -- HTTP client ----------------------------------------------------------------------------
 STRUCTURED = {"temperature": 0.3}
 CREATIVE = {"temperature": 0.7}
+STOP_POLL_S = 0.1  # how often a waiting call looks at its stop callback
 
 
 class LLMClient:
@@ -92,6 +101,10 @@ class LLMClient:
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
+        # tests pass a MockTransport, which serves both the plain and the stoppable (async) client
+        self._async_transport = (
+            transport if isinstance(transport, httpx.AsyncBaseTransport) else None
+        )
         headers = {"Authorization": f"Bearer {token}"} if token else {}
         self._http = httpx.Client(
             base_url=self.base_url,
@@ -154,11 +167,46 @@ class LLMClient:
         return "".join(self.stream_chat(messages, **opts))
 
     # -- structured output -------------------------------------------------------------------
+    def _post(
+        self, path: str, body: dict[str, Any], should_stop: Callable[[], bool] | None
+    ) -> httpx.Response:
+        """POST and wait for the whole reply. With `should_stop` the wait can be abandoned at any
+        moment, also before the first token; closing the connection makes the server stop too."""
+        if should_stop is None:
+            return self._http.post(path, json=body)
+
+        async def run() -> httpx.Response:
+            async with httpx.AsyncClient(
+                base_url=self.base_url,
+                headers=self._http.headers,
+                timeout=self._http.timeout,
+                transport=self._async_transport,
+            ) as http:
+                request = asyncio.ensure_future(http.post(path, json=body))
+                while not request.done():
+                    if should_stop():
+                        request.cancel()
+                        await asyncio.gather(request, return_exceptions=True)
+                        raise Cancelled()
+                    await asyncio.wait({request}, timeout=STOP_POLL_S)
+                return request.result()
+
+        if should_stop():
+            raise Cancelled()
+        return asyncio.run(run())
+
     def json(
-        self, messages: Sequence[Message], schema: dict[str, Any], *, retries: int = 1, **opts: Any
+        self,
+        messages: Sequence[Message],
+        schema: dict[str, Any],
+        *,
+        retries: int = 1,
+        should_stop: Callable[[], bool] | None = None,
+        **opts: Any,
     ) -> Any:
         """Schema-constrained generation + validation. On failure retry once with the error appended
-        (IMPLEMENTATION §7.3 step 4); the caller decides the fallback after LLMError."""
+        (IMPLEMENTATION §7.3 step 4); the caller decides the fallback after LLMError. Raises
+        Cancelled as soon as `should_stop` says so."""
         msgs = list(messages)
         last_err = ""
         for _attempt in range(retries + 1):
@@ -168,7 +216,7 @@ class LLMClient:
                 "json_schema": {"name": "output", "strict": True, "schema": schema},
             }
             try:
-                r = self._http.post("/v1/chat/completions", json=body)
+                r = self._post("/v1/chat/completions", body, should_stop)
             except httpx.HTTPError as exc:
                 raise LLMError(f"could not reach the model: {exc}") from exc
             if r.status_code != 200:

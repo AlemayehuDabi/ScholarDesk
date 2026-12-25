@@ -1,0 +1,88 @@
+{
+  "id": "atlas",
+  "name": "Atlas",
+  "description": "Sand and deep teal, landscape photographs and coordinates.",
+  "bestFor": "Travel and fieldwork",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#efe8dc",
+    "text": "#1f2a2c",
+    "muted": "#68685e",
+    "accent": "#1d4e57",
+    "accent2": "#1d4e57",
+    "heading": "#14343b",
+    "rule": "#c1beb5",
+    "tableHeader": "#1d4e57",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#e3ddd1",
+    "codeBg": "#e0dbd0",
+    "callout": {
+      "info": "#d7d8de",
+      "warning": "#edd1c6",
+      "tip": "#d5e0ca"
+    },
+    "chart": [
+      "#1d4e57",
+      "#c98a35",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#efe8dc",
+    "text": "#1f2a2c",
+    "title": "#14343b",
+    "accent": "#1d4e57",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#e4dac8",
+    "decorColor": "#c98a35",
+    "decor": "rules",
+    "kicker": true,
+    "radius": 2,
+    "cardStyle": "line",
+    "scrim": 0.6
+  }
+}

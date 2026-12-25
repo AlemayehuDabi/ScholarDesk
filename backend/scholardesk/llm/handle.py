@@ -107,8 +107,17 @@ class LLMHandle:
     def chat(self, messages: Sequence[Message], **opts: Any) -> str:
         return "".join(self.stream_chat(messages, **opts))
 
-    def json(self, messages: Sequence[Message], schema: dict[str, Any], **opts: Any) -> Any:
-        return self._c().json(messages, schema, **{**self.default_opts, **opts})
+    def json(
+        self,
+        messages: Sequence[Message],
+        schema: dict[str, Any],
+        *,
+        should_stop: Callable[[], bool] | None = None,
+        **opts: Any,
+    ) -> Any:
+        return self._c().json(
+            messages, schema, should_stop=should_stop, **{**self.default_opts, **opts}
+        )
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         return self._c().embed(texts)

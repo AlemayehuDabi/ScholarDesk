@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { api, unwrap } from "@/lib/api";
 import type { Document } from "@/lib/document";
 import { useJob } from "@/lib/jobs";
@@ -13,7 +14,20 @@ export type ApplyProblem = { kind: "conflict" } | { kind: "error"; message: stri
 
 interface Deps { docId: string; flush: () => Promise<boolean>; onDocument: (d: Document) => void }
 
-async function post(path: string, docId: string, body: unknown): Promise<{ ok: boolean; status: number; data: unknown; detail: string }> {
+interface Answer { ok: boolean; status: number; data: unknown; detail: string }
+/** One decision at a time: a second click while the first is being saved does nothing. A lost connection is an answer too. */
+function useDecide() {
+  const { t } = useTranslation("create");
+  const sending = useRef(false);
+  return useCallback(async <T,>(otherwise: T, act: (send: typeof post) => Promise<T>): Promise<T> => {
+    if (sending.current) return otherwise;
+    sending.current = true;
+    const send: typeof post = async (...a) => { try { return await post(...a); } catch { return { ok: false, status: 0, data: null, detail: t("trouble.noAnswer") }; } };
+    try { return await act(send); } finally { sending.current = false; }
+  }, [t]);
+}
+
+async function post(path: string, docId: string, body: unknown): Promise<Answer> {
   const res = await (await api()).POST(path as "/api/v1/documents/{doc_id}/refine/apply", { params: { path: { doc_id: docId } }, body: body as never });
   const detail = (res.error as { detail?: unknown } | undefined)?.detail;
   return { ok: res.error === undefined, status: res.response.status, data: res.data, detail: typeof detail === "string" ? detail : "" };
@@ -38,21 +52,25 @@ export function useRefine({ docId, flush, onDocument }: Deps) {
   }, [docId, flush, job]);
 
   const [branch, setBranch] = useState<string | null>(null);
-  const accept = useCallback(async (blockIds: string[], toBranch?: string) => {
-    if (!proposal) return;
+  /** Resolves true once the change is written (to the document or to the branch). */
+  const decide = useDecide();
+  const accept = useCallback((blockIds: string[], toBranch?: string): Promise<boolean> => decide(false, async (send) => {
+    if (!proposal) return false;
     const changes = proposal.changes.filter((c) => blockIds.includes(c.blockId)).map((c) => ({ blockId: c.blockId, after: c.after }));
-    if (changes.length === 0) { setProposal(null); return; }
+    if (changes.length === 0) { setProposal(null); return false; }
     if (toBranch) {
       const made = await (await api()).POST("/api/v1/documents/{doc_id}/branches", { params: { path: { doc_id: docId } }, body: { name: toBranch, from_version: proposal.baseVersion } });
-      if (made.error !== undefined) { setProblem({ kind: "error", message: String((made.error as { detail?: unknown }).detail ?? "") }); return; }
+      if (made.error !== undefined) { setProblem({ kind: "error", message: String((made.error as { detail?: unknown }).detail ?? "") }); return false; }
     }
-    const r = await post("/api/v1/documents/{doc_id}/refine/apply", docId, { selection: proposal.selection, changes, base_version: toBranch ? null : proposal.baseVersion, branch: toBranch ?? "main" });
+    const r = await send("/api/v1/documents/{doc_id}/refine/apply", docId, { selection: proposal.selection, changes, base_version: toBranch ? null : proposal.baseVersion, branch: toBranch ?? "main" });
     if (r.ok) {
       setProposal(null);
       if (toBranch) { setBranch(toBranch); void qc.invalidateQueries({ queryKey: ["branches", docId] }); } else onDocument(r.data as Document);
+      return true;
     }
-    else setProblem(r.status === 409 ? { kind: "conflict" } : { kind: "error", message: r.detail });
-  }, [proposal, docId, onDocument, qc]);
+    setProblem(r.status === 409 ? { kind: "conflict" } : { kind: "error", message: r.detail });
+    return false;
+  }), [proposal, docId, onDocument, qc, decide]);
 
   const discard = useCallback(() => { setProposal(null); setProblem(null); job.reset(); }, [job]);
   return { job: job.state, cancel: job.cancel, running: job.state.status === "running", proposal, problem, branch, clearBranch: () => setBranch(null), run, accept, discard };
@@ -73,19 +91,23 @@ export function useProofread({ docId, flush, onDocument }: Deps) {
     else if (state.status === "error") setProblem({ kind: "error", message: state.error ?? "" });
   }, [docId, flush, job]);
 
-  const accept = useCallback(async (ids: string[]) => {
+  const decide = useDecide();
+  const accept = useCallback((ids: string[]): Promise<void> => decide(undefined, async (send) => {
     if (!result) return;
     const accepted = result.suggestions.filter((s) => ids.includes(s.id)).map((s) => ({ blockId: s.blockId, index: s.index, original: s.original, suggestion: s.suggestion }));
     if (accepted.length === 0) return;
-    const r = await post("/api/v1/documents/{doc_id}/proofread/apply", docId, { accept: accepted, base_version: result.baseVersion, branch: "main" });
+    const r = await send("/api/v1/documents/{doc_id}/proofread/apply", docId, { accept: accepted, base_version: result.baseVersion, branch: "main" });
     if (r.ok) {
       const data = r.data as { document: Document; skipped: unknown[] };
       setSkipped(data.skipped.length);
-      setResult({ ...result, suggestions: result.suggestions.filter((s) => !ids.includes(s.id)) });
+      // the rest was found in the text that is saved now, so the next fix starts from there
+      setResult({ ...result, baseVersion: data.document.version, suggestions: result.suggestions.filter((s) => !ids.includes(s.id)) });
       onDocument(data.document);
     } else setProblem(r.status === 409 ? { kind: "conflict" } : { kind: "error", message: r.detail });
-  }, [result, docId, onDocument]);
+  }), [result, docId, onDocument, decide]);
 
+  /** Leave this one as it is. */
+  const skip = useCallback((id: string) => setResult((r) => r && { ...r, suggestions: r.suggestions.filter((s) => s.id !== id) }), []);
   const discard = useCallback(() => { setResult(null); setProblem(null); job.reset(); }, [job]);
-  return { job: job.state, cancel: job.cancel, running: job.state.status === "running", result, problem, skipped, run, accept, discard };
+  return { job: job.state, cancel: job.cancel, running: job.state.status === "running", result, problem, skipped, run, accept, skip, discard };
 }

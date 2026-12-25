@@ -1,5 +1,32 @@
 {
   "subtitle": "As configurações ficam salvas somente neste computador.",
   "appearance": "Aparência",
-  "sections": "Seções de configurações"
+  "sections": "Seções de configurações",
+  "saving": "Salvando…",
+  "saved": "Salvo",
+  "notSaved": "Esta alteração não foi salva. {{error}}",
+  "systemHelp": "Segue este computador",
+  "textSizeHelp": "O exemplo abaixo acompanha o controle.",
+  "fontHelp": "Letras mais fáceis de distinguir, se este computador tiver uma fonte assim.",
+  "sample": {
+    "label": "Exemplo",
+    "title": "Como as plantas produzem açúcar",
+    "text": "As folhas captam a luz e armazenam sua energia. No ciclo de Calvin, essa energia transforma o dióxido de carbono em açúcar."
+  },
+  "languageHelp": "Os menus e as mensagens mudam na hora. O assistente também responde e escreve os novos trabalhos neste idioma.",
+  "onlineIntro": "Encontra artigos, busca os dados deles e baixa PDFs gratuitos. Todo o resto do ScholarDesk funciona sem internet.",
+  "onlineUse": "Usar a internet para pesquisa",
+  "emailWrong": "Este e-mail está incompleto, por isso não foi salvo.",
+  "downloads": "Modelos, pacotes de conhecimento e atualizações só são baixados quando você pede, seja qual for a sua escolha aqui.",
+  "updates": {
+    "title": "Atualizações",
+    "help": "O ScholarDesk só procura uma nova versão quando você pede.",
+    "what": "A verificação precisa de internet. Nada é baixado nem instalado sozinho.",
+    "check": "Verificar atualizações",
+    "checking": "Verificando…",
+    "latest": "Você está com a versão mais recente.",
+    "new": "A versão {{version}} está disponível.",
+    "open": "Abrir a página de download"
+  },
+  "noAnswer": "O mecanismo não responde. Tente de novo ou reinicie o ScholarDesk."
 }

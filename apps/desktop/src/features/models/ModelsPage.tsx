@@ -1,183 +1,154 @@
-import { Cpu, Download, FolderOpen, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { FolderOpen, MoreHorizontal, Trash2 } from "lucide-react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, PageHeader, ProgressBar, SectionHead } from "@/components/ui";
-import { api } from "@/lib/api";
+import { Link } from "react-router-dom";
+import { ToolMenu } from "@/components/Menu";
+import { Failed, List, Loading, Page, PageBar, useConfirm, Working } from "@/components/page";
+import { ToolButton } from "@/components/tools";
+import { Badge, Button } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { useJob } from "@/lib/jobs";
-import { pickFile } from "@/lib/platform";
-import { useCatalog, useEngine, useHardware, useInstalled, useRefreshModels, startImport, startJob } from "./hooks";
+import { isolate } from "@/lib/bidi";
+import { arrange, canRun, type Model } from "./arrange";
+import { useCatalog, useEngine, useHardware, useInstalled, useRefreshModels } from "./hooks";
+import { ImportModel } from "./ImportModel";
+import { getModel, removeModel, startModel, stopModelJob, useModelJobs } from "./jobs";
+import { About, Group, Item, useHeld } from "./rows";
+import { diskSize, errorText, jobStep, num } from "./say";
 
-const TIERS = ["lite", "standard", "pro"] as const;
-const rowsBox = "overflow-hidden rounded-xl border border-border bg-surface";
-
+/** The model that writes: first the one that answers now (or the best next step when none does), then the others on
+ *  this computer, then the ones that can be downloaded, those that fit it first. */
 export function ModelsPage() {
-  const { t } = useTranslation("models");
-  const hw = useHardware();
-  const catalog = useCatalog();
-  const installed = useInstalled();
-  const engine = useEngine();
-  const refresh = useRefreshModels();
-  const job = useJob();
-  const [busyId, setBusyId] = useState<string | null>(null);
-  const [path, setPath] = useState("");
+  const { t, i18n } = useTranslation(["models", "common"]);
+  const hw = useHardware(), catalog = useCatalog(), installed = useInstalled(), engine = useEngine(), refresh = useRefreshModels();
+  const { job, trouble } = useModelJobs();
+  const [importing, setImporting] = useState(false), [ask, asking] = useConfirm();
+  const nowBox = useHeld<HTMLElement>();
+  const heading = useRef<HTMLHeadingElement>(null), uid = useId(), lang = i18n.language;
 
-  const act = async (id: string, kind: "download" | "activate") => {
-    setBusyId(id);
-    const final = await job.run(() => startJob(kind === "download" ? "/api/v1/models/download" : "/api/v1/models/activate", id));
-    if (kind === "download" && final.status === "done") await job.run(() => startJob("/api/v1/models/activate", id));
-    setBusyId(null);
-    void refresh();
-  };
-  const remove = async (id: string) => {
-    await (await api()).DELETE("/api/v1/models/{model_id}", { params: { path: { model_id: id } } });
-    void refresh();
-  };
-  const doImport = async () => {
-    if (!path.trim()) return;
-    setBusyId("import");
-    const final = await job.run(() => startImport(path.trim()));
-    setBusyId(null);
-    if (final.status === "done") setPath("");
-    void refresh();
-  };
-  const browse = async () => {
-    const p = await pickFile(["gguf"]);
-    if (p) setPath(p);
-  };
+  const page = (body: ReactNode) => (
+    <Page bar={<PageBar title={t("title")}><ToolButton icon={FolderOpen} label={t("importTitle")} showLabel onClick={() => setImporting(true)} /></PageBar>}>
+      {body}
+      {importing && <ImportModel refresh={refresh} onClose={() => setImporting(false)} />}
+      {asking}
+    </Page>
+  );
+  const unreachable = [catalog, installed, engine].some((q) => q.isError) && <Failed onRetry={() => void refresh()}>{t("trouble.backend")}</Failed>;
+  if (!catalog.data || !installed.data || !engine.data) return page(unreachable || <Loading label={t("title")} rows={4} />);
 
-  const running = job.state.status === "running";
-  const h = hw.data;
-  return (
-    <div className="mx-auto max-w-[1120px] px-10 pb-20 pt-9">
-      <PageHeader title={t("title")} description={t("subtitle")} />
+  const view = arrange(catalog.data, installed.data, engine.data, job?.kind === "activate" ? job.id : null);
+  const { now } = view, model = "model" in now ? now.model : null;
+  const busy = !!job, remote = now.kind === "remote", found = engine.data.found;
 
-      <div className="mb-8 overflow-hidden rounded-xl border border-border bg-surface">
-        <div className="grid gap-px bg-border md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-          <div className="bg-surface p-6">
-            <div className="mb-3 flex items-center gap-2.5">
-              <Cpu className="size-4 text-brass-ink" aria-hidden />
-              <h2 className="font-medium">{t("yourComputer")}</h2>
-            </div>
-            {h && (
-              <dl className="space-y-2 text-sm">
-                <div className="flex justify-between gap-4"><dt className="text-muted">{t("memory")}</dt><dd className="tabular-nums" dir="auto">{t("ram", { free: h.free_ram_gb, total: h.total_ram_gb })}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-muted">{t("gpu")}</dt><dd dir="auto">{h.gpus.length ? h.gpus.map((g) => g.name).join(", ") : t("noGpu")}</dd></div>
-              </dl>
-            )}
-            <div className="mt-4 text-sm" role="status">
-              {engine.data?.found ? <span className="text-text-2">{t("engineReady")}</span> : <span className="text-danger">{t("engineMissing")}</span>}
-            </div>
+  const remove = async (m: Model) => {
+    const size = diskSize(m.mine!.size_bytes, lang);
+    if (!(await ask({ title: t("deleteTitle", { name: isolate(m.name) }), body: t(m.info ? "deleteCatalog" : "deleteImported", { size }), action: t("common:actions.delete"), danger: true }))) return;
+    await removeModel(m.id, refresh);
+    heading.current?.focus(); // the row and its menu are gone
+  };
+  const nameId = (m: Model) => `${uid}-${m.id}`;
+  const stop = job?.stopping ? undefined : () => void stopModelJob();
+
+  const startButton = (m: Model, primary = false) => (
+    <Button size={primary ? "md" : "sm"} variant={primary ? "primary" : "secondary"} aria-describedby={nameId(m)}
+      disabled={busy || !canRun(m, engine.data!)}
+      // it moves to the top of the page to start: the person goes with it
+      onClick={() => { void startModel(m.id, refresh); heading.current?.focus(); }}>{t("use")}</Button>
+  );
+  const more = (m: Model) => m.mine?.backend === "llama-server" && (
+    <ToolMenu icon={MoreHorizontal} align="end" label={t("moreFor", { name: isolate(m.name) })} items={[m.mine.active
+      ? { key: "blocked", icon: Trash2, label: t("deleteBlocked"), disabled: true, onSelect: () => undefined }
+      : { key: "delete", icon: Trash2, label: t("common:actions.delete"), danger: true, disabled: busy, onSelect: () => void remove(m) }]} />
+  );
+  const work = (m: Model) => job?.kind === "download" && job.id === m.id && (
+    <Working className="max-w-[560px]" label={jobStep(job.message, t, lang) ?? t("downloading")} value={job.progress} onStop={stop} />
+  );
+  const sorry = (m: Model) => trouble?.id === m.id && (trouble.error === null
+    ? <p role="status" className="text-[0.8125rem] text-muted">{t("stopped")}</p>
+    : <p role="alert" className="text-[0.8125rem] text-danger [overflow-wrap:anywhere]">{errorText(trouble.error, t)}</p>);
+  const mark = (m: Model) => m.info?.recommended && <Badge tone="brass">{t("recommended")}</Badge>;
+  const downloadRow = (m: Model, quiet?: boolean) => (
+    <Item key={m.id} name={m.name} mark={mark(m)} note={work(m) || sorry(m)} actions={job?.id !== m.id && (
+      <Button size="sm" variant={quiet ? "ghost" : "secondary"} disabled={busy} aria-label={t("downloadName", { name: m.name })} onClick={() => void getModel(m.id, refresh)}>{t("download")}</Button>
+    )}>
+      <About model={m} />
+    </Item>
+  );
+
+  const head: { title: string; lead?: string } = now.kind === "answering" ? { title: t("answering", { name: isolate(now.model.name) }) }
+    : now.kind === "starting" ? { title: t("starting", { name: isolate(now.model.name) }) }
+    : now.kind === "remote" ? { title: t("remote"), lead: t("remoteHelp") }
+    : now.kind === "stuck" ? { title: t("engineTitle"), lead: t("engineFix") }
+    : now.kind === "empty" ? { title: t("noneYet"), lead: t("importHelp") }
+    : now.model.mine ? { title: t("noneRunning"), lead: t("startOne") }
+    : { title: t("noneYet"), lead: t("needOne") };
+  const live = now.kind === "answering" || remote;
+
+  return page(
+    <>
+      {unreachable && <div className="mb-5">{unreachable}</div>}
+      <section {...nowBox} aria-labelledby={`${uid}-now`} className="border-b border-border pb-5">
+        <div className="flex items-start gap-3">
+          {live && <span aria-hidden className="mt-3 size-2 shrink-0 rounded-full bg-ok" />}
+          <div className="min-w-0 flex-1">
+            <h2 ref={heading} id={`${uid}-now`} tabIndex={-1} className="title-serif text-[1.5rem] leading-8 outline-none [overflow-wrap:anywhere]">{head.title}</h2>
+            {head.lead && <p className="mt-1 max-w-[68ch] text-[0.875rem] leading-[1.3125rem] text-text-2">{head.lead}</p>}
           </div>
-          <div className="bg-surface p-6">
-            {h && (
+          {now.kind === "answering" && more(now.model)}
+        </div>
+
+        <div className={cn(live && "ps-5")}>
+          {model && (
+            <div className={cn(now.kind === "offer" ? "mt-4" : "mt-1")}>
+              {now.kind === "offer" && (
+                <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[1rem] font-semibold leading-6">
+                  <span id={nameId(model)} dir="auto" className="min-w-0 [overflow-wrap:anywhere]">{model.name}</span>{mark(model)}
+                </h3>
+              )}
+              <About model={model} />
+            </div>
+          )}
+          {now.kind === "offer" && now.model.info?.fits === false && <p className="mt-2 text-[0.8125rem] leading-5 text-brass-ink">{t("needsMemory")}</p>}
+          {now.kind === "offer" && (job?.kind === "download" && job.id === now.model.id ? <div className="mt-4">{work(now.model)}</div> : (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {now.model.mine ? <>{startButton(now.model, true)}{more(now.model)}</> : (
+                <Button disabled={busy} aria-describedby={nameId(now.model)} onClick={() => void getModel(now.model.id, refresh)}>{t(now.model.info?.fits ? "getAndUse" : "download")}</Button>
+              )}
+            </div>
+          ))}
+          {now.kind === "starting" && <Working className="mt-4 max-w-[560px]" label={t("loading")} value={job?.kind === "activate" ? job.progress : 0.1} />}
+          {remote && <Link to="/settings/classroom" className="mt-4 inline-flex h-8 items-center rounded-control bg-fill px-3.5 text-sm font-medium hover:bg-fill-strong">{t("classSettings")}</Link>}
+          {model && <div className="mt-2.5 text-[0.8125rem] leading-5 empty:hidden">{sorry(model)}</div>}
+
+          <p className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[0.8125rem] leading-5 text-muted">
+            {hw.data && (
               <>
-                <p className="title-serif mb-4 text-[1.15rem] leading-snug">{t("tierSummary", { tier: t(`tier.${h.tier}`) })}</p>
-                <ol className="grid grid-cols-3 gap-1.5" aria-label={t("tierScale")}>
-                  {TIERS.map((tier) => {
-                    const here = h.tier === tier;
-                    return (
-                      <li key={tier} aria-current={here ? "true" : undefined}>
-                        <div className={cn("h-1.5 rounded-full", here ? "bg-brass" : "bg-surface-2")} />
-                        <div className={cn("mt-2 text-sm", here ? "font-medium text-text" : "text-muted")}>{t(`tier.${tier}`)}</div>
-                        {here && <div className="text-xs text-brass-ink">{t("youAreHere")}</div>}
-                      </li>
-                    );
-                  })}
-                </ol>
+                <span className="font-medium text-text-2">{t("youAreHere")}</span>
+                <span className="tabular-nums">{t("ram", { free: num(hw.data.free_ram_gb, lang), total: num(hw.data.total_ram_gb, lang) })}</span>
+                <span>{hw.data.gpus.length ? <bdi>{hw.data.gpus.map((g) => g.name).join(", ")}</bdi> : t("noGpu")}</span>
+                <span>{t("tierName", { tier: t(`tier.${hw.data.tier}`) })}</span>
               </>
             )}
-          </div>
+            {!found && now.kind !== "stuck" && <span className="text-danger">{t("engineMissing")}</span>}
+          </p>
         </div>
-      </div>
+      </section>
 
-      {running && (
-        <div role="status" aria-live="polite" className="mb-8 rounded-xl border border-border bg-surface p-5">
-          <div className="mb-2.5 text-sm">{job.state.message || t("downloading")}</div>
-          <ProgressBar value={job.state.progress} label={t("downloading")} />
-          <Button variant="secondary" size="sm" className="mt-3" onClick={() => void job.cancel()}>
-            {t("stop", { ns: "chat" })}
-          </Button>
-        </div>
-      )}
-      {job.state.status === "error" && (
-        <div className="mb-8 rounded-xl border border-danger bg-danger-wash p-4 text-danger" role="alert">{t("failed", { error: job.state.error })}</div>
-      )}
+      {!importing && job?.kind === "import" && <Working className="mt-6" label={jobStep(job.message, t, lang) ?? t("copying")} value={job.progress} onStop={stop} />}
+      {!importing && trouble?.kind === "import" && trouble.error !== null && <div className="mt-6"><Failed onRetry={() => setImporting(true)}>{errorText(trouble.error, t)}</Failed></div>}
 
-      <section aria-labelledby="installed-h" className="mb-9">
-        <SectionHead title={t("installedTitle")} />
-        <h2 id="installed-h" className="sr-only">{t("installedTitle")}</h2>
-        {installed.data?.length ? (
-          <ul className={rowsBox}>
-            {installed.data.map((m) => (
-              <li key={m.id} className="flex items-center gap-3 border-t border-border px-[18px] py-3 first:border-t-0">
-                <div className="min-w-0 flex-1">
-                  <div dir="auto" className="truncate font-medium">{m.name}</div>
-                  {m.size_bytes > 0 && <div className="text-[13px] text-muted">{t("size", { gb: (m.size_bytes / 1024 ** 3).toFixed(1) })}</div>}
-                </div>
-                {m.active ? (
-                  <Badge tone="ok">{t("active")}</Badge>
-                ) : (
-                  <Button size="sm" disabled={running} onClick={() => void act(m.id, "activate")}>{t("use")}</Button>
-                )}
-                {m.backend === "llama-server" && (
-                  <Button variant="ghost" size="icon" aria-label={`${t("delete")} ${m.name}`} disabled={m.active || running} onClick={() => void remove(m.id)}>
-                    <Trash2 aria-hidden />
-                  </Button>
-                )}
-              </li>
+      {view.mine.length > 0 && (
+        <Group title={t(model?.mine ? "installedTitle" : "onComputer")}>
+          <List label={t(model?.mine ? "installedTitle" : "onComputer")}>
+            {view.mine.map((m) => (
+              <Item key={m.id} id={nameId(m)} name={m.name} mark={mark(m)} note={sorry(m)} actions={<>{startButton(m)}{more(m)}</>}>
+                <About model={m} />
+              </Item>
             ))}
-          </ul>
-        ) : (
-          <p className="text-muted">{t("empty")}</p>
-        )}
-      </section>
-
-      <section aria-labelledby="catalog-h" className="mb-9">
-        <SectionHead title={t("catalogTitle")} />
-        <h2 id="catalog-h" className="sr-only">{t("catalogTitle")}</h2>
-        <ul className={rowsBox}>
-          {catalog.data?.map((m) => (
-            <li key={m.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border px-[18px] py-3.5 first:border-t-0">
-              <div className="min-w-0 flex-1 basis-64">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span dir="auto" className="font-medium">{m.name}</span>
-                  {m.recommended && <Badge tone="brass">{t("recommended")}</Badge>}
-                </div>
-                <p dir="auto" className="mt-0.5 text-[13px] text-muted">{m.notes}</p>
-                {!m.fits && !m.installed && <p className="mt-1 text-xs text-danger">{t("needsMemory")}</p>}
-              </div>
-              <Badge tone={h?.tier === m.tier ? "brass" : "neutral"}>{t(`tier.${m.tier}`)}</Badge>
-              <div className="w-40 whitespace-nowrap text-[13px] text-text-2">
-                <div className="tabular-nums" dir="auto">{t("size", { gb: m.size_gb.toFixed(1) })}</div>
-                <div className="text-muted">{t("license")}: {m.license}</div>
-              </div>
-              <div className="flex w-32 justify-end">
-                {m.installed ? (
-                  <Badge tone={m.active ? "ok" : "neutral"}>{m.active ? t("active") : t("installed")}</Badge>
-                ) : (
-                  <Button size="sm" variant="secondary" disabled={running} onClick={() => void act(m.id, "download")}>
-                    <Download aria-hidden /> {busyId === m.id && running ? t("downloading") : t("download")}
-                  </Button>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="title-serif mb-1 text-[1.15rem]">{t("importTitle")}</h2>
-        <p className="mb-4 text-sm text-muted">{t("importHelp")}</p>
-        <div className="flex gap-2">
-          <input
-            aria-label={t("importPath")} placeholder={t("importPath")} value={path} onChange={(e) => setPath(e.target.value)} dir="ltr"
-            className="h-9 min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-3 text-sm"
-          />
-          <Button variant="secondary" onClick={() => void browse()}><FolderOpen aria-hidden />{t("browse")}</Button>
-          <Button disabled={!path.trim() || running} onClick={() => void doImport()}>{t("importButton")}</Button>
-        </div>
-      </section>
-    </div>
+          </List>
+        </Group>
+      )}
+      {view.fits.length > 0 && <Group title={t("catalogTitle")} help={found ? t("catalogHelp") : undefined}><List label={t("catalogTitle")}>{view.fits.map((m) => downloadRow(m))}</List></Group>}
+      {view.tight.length > 0 && <Group title={t("needsGroup")} help={t("needsHelp")}><List label={t("needsGroup")}>{view.tight.map((m) => downloadRow(m, true))}</List></Group>}
+    </>,
   );
 }

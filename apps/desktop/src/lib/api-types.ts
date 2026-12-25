@@ -545,6 +545,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/{doc_id}/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Document Assets */
+        get: operations["document_assets_api_v1_documents__doc_id__assets_get"];
+        put?: never;
+        /**
+         * Upload Asset
+         * @description Add a picture to a document. Returns its id, to put in an image block's `assetId`.
+         */
+        post: operations["upload_asset_api_v1_documents__doc_id__assets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{doc_id}/assets/{asset_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Asset File
+         * @description The picture behind an image block (also `sample:<name>` pictures that come with templates).
+         */
+        get: operations["asset_file_api_v1_documents__doc_id__assets__asset_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documents/{doc_id}/blocks/from-data": {
         parameters: {
             query?: never;
@@ -824,6 +865,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/{doc_id}/slides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draw Slides
+         * @description Draw a deck's slides as HTML exactly as they are exported, with `data-ref` on every part that can be edited:
+         *     `title`, `body`, a block id, `<block id>.<item>` (cards: `.head`, `.body`), `<table id>.<row>.<column>` (row -1
+         *     is the header) or `<block id>.caption`. Pictures come as `<img data-asset="...">` without a source.
+         */
+        post: operations["draw_slides_api_v1_documents__doc_id__slides_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documents/{doc_id}/undo": {
         parameters: {
             query?: never;
@@ -850,6 +913,28 @@ export interface paths {
         };
         /** Versions */
         get: operations["versions_api_v1_documents__doc_id__versions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/example-slides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Example Slides
+         * @description What a new presentation can look like (D-030): a template with its sample text and pictures, or without one an
+         *     example deck, in its own look or in `theme_id`. `first` draws only the first slides. Nothing is stored; pictures
+         *     are inside the HTML.
+         */
+        get: operations["example_slides_api_v1_example_slides_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -906,6 +991,26 @@ export interface paths {
          * @description Save a finished export where the user chose (the desktop app's Save-as dialog supplies the path).
          */
         post: operations["copy_api_v1_exports__name__copy_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fonts/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Font
+         * @description A bundled slide font.
+         */
+        get: operations["font_api_v1_fonts__name__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2253,6 +2358,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/templates/{template_id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Template Preview
+         * @description A template filled with its sample content and pictures, as HTML (D-024). `first` keeps only the first
+         *     slides or sections, for gallery thumbnails.
+         */
+        get: operations["template_preview_api_v1_templates__template_id__preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/themes": {
         parameters: {
             query?: never;
@@ -2460,7 +2586,7 @@ export interface components {
             onboarding_done: boolean;
             /**
              * Online Enabled
-             * @default false
+             * @default true
              */
             online_enabled: boolean;
             /**
@@ -2541,6 +2667,14 @@ export interface components {
         Body_upload_api_v1_library_upload_post: {
             /** Collection Id */
             collection_id?: string | null;
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+        };
+        /** Body_upload_asset_api_v1_documents__doc_id__assets_post */
+        Body_upload_asset_api_v1_documents__doc_id__assets_post: {
             /**
              * File
              * Format: binary
@@ -2804,6 +2938,11 @@ export interface components {
              */
             chart_type: "bar" | "line" | "pie" | "scatter";
             /**
+             * Dry Run
+             * @default false
+             */
+            dry_run: boolean;
+            /**
              * Kind
              * @enum {string}
              */
@@ -2873,6 +3012,35 @@ export interface components {
              */
             version: number;
         };
+        /** DrawnSlide */
+        DrawnSlide: {
+            /**
+             * Crowded
+             * @default false
+             */
+            crowded: boolean;
+            /** Html */
+            html: string;
+            /** Id */
+            id: string;
+            /** Size */
+            size?: number | null;
+        };
+        /** DrawnSlides */
+        DrawnSlides: {
+            /** Css */
+            css: string;
+            /** Fonts */
+            fonts: components["schemas"]["SlideFont"][];
+            /** Rtl */
+            rtl: boolean;
+            /** Slides */
+            slides: components["schemas"]["DrawnSlide"][];
+            /** Theme Id */
+            theme_id: string;
+            /** Warnings */
+            warnings: string[];
+        };
         /** EmbeddingStatus */
         EmbeddingStatus: {
             /** Active Model */
@@ -2911,6 +3079,8 @@ export interface components {
             backends: components["schemas"]["BackendView"][];
             /** Found */
             found: boolean;
+            /** Loading */
+            loading?: string | null;
             /**
              * Log Tail
              * @default
@@ -3440,7 +3610,7 @@ export interface components {
              */
             intent: string;
             /** Layout */
-            layout?: ("title" | "title_bullets" | "two_column" | "image_text" | "chart" | "quote" | "section_header" | "table") | null;
+            layout?: ("title" | "title_bullets" | "two_column" | "image_text" | "chart" | "quote" | "section_header" | "table" | "agenda" | "statement" | "big_number" | "kpis" | "steps" | "cards" | "timeline" | "image_full" | "gallery" | "closing") | null;
             /**
              * Level
              * @default 1
@@ -3469,6 +3639,34 @@ export interface components {
             sectionId: string;
             /** Snippet */
             snippet?: string | null;
+        };
+        /** SlideFont */
+        SlideFont: {
+            /** Family */
+            family: string;
+            /** File */
+            file: string;
+            /**
+             * Italic
+             * @default false
+             */
+            italic: boolean;
+        };
+        /** SlidesBody */
+        SlidesBody: {
+            /**
+             * Branch
+             * @default main
+             */
+            branch: string;
+            /** Ids */
+            ids?: string[] | null;
+            /** Sections */
+            sections?: components["schemas"]["Section"][] | null;
+            /** Theme Id */
+            theme_id?: string | null;
+            /** Version */
+            version?: number | null;
         };
         /** StartBody */
         StartBody: {
@@ -3526,6 +3724,64 @@ export interface components {
         };
         /** VersionBody */
         VersionBody: {
+            /** Version */
+            version: number;
+        };
+        /**
+         * VersionChange
+         * @description The main thing a version changed. Only places and names, never the text itself.
+         */
+        VersionChange: {
+            /**
+             * At
+             * @default []
+             */
+            at: number[];
+            /** Name */
+            name?: string | null;
+            /**
+             * What
+             * @default nothing
+             * @enum {string}
+             */
+            what: "nothing" | "added" | "removed" | "moved" | "layout" | "notes" | "title" | "edited" | "chart" | "table" | "picture" | "theme" | "settings" | "details";
+        };
+        /**
+         * VersionInfo
+         * @description One entry of a document's history.
+         */
+        VersionInfo: {
+            /** Author */
+            author: string;
+            /** Back To */
+            back_to?: number | null;
+            /** Branch */
+            branch: string;
+            /**
+             * @default {
+             *       "at": [],
+             *       "what": "nothing"
+             *     }
+             */
+            change: components["schemas"]["VersionChange"];
+            /** Created At */
+            created_at: string;
+            /** Kind */
+            kind: string;
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+            /** Parent */
+            parent?: number | null;
+            /**
+             * Summary
+             * @default {}
+             */
+            summary: {
+                [key: string]: number;
+            };
             /** Version */
             version: number;
         };
@@ -5058,6 +5314,114 @@ export interface operations {
             };
         };
     };
+    document_assets_api_v1_documents__doc_id__assets_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_asset_api_v1_documents__doc_id__assets_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_asset_api_v1_documents__doc_id__assets_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    asset_file_api_v1_documents__doc_id__assets__asset_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     block_from_data_api_v1_documents__doc_id__blocks_from_data_post: {
         parameters: {
             query?: never;
@@ -5687,6 +6051,43 @@ export interface operations {
             };
         };
     };
+    draw_slides_api_v1_documents__doc_id__slides_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SlidesBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrawnSlides"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     undo_api_v1_documents__doc_id__undo_post: {
         parameters: {
             query?: never;
@@ -5741,9 +6142,42 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[];
+                    "application/json": components["schemas"]["VersionInfo"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    example_slides_api_v1_example_slides_get: {
+        parameters: {
+            query?: {
+                template_id?: string | null;
+                theme_id?: string | null;
+                first?: number | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DrawnSlides"];
                 };
             };
             /** @description Validation Error */
@@ -5851,6 +6285,39 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    font_api_v1_fonts__name__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
@@ -8852,6 +9319,42 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    template_preview_api_v1_templates__template_id__preview_get: {
+        parameters: {
+            query?: {
+                theme_id?: string | null;
+                first?: number | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                template_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": string;
                 };
             };
             /** @description Validation Error */

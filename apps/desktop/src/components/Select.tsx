@@ -11,7 +11,7 @@ const EMPTY = "__empty__";
 const encode = (v: string) => (v === "" ? EMPTY : v);
 const decode = (v: string) => (v === EMPTY ? "" : v);
 
-const SIZES = { sm: "h-7 px-2.5 text-[13px]", md: "h-9 px-3 text-sm" } as const;
+const SIZES = { sm: "h-7 px-2.5 text-[0.8125rem]", md: "h-9 px-3 text-sm" } as const;
 
 /** The app's dropdown: a styled trigger and a floating, keyboard-navigable list (arrows, Home/End, type-ahead,
  *  Enter, Escape). Use it instead of a native `<select>`; it follows the theme and flips for right-to-left.
@@ -35,7 +35,7 @@ export function Select<T extends string>({ value, onChange, options, size = "md"
       <RadixSelect.Trigger
         id={id} aria-label={ariaLabel} title={selected?.label}
         className={cn(
-          "sd-select-trigger inline-flex max-w-full items-center justify-between gap-2 rounded-lg border border-border-strong bg-surface text-start text-text",
+          "sd-select-trigger [&>span:first-child]:min-w-0 inline-flex max-w-full items-center justify-between gap-2 rounded-control border border-border-strong bg-surface text-start text-text",
           "transition-[border-color,box-shadow] hover:border-muted data-[state=open]:border-brass data-[state=open]:shadow-[0_0_0_3px_var(--brass-wash)]",
           "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border-strong",
           SIZES[size], className,
@@ -51,7 +51,7 @@ export function Select<T extends string>({ value, onChange, options, size = "md"
       <RadixSelect.Portal>
         <RadixSelect.Content
           position="popper" sideOffset={6} collisionPadding={12}
-          className="sd-select-content z-[70] max-h-[min(20rem,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] max-w-[min(28rem,var(--radix-select-content-available-width))] overflow-hidden rounded-xl border border-border bg-surface shadow-float"
+          className="sd-select-content z-[70] max-h-[min(20rem,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] max-w-[min(28rem,var(--radix-select-content-available-width))] overflow-hidden rounded-card bg-quiet shadow-float"
         >
           <RadixSelect.Viewport className="p-1.5">
             {options.map((o) => (

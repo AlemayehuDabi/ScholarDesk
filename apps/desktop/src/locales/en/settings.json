@@ -1,5 +1,32 @@
 {
   "subtitle": "Settings are saved on this computer only.",
   "appearance": "Appearance",
-  "sections": "Settings sections"
+  "sections": "Settings sections",
+  "saving": "Saving…",
+  "saved": "Saved",
+  "notSaved": "This change was not saved. {{error}}",
+  "systemHelp": "Follows this computer",
+  "textSizeHelp": "The sample below follows the slider.",
+  "fontHelp": "Letters that are easier to tell apart, if this computer has such a font.",
+  "sample": {
+    "label": "Sample",
+    "title": "How plants make sugar",
+    "text": "Leaves catch light and store its energy. In the Calvin cycle, that energy turns carbon dioxide into sugar."
+  },
+  "languageHelp": "Menus and messages change at once. The assistant answers and writes new work in this language too.",
+  "onlineIntro": "Finds papers, looks up their details and gets free PDFs. Everything else in ScholarDesk works without the internet.",
+  "onlineUse": "Use the internet for research",
+  "emailWrong": "This email address is not complete, so it was not saved.",
+  "downloads": "Models, knowledge packs and updates are only downloaded when you ask for them, whatever you choose here.",
+  "updates": {
+    "title": "Updates",
+    "help": "ScholarDesk looks for a new version only when you ask for it.",
+    "what": "Checking needs the internet. Nothing is downloaded or installed by itself.",
+    "check": "Check for updates",
+    "checking": "Checking…",
+    "latest": "You have the latest version.",
+    "new": "Version {{version}} is available.",
+    "open": "Open the download page"
+  },
+  "noAnswer": "The engine does not answer. Try again, or restart ScholarDesk."
 }

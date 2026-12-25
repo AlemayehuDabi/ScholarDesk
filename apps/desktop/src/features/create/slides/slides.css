@@ -1,0 +1,55 @@
+/* Text being edited on the slide (D-028). `all: initial` keeps the app's type out, as in the drawing's shadow root; the
+   blocks editor then uses the drawing's own stylesheet, and a line copies the look of the line it replaces. */
+.sd-live { all: initial; position: absolute; inset: 0; pointer-events: none; }
+.sd-live.sd-line { inset: auto; pointer-events: auto; }
+.sd-live .ProseMirror { outline: none; white-space: pre-wrap; overflow-wrap: break-word; font-variant-ligatures: normal; font-feature-settings: normal; pointer-events: auto; cursor: text; -webkit-user-select: text; user-select: text; min-height: 1em; }
+.sd-live .slide.t { height: 100%; overflow: visible; }
+.sd-live :is(p, h1, h2, h3, ul, ol, li, blockquote, strong, em) { margin: 0; padding: 0; color: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-weight: inherit; font-style: inherit; letter-spacing: inherit; }
+.sd-live strong { font-weight: 700; }
+.sd-live em { font-style: italic; }
+.sd-live .slide.t .ProseMirror > * + *, .sd-live .slide.t .ProseMirror li + li { margin-block-start: var(--gap); }
+.sd-live .slide.t .ProseMirror > .hd { font-size: 1.1em; line-height: var(--hl); color: var(--hc); font-weight: 700; font-family: var(--fh); }
+.sd-live .slide.t .ProseMirror > * + .hd { margin-block-start: calc(var(--gap) / 1.1); }
+.sd-live .slide.t .ProseMirror li { padding-inline-start: 1.3em; }
+/* centred and display text prints list items without a bullet */
+.sd-live .slide.t :is(.r-lead, .a-center) .ProseMirror li { padding-inline-start: 0; }
+.sd-live .slide.t :is(.r-lead, .a-center) .ProseMirror li::before { content: none; }
+.sd-live [data-before]::before { content: attr(data-before); font-weight: 700; }
+.sd-live [data-after]::after { content: attr(data-after); }
+/* The hint lies over the empty line, whose own line break must stay: without it the caret has nowhere to be. */
+.sd-live :is(p, h1, h2, h3, blockquote) { position: relative; }
+.sd-live :is(p, h1, h2, h3, blockquote).is-empty:not([data-before])::before { content: attr(data-placeholder); position: absolute; inset-inline: 0; opacity: 0.45; pointer-events: none; }
+.sd-live ::selection { background: rgb(180 138 58 / 38%); }
+.sd-live .ProseMirror-selectednode { outline: 2px solid var(--brass); }
+
+/* The parts of a slide: a quiet outline under the pointer, a clear one when chosen or reached with the keyboard. */
+.sd-part { position: absolute; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: none; cursor: default; }
+.sd-part[data-text] { cursor: text; }
+.sd-part:focus-visible { outline: none; }
+.sd-part > i { position: absolute; border-radius: 3px; pointer-events: none; }
+.sd-part:hover > i { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--brass) 65%, transparent); }
+.sd-part:focus-visible > i, .sd-part[aria-pressed="true"] > i { box-shadow: 0 0 0 2px var(--brass); }
+
+/* Words the assistant points at. Brass with a thin light edge shows on any slide colour. */
+.sd-mark { position: absolute; pointer-events: none; border-radius: 2px; background: rgb(180 138 58 / 22%); box-shadow: 0 2px 0 var(--brass), 0 3px 0 rgb(255 255 255 / 45%); }
+
+/* A slide's shape while it is loading or being written. */
+.sd-lines { position: absolute; inset-inline: 4.8%; top: 36%; display: grid; gap: 4.4cqw; animation: sd-breathe 1.8s ease-in-out infinite alternate; }
+.sd-lines i { height: 2.2cqw; border-radius: 1cqw; background: currentColor; opacity: 0.14; }
+/* Rows of an outline that is being planned. */
+.sd-wait { animation: sd-breathe 1.8s ease-in-out infinite alternate; }
+@keyframes sd-breathe { to { opacity: 0.45; } }
+
+.sd-list-item:not([data-now]) { content-visibility: auto; contain-intrinsic-size: auto 88px; }
+.sd-menu { animation: sd-pop 0.12s ease-out; }
+.sd-live.sd-line p:not(.is-empty)::before { content: var(--prefix, none); }
+.sd-live .slide.t .ProseMirror { border-radius: 3px; outline: 2px solid var(--brass); outline-offset: 0.6cqw; }
+
+/* The chart's small spreadsheet. */
+.sd-cell { display: block; width: 100%; height: 32px; padding: 0 8px; border: 0 !important; background: transparent !important; box-shadow: none !important; font-size: 13px; }
+.sd-cell:focus, .sd-cell:focus-visible { outline: 2px solid var(--brass) !important; outline-offset: -2px; border-radius: 0; }
+.sd-cell[aria-invalid] { color: var(--danger); }
+.sd-cut { position: absolute; inset-inline-end: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; background: var(--surface); color: var(--muted); opacity: 0; }
+.sd-cut svg { width: 12px; height: 12px; }
+.group:hover > .sd-cut, .group:focus-within > .sd-cut { opacity: 1; }
+.sd-cut:hover { color: var(--danger); }

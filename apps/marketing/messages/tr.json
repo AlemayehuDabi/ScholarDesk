@@ -115,10 +115,7 @@
     "docs": "Belgeler"
   },
   "backCover": {
-    "title": [
-      "Bir kez indirin.",
-      "Hep sizin olsun."
-    ],
+    "title": ["Bir kez indirin.", "Hep sizin olsun."],
     "lead": "Windows, macOS ve Linux için ücretsiz. Kurulumdan sonra, istediğiniz kadar uzun süre internetsiz çalışır.",
     "windows": "Windows için indir"
   },
@@ -259,12 +256,7 @@
       "progress": "Soru 7 / 20",
       "question": "Sıcak ve kurak günlerde C3 bitkilerinde fotosolunum neden artar?",
       "optionsLabel": "Yanıtlar",
-      "letters": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
+      "letters": ["A", "B", "C", "D"],
       "options": [
         "Yaprağın klorofili tükenir",
         "Kapalı stomalar yaprağın içinde oksijenin birikmesine yol açar",
@@ -281,7 +273,7 @@
       "closing": "Evet. Su parçalanır ve elektronlar geri verilir. Bu adım ayrıca soluduğumuz bir gazı da açığa çıkarır. Hangisi? <chip>slayt 3</chip>"
     },
     "matrix": {
-      "label": "Literatür matrisi, yana kayar",
+      "label": "Literatür matrisi",
       "columns": [
         "Makale",
         "Soru",
@@ -364,14 +356,7 @@
     },
     "board": {
       "codeLabel": "Sınıf kodu K 7 M, 2 Q X",
-      "names": [
-        "Amina",
-        "Yonas",
-        "Claire",
-        "Omar",
-        "Leïla",
-        "Mateo"
-      ],
+      "names": ["Amina", "Yonas", "Claire", "Omar", "Leïla", "Mateo"],
       "answering": "Yanıt alıyor",
       "next": "Sırada",
       "second": "Sırada ikinci",
@@ -392,10 +377,8 @@
   },
   "landing": {
     "hero": {
-      "title": [
-        "Ders kitabınıza sorun.",
-        "Sayfayı görün."
-      ],
+      "title": ["Ders kitabınıza sorun.", "Sayfayı görün."],
+      "eyebrow": "Ücretsiz · Çevrimdışı çalışır · Açık kaynak",
       "lead": "ScholarDesk, yapay zekânın içinde yer aldığı bir çalışma ve yazma uygulamasıdır. Kendi bilgisayarınızda çalışır; bu yüzden internetsiz de işler ve dosyalarınız sizde kalır.",
       "download": "Windows için indir",
       "see": "Neler yaptığına bakın",
@@ -411,10 +394,7 @@
           {
             "source": "Bitki Biyolojisi, 3. bölüm",
             "page": "sayfa 3",
-            "running": [
-              "Bitki Biyolojisi",
-              "3. Bölüm"
-            ],
+            "running": ["Bitki Biyolojisi", "3. Bölüm"],
             "heading": "3.3 Calvin döngüsü",
             "before": "Calvin döngüsünün üç evresi vardır. Karbon sabitlemede rubisko enzimi, karbondioksiti beş karbonlu şeker olan ribuloz bifosfata (RuBP) bağlar. <mark>Kararsız altı karbonlu ürün hemen iki molekül 3-fosfogliserata (3-PGA) bölünür.</mark>",
             "caption": "Şekil 3.4. Calvin döngüsünün üç evresi.",
@@ -424,10 +404,7 @@
           {
             "source": "Bitki Biyolojisi, 3. bölüm",
             "page": "sayfa 5",
-            "running": [
-              "Bitki Biyolojisi",
-              "3. Bölüm"
-            ],
+            "running": ["Bitki Biyolojisi", "3. Bölüm"],
             "heading": "3.5 C4 bitkileri",
             "before": "C4 bitkileri, karbon yakalamayı Calvin döngüsünden uzamsal olarak ayırarak fotosolunumu azaltır. <mark>Mezofil hücrelerinde PEP karboksilaz enzimi karbondioksiti dört karbonlu bir bileşiğe, oksaloasetata bağlar.</mark>",
             "caption": "Şekil 3.7. Bir mısır yaprağının kesiti. Demet kını hücreleri her damarın çevresinde bir halka oluşturur.",
@@ -437,10 +414,7 @@
           {
             "source": "C4 fotosentezinin evrimi",
             "page": "sayfa 3",
-            "running": [
-              "M. Sandoval",
-              "Plant Evolution Review, 2004"
-            ],
+            "running": ["M. Sandoval", "Plant Evolution Review, 2004"],
             "heading": "Sonuçlar ve tartışma",
             "before": "Atmosferdeki düşük karbondioksit ile sıcaklık ve kuraklık, C4 fotosentezinin ortaya çıkmasını destekledi. Soyların çoğu, karbondioksit düzeyleri düştükten sonra, son 30 milyon yılda ortaya çıktı.",
             "caption": "Şekil 2. Tahmini yaşa göre C4 soyları, milyon yıl olarak.",
@@ -451,22 +425,10 @@
         "figures": {
           "calvin": {
             "alt": "Üç evrede Calvin döngüsü",
-            "name": [
-              "Calvin",
-              "döngüsü"
-            ],
-            "fixation": [
-              "Karbon sabitleme",
-              "3-PGA üretir"
-            ],
-            "reduction": [
-              "İndirgeme",
-              "ATP kullanır"
-            ],
-            "regeneration": [
-              "Yenilenme",
-              "ATP, RuBP’yi yeniden kurar"
-            ]
+            "name": ["Calvin", "döngüsü"],
+            "fixation": ["Karbon sabitleme", "3-PGA üretir"],
+            "reduction": ["İndirgeme", "ATP kullanır"],
+            "regeneration": ["Yenilenme", "ATP, RuBP’yi yeniden kurar"]
           },
           "leaf": {
             "alt": "Bir mısır yaprağının kesiti: demet kını hücreleri her damarı halka gibi sarar, etrafında mezofil hücreleri bulunur",
@@ -500,11 +462,7 @@
     "problem": {
       "title": "İyi yapay zekâ araçları, iyi internete bağlı olmamalı.",
       "lead": "Çoğu hızlı bir bağlantı, aylık bir ödeme ve dosyalarınızın bir kopyasını ister. Bu da pek çok öğrenciyi, öğretmeni ve araştırmacıyı dışarıda bırakır.",
-      "columns": [
-        "Ne",
-        "Tipik bir yapay zekâ sitesi",
-        "ScholarDesk"
-      ],
+      "columns": ["Ne", "Tipik bir yapay zekâ sitesi", "ScholarDesk"],
       "rows": [
         {
           "label": "Bağlantı",
@@ -532,6 +490,11 @@
           "ours": "Tasarımlı bir PDF, Word dosyası ya da slayt sunusu"
         }
       ]
+    },
+    "contents": {
+      "label": "İçindekiler",
+      "title": "Tüm ödev için tek uygulama.",
+      "link": "Tüm özellikler"
     },
     "create": {
       "title": "Bir kez yazın. On farklı biçimde giydirin.",
@@ -672,31 +635,7 @@
       ]
     },
     "languages": {
-      "title": "English, français, العربية.",
-      "lead": "Uygulamanın tamamı çevrilmiştir. Arapçada her ekran sağdan sola düzenlenir.",
-      "shots": {
-        "fr": "ScholarDesk ana ekranı, Fransızca",
-        "en": "ScholarDesk ana ekranı, İngilizce",
-        "ar": "ScholarDesk ana ekranı, Arapça, sağdan sola düzenlenmiş"
-      },
-      "comforts": [
-        {
-          "title": "Daha büyük yazı",
-          "body": "Her şeyi yüzde 90 ile 150 arasında ölçekleyin."
-        },
-        {
-          "title": "Disleksi dostu yazı tipi",
-          "body": "Tek bir anahtar, tüm uygulamada."
-        },
-        {
-          "title": "Yalnızca klavye",
-          "body": "<kbd>Ctrl</kbd> <kbd>K</kbd> tuşlarına basın, tüm eylemler orada."
-        },
-        {
-          "title": "Açık ve koyu",
-          "body": "Sisteminizi izler ya da birini siz seçersiniz."
-        }
-      ]
+      "label": "Sağdan sola yazılanlar dahil on iki dil"
     },
     "openSource": {
       "title": "Açık kaynak, böylece bunların hepsini denetleyebilirsiniz.",
@@ -822,10 +761,7 @@
     "prompt": {
       "label": "Siz yazarsınız",
       "text": "Sıcaklık arttıkça mısır ve buğdayda karbon sabitlemeyi karşılaştıran bir laboratuvar raporu. 3. bölüm PDF’imi ve Sandoval makalesini kullan.",
-      "sources": [
-        "Bitki Biyolojisi, 3. bölüm",
-        "C4 fotosentezinin evrimi"
-      ]
+      "sources": ["Bitki Biyolojisi, 3. bölüm", "C4 fotosentezinin evrimi"]
     },
     "outline": {
       "label": "ScholarDesk önerir",
@@ -1019,15 +955,7 @@
       "lead": "Her kartı ne kadar iyi bildiğinizi söyleyin. Zor olanlar yarın, kolay olanlar birkaç hafta sonra döner. Günde kısa bir oturum yeter.",
       "week": "Bu haftaki tekrarlar",
       "chartAlt": "Bu hafta günlük tekrarlar, en yüksek 22 ile perşembe",
-      "days": [
-        "Per",
-        "Cum",
-        "Cmt",
-        "Paz",
-        "Pzt",
-        "Sal",
-        "Bugün"
-      ],
+      "days": ["Per", "Cum", "Cmt", "Paz", "Pzt", "Sal", "Bugün"],
       "streak": "11 günlük bir seri ve çalışma gerektiren iki konu: fotosolunum ve Calvin döngüsü."
     },
     "exam": {
@@ -1060,12 +988,7 @@
     "tables": {
       "title": "Sayıları PDF’in içinden çıkarın.",
       "lead": "ScholarDesk bir makaledeki tabloları bulur ve bir hesap tablosunda açabileceğiniz satırlara dönüştürür.",
-      "columns": [
-        "Sıcaklık",
-        "Mısır (C4)",
-        "Buğday (C3)",
-        "Fark"
-      ],
+      "columns": ["Sıcaklık", "Mısır (C4)", "Buğday (C3)", "Fark"],
       "unit": "{value} °C",
       "found": "2. sayfada bulundu",
       "save": "CSV olarak kaydet"
@@ -1167,37 +1090,17 @@
     "travels": {
       "title": "Oda boyunca neler yol alır",
       "lead": "Tam olarak bilmenizi tercih ederiz; işte burada.",
-      "columns": [
-        "Ne",
-        "Öğrencinin cihazı",
-        "Öğretmenin bilgisayarı"
-      ],
+      "columns": ["Ne", "Öğrencinin cihazı", "Öğretmenin bilgisayarı"],
       "rows": [
-        [
-          "Dosyalar ve kütüphane",
-          "Burada kalır",
-          "Asla gönderilmez"
-        ],
-        [
-          "Belgeler, bilgi kartları ve puanlar",
-          "Burada kalır",
-          "Asla gönderilmez"
-        ],
-        [
-          "Sorular",
-          "Burada yazılır",
-          "Yanıtlanmak üzere gönderilir"
-        ],
+        ["Dosyalar ve kütüphane", "Burada kalır", "Asla gönderilmez"],
+        ["Belgeler, bilgi kartları ve puanlar", "Burada kalır", "Asla gönderilmez"],
+        ["Sorular", "Burada yazılır", "Yanıtlanmak üzere gönderilir"],
         [
           "Bir dosyadan kısa pasajlar",
           "Burada seçilir",
           "İhtiyaç duyan soruyla birlikte gönderilir"
         ],
-        [
-          "Öğrencinin adı",
-          "Burada yazılır",
-          "Sınıf listesinde gösterilir"
-        ]
+        ["Öğrencinin adı", "Burada yazılır", "Sınıf listesinde gösterilir"]
       ],
       "note": "Sınıf trafiği ağ üzerinde şifrelenmez ve kodu olan herkes katılabilir. Kodu yalnızca sınıfınızla paylaşın."
     },
@@ -1259,22 +1162,10 @@
     "needs": {
       "title": "Neye ihtiyacınız var",
       "rows": [
-        [
-          "Bellek",
-          "8 GB önerilir"
-        ],
-        [
-          "Ekran kartı",
-          "Gerekmez, varsa kullanılır"
-        ],
-        [
-          "Boş alan",
-          "Yaklaşık 1 GB, artı bir model için 1 ila 9 GB"
-        ],
-        [
-          "İnternet",
-          "Yalnızca indirmeler için"
-        ]
+        ["Bellek", "8 GB önerilir"],
+        ["Ekran kartı", "Gerekmez, varsa kullanılır"],
+        ["Boş alan", "Yaklaşık 1 GB, artı bir model için 1 ila 9 GB"],
+        ["İnternet", "Yalnızca indirmeler için"]
       ]
     },
     "offline": {
@@ -1418,11 +1309,7 @@
     "menu": [
       {
         "title": "Buradan başlayın",
-        "items": [
-          "İlk adımlar",
-          "USB bellekten kurulum",
-          "Model seçin"
-        ]
+        "items": ["İlk adımlar", "USB bellekten kurulum", "Model seçin"]
       },
       {
         "title": "Kullanın",
@@ -1435,16 +1322,11 @@
       },
       {
         "title": "Okulda",
-        "items": [
-          "Sınıf"
-        ]
+        "items": ["Sınıf"]
       },
       {
         "title": "Yardım",
-        "items": [
-          "Sorun giderme",
-          "Yedekler ve kasa"
-        ]
+        "items": ["Sorun giderme", "Yedekler ve kasa"]
       }
     ],
     "setup": {
@@ -1469,27 +1351,12 @@
     },
     "next": {
       "title": "Sırada ne var",
-      "columns": [
-        "Şunu yapmak istiyorum",
-        "Şunu açın"
-      ],
+      "columns": ["Şunu yapmak istiyorum", "Şunu açın"],
       "rows": [
-        [
-          "Sınava çalışmak",
-          "Çalış, sonra Bilgi kartları ya da Testler"
-        ],
-        [
-          "Rapor, deneme ya da slayt yazmak",
-          "Oluştur, sonra tarif edin ya da bir şablon seçin"
-        ],
-        [
-          "Bir paragrafı iyileştirmek",
-          "Oluştur, metni seçin, sonra Düzelt"
-        ],
-        [
-          "Makaleleri karşılaştırmak",
-          "Araştır, sonra Literatür matrisi"
-        ]
+        ["Sınava çalışmak", "Çalış, sonra Bilgi kartları ya da Testler"],
+        ["Rapor, deneme ya da slayt yazmak", "Oluştur, sonra tarif edin ya da bir şablon seçin"],
+        ["Bir paragrafı iyileştirmek", "Oluştur, metni seçin, sonra Düzelt"],
+        ["Makaleleri karşılaştırmak", "Araştır, sonra Literatür matrisi"]
       ]
     },
     "keys": {
@@ -1534,9 +1401,7 @@
           },
           {
             "title": "Öğret",
-            "items": [
-              "Katılım kodlu ve adil sıralı Sınıf kipi"
-            ]
+            "items": ["Katılım kodlu ve adil sıralı Sınıf kipi"]
           },
           {
             "title": "Her yerde",
@@ -1607,12 +1472,7 @@
   "compare": {
     "title": "ScholarDesk size uygun mu?",
     "lead": "Bazı şeylerde çok iyi, bazılarında daha zayıf. İnsanların genellikle aklında olan iki tür araçla nasıl kıyaslandığı şöyle.",
-    "columns": [
-      "Ne",
-      "ScholarDesk",
-      "Yapay zekâ siteleri",
-      "Yapay zekâlı not uygulamaları"
-    ],
+    "columns": ["Ne", "ScholarDesk", "Yapay zekâ siteleri", "Yapay zekâlı not uygulamaları"],
     "rows": [
       [
         "Çevrimdışı çalışır",
@@ -1632,42 +1492,17 @@
         "Şirketin sunucularına",
         "Genellikle şirketin sunucularına"
       ],
-      [
-        "Sayfayı belirtir",
-        "<b>Evet ve açar</b>",
-        "Bazıları belirtir",
-        "Bazıları nota bağlar"
-      ],
-      [
-        "Bitmiş PDF, Word ya da slayt",
-        "<b>Evet, 10 temada</b>",
-        "Değişir",
-        "Temel dışa aktarma"
-      ],
+      ["Sayfayı belirtir", "<b>Evet ve açar</b>", "Bazıları belirtir", "Bazıları nota bağlar"],
+      ["Bitmiş PDF, Word ya da slayt", "<b>Evet, 10 temada</b>", "Değişir", "Temel dışa aktarma"],
       [
         "Bilgi kartları ve süreli sınavlar",
         "<b>Yerleşik</b>",
         "Her seferinde istemeniz gerekir",
         "Bazen"
       ],
-      [
-        "Genel bilgi",
-        "Küçük bir modelle sınırlı",
-        "<b>Çok daha geniş</b>",
-        "<b>Daha geniş</b>"
-      ],
-      [
-        "Hız",
-        "Bilgisayarınıza bağlı",
-        "<b>Hızlı</b>",
-        "<b>Hızlı</b>"
-      ],
-      [
-        "Telefonunuzda",
-        "Hayır",
-        "<b>Evet</b>",
-        "<b>Evet</b>"
-      ]
+      ["Genel bilgi", "Küçük bir modelle sınırlı", "<b>Çok daha geniş</b>", "<b>Daha geniş</b>"],
+      ["Hız", "Bilgisayarınıza bağlı", "<b>Hızlı</b>", "<b>Hızlı</b>"],
+      ["Telefonunuzda", "Hayır", "<b>Evet</b>", "<b>Evet</b>"]
     ],
     "yes": {
       "title": "Şu durumlarda ScholarDesk’i seçin",
@@ -1770,11 +1605,7 @@
     },
     "built": {
       "title": "Şunlarla yapıldı",
-      "columns": [
-        "Proje",
-        "Kullanım amacı",
-        "Lisans"
-      ],
+      "columns": ["Proje", "Kullanım amacı", "Lisans"],
       "uses": {
         "llama": "Yapay zekâ modelini çalıştırma",
         "typst": "PDF üretme",

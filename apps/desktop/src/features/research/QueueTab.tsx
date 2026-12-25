@@ -1,80 +1,121 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Trash2 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { Download, MoreHorizontal, Search, Trash2 } from "lucide-react";
+import { memo, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
-import { Badge, Button, ProgressBar } from "@/components/ui";
+import { ToolMenu } from "@/components/Menu";
+import { Empty, Failed, List, Loading, RowIcon } from "@/components/page";
+import { Button, SectionHead } from "@/components/ui";
+import { useDocs, type DocRow } from "@/features/library/hooks";
 import { api, unwrap } from "@/lib/api";
-import { useJob } from "@/lib/jobs";
-import { useOnlineStatus, useQueue } from "./hooks";
-import { PaperCard } from "./PaperCard";
-import type { QueueItem } from "./types";
+import { when } from "@/lib/when";
+import { ResearchTabs } from "./ResearchFrame";
+import { useQueue } from "./hooks";
+import { useKeptJob } from "@/lib/kept";
+import { databaseNames, useConnected, useQueueActions } from "./online";
+import { NotFetched, PaperRows } from "./PaperRow";
+import { Busy, LinkButton, OnlineView, useHeldFocus, useOnce } from "./parts";
+import { useSay } from "./say";
+import type { OnlineStatus, Paper, QueueItem } from "./types";
 
 /** "Fetch once, study forever": searches and downloads wait here until there is a connection. */
 export function QueueTab() {
   const { t } = useTranslation("research");
-  const qc = useQueryClient();
-  const status = useOnlineStatus();
-  const enabled = status.data?.enabled ?? false;
-  const queue = useQueue(enabled);
-  const job = useJob();
-  const ran = useRef(false);
+  const off = ({ pending }: OnlineStatus) => [pending > 0 && t("queue.waiting", { count: pending }), t("queue.offBody")].filter(Boolean).join(" ");
+  return <OnlineView label={t("tabs.queue")} off={off}>{(online) => <Queue online={online} />}</OnlineView>;
+}
 
-  const run = async () => {
-    const s = await job.run(async () => unwrap(await (await api()).POST("/api/v1/online/queue/run")).jobId);
-    void qc.invalidateQueries({ queryKey: ["online-queue"] });
-    void qc.invalidateQueries({ queryKey: ["online-status"] });
-    void qc.invalidateQueries({ queryKey: ["library"] });
-    return s;
-  };
-  // Waiting items start by themselves when the page opens and whenever the connection comes back.
-  const pending = queue.data?.filter((i) => i.status === "pending").length ?? 0;
-  useEffect(() => {
-    if (enabled && pending > 0 && !ran.current) { ran.current = true; void run(); }
-  }, [enabled, pending]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    const on = () => { if (enabled) void run(); };
-    window.addEventListener("online", on);
-    return () => window.removeEventListener("online", on);
-  }, [enabled]); // eslint-disable-line react-hooks/exhaustive-deps
+function Queue({ online }: { online: OnlineStatus }) {
+  const { t } = useTranslation("research");
+  const { setTab } = useContext(ResearchTabs);
+  const qc = useQueryClient(), { add, remove, refresh } = useQueueActions(), connected = useConnected(), say = useSay(), why = useId();
+  const { job, run, stop } = useKeptJob<{ offline: boolean }>("queue");
+  const running = job.status === "running", queue = useQueue(true, running ? 1000 : undefined), items = queue.data;
+  const docs = useDocs(null).data, box = useHeldFocus<HTMLDivElement>();
+  const fetchAll = useCallback(() => run(
+    async () => unwrap(await (await api()).POST("/api/v1/online/queue/run")).jobId, null,
+    () => Promise.all([refresh(), qc.invalidateQueries({ queryKey: ["library"] })]),
+  ), [run, refresh, qc]);
 
-  if (!status.data) return <p role="status" className="text-sm text-muted">…</p>;
-  if (!enabled) return <p className="rounded-xl border border-border bg-surface p-5 text-sm text-muted">{t("papers.offBody")} <Link to="/settings" className="text-accent underline">{t("papers.goSettings")}</Link></p>;
-  const items = queue.data ?? [];
-  const result = job.state.result as { offline?: boolean; remaining?: number } | null;
+  // What waits is fetched by itself when this view opens, and when the connection comes back.
+  const pending = items?.filter((i) => i.status === "pending").length ?? 0, began = useRef(false);
+  useEffect(() => {
+    if (!connected) began.current = false;
+    else if (pending > 0 && !began.current) { began.current = true; void fetchAll(); }
+  }, [connected, pending, fetchAll]);
+
+  const again = useCallback(async (item: QueueItem) => { await add(item.kind, item.payload); await remove(item.id); if (connected) void fetchAll(); }, [add, remove, connected, fetchAll]);
+
+  if (!items) return queue.isError ? <Failed onRetry={() => void queue.refetch()} /> : <Loading label={t("tabs.queue")} />;
+  if (items.length === 0) return <Empty title={t("queue.empty")} body={t("queue.emptyBody")} action={<Button onClick={() => setTab("papers")}>{t("tabs.papers")}</Button>} />;
+
+  // "running" without a run is what is left of one that was cut off, so it did not work
+  const now = items.filter((i) => running && i.status === "running"), waiting = items.filter((i) => i.status === "pending");
+  const failed = items.filter((i) => i.status === "error" || (!running && i.status === "running")).reverse(), done = items.filter((i) => i.status === "done").reverse();
+  const [n, of] = job.at, part = job.message.startsWith("Item") ? 0 : job.progress; // each download counts from nothing again
+  const away = !connected || job.result?.offline === true;
+  const group = (title: string, of: QueueItem[]) => of.length > 0 && (
+    <section className="mt-8">
+      <SectionHead title={title} />
+      <List label={title}>{of.map((i) => <Item key={i.id} item={i} doc={docs?.find((d) => d.id === i.result?.docId)} online={online} running={running} onAgain={again} onRemove={remove} />)}</List>
+    </section>
+  );
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3">
-        <h2 className="font-semibold">{t("queue.title")}</h2>
-        <Button size="sm" disabled={pending === 0 || job.state.status === "running"} onClick={() => void run()}>{t("queue.run")}</Button>
-      </div>
-      {job.state.status === "running" && <div role="status" aria-live="polite" className="space-y-1 text-sm"><p>{job.state.message || t("queue.running")}</p><ProgressBar value={job.state.progress} label={t("queue.running")} /></div>}
-      {result?.offline && <p role="status" className="text-sm text-muted">{t("queue.offline", { count: result.remaining ?? 0 })}</p>}
-      {items.length === 0 ? <p className="text-sm text-muted">{t("queue.empty")}</p> : (
-        <ul className="space-y-2">
-          {items.map((i) => <QueueRow key={i.id} item={i} onRemove={async () => { await (await api()).DELETE("/api/v1/online/queue/{item_id}", { params: { path: { item_id: i.id } } }); void qc.invalidateQueries({ queryKey: ["online-queue"] }); }} />)}
-        </ul>
+    <div ref={box}>
+      {running ? <Busy takeFocus label={n && of ? t("queue.progress", { n, total: of }) : t("queue.running")} since={job.since} value={n && of ? (n - 1 + part) / of : 0} stopping={job.stopping} onStop={() => void stop()} className="min-h-9" /> : (
+        <div className="flex min-h-9 items-center gap-4">
+          <p id={why} role="status" className="min-w-0 flex-1 text-[0.875rem] leading-5">{pending === 0 ? t("queue.nothing") : away ? t("queue.offline", { count: pending }) : t("queue.waiting", { count: pending })}</p>
+          {/* the computer can be wrong about its connection, so trying is always possible */}
+          <Button variant={away ? "secondary" : "primary"} disabled={pending === 0} aria-describedby={why} onClick={() => void fetchAll()}>{t(away && pending > 0 ? "queue.anyway" : "queue.run")}</Button>
+        </div>
       )}
+      {job.status === "error" && <p role="alert" className="mt-1 text-[0.84375rem] leading-5 text-danger">{t("queue.runFailed")} {say(job.error)}</p>}
+      {group(t("queue.status.running"), now)}
+      {group(t("queue.status.pending"), waiting)}
+      {group(t("queue.status.error"), failed)}
+      {group(t("queue.status.done"), done)}
     </div>
   );
 }
 
-function QueueRow({ item, onRemove }: { item: QueueItem; onRemove: () => void }) {
-  const { t } = useTranslation("research");
-  const p = item.payload as { query?: string; paper?: { title?: string } };
-  const label = item.kind === "search" ? t("queue.search", { query: p.query ?? "" }) : t("queue.download", { title: p.paper?.title ?? "" });
+/** One thing in the queue. It is drawn again only when something of its own changed: the list is read every second. */
+const Item = memo(function Item({ item, doc, online, running, onAgain, onRemove }: { item: QueueItem; doc: DocRow | undefined; online: OnlineStatus; running: boolean; onAgain: (i: QueueItem) => Promise<void>; onRemove: (id: string) => Promise<void> }) {
+  const { t, i18n } = useTranslation(["research", "common"]);
+  const say = useSay(), once = useOnce(), found = useId();
+  const [open, setOpen] = useState(false);
+  const [trouble, setTrouble] = useState("");
+  const p = item.payload as { query?: string; providers?: string[] | null; paper?: Paper }, search = item.kind === "search";
+  const papers = item.status === "done" ? item.result?.papers : undefined, failed = item.status === "error" || (item.status === "running" && !running);
+  const does = (failed: string, act: () => Promise<void>) => () => void once(failed, async () => {
+    setTrouble("");
+    try { await act(); } catch (e) { setTrouble(`${t(failed)} ${say(e)}`); }
+  });
+  const error = item.error ? say(item.error) : t("errors.item");
+  const says = item.status === "done" ? (papers ? t("queue.results", { count: papers.length }) : t(!doc ? "queue.fetched" : doc.status === "ready" ? "papers.inLibrary" : doc.status === "error" ? "papers.unreadable" : "papers.preparing"))
+    : item.status === "running" && running ? <span className="text-brass-ink">{t(search ? "queue.searching" : "papers.downloading")}</span>
+    : !search ? t("queue.download") : p.providers?.length ? t("queue.searchIn", { names: databaseNames(p.providers, online, i18n.language) }) : t("queue.searchAll");
   return (
-    <li className="space-y-2 rounded-xl border border-border bg-surface p-3.5">
-      <div className="flex items-center gap-2">
-        <span className="min-w-0 flex-1 truncate">{label}</span>
-        <Badge tone={item.status === "done" ? "ok" : item.status === "error" ? "danger" : "neutral"}>{t(`queue.status.${item.status}`)}</Badge>
-        <Button size="icon" variant="ghost" aria-label={t("queue.remove")} onClick={onRemove}><Trash2 className="size-4" /></Button>
+    <li className="px-2 py-2 text-[0.8125rem] leading-[1.125rem]">
+      <div className="flex min-h-10 items-center gap-3">
+        <span className="shrink-0"><RowIcon icon={search ? Search : Download} /></span>
+        <div className="min-w-0 flex-1">
+          <p className="line-clamp-2 text-[0.90625rem] font-medium leading-5 [overflow-wrap:anywhere]"><bdi>{search ? p.query : p.paper?.title}</bdi></p>
+          <p className="text-muted">{says}<span className="ms-3.5">{when(item.createdAt, i18n.language)}</span></p>
+        </div>
+        <div className="flex shrink-0 items-center gap-1">
+          {failed && <Button variant="secondary" onClick={does("papers.notQueued", () => onAgain(item))}>{t("common:actions.retry")}</Button>}
+          {!!papers?.length && <Button variant="secondary" aria-expanded={open} aria-controls={open ? found : undefined} onClick={() => setOpen(!open)}>{t(open ? "queue.hide" : "queue.show")}</Button>}
+          {doc?.status === "ready" && <LinkButton to={`/reader/${doc.id}`} aria-label={`${t("papers.open")}: ${p.paper?.title ?? doc.title}`}>{t("papers.open")}</LinkButton>}
+          {doc?.status === "error" && <LinkButton to="/library">{t("papers.openLibrary")}</LinkButton>}
+          <ToolMenu icon={MoreHorizontal} label={t("common:actions.more")} align="end" items={[{ key: "remove", label: t("queue.remove"), icon: Trash2, danger: true, onSelect: does("queue.notRemoved", () => onRemove(item.id)) }]} />
+        </div>
       </div>
-      {item.error && <p role="alert" className="text-sm text-danger">{item.error}</p>}
-      {item.kind === "search" && item.status === "done" && item.result?.papers && (
-        <details><summary className="cursor-pointer text-sm text-accent">{t("queue.results", { count: item.result.papers.length })}</summary>
-          <ul className="mt-2 space-y-2">{item.result.papers.map((paper) => <PaperCard key={paper.id} paper={paper} />)}</ul></details>
+      {(failed || trouble || (open && papers)) && (
+        <div className="pb-1.5 ps-11 pt-1 leading-5">
+          {failed && (p.paper ? <NotFetched paper={p.paper} error={error} online={online} /> : <p role="alert" className="text-danger">{error}</p>)}
+          {trouble && <p role="alert" className="text-danger">{trouble}</p>}
+          {open && papers && <div id={found}><PaperRows label={t("queue.results", { count: papers.length })} papers={papers} online={online} className="border-b-0" /></div>}
+        </div>
       )}
     </li>
   );
-}
+});

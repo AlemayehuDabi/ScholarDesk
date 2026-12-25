@@ -221,6 +221,7 @@ GATED = [
 def test_every_online_route_is_403_while_the_switch_is_off_and_nothing_goes_out(
     api: TestClient, net: Internet, no_outbound_network: list[str]
 ) -> None:
+    set_online(api, False)
     for method, path, body in GATED:
         r = api.request(method, f"{A}{path}", json=body)
         assert r.status_code == 403, (method, path, r.text)
@@ -242,6 +243,7 @@ def test_the_gate_blocks_research_code_even_if_called_directly(
     from scholardesk.net import OnlineDisabled
     from scholardesk.research import service
 
+    set_online(api, False)
     with pytest.raises(OnlineDisabled):
         service.search(api.ctx, "malaria")  # type: ignore[attr-defined]
     assert net.requests == []
@@ -416,6 +418,18 @@ def test_an_unreachable_provider_is_reported_not_raised(api: TestClient, net: In
         and len(body["errors"]) == 5
         and all("Could not reach" in m for m in body["errors"].values())
     )
+
+
+def test_search_says_offline_when_no_provider_is_reachable_and_one_is_enough_to_stay_online(
+    api: TestClient, net: Internet
+) -> None:
+    assert api.get(f"{A}/online/status").json()["enabled"] is True  # online first (D-023)
+    net.offline = True
+    body = api.post(f"{A}/online/search", json={"query": "malaria"}).json()
+    assert body["offline"] is True and body["papers"] == []
+    net.offline = False
+    ok = api.post(f"{A}/online/search", json={"query": "malaria"}).json()
+    assert ok["offline"] is False and ok["papers"]
 
 
 def test_metadata_lookup_by_doi_and_by_title(api: TestClient) -> None:

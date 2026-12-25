@@ -1,0 +1,88 @@
+{
+  "id": "lumen",
+  "name": "Lumen",
+  "description": "Bright white, teal and a touch of crimson for figures.",
+  "bestFor": "Lab meetings and research talks",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#f7f8f6",
+    "text": "#18222f",
+    "muted": "#5f6b78",
+    "accent": "#167a83",
+    "accent2": "#c8455a",
+    "heading": "#13294b",
+    "rule": "#c6c9ca",
+    "tableHeader": "#167a83",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#eaebea",
+    "codeBg": "#e7e9e8",
+    "callout": {
+      "info": "#dee6f5",
+      "warning": "#f4dfdd",
+      "tip": "#dceee1"
+    },
+    "chart": [
+      "#167a83",
+      "#c8455a",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c",
+      "#ca8a04"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Serif",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Naskh Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "rule",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#f7f8f6",
+    "text": "#18222f",
+    "title": "#13294b",
+    "accent": "#167a83",
+    "accentBar": "none",
+    "titleSize": 38,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#ffffff",
+    "decorColor": "#c8455a",
+    "decor": "none",
+    "kicker": true,
+    "titleRule": true,
+    "radius": 6,
+    "cardStyle": "outline"
+  }
+}

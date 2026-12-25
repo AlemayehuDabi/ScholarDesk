@@ -32,7 +32,7 @@
   color: #f4f7f5;
 }
 .brand svg {
-  width: 24px;
+  width: 28px;
   height: 28px;
 }
 .site-nav {
@@ -128,6 +128,8 @@
   transform: translateY(-50%);
   opacity: 0.5;
   pointer-events: none;
+  /* Fades out before the footer, so the cloth runs on without a seam. */
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 78%);
 }
 .back-cover .wrap {
   position: relative;
@@ -135,26 +137,146 @@
 .back-cover .lead {
   margin: 24px 0 36px;
 }
+/* The closing cloth deepens towards the spine. The last stop is cloth-night. */
 .site-footer {
-  border-top: 1px solid var(--color-cloth-rule);
-  padding-block: 60px 40px;
+  position: relative;
+  color: var(--color-cloth-muted);
+  background-color: var(--color-cloth-night);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.075) 0 1px, transparent 1px 3px),
+    linear-gradient(
+      180deg,
+      var(--color-cloth) 0%,
+      #193329 22%,
+      #132620 55%,
+      var(--color-cloth-night) 100%
+    );
   font-size: 0.9688rem;
+}
+.site-footer > .wrap {
+  position: relative;
+  z-index: 1;
+}
+/* A gold rule, brightest in the middle, opens the footer. */
+.site-footer > .wrap::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: clamp(48px, 6vw, 72px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-cloth-rule) 18%,
+    var(--color-brass-bright) 50%,
+    var(--color-cloth-rule) 82%,
+    transparent
+  );
+  opacity: 0.7;
 }
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 4.6fr) repeat(4, minmax(0, 2fr));
-  gap: 40px 28px;
+  gap: 48px 28px;
+}
+.site-footer .brand {
+  gap: 14px;
+}
+.site-footer .brand svg {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--color-cloth-text);
+  color: var(--color-cloth);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+}
+.footer-about p {
+  max-width: 24em;
+  margin-top: 22px;
+  font: 300 1.125rem/1.6 var(--font-serif);
+  color: #c9d6d0;
+}
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.footer-button,
+.footer-lang summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(169, 189, 181, 0.22);
+  background: rgba(11, 23, 19, 0.35);
+  color: #c9d6d0;
+  font-size: 0.875rem;
+  transition:
+    color 0.22s,
+    border-color 0.22s;
+}
+.footer-button {
+  padding: 0;
+}
+.footer-button:hover,
+.footer-lang summary:hover,
+.footer-lang[open] summary {
+  color: #fff;
+  border-color: var(--color-brass-bright);
+}
+.footer-lang {
+  position: relative;
+}
+.footer-lang summary {
+  list-style: none;
+  cursor: pointer;
+}
+.footer-lang ul {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 52px;
+  z-index: 2;
+  min-width: 196px;
+  max-height: min(460px, 70vh);
+  overflow: auto;
+  background: var(--color-leaf);
+  color: var(--color-ink);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: var(--shadow-lift);
+}
+.footer-lang li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+.footer-lang li a:hover {
+  background: var(--color-mist);
 }
 .site-footer h4 {
-  font-weight: 500;
-  font-size: 0.9375rem;
-  color: var(--color-cloth-muted);
-  margin-bottom: 14px;
+  margin-bottom: 18px;
+  font: 500 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brass-bright);
+}
+:is(:lang(zh), :lang(ja), :lang(ko), :lang(hi)) .site-footer h4 {
+  letter-spacing: 0.04em;
 }
 .site-footer li a {
   display: inline-block;
-  padding: 5px 0;
-  color: #d5e0db;
+  padding: 6px 0;
+  color: #c9d6d0;
+  transition: color 0.22s;
 }
 .site-footer li a:hover {
   color: #fff;
@@ -166,12 +288,71 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 12px 32px;
-  margin-top: 56px;
+  margin-top: clamp(48px, 6vw, 72px);
   padding-top: 24px;
-  border-top: 1px solid var(--color-cloth-rule);
-  color: var(--color-cloth-muted);
-  font-size: 0.9063rem;
+  border-top: 1px solid rgba(169, 189, 181, 0.16);
+  font: 400 0.75rem/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.footer-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-trust .dot {
+  width: 6px;
+  height: 6px;
+}
+/* The name, pressed into the cloth: a pale fill that fades out, a hairline of brass,
+   and a soft dark hollow around it that fades on every side. Decoration only. */
+/* The hollow sits inside the footer, so nothing reaches past the page's last pixel. */
+.site-footer::after {
+  content: "";
+  position: absolute;
+  inset-inline: 4%;
+  bottom: 0;
+  height: clamp(65px, 16.4vw, 236px);
+  background: radial-gradient(
+    50% 60% at 50% 74%,
+    rgba(3, 10, 8, 0.6) 0%,
+    rgba(3, 10, 8, 0.28) 45%,
+    rgba(3, 10, 8, 0) 100%
+  );
+  pointer-events: none;
+}
+/* The name is cut off by its own box, which is the bottom of the page. */
+.footer-mark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  height: clamp(42px, 10.6vw, 152px);
+  margin-top: clamp(32px, 5vw, 72px);
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+.footer-mark span {
+  position: absolute;
+  top: clamp(6px, 1.4vw, 20px);
+  font:
+    400 clamp(3.5rem, 15.5vw, 14rem)/0.8 var(--font-newsreader),
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(233, 239, 235, 0.2) 0%,
+    rgba(233, 239, 235, 0.07) 55%,
+    rgba(233, 239, 235, 0.015) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(217, 180, 106, 0.14);
 }
 @media (max-width: 1060px) {
   .site-nav,

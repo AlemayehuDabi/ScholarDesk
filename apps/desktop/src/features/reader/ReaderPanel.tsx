@@ -1,179 +1,203 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Check, Copy } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ProgressBar } from "@/components/ui";
+import { Empty, Failed, Loading, SidePanel, Working } from "@/components/page";
+import { Segmented, ToolButton } from "@/components/tools";
+import { Button } from "@/components/ui";
+import { Prose } from "@/features/chat/Prose";
+import { ChooseModel, ModelNotice, useModel, type Model } from "@/features/models/ChooseModel";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import { useJob } from "@/lib/jobs";
-import type { Annotation } from "./types";
+import { doing, useAnswer, type Asked } from "./answer";
 
-type Tab = "notes" | "summary" | "glossary";
-type Style = "short" | "detailed" | "bullets";
+export type Tab = "notes" | "summary" | "glossary";
+/** Selected words someone wants explained or summarized. */
+export interface Passage { text: string; what: "explain" | "summarize"; /** Asked for with the keyboard, which then follows it into the panel. */ keys: boolean }
+type Length = "short" | "detailed" | "bullets";
+const LENGTHS: Record<Length, string> = { short: "summaryShort", detailed: "summaryDetailed", bullets: "summaryBullets" };
+const KINDS = ["simpler", "example", "analogy"] as const;
+type Kind = (typeof KINDS)[number];
+/** The longest passage that can be explained or summarized at once (the API's own limits). */
+const LONGEST = { explain: 4000, summarize: 60000 };
 
-export function ReaderPanel({ docId, page, annotations, explainText, summarizeText, onGoToPage, onClearExplain, onClearSummarize }: {
-  docId: string;
-  page: number;
-  annotations: Annotation[];
-  explainText: string | null;
-  summarizeText: string | null;
-  onGoToPage: (p: number) => void;
-  onClearExplain: () => void;
-  onClearSummarize: () => void;
-}) {
+const summarize = (body: { text?: string; doc?: string; page?: number; length: Length }) => async () =>
+  unwrap(await (await api()).POST("/api/v1/study/summarize", { body: { doc_id: body.doc ?? null, text: body.text ?? null, style: body.length, heading: null, page_from: body.page ?? null, page_to: body.page ?? null } })).jobId;
+
+/** Starting and stopping put one button in the place of another. The keyboard goes to the one that stands there now. */
+function useStays(now: string) {
+  const box = useRef<HTMLDivElement>(null), here = useRef(false);
+  useLayoutEffect(() => { if (here.current && document.activeElement === document.body) box.current?.querySelector("button")?.focus({ preventScroll: true }); }, [now]);
+  return { ref: box, onFocus: () => { here.current = true; }, onBlur: (e: FocusEvent) => { if (e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) here.current = false; } };
+}
+
+/** A row of choices that goes on in a second line where the names do not fit (large text, long words), never cut off. */
+/** With large text in a small window the panel still leaves the document the larger part. */
+const ROOM = "max-w-[40%]";
+const NONE: ReadonlySet<number> = new Set(); // nothing here is cited by number
+
+/** What the AI does now, how far it is, and Stop. */
+const Doing = ({ job }: { job: Asked }) => { const { t } = useTranslation("reader"); return <Working key={job.since} label={doing(job, t)} value={job.progress} onStop={job.stop} />; };
+
+/** What the AI wrote so far, and what to do when it did not get to the end. */
+function Written({ job, text, again }: { job: Asked; text: string; again: () => void }) {
   const { t } = useTranslation("reader");
-  const [tab, setTab] = useState<Tab>("notes");
   return (
-    <div className="flex h-full flex-col">
-      {explainText && <ExplainCard text={explainText} onClose={onClearExplain} />}
-      {summarizeText && <SummarizeCard text={summarizeText} onClose={onClearSummarize} />}
-      <div role="tablist" aria-label={t("notes")} className="flex gap-5 border-b border-border px-[18px]">
-        {(["notes", "summary", "glossary"] as const).map((id) => (
-          <button key={id} role="tab" type="button" aria-selected={tab === id} onClick={() => setTab(id)} className={cn("-mb-px border-b-2 pb-3 pt-3.5 text-[15px]", tab === id ? "border-brass font-medium text-text" : "border-transparent text-muted hover:text-text")}>
-            {t(id)}
-          </button>
-        ))}
-      </div>
-      <div role="tabpanel" className="flex-1 overflow-y-auto p-[18px]">
-        {tab === "notes" && <Notes docId={docId} annotations={annotations} onGoToPage={onGoToPage} />}
-        {tab === "summary" && <Summary docId={docId} page={page} />}
-        {tab === "glossary" && <Glossary docId={docId} />}
-      </div>
+    <>
+      {text && <div className="[&>.read]:text-[1rem]"><Prose text={text} numbers={NONE} cite={() => null} /></div>}
+      {job.status === "failed" && <div className={text ? "mt-4" : ""}><Failed onRetry={again}>{t("answerFailed")}{job.error && <> <span dir="auto">{job.error}</span></>}</Failed></div>}
+      {job.status === "stopped" && <p role="status" className={cn("flex items-center justify-between gap-3 text-[0.84375rem] text-muted", text && "mt-4 border-t border-border pt-3")}>{t("stopped")}<Button size="sm" variant="secondary" onClick={again}>{t("again")}</Button></p>}
+    </>
+  );
+}
+
+const NoModel = ({ model, className }: { model: Model; className?: string }) => {
+  const { t } = useTranslation("reader");
+  return <ModelNotice model={model} text={t("noModel")} className={className}><ChooseModel model={model} /></ModelNotice>;
+};
+
+/** The words someone selected and what the AI says about them. */
+function PassageView({ passage, onSummarize }: { passage: Passage; onSummarize: () => void }) {
+  const { t } = useTranslation("reader");
+  const { text, what } = passage, model = useModel();
+  const [kind, setKind] = useState<Kind>("simpler");
+  const [had, setHad] = useState<Partial<Record<Kind | "summary", string>>>({}); // an answer once given is there at once
+  const job = useAnswer(), stays = useStays(job.status), key = what === "explain" ? kind : "summary", box = useRef<HTMLDivElement>(null);
+  const long = text.length > LONGEST[what], ready = !model.none && !long;
+  const ask = async () => {
+    const s = await job.run(what === "summarize" ? summarize({ text, length: "short" }) : async () => unwrap(await (await api()).POST("/api/v1/study/explain", { body: { text, mode: kind } })).jobId);
+    const said = s.status === "done" && (s.result?.explanation ?? s.result?.summary ?? s.text);
+    if (said) setHad((h) => ({ ...h, [key]: String(said) }));
+  };
+  useEffect(() => { if (ready && !had[key]) void ask(); else job.end(); }, [key, ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (passage.keys) box.current?.focus(); }, [passage]);
+  return (
+    <div ref={box} tabIndex={-1} className="sd-inside min-h-full px-4 pb-6">
+      <blockquote className="read line-clamp-5 border-s-2 border-brass ps-3 text-[0.9375rem] italic leading-[1.375rem] text-text-2 [overflow-wrap:anywhere]"><bdi>{text}</bdi></blockquote>
+      {what === "explain" && !long && <Segmented label={t("explainHow")} value={kind} options={KINDS.map((value) => ({ value, label: t(value) }))} onChange={setKind} className={"mt-4 w-full"} />}
+      <NoModel model={model} className="mt-4" />
+      {long && <div className="mt-4 text-[0.875rem] leading-[1.3125rem]"><p>{t(what === "explain" ? "tooLong" : "tooLongToSummarize")}</p>{what === "explain" && <Button className="mt-3" variant="secondary" onClick={onSummarize}>{t("summarizeInstead")}</Button>}</div>}
+      {ready && <div {...stays} className="mt-5 space-y-4">
+        {job.status === "running" && <Doing job={job} />}
+        <Written job={had[key] ? { ...job, status: "done" } : job} text={had[key] ?? job.text} again={() => void ask()} />
+      </div>}
     </div>
   );
 }
 
-function Notes({ docId, annotations, onGoToPage }: { docId: string; annotations: Annotation[]; onGoToPage: (p: number) => void }) {
-  const { t } = useTranslation("reader");
-  const qc = useQueryClient();
-  const [copied, setCopied] = useState(false);
-  const refresh = () => qc.invalidateQueries({ queryKey: ["annotations", docId] });
-  const update = async (a: Annotation, note: string) => {
-    await (await api()).PUT("/api/v1/annotations/{aid}", { params: { path: { aid: a.id } }, body: { page: a.page, rects: a.rects, quote: a.quote, note, color: a.color } });
-    void refresh();
-  };
-  const remove = async (a: Annotation) => {
-    await (await api()).DELETE("/api/v1/annotations/{aid}", { params: { path: { aid: a.id } } });
-    void refresh();
-  };
-  const copy = async () => {
-    const { markdown } = unwrap(await (await api()).POST("/api/v1/annotations/to-notes", { body: { doc_ids: [docId] } }));
-    await navigator.clipboard?.writeText(markdown ?? "");
-    setCopied(true);
-  };
-  if (annotations.length === 0) return <p className="text-sm text-muted">{t("noAnnotations")}</p>;
-  return (
-    <div className="space-y-3">
-      <ul className="space-y-3">
-        {annotations.map((a) => (
-          <li key={a.id} className="rounded-xl border border-border p-3 text-sm">
-            <div className="mb-1 flex items-center justify-between text-xs text-muted">
-              <button type="button" className="rounded border border-brass-rule bg-brass-wash px-1.5 font-medium text-brass-ink hover:border-brass" onClick={() => a.page && onGoToPage(a.page)}>{a.page ? `p. ${a.page}` : ""}</button>
-              <button type="button" aria-label={t("deleteNote")} onClick={() => void remove(a)} className="hover:text-danger"><Trash2 className="size-3.5" /></button>
-            </div>
-            <blockquote className="read border-s-2 border-brass ps-3 text-[1.02rem] italic">{a.quote}</blockquote>
-            <input aria-label={t("notePlaceholder")} placeholder={t("notePlaceholder")} defaultValue={a.note} onBlur={(e) => { if (e.target.value !== a.note) void update(a, e.target.value); }} className="mt-2 h-8 w-full rounded-lg border border-border-strong bg-surface px-2.5 text-[13px]" />
-          </li>
-        ))}
-      </ul>
-      <Button variant="secondary" size="sm" onClick={() => void copy()}>{copied ? t("copied") : t("exportNotes")}</Button>
-    </div>
-  );
-}
+/** What a summary was asked for: a page (or none, for the whole document) at a length. */
+export interface Made { page?: number; length: Length }
 
-function Summary({ docId, page }: { docId: string; page: number }) {
+/** A summary of the document or of the page in view. It stays while the panel shows something else. */
+function Summary({ docId, page, slides, length, onLength, job, made, onMade }: { docId: string; page: number | null; slides: boolean; length: Length; onLength: (l: Length) => void; job: Asked; made: Made | null; onMade: (of: Made) => void }) {
   const { t } = useTranslation("reader");
-  const job = useJob();
-  const [style, setStyle] = useState<Style>("short");
-  const [scope, setScope] = useState<"doc" | "page">("doc");
-  const run = () =>
-    job.run(async () =>
-      unwrap(await (await api()).POST("/api/v1/study/summarize", { body: { doc_id: docId, style, text: null, heading: null, page_from: scope === "page" ? page : null, page_to: scope === "page" ? page : null } })).jobId,
-    );
-  const working = job.state.status === "running";
+  const model = useModel();
+  const running = job.status === "running", stays = useStays(job.status);
+  const start = (what: Made) => { onMade(what); void job.run(summarize({ doc: docId, ...what })); };
+  const text = String(job.result?.summary ?? job.text);
+  if (model.none && job.status === "idle") return <NoModel model={model} className="mx-4 mt-1" />;
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t("summary")}>
-        {(["short", "detailed", "bullets"] as const).map((s) => (
-          <Button key={s} size="sm" role="radio" aria-checked={style === s} variant={style === s ? "primary" : "secondary"} onClick={() => setStyle(s)}>
-            {t(s === "short" ? "summaryShort" : s === "detailed" ? "summaryDetailed" : "summaryBullets")}
-          </Button>
-        ))}
+    <div className="px-4 pb-6 pt-1">
+      <p aria-hidden className="mb-1.5 text-[0.8125rem] leading-[1.125rem] text-muted">{t("summaryLength")}</p>
+      <Segmented label={t("summaryLength")} value={length} options={(Object.keys(LENGTHS) as Length[]).map((value) => ({ value, label: t(LENGTHS[value]) }))} onChange={onLength} disabled={running} className="w-full" />
+      {/* what runs stands where it was asked for, and takes the same room: the text below does not move */}
+      <div {...stays} className={cn("mt-3 space-y-2", page === null ? "min-h-10" : "min-h-[72px]")}>
+        {running ? <Doing job={job} /> : model.none ? <NoModel model={model} /> : <>
+          <Button className="w-full" onClick={() => start({ length })}>{t("summarizeDocument")}</Button>
+          {page !== null && <Button variant="secondary" className="w-full" onClick={() => start({ page, length })}>{t(slides ? "summarizeSlide" : "summarizePage", { n: page })}</Button>}
+        </>}
       </div>
-      <div className="flex gap-1">
-        <Button size="sm" variant={scope === "doc" ? "primary" : "secondary"} onClick={() => setScope("doc")}>{t("wholeDocument")}</Button>
-        <Button size="sm" variant={scope === "page" ? "primary" : "secondary"} onClick={() => setScope("page")}>{t("thisPage")}</Button>
-      </div>
-      <Button onClick={() => void run()} disabled={working}>{job.state.text ? t("regenerate") : t("generate")}</Button>
-      {working && <div role="status"><div className="mb-1 text-xs text-muted">{job.state.message || t("generating")}</div><ProgressBar value={job.state.progress} label={t("generating")} /></div>}
-      {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{t("failed", { error: job.state.error })}</p>}
-      {(job.state.text || (job.state.result as { summary?: string } | null)?.summary) && (
-        <div className="read whitespace-pre-wrap rounded-xl bg-surface-2 p-3.5 text-[1.05rem]" aria-live="polite">{(job.state.result as { summary?: string } | null)?.summary ?? job.state.text}</div>
+      {job.status === "idle" ? <p className="mt-3 text-[0.8125rem] leading-[1.1875rem] text-muted">{t("summaryHelp")}</p> : (
+        <section aria-label={t("summary")} className="mt-4 border-t border-border pt-4">
+          {made && <h3 dir="auto" className="title-serif mb-2.5 text-[1.0625rem] leading-6">{made.page ? t(slides ? "slideName" : "pageName", { n: made.page }) : t("wholeDocument")}</h3>}
+          <Written job={job} text={text} again={() => made && start(made)} />
+          {job.status === "done" && job.result?.sampled === true && <p className="mt-4 text-[0.8125rem] leading-[1.1875rem] text-muted">{t("sampled")}</p>}
+        </section>
       )}
     </div>
   );
 }
 
-function Glossary({ docId }: { docId: string }) {
+/** The terms of the document with a sentence on each. They are kept in the library. */
+function Glossary({ docId, job }: { docId: string; job: Asked }) {
   const { t } = useTranslation("reader");
-  const job = useJob();
-  const cached = useQuery({ queryKey: ["glossary", docId], queryFn: async () => unwrap(await (await api()).GET("/api/v1/study/glossary/{doc_id}", { params: { path: { doc_id: docId } } })) as { terms: { term: string; definition: string }[] } });
-  const run = async () => {
-    await job.run(async () => unwrap(await (await api()).POST("/api/v1/study/glossary", { body: { doc_id: docId } })).jobId);
-    void cached.refetch();
-  };
-  const terms = cached.data?.terms ?? [];
-  const working = job.state.status === "running";
+  const model = useModel(), qc = useQueryClient();
+  const kept = useQuery({ queryKey: ["glossary", docId], queryFn: async () => unwrap(await (await api()).GET("/api/v1/study/glossary/{doc_id}", { params: { path: { doc_id: docId } } })) as { terms: { term: string; definition: string }[] } });
+  const make = async () => { const s = await job.run(async () => unwrap(await (await api()).POST("/api/v1/study/glossary", { body: { doc_id: docId } })).jobId); if (s.status === "done") void qc.invalidateQueries({ queryKey: ["glossary", docId] }); };
+  const terms = kept.data?.terms ?? [], running = job.status === "running", stays = useStays(job.status);
+  if (kept.isError && !kept.data) return <div className="px-4"><Failed onRetry={() => void kept.refetch()}>{t("glossaryFailed")}</Failed></div>;
+  if (!kept.data) return <Loading label={t("glossaryLoading")} rows={4} className="mx-4" />;
+  const state = running ? <Doing job={job} /> : (job.status === "failed" || job.status === "stopped") && <Written job={job} text="" again={() => void make()} />;
+  if (!terms.length) return (
+    <div {...stays} className="px-4 pt-1">
+      {state || model.none ? <div className="space-y-4">{state}<NoModel model={model} /></div>
+        : <Empty className="px-0 py-10 [&_h2]:text-[1.125rem] [&_h2]:leading-6" title={t(job.status === "done" ? "noTermsFound" : "noTerms")} body={t("noTermsHelp")} action={<Button onClick={() => void make()}>{t("makeGlossary")}</Button>} />}
+    </div>
+  );
   return (
-    <div className="space-y-3">
-      <Button onClick={() => void run()} disabled={working}>{terms.length ? t("regenerate") : t("generate")}</Button>
-      {working && <div role="status"><div className="mb-1 text-xs text-muted">{job.state.message || t("generating")}</div><ProgressBar value={job.state.progress} label={t("generating")} /></div>}
-      {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{t("failed", { error: job.state.error })}</p>}
-      {terms.length === 0 && !working && <p className="text-sm text-muted">{t("noTerms")}</p>}
-      <dl className="space-y-3 text-sm">
-        {terms.map((x) => <div key={x.term}><dt className="read text-[1.05rem] font-semibold">{x.term}</dt><dd className="text-text-2">{x.definition}</dd></div>)}
+    <div {...stays} className="px-4 pb-6 pt-1">
+      {state && <div className="pb-4">{state}</div>}
+      <dl className="divide-y divide-border border-y border-border">
+        {terms.map((x) => <div key={x.term} className="py-2.5 [overflow-wrap:anywhere]"><dt dir="auto" className="read text-[1rem] font-semibold leading-[1.4375rem]">{x.term}</dt><dd dir="auto" className="text-[0.84375rem] leading-5 text-text-2">{x.definition}</dd></div>)}
       </dl>
+      {!state && (model.none ? <NoModel model={model} className="mt-4" /> : <Button variant="secondary" className="mt-4" onClick={() => void make()}>{t("makeAgain")}</Button>)}
     </div>
   );
 }
 
-function ExplainCard({ text, onClose }: { text: string; onClose: () => void }) {
+/** The panel beside the document. It shows one thing: the highlights, a summary, the glossary, or what was asked about a
+ *  selected passage; closing that brings back what was here before. */
+export function ReaderPanel({ open, docId, page, slides, tab, onTab, passage, onPassage, onClose, summary, glossary, notes, hasNotes }: {
+  /** Closed it is only hidden: an explanation, an Undo and a length chosen are there when it opens again. */
+  open: boolean;
+  docId: string; page: number | null; slides: boolean;
+  tab: Tab; onTab: (t: Tab) => void;
+  passage: Passage | null; onPassage: (p: Passage | null) => void;
+  onClose: (keys: boolean) => void;
+  /** Kept by the page, so changing the view or closing the panel does not lose what is being written. */
+  summary: { job: Asked; made: Made | null; onMade: (of: Made) => void }; glossary: Asked;
+  notes: ReactNode; hasNotes: boolean;
+}) {
   const { t } = useTranslation("reader");
-  const job = useJob();
-  const [mode, setMode] = useState<"simpler" | "example" | "analogy">("simpler");
-  useEffect(() => {
-    void job.run(async () => unwrap(await (await api()).POST("/api/v1/study/explain", { body: { text, mode } })).jobId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, mode]);
-  const answer = (job.state.result as { explanation?: string } | null)?.explanation ?? job.state.text;
+  const top = useRef<HTMLDivElement>(null), keys = useRef(false);
+  const [length, setLength] = useState<Length>("short"); // not lost to a look at an explanation
+  useEffect(() => { top.current?.parentElement?.scrollTo?.({ top: 0 }); }, [tab]);
   return (
-    <section aria-label={t("explain")} className="border-b border-border bg-surface-2 p-[18px]">
-      <div className="mb-2 flex items-center justify-between">
-        <div className="flex gap-1" role="radiogroup" aria-label={t("explain")}>
-          {(["simpler", "example", "analogy"] as const).map((m) => (
-            <Button key={m} size="sm" role="radio" aria-checked={mode === m} variant={mode === m ? "primary" : "secondary"} onClick={() => setMode(m)}>{t(m)}</Button>
-          ))}
+    <div className="contents" hidden={!open}>
+      {passage && (
+        <div className="contents" onKeyDown={(e) => { if (e.key === "Escape") onPassage(null); }}>
+          <SidePanel title={t(passage.what === "explain" ? "explanation" : "passageSummary")} onClose={() => onPassage(null)} className={ROOM}>
+            <PassageView key={`${passage.what} ${passage.text}`} passage={passage} onSummarize={() => onPassage({ ...passage, what: "summarize" })} />
+          </SidePanel>
         </div>
-        <button type="button" onClick={onClose} className="text-xs text-muted underline">×</button>
+      )}
+      <div className="contents" hidden={!!passage} onClickCapture={(e) => { keys.current = e.detail === 0; }}>
+        <SidePanel title={t("aids")} onClose={() => onClose(keys.current)} className={ROOM} actions={tab === "notes" && hasNotes && <CopyNotes docId={docId} />}>
+          <div ref={top} className="sticky top-0 z-10 bg-surface px-4 pb-3"><Segmented label={t("aids")} value={tab} options={(["notes", "summary", "glossary"] as const).map((value) => ({ value, label: t(value) }))} onChange={onTab} className="w-full" /></div>
+          {/* all three stay, so a note half written and a summary on its way are still there after a look at another */}
+          <div hidden={tab !== "notes"}>{notes}</div>
+          <div hidden={tab !== "summary"}><Summary docId={docId} page={page} slides={slides} length={length} onLength={setLength} {...summary} /></div>
+          <div hidden={tab !== "glossary"}><Glossary docId={docId} job={glossary} /></div>
+        </SidePanel>
       </div>
-      <blockquote className="read mb-2 line-clamp-3 border-s-2 border-brass ps-3 text-[0.95rem] italic text-text-2">{text}</blockquote>
-      {job.state.status === "error" ? <p role="alert" className="text-sm text-danger">{t("failed", { error: job.state.error })}</p> : <p className="read whitespace-pre-wrap text-[1.05rem]" aria-live="polite">{answer || t("generating")}</p>}
-    </section>
+    </div>
   );
 }
 
-function SummarizeCard({ text, onClose }: { text: string; onClose: () => void }) {
+/** All highlights and notes as text, to paste elsewhere. */
+function CopyNotes({ docId }: { docId: string }) {
   const { t } = useTranslation("reader");
-  const job = useJob();
-  useEffect(() => {
-    void job.run(async () => unwrap(await (await api()).POST("/api/v1/study/summarize", { body: { text, doc_id: null, style: "short", heading: null, page_from: null, page_to: null } })).jobId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text]);
-  const answer = (job.state.result as { summary?: string } | null)?.summary ?? job.state.text;
-  return (
-    <section aria-label={t("summarizeSelection")} className="border-b border-border bg-surface-2 p-[18px]">
-      <div className="mb-2 flex items-center justify-between"><span className="text-sm font-medium">{t("summarizeSelection")}</span><button type="button" onClick={onClose} className="text-xs text-muted underline">×</button></div>
-      {job.state.status === "error" ? <p role="alert" className="text-sm text-danger">{t("failed", { error: job.state.error })}</p> : <p className="read whitespace-pre-wrap text-[1.05rem]" aria-live="polite">{answer || t("generating")}</p>}
-    </section>
-  );
+  const [done, setDone] = useState<"copied" | "notCopied" | null>(null);
+  useEffect(() => { if (!done) return; const id = window.setTimeout(() => setDone(null), 3000); return () => window.clearTimeout(id); }, [done]);
+  const copy = async () => {
+    try {
+      const { markdown } = unwrap(await (await api()).POST("/api/v1/annotations/to-notes", { body: { doc_ids: [docId] } }));
+      await navigator.clipboard.writeText(markdown ?? "");
+      setDone("copied");
+    } catch { setDone("notCopied"); }
+  };
+  return <>
+    {done && <span role={done === "copied" ? "status" : "alert"} className={`text-[0.78125rem] ${done === "copied" ? "text-muted" : "text-danger"}`}>{t(done)}</span>}
+    <ToolButton icon={done === "copied" ? Check : Copy} label={t("exportNotes")} onClick={() => void copy()} />
+  </>;
 }

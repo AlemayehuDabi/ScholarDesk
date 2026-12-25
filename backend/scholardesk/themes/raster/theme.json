@@ -1,0 +1,87 @@
+{
+  "id": "raster",
+  "name": "Raster",
+  "description": "Swiss grid, bold sans and primary geometry.",
+  "bestFor": "Reports and findings",
+  "kinds": [
+    "slides"
+  ],
+  "colors": {
+    "bg": "#f1efe9",
+    "text": "#111111",
+    "muted": "#5d5d5d",
+    "accent": "#c23c18",
+    "accent2": "#2340b8",
+    "heading": "#111111",
+    "rule": "#c0beb9",
+    "tableHeader": "#c23c18",
+    "tableHeaderText": "#ffffff",
+    "tableStripe": "#e4e2dc",
+    "codeBg": "#e1dfda",
+    "callout": {
+      "info": "#d9dee9",
+      "warning": "#eed7d2",
+      "tip": "#d7e6d6"
+    },
+    "chart": [
+      "#ff4f1f",
+      "#2340b8",
+      "#f2c230",
+      "#7c3aed",
+      "#0d9488",
+      "#be123c"
+    ]
+  },
+  "fonts": {
+    "body": "Noto Sans",
+    "heading": "Noto Sans",
+    "mono": "DejaVu Sans Mono",
+    "arabicBody": "Noto Sans Arabic",
+    "arabicHeading": "Noto Sans Arabic"
+  },
+  "sizes": {
+    "body": 11,
+    "h1": 24,
+    "h2": 17,
+    "h3": 13,
+    "caption": 9,
+    "small": 9,
+    "lineHeight": 1.45,
+    "paragraphSpacing": 6
+  },
+  "page": {
+    "size": "a4",
+    "margins": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "columns": 1
+  },
+  "doc": {
+    "coverPage": false,
+    "toc": false,
+    "numberedHeadings": false,
+    "headerFooter": true,
+    "headingStyle": "plain",
+    "titleAlign": "left"
+  },
+  "slides": {
+    "bg": "#f1efe9",
+    "text": "#111111",
+    "title": "#111111",
+    "accent": "#ff4f1f",
+    "accentBar": "none",
+    "titleSize": 42,
+    "bodySize": 24,
+    "titleAlign": "left",
+    "titleBlock": false,
+    "surface": "#e4e1d9",
+    "decorColor": "#f2c230",
+    "decor": "quarter",
+    "kicker": true,
+    "radius": 0,
+    "cardStyle": "line"
+  }
+}

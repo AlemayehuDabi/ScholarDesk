@@ -1,9 +1,10 @@
 import { vi } from "vitest";
 import { resetApiClientForTests } from "@/lib/api";
 import { setBackendInfoForTests } from "@/lib/backend";
+import { exampleSlides } from "./drawSlides";
 
 export const SETTINGS = {
-  language: "en", theme: "system", text_scale: 1, dyslexia_font: false, online_enabled: false, contact_email: "",
+  language: "en", theme: "system", text_scale: 1, dyslexia_font: false, online_enabled: true, contact_email: "",
   default_citation_style: "apa", onboarding_done: true, ui_language_confirmed: false, telemetry: false, feature_flags: {},
 };
 export const MODEL = {
@@ -37,7 +38,8 @@ export function mockApi(overrides: Record<string, Handler> = {}): Mock {
       "GET /api/v1/system/hardware": HARDWARE,
       "GET /api/v1/models/catalog": [MODEL],
       "GET /api/v1/models/installed": [],
-      "GET /api/v1/models/engine": { found: true, path: "/x", running: false, model_id: null, log_tail: "", backends: [] },
+      "GET /api/v1/models/engine": { found: true, path: "/x", running: true, model_id: "qwen3-4b-q4km", loading: null, log_tail: "", backends: [] },
+      "GET /api/v1/example-slides": exampleSlides,
       "GET /api/v1/chats": [],
       "GET /api/v1/library": [],
       "GET /api/v1/collections": [],
@@ -60,7 +62,7 @@ export function mockApi(overrides: Record<string, Handler> = {}): Mock {
       const key = `${method} ${url.pathname}`;
       const h = mock.routes[key];
       if (h === undefined) return json({ detail: `unmocked ${key}` }, 404);
-      const out = typeof h === "function" ? (h as (r: unknown) => unknown)({ url, body, method }) : h;
+      const out = typeof h === "function" ? await (h as (r: unknown) => unknown)({ url, body, method }) : h;
       return out instanceof Response ? out : json(out);
     }),
   );

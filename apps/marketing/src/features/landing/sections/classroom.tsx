@@ -1,5 +1,6 @@
 import { TextLink } from "@/components/ui/links";
 import { ClassCode, ClassList } from "@/features/product/class-board";
+import { ChapterEyebrow } from "@/features/landing/chapters";
 import type { PageContext } from "@/lib/page";
 
 export function Classroom({ locale, t }: PageContext) {
@@ -13,6 +14,7 @@ export function Classroom({ locale, t }: PageContext) {
           <ClassList t={t} activity={["answering", "answering", "next", "reading", "reading"]} />
         </div>
         <div className="stack">
+          <ChapterEyebrow anchor="classroom" t={t} />
           <h2 className="heading-2">{title}</h2>
           <p className="lead">{lead}</p>
           <p className="small muted">{note}</p>

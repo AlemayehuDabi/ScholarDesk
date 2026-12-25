@@ -1,7 +1,7 @@
 # ScholarDesk
 
-A private, offline study and writing studio. A local LLM runs on your computer: create documents,
-refine them, and study your own files with page-cited answers. No account, no credits, no internet needed.
+A private study and writing studio that uses the internet when it is there and works fully offline when it is not. A local LLM runs on your computer: create documents,
+refine them, and study your own files with page-cited answers. Online research is on by default and can be switched off in Settings. No account, no credits, no internet needed to write and study.
 
 License: AGPL-3.0-or-later. User guide: [`guide/en`](guide/en/getting-started.md) · [Français](guide/fr/getting-started.md) · [العربية](guide/ar/getting-started.md) · [Español](guide/es/getting-started.md) · [Português](guide/pt-BR/getting-started.md) · [Deutsch](guide/de/getting-started.md) · [Türkçe](guide/tr/getting-started.md) · [Русский](guide/ru/getting-started.md) · [हिन्दी](guide/hi/getting-started.md) · [한국어](guide/ko/getting-started.md) · [简体中文](guide/zh-Hans/getting-started.md) · [日本語](guide/ja/getting-started.md). See also `CHANGELOG.md`, `NOTICE.md`.
 
