@@ -8,7 +8,7 @@ import { Button } from "@/components/ui";
 import { ChooseModel, ModelNotice, useModel } from "@/features/models/ChooseModel";
 import { cn } from "@/lib/cn";
 import { newId, type Section } from "@/lib/document";
-import { nameOf } from "./document/paper";
+import { nameOf } from "./document/printed";
 import { moveItems, useReorder } from "./slides/reorder";
 import { SourcePicker } from "./SourcePicker";
 

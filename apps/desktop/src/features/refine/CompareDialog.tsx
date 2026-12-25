@@ -8,7 +8,7 @@ import { ToolButton } from "@/components/tools";
 import { Button } from "@/components/ui";
 import { sayHere } from "@/features/create/document/history";
 import { useHere } from "@/features/create/document/OutlineList";
-import { nameOf } from "@/features/create/document/paper";
+import { nameOf } from "@/features/create/document/printed";
 import { fetchDocument, useBranches, useVersions } from "@/features/create/hooks";
 import { compareDecks, slidePairs, type ComparedSlide, type SlideChange } from "@/features/create/slides/compare";
 import { entries, moment } from "@/features/create/slides/history";

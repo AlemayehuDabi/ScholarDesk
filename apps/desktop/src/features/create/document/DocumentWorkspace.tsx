@@ -39,7 +39,7 @@ import { VersionsPanel } from "../VersionsPanel";
 import { OutlineList, useHere } from "./OutlineList";
 import { Paper } from "./Paper";
 import { useDocumentPanel, type DocumentPanel } from "./panel";
-import { citeLabels, sectionNumbers, useLook, usePrinted } from "./paper";
+import { citeLabels, sectionNumbers, useLook, usePrinted } from "./printed";
 import { StatusLine } from "./StatusLine";
 import { useSuggestion } from "./useSuggestion";
 import { useUndo } from "./useUndo";
