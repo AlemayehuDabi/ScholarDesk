@@ -38,7 +38,7 @@ const suggestedFormat = (kind: string, keys: string[]) => keys.find((k) => k ===
 const showTheme = (el: HTMLElement | null) => el?.scrollIntoView?.({ block: "nearest", inline: "center" });
 
 const CiteThumb = ({ text }: { text: string }) => (
-  <span className="grid size-[46px] w-[66px] place-items-center rounded-[11px] bg-surface-3 font-serif text-[12px] font-medium whitespace-nowrap text-text" dir="ltr">{text}</span>
+  <span className="grid size-[46px] w-[66px] place-items-center rounded-[11px] bg-surface-3 font-serif text-[0.75rem] font-medium whitespace-nowrap text-text" dir="ltr">{text}</span>
 );
 
 /** Pick a format and a theme, see the result live, export, then save it where you want.
@@ -116,11 +116,11 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
   return (
     <Dialog label={t("export.title")} onClose={onClose} className="sd-rise relative flex h-[min(64rem,100%)] w-[min(94rem,100%)] flex-col overflow-hidden rounded-2xl bg-surface shadow-float">
       <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border pe-3 ps-6">
-        <h2 className="title-serif text-[21px] leading-none">{t("export.title")}</h2>
-        <span dir="auto" className="min-w-0 truncate text-[13.5px] text-muted">{doc.title}</span>
+        <h2 className="title-serif text-[1.3125rem] leading-none">{t("export.title")}</h2>
+        <span dir="auto" className="min-w-0 truncate text-[0.84375rem] text-muted">{doc.title}</span>
         <span className="ms-auto" /><ToolButton icon={X} label={t("export.close")} onClick={onClose} />
       </header>
-      {unwritten > 0 && <p role="note" className="flex shrink-0 items-center gap-2.5 bg-brass-wash px-6 py-2 text-[13.5px] leading-5"><PenLine aria-hidden className="size-4 shrink-0 text-brass-ink" />{t("export.unwritten", { count: unwritten })}</p>}
+      {unwritten > 0 && <p role="note" className="flex shrink-0 items-center gap-2.5 bg-brass-wash px-6 py-2 text-[0.84375rem] leading-5"><PenLine aria-hidden className="size-4 shrink-0 text-brass-ink" />{t("export.unwritten", { count: unwritten })}</p>}
 
       <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 border-b border-border bg-surface px-6 py-2">
         <div role="radiogroup" aria-label={t("export.format")} className="flex gap-0.5 rounded-tool bg-desk p-0.5">
@@ -128,10 +128,10 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
             const on = f.key === chosen;
             return (
               <button key={f.key} type="button" role="radio" aria-checked={on} disabled={running} onClick={() => setFormat(f.key)}
-                className={cn("flex h-7 items-center gap-2 whitespace-nowrap rounded-[5px] px-3 text-[13px] font-medium disabled:opacity-60", on ? "bg-surface text-text shadow-raised" : "text-muted hover:text-text")}>
+                className={cn("flex h-7 items-center gap-2 whitespace-nowrap rounded-[5px] px-3 text-[0.8125rem] font-medium disabled:opacity-60", on ? "bg-surface text-text shadow-raised" : "text-muted hover:text-text")}>
                 <span aria-hidden className="size-2 rounded-[2px]" style={{ background: FILE_COLOR[f.key] ?? "#5b6b66" }} />
                 {t(`export.formats.${f.key}`, { defaultValue: f.label })}
-                {f.key === suggested && <span className="text-[11.5px] font-normal text-ok">{t("export.suggested")}</span>}
+                {f.key === suggested && <span className="text-[0.71875rem] font-normal text-ok">{t("export.suggested")}</span>}
               </button>
             );
           })}
@@ -145,7 +145,7 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
                 <button key={x.id} ref={on && x.id === doc.themeId ? showTheme : undefined} type="button" role="radio" aria-checked={on} aria-label={name} title={t(`export.themeHints.${x.id}`, { defaultValue: x.bestFor })} disabled={running} onClick={() => setThemeId(x.id)}
                   className={cn("w-[88px] shrink-0 rounded-lg border-2 p-0.5 text-center disabled:opacity-60", on ? "border-brass" : "border-transparent hover:border-border-strong")}>
                   <ThemeThumb theme={x} slides={slides} />
-                  <span className="mt-0.5 block truncate text-[11.5px] text-text-2" aria-hidden>{name}</span>
+                  <span className="mt-0.5 block truncate text-[0.71875rem] text-text-2" aria-hidden>{name}</span>
                 </button>
               );
             })}
@@ -159,12 +159,12 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
       </div>
 
       <div className="relative min-h-0 flex-1 bg-desk">
-        {previewError ? <div role="alert" className="grid size-full place-items-center p-6 text-center text-[14px]"><div className="space-y-3"><p>{t("export.previewError")}</p><Button size="sm" variant="secondary" onClick={() => setRound((n) => n + 1)}>{t("slide.tryAgain")}</Button></div></div>
-          : preview === null ? <div role="status" className="grid size-full place-items-center overflow-hidden [container-type:size]"><span className="text-[13.5px] text-muted [grid-area:1/1] z-[1]">{t("export.previewLoading")}</span><i aria-hidden className={cn("block bg-surface shadow-raised [grid-area:1/1]", slides ? "aspect-video w-[min(90cqw,150cqh,60rem)]" : "h-[92cqh] w-[min(90cqw,46rem)]")} /></div>
+        {previewError ? <div role="alert" className="grid size-full place-items-center p-6 text-center text-[0.875rem]"><div className="space-y-3"><p>{t("export.previewError")}</p><Button size="sm" variant="secondary" onClick={() => setRound((n) => n + 1)}>{t("slide.tryAgain")}</Button></div></div>
+          : preview === null ? <div role="status" className="grid size-full place-items-center overflow-hidden [container-type:size]"><span className="text-[0.84375rem] text-muted [grid-area:1/1] z-[1]">{t("export.previewLoading")}</span><i aria-hidden className={cn("block bg-surface shadow-raised [grid-area:1/1]", slides ? "aspect-video w-[min(90cqw,150cqh,60rem)]" : "h-[92cqh] w-[min(90cqw,46rem)]")} /></div>
           : <iframe title={t("export.preview")} sandbox="" srcDoc={slides ? (chosen === "html" ? preview : withStyle(preview, previewSlides())) : withStyle(preview, PREVIEW_FIT)} className={cn("size-full", slides ? "bg-desk" : "bg-white")} />}
       </div>
 
-      {inOther && <p className="shrink-0 border-t border-border bg-surface px-6 pt-2 text-[12.5px] text-muted">{t("export.previewNote")}</p>}
+      {inOther && <p className="shrink-0 border-t border-border bg-surface px-6 pt-2 text-[0.78125rem] text-muted">{t("export.previewNote")}</p>}
       <footer className={cn("flex min-h-[60px] shrink-0 flex-wrap items-center gap-x-5 gap-y-2 bg-surface px-6 py-2.5", !inOther && "border-t border-border")}>
         {running ? (
           <div role="status" aria-live="polite" className="min-w-[min(27rem,40vw)] space-y-1.5 text-sm"><p>{job.state.message || t("export.working")}</p><ProgressBar value={job.state.progress} label={t("export.working")} /></div>
@@ -173,12 +173,12 @@ export function ExportDialog({ doc, onClose }: { doc: Document; onClose: () => v
             <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-ok-wash text-ok"><Check className="size-[17px]" strokeWidth={2.2} /></span>
             <div className="min-w-0 leading-snug">
               <p className="font-medium">{t("export.ready", { name: result.filename })}</p>
-              {result.warnings.map((w) => <p key={w} className="flex gap-1.5 text-[13px] text-muted"><TriangleAlert aria-hidden className="mt-[3px] size-3.5 shrink-0 text-brass-ink" />{w}</p>)}
+              {result.warnings.map((w) => <p key={w} className="flex gap-1.5 text-[0.8125rem] text-muted"><TriangleAlert aria-hidden className="mt-[3px] size-3.5 shrink-0 text-brass-ink" />{w}</p>)}
               {saved && <p className="text-muted">{t("export.saved", { where: saved })}</p>}
             </div>
           </div>
         ) : (
-          <p className="flex items-center gap-2.5 text-[13.5px] text-text-2"><Lock aria-hidden className="size-4 text-brass" />{t("export.privacy")}</p>
+          <p className="flex items-center gap-2.5 text-[0.84375rem] text-text-2"><Lock aria-hidden className="size-4 text-brass" />{t("export.privacy")}</p>
         )}
         {job.state.status === "error" && <p role="alert" className="text-sm text-danger">{t("export.failed", { error: job.state.error ?? "" })}</p>}
         {saveError && <p role="alert" className="text-sm text-danger">{t("export.failed", { error: saveError })}</p>}

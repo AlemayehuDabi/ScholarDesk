@@ -1,129 +1,94 @@
-import { Select } from "@/components/Select";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
+import { Check } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@/components/ui";
-import { api, unwrap } from "@/lib/api";
-import { cn } from "@/lib/cn";
-import { LANGUAGE_NAMES, LANGUAGES, setLanguage, type Language } from "@/lib/i18n";
-import { useUi, type ThemeMode } from "@/stores/ui";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { ToolMenu } from "@/components/Menu";
+import { Page, PageBar } from "@/components/page";
 import { ClassroomSection } from "@/features/classroom/ClassroomSection";
-import { useVaultStatus } from "@/features/vault/hooks";
+import { useClassroom } from "@/features/classroom/hooks";
 import { VaultSection } from "@/features/vault/VaultSection";
-import { UpdatesSection } from "./UpdatesSection";
+import { cn } from "@/lib/cn";
+import { useWidth } from "@/lib/width";
+import { NARROW, useUi } from "@/stores/ui";
+import { AppearanceSection } from "./AppearanceSection";
 import { BackupsSection } from "./BackupsSection";
-import { Panel, SettingRow, Toggle, fieldClass } from "./parts";
+import { LanguageSection } from "./LanguageSection";
+import { OnlineSection } from "./OnlineSection";
+import { useSaving, useSettings } from "./saving";
+import { UpdatesSection } from "./UpdatesSection";
 
-const THEMES: { mode: ThemeMode; icon: LucideIcon; key: string }[] = [
-  { mode: "light", icon: Sun, key: "settings.themeLight" },
-  { mode: "dark", icon: Moon, key: "settings.themeDark" },
-  { mode: "system", icon: Monitor, key: "settings.themeSystem" },
-];
+/** Whether the list of sections fits beside a column that is still wide enough to read, at this text size. */
+function useRoom(): boolean {
+  const { sidebarOpen, textScale } = useUi(), width = useWidth();
+  return width / textScale - (sidebarOpen && width >= NARROW ? 240 : 60) >= 740;
+}
 
+/** All settings, one section at a time, each with its own address. A section that was opened stays in place while others
+ *  are shown, so what was typed there and a job that runs there are still there on the way back. */
 export function SettingsPage() {
-  const { t } = useTranslation(["common", "settings", "classroom", "vault", "backups"]);
-  const ui = useUi();
-  const qc = useQueryClient();
-  const settings = useQuery({
-    queryKey: ["settings"],
-    queryFn: async () => unwrap(await (await api()).GET("/api/v1/settings")),
-  });
-  const vault = useVaultStatus();
-  const save = useMutation({
-    mutationFn: async (patch: Record<string, unknown>) =>
-      unwrap(await (await api()).PUT("/api/v1/settings", { body: { ...settings.data!, ...patch } })),
-    onSuccess: (data) => qc.setQueryData(["settings"], data),
-  });
-  const changeLanguage = (l: Language) => {
-    ui.setLanguage(l);
-    void setLanguage(l);
-    save.mutate({ language: l });
-  };
-  const classroomOn = settings.data?.feature_flags?.classroom !== false;
-  const index = [
-    { id: "appearance", label: t("settings:appearance") },
-    { id: "language", label: t("settings.language") },
-    { id: "online", label: t("settings.online") },
-    ...(classroomOn ? [{ id: "classroom", label: t("classroom:title") }] : []),
-    ...(vault.data ? [{ id: "vault", label: t("vault:title") }] : []),
-    { id: "backups", label: t("backups:title") },
-    { id: "updates", label: t("vault:updatesTitle") },
+  const { t } = useTranslation(["settings", "common", "classroom", "vault", "backups"]);
+  const { section } = useParams(), navigate = useNavigate(), room = useRoom();
+  const settings = useSettings(), classOn = settings.data?.feature_flags?.classroom !== false, { host, client } = useClassroom(classOn).data ?? {};
+
+  // "Saved" stands in the bar for a moment after each change that was kept
+  const [savedAt, setSavedAt] = useState(0), note = useCallback((saved: boolean) => setSavedAt(saved ? Date.now() : 0), []);
+  useEffect(() => {
+    if (!savedAt) return;
+    const id = setTimeout(() => setSavedAt(0), 2500);
+    return () => clearTimeout(id);
+  }, [savedAt]);
+  const saving = useSaving(note);
+
+  const sections: { id: string; name: string; /** Something is running there. */ live?: string; body: ReactNode }[] = [
+    { id: "appearance", name: t("appearance"), body: <AppearanceSection saving={saving} /> },
+    { id: "language", name: t("common:settings.language"), body: <LanguageSection saving={saving} /> },
+    { id: "online", name: t("common:settings.online"), body: <OnlineSection saving={saving} /> },
+    ...(classOn ? [{ id: "classroom", name: t("classroom:title"), live: host?.running ? t("classroom:open") : client?.connected ? t("classroom:joined") : undefined, body: <ClassroomSection /> }] : []),
+    { id: "vault", name: t("vault:title"), body: <VaultSection onSave={note} /> },
+    { id: "backups", name: t("backups:title"), body: <BackupsSection /> },
+    { id: "updates", name: t("updates.title"), body: <UpdatesSection /> },
   ];
-  const jump = (id: string) => document.getElementById(`settings-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const here = sections.find((s) => s.id === section) ?? sections[0]!;
+  const [opened, setOpened] = useState([here.id]);
+  if (!opened.includes(here.id)) setOpened([...opened, here.id]);
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [here.id]);
+
   return (
-    <div className="mx-auto max-w-[1120px] px-10 pb-20 pt-9">
-      <PageHeader title={t("settings.title")} description={t("settings:subtitle")} />
-      <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
-        <nav aria-label={t("settings:sections")} className="hidden lg:block">
-          <ul className="sticky top-6 space-y-0.5">
-            {index.map((i) => (
-              <li key={i.id}>
-                <button type="button" onClick={() => jump(i.id)} className="w-full rounded-md px-2.5 py-1.5 text-start text-sm text-muted hover:bg-surface-2 hover:text-text">
-                  {i.label}
-                </button>
+    <Page
+      flush className="flex-row"
+      bar={
+        <PageBar title={t("common:settings.title")} tabs={!room && (
+          <ToolMenu label={`${t("sections")}: ${here.name}`} value={here.name} className="ms-1 min-w-0 shrink text-[0.84375rem]"
+            items={sections.map((s) => ({ key: s.id, label: s.live ? `${s.name} (${s.live})` : s.name, checked: s === here, onSelect: () => navigate(`/settings/${s.id}`) }))} />
+        )}>
+          <span role="status" className="flex items-center gap-1.5 pe-2 text-[0.78125rem] text-muted">
+            {saving.busy ? <span className="sd-late">{t("saving")}</span> : savedAt > 0 && <><Check aria-hidden className="size-3.5 text-ok" />{t("saved")}</>}
+          </span>
+        </PageBar>
+      }
+    >
+      {room && (
+        <nav aria-label={t("sections")} className="flex w-list shrink-0 flex-col overflow-y-auto border-e border-border bg-surface px-2 pb-4 pt-3">
+          <ul className="space-y-0.5">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <Link to={`/settings/${s.id}`} aria-current={s === here ? "page" : undefined}
+                  className={cn("flex min-h-8 items-start gap-2 rounded-tool px-2.5 py-1.5 text-[0.84375rem] leading-5 transition-colors", s === here ? "bg-accent-wash font-medium text-accent-wash-ink" : "text-text-2 hover:bg-fill hover:text-text")}>
+                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{s.name}</span>
+                  {s.live && <span title={s.live} className="mt-1.5 size-2 shrink-0 rounded-full bg-ok"><span className="sr-only">{s.live}</span></span>}
+                </Link>
               </li>
             ))}
           </ul>
+          <p className="mt-auto px-2.5 pt-6 text-[0.78125rem] leading-normal text-muted">{t("subtitle")}</p>
         </nav>
-        <div className="min-w-0 max-w-[760px] space-y-7">
-          <div id="settings-appearance" className="scroll-mt-6">
-            <Panel title={t("settings:appearance")}>
-              <SettingRow label={t("settings.theme")}>
-                <div role="group" aria-label={t("settings.theme")} className="inline-flex gap-0.5 rounded-control bg-fill p-[3px]">
-                  {THEMES.map(({ mode, icon: Icon, key }) => (
-                    <button
-                      key={mode} type="button" aria-pressed={ui.theme === mode}
-                      onClick={() => { ui.setTheme(mode); save.mutate({ theme: mode }); }}
-                      className={cn("inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-[13px] text-muted", ui.theme === mode && "bg-surface font-medium text-text shadow-raised")}
-                    >
-                      <Icon className="size-3.5" aria-hidden />{t(key)}
-                    </button>
-                  ))}
-                </div>
-              </SettingRow>
-              <SettingRow label={`${t("settings.textSize")}: ${Math.round(ui.textScale * 100)}%`} controlId="text-size">
-                <input
-                  id="text-size" type="range" min={0.9} max={1.5} step={0.05} value={ui.textScale} className="w-48"
-                  onChange={(e) => ui.setTextScale(Number(e.target.value))}
-                  onPointerUp={() => save.mutate({ text_scale: ui.textScale })}
-                  onKeyUp={() => save.mutate({ text_scale: ui.textScale })}
-                />
-              </SettingRow>
-              <SettingRow label={t("settings.dyslexiaFont")} controlId="dyslexia">
-                <Toggle id="dyslexia" checked={ui.dyslexiaFont} onChange={(v) => { ui.setDyslexiaFont(v); save.mutate({ dyslexia_font: v }); }} />
-              </SettingRow>
-            </Panel>
-          </div>
-
-          <div id="settings-language" className="scroll-mt-6">
-            <Panel title={t("settings.language")}>
-              <SettingRow label={t("settings.language")} controlId="language">
-                <Select id="language" className="w-48" value={ui.language} onChange={changeLanguage} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l] ?? l }))} />
-              </SettingRow>
-            </Panel>
-          </div>
-
-          <div id="settings-online" className="scroll-mt-6">
-            <Panel title={t("settings.online")} help={t("settings.onlineHelp")}>
-              <SettingRow label={t("settings.online")} controlId="online">
-                <Toggle id="online" checked={settings.data?.online_enabled ?? false} disabled={!settings.data} onChange={(v) => save.mutate({ online_enabled: v })} />
-              </SettingRow>
-              <SettingRow label={t("settings.contactEmail")} help={t("settings.contactEmailHelp")} controlId="contact-email">
-                <input
-                  id="contact-email" type="email" dir="ltr" key={settings.data?.contact_email ?? ""} defaultValue={settings.data?.contact_email ?? ""} disabled={!settings.data}
-                  onBlur={(e) => { if (e.target.value !== (settings.data?.contact_email ?? "")) save.mutate({ contact_email: e.target.value }); }}
-                  className={cn(fieldClass, "w-64")}
-                />
-              </SettingRow>
-            </Panel>
-          </div>
-
-          <div id="settings-classroom" className="scroll-mt-6"><ClassroomSection /></div>
-          <div id="settings-vault" className="scroll-mt-6"><VaultSection /></div>
-          <div id="settings-backups" className="scroll-mt-6"><BackupsSection /></div>
-          <div id="settings-updates" className="scroll-mt-6"><UpdatesSection /></div>
+      )}
+      <div ref={body} className="min-w-0 flex-1 overflow-y-auto">
+        <div className="mx-auto max-w-[45rem] px-8 pb-10 pt-7 max-[1000px]:px-5 [@media(max-height:700px)]:pt-4">
+          {sections.map((s) => opened.includes(s.id) && <div key={s.id} hidden={s !== here}>{s.body}</div>)}
         </div>
       </div>
-    </div>
+    </Page>
   );
 }

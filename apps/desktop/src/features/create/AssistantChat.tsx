@@ -39,9 +39,9 @@ const ICONS: Record<string, LucideIcon> = { shorten: FoldVertical, expand: Unfol
 
 /** What was done, folded into one line that opens to the list. */
 function Steps({ summary, steps }: { summary: string; steps: string[] }) {
-  if (steps.length < 2) return <p className="text-[12.5px] leading-5 text-muted">{[steps[0], summary].filter(Boolean).join(". ")}</p>;
+  if (steps.length < 2) return <p className="text-[0.78125rem] leading-5 text-muted">{[steps[0], summary].filter(Boolean).join(". ")}</p>;
   return (
-    <details className="group/steps text-[12.5px] leading-5 text-muted">
+    <details className="group/steps text-[0.78125rem] leading-5 text-muted">
       <summary className="w-fit cursor-pointer list-none rounded-sm underline decoration-border-strong underline-offset-[3px] hover:text-text [&::-webkit-details-marker]:hidden">{summary}</summary>
       <ul className="mt-1.5 space-y-1">{steps.map((s, i) => <li key={i} dir="auto" className="flex gap-2"><Check aria-hidden className="mt-[3px] size-3.5 shrink-0 text-ok" />{s}</li>)}</ul>
     </details>
@@ -55,12 +55,12 @@ function Working({ label, done, started }: { label: string; done: string[]; star
   return (
     <div className="space-y-1.5">
       {done.length > 0 && <Steps summary={done.length === 1 ? "" : t("assistant.stepsDone", { first: done[0], count: done.length - 1 })} steps={done} />}
-      <p className="flex items-baseline gap-2 text-[14px] leading-[21px]"><span role="status" aria-live="polite" dir="auto" className="min-w-0">{label}</span><span aria-hidden className="shrink-0 text-[12.5px] tabular-nums text-muted">{t("assistant.seconds", { count: seconds })}</span></p>
+      <p className="flex items-baseline gap-2 text-[0.875rem] leading-[1.3125rem]"><span role="status" aria-live="polite" dir="auto" className="min-w-0">{label}</span><span aria-hidden className="shrink-0 text-[0.78125rem] tabular-nums text-muted">{t("assistant.seconds", { count: seconds })}</span></p>
     </div>
   );
 }
 
-const Warn = ({ children }: { children: ReactNode }) => <p role="note" className="mt-2.5 flex gap-2 text-[12.5px] leading-[18px] text-brass-ink"><TriangleAlert aria-hidden className="mt-px size-3.5 shrink-0" /><span>{children}</span></p>;
+const Warn = ({ children }: { children: ReactNode }) => <p role="note" className="mt-2.5 flex gap-2 text-[0.78125rem] leading-[1.125rem] text-brass-ink"><TriangleAlert aria-hidden className="mt-px size-3.5 shrink-0" /><span>{children}</span></p>;
 /** The words are the same (only their formatting changed): both versions, with nothing marked. */
 const same = (blocks: Block[]): InlinePart[] => [{ op: "equal", text: blocks.flatMap(blockLines).join("\n") }];
 const card = "rounded-[10px] bg-surface p-3 shadow-[0_0_0_1px_var(--border)]";
@@ -230,7 +230,7 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
   const idle = written && !busy && !locked && target !== null && !noModel;
   const translateMenu = (wide: boolean) => translate && (
     <ToolMenu label={t(`refine.actions.${translate.key}`, { defaultValue: translate.label })} icon={Languages} value={wide ? t(`refine.actions.${translate.key}`, { defaultValue: translate.label }) : undefined} disabled={!idle}
-      className={wide ? "h-auto min-h-8 w-full justify-start gap-2 whitespace-normal px-2 py-1 text-start leading-[17px] [&_svg]:shrink-0" : undefined}
+      className={wide ? "h-auto min-h-8 w-full justify-start gap-2 whitespace-normal px-2 py-1 text-start leading-[1.0625rem] [&_svg]:shrink-0" : undefined}
       items={LANGUAGES.filter((l) => l !== doc.language).map((l) => ({ key: l, label: LANGUAGE_NAMES[l] ?? l, onSelect: () => refine(t("assistant.translateTo", { language: LANGUAGE_NAMES[l] ?? l }), { action: translate.key, params: { language: l } }) }))} />
   );
 
@@ -258,10 +258,10 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
     return (
       <li key={s.id} className="group/issue relative flex items-start gap-1 px-3 py-2 hover:bg-fill">
         <button type="button" onClick={() => onShow(s.sectionId)} aria-label={t("suggest.show", { n, text: s.original })} className="min-w-0 flex-1 text-start after:absolute after:inset-0">
-          <span dir="auto" className="flex flex-wrap items-center gap-x-1.5 text-[13.5px] leading-5 [overflow-wrap:anywhere]">
+          <span dir="auto" className="flex flex-wrap items-center gap-x-1.5 text-[0.84375rem] leading-5 [overflow-wrap:anywhere]">
             <del className="rounded-sm bg-danger-wash text-danger"><span className="sr-only">{t("refine.removed")}: </span>{s.original}</del><ArrowRight aria-hidden className="size-3 shrink-0 text-muted rtl:-scale-x-100" /><ins className="rounded-sm bg-ok-wash text-ok no-underline"><span className="sr-only">{t("refine.added")}: </span>{s.suggestion}</ins>
           </span>
-          <span dir="auto" className="block text-[12.5px] leading-[18px] text-muted">{t("editor.slide", { n })}. {sameWord(s.reason, kind) ? kind : s.reason}</span>
+          <span dir="auto" className="block text-[0.78125rem] leading-[1.125rem] text-muted">{t("editor.slide", { n })}. {sameWord(s.reason, kind) ? kind : s.reason}</span>
         </button>
         <span className="relative z-[1] flex"><ToolButton icon={Check} label={t("assistant.fix")} className="size-7 text-ok hover:text-ok" disabled={locked} onClick={() => void pf.accept([s.id])} /><ToolButton icon={X} label={t("assistant.skip")} className="size-7" onClick={() => pf.skip(s.id)} /></span>
       </li>
@@ -271,7 +271,7 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
   const errors = found.filter((s) => s.kind === "spelling" || s.kind === "grammar"), ideas = found.filter((s) => !errors.includes(s));
   const issues = (title: string, list: Suggestion[]) => list.length > 0 && (
     <section aria-label={title} className="overflow-hidden rounded-[10px] shadow-[0_0_0_1px_var(--border)]">
-      <div className="flex min-h-9 items-center gap-2 border-b border-border ps-3 pe-1.5"><h3 className="font-sans text-[13px] font-semibold">{title}</h3>
+      <div className="flex min-h-9 items-center gap-2 border-b border-border ps-3 pe-1.5"><h3 className="font-sans text-[0.8125rem] font-semibold">{title}</h3>
         {list.length > 1 && <Button size="sm" variant="ghost" className="ms-auto px-2" disabled={locked} onClick={() => void pf.accept(list.map((s) => s.id))}>{t("assistant.fixAll", { count: list.length })}</Button>}</div>
       <ul className="divide-y divide-border">{list.map(issue)}</ul>
     </section>
@@ -292,18 +292,18 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
       <div ref={scroller} role="log" aria-label={t("studio.assistant")} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4 pt-1">
         {empty && (
           <div className="pt-1">
-            <h3 className="title-serif text-[22px] leading-[27px]">{written ? t("assistant.helloWritten") : planned ? t("studio.outlineReady", { count: doc.sections.length }) : t("studio.helloDeck")}</h3>
-            <p className="mt-1 text-[13.5px] leading-5 text-muted">{written ? t("assistant.helloWrittenBody") : planned ? t("studio.outlineReadyBody") : t("studio.helloBody")}</p>
+            <h3 className="title-serif text-[1.375rem] leading-[1.6875rem]">{written ? t("assistant.helloWritten") : planned ? t("studio.outlineReady", { count: doc.sections.length }) : t("studio.helloDeck")}</h3>
+            <p className="mt-1 text-[0.84375rem] leading-5 text-muted">{written ? t("assistant.helloWrittenBody") : planned ? t("studio.outlineReadyBody") : t("studio.helloBody")}</p>
             {written && (
               <div className="-mx-2 mt-3 grid grid-cols-2 gap-x-1">
                 {quick.map((a) => (
-                  <button key={a.key} type="button" disabled={!idle} onClick={a.run} className="flex min-h-8 items-center gap-2 rounded-tool px-2 py-1 text-start text-[13px] leading-[17px] text-text-2 hover:bg-fill hover:text-text disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0"><a.icon aria-hidden />{a.name}</button>
+                  <button key={a.key} type="button" disabled={!idle} onClick={a.run} className="flex min-h-8 items-center gap-2 rounded-tool px-2 py-1 text-start text-[0.8125rem] leading-[1.0625rem] text-text-2 hover:bg-fill hover:text-text disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0"><a.icon aria-hidden />{a.name}</button>
                 ))}
                 {translateMenu(true)}
               </div>
             )}
             {!written && !planned && (
-              <ul className="-mx-2 mt-3">{[1, 2, 3].map((n) => { const s = t(`studio.suggest.presentation${n}`); return <li key={n}><button type="button" disabled={locked || noModel} onClick={() => void outline(s)} className="flex w-full gap-2.5 rounded-tool px-2 py-1.5 text-start text-[13.5px] leading-5 text-text-2 hover:bg-fill hover:text-text disabled:opacity-40"><Plus aria-hidden className="mt-0.5 size-4 shrink-0 text-brass-ink" />{s}</button></li>; })}</ul>
+              <ul className="-mx-2 mt-3">{[1, 2, 3].map((n) => { const s = t(`studio.suggest.presentation${n}`); return <li key={n}><button type="button" disabled={locked || noModel} onClick={() => void outline(s)} className="flex w-full gap-2.5 rounded-tool px-2 py-1.5 text-start text-[0.84375rem] leading-5 text-text-2 hover:bg-fill hover:text-text disabled:opacity-40"><Plus aria-hidden className="mt-0.5 size-4 shrink-0 text-brass-ink" />{s}</button></li>; })}</ul>
             )}
             {planned && !reviewing && <div className="mt-4 flex flex-wrap gap-2"><Button disabled={locked || noModel} onClick={() => void write()}>{t("studio.writeSlides")}</Button><Button variant="ghost" onClick={onReviewOutline}>{t("studio.reviewOutline")}</Button></div>}
           </div>
@@ -311,13 +311,13 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
 
         {log.map((e) => e.kind === "user" ? (
           <div key={e.id} className="ms-8 flex flex-col items-end">
-            <p dir="auto" className="max-w-full whitespace-pre-wrap rounded-[10px] bg-fill px-3 py-1.5 text-[14px] leading-[21px] [overflow-wrap:anywhere]">{e.text}</p>
-            {e.context && <p className="mt-1 max-w-full truncate text-[12px] text-muted">{t("assistant.on", { context: e.context })}</p>}
+            <p dir="auto" className="max-w-full whitespace-pre-wrap rounded-[10px] bg-fill px-3 py-1.5 text-[0.875rem] leading-[1.3125rem] [overflow-wrap:anywhere]">{e.text}</p>
+            {e.context && <p className="mt-1 max-w-full truncate text-[0.75rem] text-muted">{t("assistant.on", { context: e.context })}</p>}
           </div>
         ) : (
           <div key={e.id} className="space-y-1.5">
             {e.steps.length > 0 && <Steps summary={e.seconds ? t("assistant.doneIn", { count: e.seconds }) : e.steps.length > 1 ? t("assistant.stepsDone", { first: e.steps[0], count: e.steps.length - 1 }) : ""} steps={e.steps} />}
-            <p dir="auto" className={cn("[overflow-wrap:anywhere]", e.tone === "error" ? "text-[14px] leading-[21px] text-danger" : e.tone === "note" ? "text-[13px] leading-5 text-muted" : "text-[14px] leading-[21px]")}>{e.text}</p>
+            <p dir="auto" className={cn("[overflow-wrap:anywhere]", e.tone === "error" ? "text-[0.875rem] leading-[1.3125rem] text-danger" : e.tone === "note" ? "text-[0.8125rem] leading-5 text-muted" : "text-[0.875rem] leading-[1.3125rem]")}>{e.text}</p>
             <div className="flex flex-wrap gap-2 empty:hidden">
               {e.outline && e === lastEntry && planned && !reviewing && !busy && <><Button size="sm" onClick={() => void write()}>{t("studio.writeSlides")}</Button><Button size="sm" variant="ghost" onClick={onReviewOutline}>{t("studio.reviewOutline")}</Button></>}
               {e.again && e === lastEntry && !busy && (noModel ? choose : <Button size="sm" variant="secondary" disabled={locked} onClick={e.again}><RotateCcw aria-hidden />{t("slide.tryAgain")}</Button>)}
@@ -331,31 +331,31 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
         {proposal && (
           <div ref={result} className="space-y-2">
             {lastRun && <Steps summary={t("assistant.doneIn", { count: lastRun.seconds })} steps={lastRun.steps} />}
-            <p className="text-[14px] leading-[21px]">{changes.length ? t("assistant.proposal") : t("refine.nothingChanged")}</p>
+            <p className="text-[0.875rem] leading-[1.3125rem]">{changes.length ? t("assistant.proposal") : t("refine.nothingChanged")}</p>
             {changes.length > 0 && (
               <section aria-label={t("suggest.forSlide", { n: numberOf(proposal.selection.sectionId) })} className={card}>
-                <div className="mb-2 flex items-baseline gap-2"><h3 className="font-sans text-[13px] font-semibold">{t("suggest.forSlide", { n: numberOf(proposal.selection.sectionId) })}</h3>
-                  {proposal.selection.sectionId !== target?.sectionId && <button type="button" onClick={() => onShow(proposal.selection.sectionId)} className="ms-auto rounded-sm text-[12.5px] text-muted underline underline-offset-[3px] hover:text-text">{t("suggest.showSlide")}</button>}</div>
+                <div className="mb-2 flex items-baseline gap-2"><h3 className="font-sans text-[0.8125rem] font-semibold">{t("suggest.forSlide", { n: numberOf(proposal.selection.sectionId) })}</h3>
+                  {proposal.selection.sectionId !== target?.sectionId && <button type="button" onClick={() => onShow(proposal.selection.sectionId)} className="ms-auto rounded-sm text-[0.78125rem] text-muted underline underline-offset-[3px] hover:text-text">{t("suggest.showSlide")}</button>}</div>
                 <div className="space-y-2.5 divide-y divide-border [&>*+*]:pt-2.5">{changes.map(change)}</div>
               </section>
             )}
-            {proposal.skipped.filter((s) => s.reason !== "unchanged" || changes.length > 0).map((s) => <p key={s.blockId} className="text-[12.5px] leading-[18px] text-muted">{t(`refine.skipReason.${s.reason}`)}</p>)}
+            {proposal.skipped.filter((s) => s.reason !== "unchanged" || changes.length > 0).map((s) => <p key={s.blockId} className="text-[0.78125rem] leading-[1.125rem] text-muted">{t(`refine.skipReason.${s.reason}`)}</p>)}
           </div>
         )}
         {!rf.running && !rf.proposal && rf.problem?.kind === "error" && (
-          <div role="alert" className="space-y-2"><p className="text-[14px] leading-[21px] text-danger [overflow-wrap:anywhere]">{t("refine.failed", { error: rf.problem.message })}</p>{noModel ? choose : lastReq.current && <Button size="sm" variant="secondary" disabled={locked} onClick={again}><RotateCcw aria-hidden />{t("slide.tryAgain")}</Button>}</div>
+          <div role="alert" className="space-y-2"><p className="text-[0.875rem] leading-[1.3125rem] text-danger [overflow-wrap:anywhere]">{t("refine.failed", { error: rf.problem.message })}</p>{noModel ? choose : lastReq.current && <Button size="sm" variant="secondary" disabled={locked} onClick={again}><RotateCcw aria-hidden />{t("slide.tryAgain")}</Button>}</div>
         )}
 
         {!pf.running && pf.result && (
           <div ref={result} className="space-y-3">
-            <p className="text-[14px] leading-[21px]">{found.length ? t("assistant.proofFound", { count: found.length }) : t("proofread.none")}</p>
+            <p className="text-[0.875rem] leading-[1.3125rem]">{found.length ? t("assistant.proofFound", { count: found.length }) : t("proofread.none")}</p>
             {issues(t("suggest.errors"), errors)}
             {issues(t("suggest.ideas"), ideas)}
-            {[pf.skipped > 0 && t("proofread.skipped", { count: pf.skipped }), pf.result.failed > 0 && t("proofread.failedParts", { count: pf.result.failed }), pf.result.truncated && t("proofread.truncated")].filter(Boolean).map((x) => <p key={String(x)} className="text-[12.5px] leading-[18px] text-muted">{x}</p>)}
+            {[pf.skipped > 0 && t("proofread.skipped", { count: pf.skipped }), pf.result.failed > 0 && t("proofread.failedParts", { count: pf.result.failed }), pf.result.truncated && t("proofread.truncated")].filter(Boolean).map((x) => <p key={String(x)} className="text-[0.78125rem] leading-[1.125rem] text-muted">{x}</p>)}
           </div>
         )}
         {!pf.running && pf.problem && (
-          <div role="alert" className="space-y-2"><p className="text-[14px] leading-[21px] text-danger [overflow-wrap:anywhere]">{pf.problem.kind === "conflict" ? t("suggest.stale") : t("refine.failed", { error: pf.problem.message })}</p>
+          <div role="alert" className="space-y-2"><p className="text-[0.875rem] leading-[1.3125rem] text-danger [overflow-wrap:anywhere]">{pf.problem.kind === "conflict" ? t("suggest.stale") : t("refine.failed", { error: pf.problem.message })}</p>
             {noModel ? choose : <Button size="sm" variant="secondary" disabled={locked} onClick={() => void pf.run()}><RotateCcw aria-hidden />{t("suggest.checkAgain")}</Button>}</div>
         )}
       </div>
@@ -363,7 +363,7 @@ export function AssistantChat({ ref, doc, target, slideNumber, ask, reviewing = 
       <div className="shrink-0 space-y-2 border-t border-border px-3 pb-3 pt-2.5">
         {proposal ? (
           <div className="space-y-2">
-            {rf.problem && <p role="alert" className="text-[13px] leading-[18px] text-danger">{rf.problem.kind === "conflict" ? t("refine.conflict") : `${t("trouble.accept")} ${rf.problem.message}`}</p>}
+            {rf.problem && <p role="alert" className="text-[0.8125rem] leading-[1.125rem] text-danger">{rf.problem.kind === "conflict" ? t("refine.conflict") : `${t("trouble.accept")} ${rf.problem.message}`}</p>}
             <div className="flex flex-wrap items-center gap-2">
               {rf.problem?.kind === "conflict" ? <Button onClick={again}>{t("refine.again")}</Button> : changes.length > 0 && <Button onClick={() => void accept()}>{t("assistant.accept")}</Button>}
               <Button variant="secondary" onClick={changes.length ? discard : rf.discard}>{t(changes.length ? "refine.discard" : "refine.close")}</Button>

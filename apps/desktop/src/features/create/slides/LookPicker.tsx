@@ -34,13 +34,13 @@ function Tiles({ label, groups, value, onPick }: { label: string; groups: Group[
   return (
     <div ref={box} role="radiogroup" aria-label={label} onKeyDown={keys} className="grid grid-cols-[repeat(auto-fill,minmax(124px,1fr))] gap-x-3 gap-y-3">
       {groups.map((g) => [
-        g.name && <p key={g.key} aria-hidden className="col-span-full flex items-baseline gap-2 text-[12.5px] leading-[18px] text-muted [&:not(:first-child)]:mt-2"><b className="font-semibold text-text">{g.name}</b><span className="min-w-0 truncate">{g.hint}</span></p>,
+        g.name && <p key={g.key} aria-hidden className="col-span-full flex items-baseline gap-2 text-[0.78125rem] leading-[1.125rem] text-muted [&:not(:first-child)]:mt-2"><b className="font-semibold text-text">{g.name}</b><span className="min-w-0 truncate">{g.hint}</span></p>,
         ...g.tiles.map((x) => {
           const on = x.id === value;
           return (
             <button key={x.id} type="button" role="radio" data-id={x.id} aria-checked={on} aria-label={x.name} title={x.hint} tabIndex={x.id === chosen ? 0 : -1} onClick={() => onPick(x.id)} className="group/tile block min-w-0 self-start rounded-[6px] text-start">
               <span className={cn("block rounded-[4px] outline-offset-2 ring-1 ring-border-strong", on ? "outline outline-2 outline-brass" : "group-hover/tile:ring-muted")}>{x.art}</span>
-              <span className={cn("mt-1.5 line-clamp-2 text-[12.5px] leading-[17px]", on ? "font-semibold text-text" : "text-text-2")}>{x.name}</span>
+              <span className={cn("mt-1.5 line-clamp-2 text-[0.78125rem] leading-[1.0625rem]", on ? "font-semibold text-text" : "text-text-2")}>{x.name}</span>
             </button>
           );
         }),
@@ -51,7 +51,7 @@ function Tiles({ label, groups, value, onPick }: { label: string; groups: Group[
 
 const Failed = ({ children, onRetry }: { children: ReactNode; onRetry: () => void }) => {
   const { t } = useTranslation("create");
-  return <div role="alert" className="flex flex-wrap items-center gap-3 rounded-[10px] bg-surface p-4 text-[13.5px] leading-5"><span className="min-w-0 flex-1 basis-48">{children}</span><Button size="sm" variant="secondary" onClick={onRetry}>{t("slide.tryAgain")}</Button></div>;
+  return <div role="alert" className="flex flex-wrap items-center gap-3 rounded-[10px] bg-surface p-4 text-[0.84375rem] leading-5"><span className="min-w-0 flex-1 basis-48">{children}</span><Button size="sm" variant="secondary" onClick={onRetry}>{t("slide.tryAgain")}</Button></div>;
 };
 
 /** All the slides of the chosen look, large enough to read. */
@@ -59,7 +59,7 @@ function AllSlides({ name, from, onClose }: { name: string; from: Example; onClo
   const { t } = useTranslation("create");
   return (
     <Dialog label={name} onClose={onClose} className="flex max-h-[calc(100vh-32px)] w-[min(1080px,calc(100vw-32px))] flex-col overflow-hidden rounded-[14px] bg-desk shadow-float">
-      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface pe-3 ps-5"><h2 className="title-serif min-w-0 truncate text-[20px]">{name}</h2><span className="ms-auto" /><ToolButton icon={X} label={t("export.close")} keys="Escape" onClick={onClose} /></div>
+      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface pe-3 ps-5"><h2 className="title-serif min-w-0 truncate text-[1.25rem]">{name}</h2><span className="ms-auto" /><ToolButton icon={X} label={t("export.close")} keys="Escape" onClick={onClose} /></div>
       <ol className="grid min-h-0 grid-cols-2 gap-4 overflow-y-auto p-5">{from.slides.map((s, i) => <li key={s.id} role="img" aria-label={t("editor.slide", { n: i + 1 })}><ExampleSlide from={from} index={i} className="shadow-raised" /></li>)}</ol>
     </Dialog>
   );
@@ -102,7 +102,7 @@ export const LookPicker = memo(function LookPicker({ templates, themes, loading,
     <section aria-label={t("studio.design")} className={cn("flex flex-col", preview && "min-h-0 min-w-0 flex-1 bg-desk")}>
       <div className={cn("flex shrink-0 items-center gap-3", preview ? "px-7 pb-3 pt-5" : "pb-3")}>
         <Segmented label={t("setup.look")} value={tab} onChange={setTab} options={[{ value: "templates", label: t("setup.templates") }, { value: "themes", label: t("setup.themes") }]} />
-        {preview && <span className="ms-auto min-w-0 truncate text-[13px] text-muted">{name}</span>}
+        {preview && <span className="ms-auto min-w-0 truncate text-[0.8125rem] text-muted">{name}</span>}
         <ToolButton icon={Eye} label={preview ? t("setup.seeAll") : t("setup.preview")} showLabel disabled={!from} className={cn(!preview && "ms-auto")} onClick={() => setAll(true)} />
       </div>
       {preview ? (

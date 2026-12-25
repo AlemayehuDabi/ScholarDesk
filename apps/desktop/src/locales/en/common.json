@@ -1,7 +1,6 @@
 {
   "app": {
-    "name": "ScholarDesk",
-    "tagline": "Private, offline study and writing studio"
+    "name": "ScholarDesk"
   },
   "nav": {
     "home": "Home",
@@ -15,10 +14,11 @@
     "chat": "Chat",
     "system": "On this computer",
     "search": "Search",
-    "workspace": "Workspace",
     "newChat": "New chat",
     "recentIn": "Recent in {{area}}",
-    "menu": "Menu"
+    "menu": "Menu",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu"
   },
   "actions": {
     "commandPalette": "Search actions…",
@@ -34,7 +34,9 @@
     "redo": "Redo",
     "send": "Send",
     "back": "Back",
-    "next": "Next"
+    "next": "Next",
+    "more": "More",
+    "clear": "Clear"
   },
   "status": {
     "backendOk": "Engine ready",
@@ -43,7 +45,12 @@
     "offline": "Offline mode",
     "online": "Online research on",
     "private": "Nothing leaves this computer",
-    "onlineShort": "Online"
+    "onlineShort": "Online",
+    "seconds": "{{count}} s",
+    "offlineShort": "Offline",
+    "noConnection": "No internet",
+    "noConnectionHelp": "Online research is on, but this computer has no internet connection.",
+    "downHelp": "The engine on this computer is not answering. If this goes on, close ScholarDesk and open it again."
   },
   "settings": {
     "title": "Settings",
@@ -55,63 +62,97 @@
     "textSize": "Text size",
     "dyslexiaFont": "Dyslexia-friendly font",
     "online": "Online research",
-    "onlineHelp": "On by default. Only search queries go out; your documents never leave this device. With no internet, everything else keeps working offline.",
+    "onlineHelp": "Only your search words and the titles or DOIs of papers you look up are sent. Your documents never leave this computer.",
     "contactEmail": "Contact email (optional)",
-    "contactEmailHelp": "Some free databases ask for a contact address so they can reach you if a program misbehaves. It is only sent when online research is on."
+    "contactEmailHelp": "Sent along with searches, so a free database can reach you about a problem. Free PDFs from Unpaywall need it."
   },
   "home": {
-    "welcome": "What are you working on today?",
     "recentTitle": "Pick up where you left off",
     "startTitle": "Start something new",
     "todayTitle": "Today",
     "studyDashboard": "Study dashboard",
-    "cardsDue": "flashcards due",
-    "dueHint": "A short session keeps them fresh.",
     "noneDue": "Nothing due today.",
     "startReview": "Start review",
-    "streak": "{{count}}-day study streak",
     "greeting": {
       "morning": "Good morning.",
       "afternoon": "Good afternoon.",
       "evening": "Good evening."
     },
     "askLabel": "Ask your library",
-    "askPlaceholder": "Ask anything about your documents…",
-    "askHint": "Answers cite the page they came from.",
+    "askPlaceholder": "Ask your documents a question…",
+    "askHint": "Answers come from your documents and name the page they came from.",
     "ask": "Ask",
     "suggestions": "Suggested questions",
     "chatRow": "Chat",
-    "tileDocTitle": "Write a document",
-    "tileDocBody": "Report, essay or thesis chapter from a prompt",
-    "tileSlidesTitle": "Slides from a PDF",
-    "tileSlidesBody": "Turn a chapter into a deck with speaker notes",
+    "tileDocTitle": "New document",
+    "tileSlidesTitle": "New presentation",
     "tileCardsTitle": "Make flashcards",
-    "tileCardsBody": "From a document, a chapter or your highlights",
     "tileMatrixTitle": "Compare papers",
-    "tileMatrixBody": "Build a literature matrix across several papers",
-    "weakest": "Weakest topic: {{topic}}",
-    "lastWeek": "Last 7 days"
+    "lastWeek": "Reviews in the last 7 days",
+    "noModel": "No model is active, so questions cannot be answered yet.",
+    "recentLoading": "Loading your recent work",
+    "recentFailed": "Some of your recent work could not be loaded.",
+    "todayLoading": "Loading today's review",
+    "todayFailed": "Your study overview could not be loaded.",
+    "due_zero": "{{count}} cards are due",
+    "due_one": "{{count}} card is due",
+    "due_two": "2 cards are due",
+    "due_few": "{{count}} cards are due",
+    "due_many": "{{count}} cards are due",
+    "due_other": "{{count}} cards are due",
+    "startsWith_zero": "Starts with “{{deck}}”, {{count}} cards.",
+    "startsWith_one": "Starts with “{{deck}}”, {{count}} card.",
+    "startsWith_two": "Starts with “{{deck}}”, 2 cards.",
+    "startsWith_few": "Starts with “{{deck}}”, {{count}} cards.",
+    "startsWith_many": "Starts with “{{deck}}”, {{count}} cards.",
+    "startsWith_other": "Starts with “{{deck}}”, {{count}} cards.",
+    "reviewed_zero": "You did {{count}} reviews today.",
+    "reviewed_one": "You did {{count}} review today.",
+    "reviewed_two": "You did 2 reviews today.",
+    "reviewed_few": "You did {{count}} reviews today.",
+    "reviewed_many": "You did {{count}} reviews today.",
+    "reviewed_other": "You did {{count}} reviews today.",
+    "noCards": "No flashcards yet.",
+    "makeCards": "Make flashcards from your documents",
+    "weakTopic": "Weakest topic",
+    "average": "Average score",
+    "noReviews": "No reviews in the last 7 days.",
+    "streak_zero": "You have studied {{count}} days in a row.",
+    "streak_one": "You have studied {{count}} day in a row.",
+    "streak_two": "You have studied 2 days in a row.",
+    "streak_few": "You have studied {{count}} days in a row.",
+    "streak_many": "You have studied {{count}} days in a row.",
+    "streak_other": "You have studied {{count}} days in a row.",
+    "firstTitle": "Start here",
+    "firstDocs": "Add your documents",
+    "firstDocsBody": "PDFs, Word files, slides or photos of pages. Answers and flashcards are made from them.",
+    "firstDocsAction": "Add documents",
+    "firstModel": "Choose a model",
+    "firstModelBody": "It runs on this computer and writes the answers.",
+    "firstModelAction": "Open Models",
+    "firstModelDone": "A model is ready.",
+    "firstDone": "Done",
+    "recentEmpty": "Your presentations, documents and chats appear here."
   },
   "errors": {
     "generic": "Something went wrong.",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "load": "This could not be loaded.",
+    "notFoundHelp": "The page may have been moved or deleted.",
+    "goHome": "Go to Home"
   },
   "palette": {
-    "title": "Command palette",
-    "placeholder": "Type a command…",
-    "empty": "No matching actions",
+    "title": "Find a page or an action",
+    "placeholder": "Find a page or an action…",
+    "empty": "Nothing matches “{{query}}”.",
     "groups": {
       "navigate": "Go to",
       "view": "View",
       "chat": "Chat",
       "language": "Language"
     },
-    "toggleTheme": "Toggle dark mode",
-    "toggleSidebar": "Toggle sidebar",
-    "toggleRightPanel": "Toggle side panel",
+    "toggleRightPanel": "Show or hide the side panel",
     "newChat": "New chat",
-    "goTo": "Go to {{page}}",
-    "switchTo": "Switch language to {{language}}",
     "lang": {
       "en": "Switch language to English",
       "fr": "Switch language to Français",
@@ -125,6 +166,11 @@
       "ko": "Switch language to 한국어",
       "zh-Hans": "Switch language to 简体中文",
       "ja": "Switch language to 日本語"
-    }
+    },
+    "emptyHint": "This finds pages and actions. To search inside your documents, open the Library.",
+    "darkTheme": "Use the dark theme",
+    "lightTheme": "Use the light theme",
+    "openMenu": "Open menu",
+    "current": "In use"
   }
 }

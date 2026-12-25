@@ -1,9 +1,0 @@
-/* Citation links: the accent wash, solid on hover, dashed when the passage was inferred rather than quoted. */
-.sd-cite {
-  border-color: color-mix(in oklab, var(--color-accent) 25%, transparent);
-  background: var(--color-accent-muted);
-  color: var(--color-text-accent);
-}
-@media (hover: hover) {
-  .sd-cite:hover { background: var(--color-accent); color: var(--color-on-accent); }
-}

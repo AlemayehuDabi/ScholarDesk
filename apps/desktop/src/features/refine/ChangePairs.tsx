@@ -14,10 +14,10 @@ export function Marked({ parts }: { parts: InlinePart[] }) {
 export function ChangePairs({ pairs, className }: { pairs: LinePair[]; className?: string }) {
   const { t } = useTranslation("create");
   const row = (name: string, parts: InlinePart[], old: boolean) => (
-    <><dt className="pt-px text-[12px] leading-5 text-muted">{name}</dt><dd dir="auto" className={cn("min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]", old && "text-muted")}><Marked parts={parts} /></dd></>
+    <><dt className="pt-px text-[0.75rem] leading-5 text-muted">{name}</dt><dd dir="auto" className={cn("min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]", old && "text-muted")}><Marked parts={parts} /></dd></>
   );
   return (
-    <ol className={cn("divide-y divide-border text-[13.5px] leading-5", className)}>
+    <ol className={cn("divide-y divide-border text-[0.84375rem] leading-5", className)}>
       {pairs.map((p, i) => (
         <li key={i} className="py-2.5 first:pt-0 last:pb-0">
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">

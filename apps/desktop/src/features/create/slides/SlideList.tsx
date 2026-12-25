@@ -107,23 +107,23 @@ export function SlideList({ docId, sections, current, view, onView, drawn, writi
             <li key={s.id} data-index={i} data-now={now ? "" : undefined} onPointerDown={drag.start(i)} onContextMenu={context(i)}
               className={cn("sd-list-item relative grid items-start py-[5px] pe-1", narrow ? "grid-cols-[22px_minmax(0,1fr)]" : "grid-cols-[26px_minmax(0,1fr)]", drag.drag && (picked.includes(drag.drag.from) ? on : i === drag.drag.from) && "opacity-40",
                 drag.drag?.to === i && "before:absolute before:inset-x-1 before:-top-px before:h-0.5 before:rounded before:bg-brass", drag.drag?.to === i + 1 && i === last && "after:absolute after:inset-x-1 after:-bottom-px after:h-0.5 after:rounded after:bg-brass")}>
-              <span aria-hidden className={cn("relative z-[1] pt-px text-center text-[12px] leading-4 tabular-nums", now ? "font-semibold text-text" : done || doing ? "font-semibold text-brass-ink" : "text-muted")}>
+              <span aria-hidden className={cn("relative z-[1] pt-px text-center text-[0.75rem] leading-4 tabular-nums", now ? "font-semibold text-text" : done || doing ? "font-semibold text-brass-ink" : "text-muted")}>
                 {i + 1}{done && i < last && <i className={cn("absolute top-[18px] w-0.5 bg-brass", view === "slides" ? (narrow ? "h-[calc((8rem-32px)*9/16-6px)]" : "h-[calc((11rem-40px)*9/16-6px)]") : "h-3.5", "inset-x-0 mx-auto")} />}
               </span>
               {view === "slides" ? (
                 <button type="button" tabIndex={now ? 0 : -1} aria-current={now} aria-label={`${t("editor.slide", { n: i + 1 })}: ${title}${s.status === "outline" ? `, ${t("outline.status.outline")}` : ""}`} aria-description={on && more.size ? t("slide.picked", { count: picked.length }) : undefined} onClick={click(i)}
                   className={cn("sd-thumb block aspect-video w-full min-w-0 overflow-hidden rounded text-start outline-offset-2", html ? "ring-1 ring-border-strong hover:ring-muted" : "border-[1.5px] border-dashed border-border-strong hover:border-muted", on && "outline outline-2 outline-brass", doing && !html && "border-brass")}>
-                  {html ? <SlideFrame html={html} css={drawn.css} rtl={drawn.rtl} docId={docId} className="pointer-events-none" /> : <span dir="auto" className={cn("line-clamp-4 px-2 py-1.5 leading-[15px] text-muted", narrow ? "text-[11px]" : "text-[11.5px]")}>{title}</span>}
+                  {html ? <SlideFrame html={html} css={drawn.css} rtl={drawn.rtl} docId={docId} className="pointer-events-none" /> : <span dir="auto" className={cn("line-clamp-4 px-2 py-1.5 leading-[0.9375rem] text-muted", narrow ? "text-[0.6875rem]" : "text-[0.71875rem]")}>{title}</span>}
                 </button>
               ) : (
-                <span className="grid text-[13px] leading-[18px]">
+                <span className="grid text-[0.8125rem] leading-[1.125rem]">
                 {/* as tall as its text: the hidden copy gives the height in every browser */}
                 <span aria-hidden className="invisible col-start-1 row-start-1 min-w-0 whitespace-pre-wrap px-1.5 [overflow-wrap:anywhere]">{s.title || " "}</span>
                 <textarea rows={1} aria-label={`${t("editor.slide", { n: i + 1 })}`} disabled={!editable} value={s.title} dir="auto" placeholder={t("refine.untitled")}
                   onFocus={() => { if (!now) onSelect(i); }} onPointerDown={(e) => { if (now) e.stopPropagation(); }}
                   onChange={(e) => onRename(s.id, e.target.value.replace(/\n/g, " "))}
                   onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (sections[i + 1]) go(i + 1); (list.current?.querySelectorAll("textarea")[i + 1])?.focus(); } }}
-                  className={cn("col-start-1 row-start-1 h-full w-full resize-none overflow-hidden rounded-tool border-0 bg-transparent px-1.5 py-0 text-[13px] leading-[18px] [overflow-wrap:anywhere]", now ? "bg-brass-wash font-medium text-text" : "text-text-2 hover:bg-fill", s.status === "outline" && !now && "text-muted")} />
+                  className={cn("col-start-1 row-start-1 h-full w-full resize-none overflow-hidden rounded-tool border-0 bg-transparent px-1.5 py-0 text-[0.8125rem] leading-[1.125rem] [overflow-wrap:anywhere]", now ? "bg-brass-wash font-medium text-text" : "text-text-2 hover:bg-fill", s.status === "outline" && !now && "text-muted")} />
                 </span>
               )}
             </li>
@@ -133,7 +133,7 @@ export function SlideList({ docId, sections, current, view, onView, drawn, writi
       <div className="shrink-0 space-y-2 border-t border-border px-2.5 pb-2.5 pt-2">
         {foot}
         <Tip label={t("slide.addAfter")} side="top">
-          <button type="button" disabled={!editable} onClick={() => onAdd(current)} className={cn("inline-flex h-tool items-center justify-center gap-1.5 rounded-tool text-[13px] font-medium text-text shadow-[inset_0_0_0_1px_var(--border-strong)] hover:bg-fill disabled:opacity-40 [&_svg]:size-4", narrow ? "w-[108px]" : "w-[156px]")}><Plus aria-hidden />{t("ribbon.newSlide")}</button>
+          <button type="button" disabled={!editable} onClick={() => onAdd(current)} className={cn("inline-flex h-tool items-center justify-center gap-1.5 rounded-tool text-[0.8125rem] font-medium text-text shadow-[inset_0_0_0_1px_var(--border-strong)] hover:bg-fill disabled:opacity-40 [&_svg]:size-4", narrow ? "w-[108px]" : "w-[156px]")}><Plus aria-hidden />{t("ribbon.newSlide")}</button>
         </Tip>
       </div>
       {menu && <PointMenu at={menu} label={t("slide.menu")} onClose={() => setMenu(null)} items={[

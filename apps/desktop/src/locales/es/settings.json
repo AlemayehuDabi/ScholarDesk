@@ -1,5 +1,32 @@
 {
   "subtitle": "Los ajustes se guardan solo en este equipo.",
   "appearance": "Apariencia",
-  "sections": "Secciones de ajustes"
+  "sections": "Secciones de ajustes",
+  "saving": "Guardando…",
+  "saved": "Guardado",
+  "notSaved": "No se guardó este cambio. {{error}}",
+  "systemHelp": "Como este equipo",
+  "textSizeHelp": "El ejemplo de abajo cambia al mover el control.",
+  "fontHelp": "Letras más fáciles de distinguir, si este equipo tiene una fuente así.",
+  "sample": {
+    "label": "Ejemplo",
+    "title": "Cómo fabrican azúcar las plantas",
+    "text": "Las hojas captan la luz y almacenan su energía. En el ciclo de Calvin, esa energía convierte el dióxido de carbono en azúcar."
+  },
+  "languageHelp": "Los menús y los mensajes cambian al instante. El asistente también responde y escribe los trabajos nuevos en este idioma.",
+  "onlineIntro": "Encuentra artículos, busca sus datos y descarga los PDF gratuitos. Todo lo demás en ScholarDesk funciona sin internet.",
+  "onlineUse": "Usar internet para la investigación",
+  "emailWrong": "Esta dirección de correo está incompleta, así que no se guardó.",
+  "downloads": "Los modelos, los paquetes de conocimiento y las actualizaciones solo se descargan cuando los pides, elijas lo que elijas aquí.",
+  "updates": {
+    "title": "Actualizaciones",
+    "help": "ScholarDesk solo busca una versión nueva cuando se lo pides.",
+    "what": "La comprobación necesita internet. Nada se descarga ni se instala por sí solo.",
+    "check": "Buscar actualizaciones",
+    "checking": "Buscando…",
+    "latest": "Tienes la versión más reciente.",
+    "new": "La versión {{version}} está disponible.",
+    "open": "Abrir la página de descarga"
+  },
+  "noAnswer": "El motor no responde. Inténtalo de nuevo o reinicia ScholarDesk."
 }

@@ -1,370 +1,193 @@
-import { Banner } from "@astryxdesign/core/Banner";
-import { Blockquote } from "@astryxdesign/core/Blockquote";
-import { Button } from "@astryxdesign/core/Button";
-import {
-  ChatComposer, ChatComposerInput, ChatLayout, ChatMessage, ChatMessageBubble, ChatMessageList,
-} from "@astryxdesign/core/Chat";
-import { Drawer } from "@astryxdesign/core/Drawer";
-import {
-  DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuDivider, DropdownMenuRadioGroup, DropdownMenuRadioItem,
-} from "@astryxdesign/core/DropdownMenu";
-import { Icon } from "@astryxdesign/core/Icon";
-import { HStack, StackItem, VStack } from "@astryxdesign/core/Layout";
-import { Link as AxLink } from "@astryxdesign/core/Link";
-import { List, ListItem } from "@astryxdesign/core/List";
-import { MoreMenu } from "@astryxdesign/core/MoreMenu";
-import { Spinner } from "@astryxdesign/core/Spinner";
-import { Heading, Text } from "@astryxdesign/core/Text";
-import { TextInput } from "@astryxdesign/core/TextInput";
-import { Toolbar } from "@astryxdesign/core/Toolbar";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  BookOpenText, Check, Copy, Cpu, History, Lightbulb, MessageCircle, Paperclip, Search, Trash2, type LucideIcon,
-} from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Library, MessagesSquare, MoreHorizontal, TextQuote, Trash2, X, type LucideIcon } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { RightPanel } from "@/components/RightPanel";
+import { create } from "zustand";
+import { ToolMenu } from "@/components/Menu";
+import { Empty, Failed, Page, PageBar, SidePanel, useConfirm } from "@/components/page";
+import { Notice, ToolButton } from "@/components/tools";
+import { Button } from "@/components/ui";
+import { useModel } from "@/features/models/ChooseModel";
+import { useEngine } from "@/features/models/hooks";
 import { api, unwrap } from "@/lib/api";
-import { citationLink, splitCitations, type Citation } from "@/lib/citations";
-import { useJob } from "@/lib/jobs";
-import { useCollections, useDocs } from "../library/hooks";
-import { useInstalled } from "../models/hooks";
-import { useChats, type ChatSummary } from "./hooks";
-import "./chat.css";
+import { cn } from "@/lib/cn";
+import { useWidth } from "@/lib/width";
+import { isolate } from "@/lib/bidi";
+import { NARROW } from "@/stores/ui";
+import { AllChats } from "./AllChats";
+import { Composer, toMessage, useBoxModel } from "./Composer";
+import { column, Conversation, exchangesOf, Opening } from "./Conversation";
+import { useChat, useChats, type Chat } from "./hooks";
+import { kindOf, type Kind } from "./kinds";
+import { KindMenu, ReadsMenu } from "./menus";
+import { Kinds, NewChat } from "./NewChat";
+import { toReads, toScope, useReads, type Reads } from "./scope";
+import { Passages } from "./sources";
+import { forget, isBusy, reason, send, stop, useTurns } from "./turns";
 
-interface Message { id: string; role: string; content: string; citations?: Citation[] }
-interface ChatData { id: string; title: string; mode?: string; messages: Message[] }
-type Mode = "free" | "qa" | "tutor";
+type Panel = "chats" | "sources";
+/** The panel beside the conversation stays as it was chosen while the app is open. */
+const usePanel = create<{ open: Panel | null }>()(() => ({ open: null }));
 
-/** The three ways to chat: [mode, label key, tag key, description key, icon, example keys]. */
-const MODES = [
-  ["free", "modeFree", "modeFreeTag", "modeFreeDesc", MessageCircle, ["example1", "example2", "example3"]],
-  ["qa", "modeDocs", "modeDocsTag", "modeDocsDesc", BookOpenText, ["qaExample1", "qaExample2", "qaExample3"]],
-  ["tutor", "modeTutor", "modeTutorTag", "modeTutorDesc", Lightbulb, ["tutorExample1", "tutorExample2", "tutorExample3"]],
-] as const satisfies readonly (readonly [Mode, string, string, string, LucideIcon, readonly string[]])[];
-const modeInfo = (m: string | undefined) => MODES.find(([id]) => id === m) ?? MODES[0];
-
-/** Which part of the history a conversation belongs to, by its creation date. */
-function bucket(iso: string | undefined, now: Date): "today" | "week" | "earlier" {
-  if (!iso) return "earlier";
-  const age = (now.getTime() - new Date(iso).getTime()) / 86_400_000;
-  return age < 1 ? "today" : age < 7 ? "week" : "earlier";
-}
+/** What a new chat will be. The address can say it: ?mode=qa|tutor, and ?doc= or ?collection= for what it reads. */
+interface Setup { kind: Kind; reads: Reads }
+const setupOf = (address: URLSearchParams): Setup => ({
+  kind: kindOf(address.get("mode")).id,
+  reads: { from: address.get("doc") ? `doc:${address.get("doc")}` : address.get("collection") ? `col:${address.get("collection")}` : "all", packs: false },
+});
 
 export function ChatPage() {
-  const { t } = useTranslation("chat");
-  const { chatId } = useParams();
-  const navigate = useNavigate();
-  const qc = useQueryClient();
-  const installed = useInstalled();
-  const job = useJob();
-  const [search] = useSearchParams();
-  const [mode, setMode] = useState<Mode>(search.get("mode") === "qa" ? "qa" : search.get("mode") === "tutor" ? "tutor" : "free");
-  const [scopeKey, setScopeKey] = useState<string>(search.get("doc") ? `doc:${search.get("doc")}` : search.get("collection") ? `col:${search.get("collection")}` : "all");
-  const collections = useCollections();
-  const libraryDocs = useDocs(null);
-  const packs = useQuery({ queryKey: ["packs-installed"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/packs/installed")) as unknown as { id: string; broken: boolean }[] });
-  const hasPacks = (packs.data ?? []).some((p) => !p.broken);
-  const [withPacks, setWithPacks] = useState(false);
-  const [input, setInput] = useState("");
-  const [pending, setPending] = useState<string | null>(null); // the user's message while the reply streams
-  const [historyOpen, setHistoryOpen] = useState(false);
+  const { t } = useTranslation(["chat", "common", "classroom"]);
+  const { chatId } = useParams(), [address] = useSearchParams(), navigate = useNavigate(), qc = useQueryClient();
+  const model = useBoxModel(useModel()), engine = useEngine(), chats = useChats(), chat = useChat(chatId);
+  const roomy = useWidth() >= NARROW, open = usePanel((s) => s.open);
+  const [setup, setSetup] = useState(() => setupOf(address));
+  const [text, setText] = useState("");
+  const [starting, setStarting] = useState(false);
+  const [trouble, setTrouble] = useState<{ sending: boolean; text: string } | null>(null);
+  const [about, setAbout] = useState(-1); // the answer the reader is at
+  const [ask, asking] = useConfirm();
+  const box = useRef<HTMLDivElement>(null);
 
-  const chats = useChats();
-  const chat = useQuery({
-    queryKey: ["chat", chatId], enabled: !!chatId,
-    queryFn: async () => unwrap(await (await api()).GET("/api/v1/chats/{chat_id}", { params: { path: { chat_id: chatId! } } })) as unknown as ChatData,
-  });
-  const activeModel = installed.data?.find((m) => m.active);
-  const hasModel = !!activeModel;
-  const streaming = job.state.status === "running";
-  const activeMode: Mode = chatId && chat.data?.mode ? (chat.data.mode as Mode) : mode;
+  // A link to a new chat of some kind also counts while this page is open already.
+  const asked = chatId ? "" : address.toString(), [seen, setSeen] = useState(asked);
+  if (asked !== seen) { setSeen(asked); if (["mode", "doc", "collection"].some((k) => address.has(k))) setSetup(setupOf(address)); }
 
-  const scopes = useMemo(() => [
-    { value: "all", label: t("scopeAll") },
-    ...(hasPacks ? [{ value: "packs", label: t("scopePacks") }] : []),
-    ...(collections.data ?? []).map((c) => ({ value: `col:${c.id}`, label: t("scopeCollection", { name: c.name }) })),
-    ...(libraryDocs.data ?? []).filter((d) => d.status === "ready").map((d) => ({ value: `doc:${d.id}`, label: t("scopeDoc", { name: d.title }) })),
-  ], [t, hasPacks, collections.data, libraryDocs.data]);
-  const scopeLabel = scopes.find((s) => s.value === scopeKey)?.label ?? t("scopeAll");
+  const state = useTurns((s) => (chatId ? s[chatId]?.state : undefined)), question = useTurns((s) => (chatId ? s[chatId]?.text : undefined));
+  const messages = chat.data?.messages ?? [], going = messages.length > 0 || (!!state && state !== "unsent");
+  const kind = kindOf(chatId ? chat.data?.mode : setup.kind), reads = chatId ? toReads(chat.data?.scope) : setup.reads, of = useReads(reads);
+  const busy = starting || isBusy(state), canAsk = !busy && !model.none && !model.loading && (!chatId || chat.isSuccess), gone = chat.data === null;
+  const name = (messages.length ? chat.data?.title : question?.trim().split("\n")[0]) ?? (chat.isPending ? chats.data?.find((c) => c.id === chatId)?.title : undefined);
+  const title = (chatId && !gone && name) || t(chatId && !chat.data ? "title" : "newChat");
+  const why = (e: unknown) => isolate(reason(e) ?? t("common:status.backendDown"));
+  // A message that did not get through goes back to the box, before anything written since.
+  const giveBack = (message: string) => setText((now) => (now.trim() ? `${message}\n\n${now}` : message));
 
-  const newChat = async () => {
-    const base: Record<string, unknown> = scopeKey.startsWith("doc:") ? { doc_id: scopeKey.slice(4) } : scopeKey.startsWith("col:") ? { collection_id: scopeKey.slice(4) } : {};
-    const scope = scopeKey === "packs" ? { pack_ids: ["*"], library: false } : withPacks ? { ...base, pack_ids: ["*"] } : base;
-    const c = unwrap(await (await api()).POST("/api/v1/chats", { body: { mode, scope, title: null, project_id: null } })) as unknown as ChatData;
-    await qc.invalidateQueries({ queryKey: ["chats"] });
-    navigate(`/chat/${c.id}`);
-    return c.id;
+  const submit = async (message: string, from?: "address") => {
+    const body = message.trim();
+    if (!body || !canAsk) return;
+    setTrouble(null);
+    if (message === text) setText(""); // an example, or a question asked again, leaves the box alone
+    if (chatId) return void send(qc, chatId, body);
+    setStarting(true);
+    try {
+      const made = unwrap(await (await api()).POST("/api/v1/chats", { body: { mode: setup.kind, scope: { ...toScope(setup.reads) }, title: null, project_id: null } })) as unknown as Chat;
+      qc.setQueryData<Chat>(["chat", made.id], { mode: setup.kind, scope: toScope(setup.reads), ...made, messages: [] });
+      void send(qc, made.id, body);
+      navigate(`/chat/${made.id}`, { replace: from === "address" }); // from Home: Back leads Home again
+    } catch (e) {
+      giveBack(message);
+      setTrouble({ sending: true, text: t("notSent", { error: why(e) }) });
+    } finally { setStarting(false); }
   };
 
-  const send = async (text: string) => {
-    const body = text.trim();
-    if (!body || streaming || !hasModel) return;
-    setInput("");
-    const id = chatId ?? (await newChat());
-    setPending(body);
-    await job.run(async () =>
-      unwrap(await (await api()).POST("/api/v1/chats/{chat_id}/messages", { params: { path: { chat_id: id } }, body: { text: body } })).jobId,
-    );
-    setPending(null);
-    await qc.invalidateQueries({ queryKey: ["chat", id] });
-    await qc.invalidateQueries({ queryKey: ["chats"] });
+  // without a model an example waits in the box: it takes the place of an earlier one, never of what was written
+  const tried = useRef("");
+  const example = (words: string) => {
+    toMessage();
+    if (canAsk) return void submit(words);
+    const before = tried.current;
+    tried.current = words;
+    setText((now) => (!now.trim() || now === before ? words : `${now}\n\n${words}`));
   };
-
-  // A question typed on Home arrives as ?q=: send it straight away when a model is ready, otherwise leave it in the box.
-  const [handedOver, setHandedOver] = useState(false);
-  const handedQuestion = search.get("q");
+  const again = useRef(submit);
+  again.current = submit;
+  const onAgain = useCallback((message: string) => { toMessage(); void again.current(message); }, []);
+  // A question typed on Home arrives as ?q=: it is sent straight away when a model is ready, otherwise it waits in the box.
+  const handed = useRef(false), q = address.get("q");
   useEffect(() => {
-    if (handedOver || !handedQuestion || chatId || !installed.isSuccess) return;
-    setHandedOver(true);
-    if (hasModel) void send(handedQuestion);
-    else setInput(handedQuestion);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [handedQuestion, chatId, installed.isSuccess, hasModel]);
+    if (!q || chatId || handed.current || !engine.isFetched) return;
+    handed.current = true;
+    const rest = new URLSearchParams(address);
+    rest.delete("q"); // coming back to this address must not ask it a second time
+    navigate({ pathname: "/chat", search: rest.toString() }, { replace: true });
+    if (canAsk) void again.current(q, "address"); else setText(q);
+  }, [q, chatId, engine.isFetched, canAsk, address, navigate]);
+  useEffect(() => setTrouble(null), [chatId]);
+  useEffect(() => {
+    const turn = chatId && useTurns.getState()[chatId];
+    if (!turn || turn.state !== "unsent") return;
+    forget(chatId);
+    giveBack(turn.text);
+    setTrouble({ sending: true, text: t("notSent", { error: isolate(turn.error ?? t("common:status.backendDown")) }) });
+  }, [chatId, state, t]);
 
-  const remove = async (id: string) => {
-    await (await api()).DELETE("/api/v1/chats/{chat_id}", { params: { path: { chat_id: id } } });
+  const remove = async (c: { id: string; title: string }) => {
+    if (!(await ask({ title: t("deleteAsk", { title: isolate(c.title) }), body: t("deleteBody"), action: t("deleteChat"), danger: true }))) return;
+    setTrouble(null);
+    try {
+      await stop(c.id);
+      unwrap(await (await api()).DELETE("/api/v1/chats/{chat_id}", { params: { path: { chat_id: c.id } } }));
+    } catch (e) {
+      setTrouble({ sending: false, text: t("deleteFailed", { error: why(e) }) });
+      if (c.id === chatId) toMessage(); // the tip of "More" would lie on the notice
+      return;
+    }
+    if (c.id === chatId) navigate("/chat", { replace: true }); else document.querySelector<HTMLElement>("#chat-panel input")?.focus();
+    forget(c.id);
+    qc.removeQueries({ queryKey: ["chat", c.id] });
     await qc.invalidateQueries({ queryKey: ["chats"] });
-    if (id === chatId) navigate("/chat");
   };
 
-  const messages = chat.data?.messages ?? [];
-  const lastWithSources = [...messages].reverse().find((m) => m.role === "assistant" && (m.citations?.length ?? 0) > 0);
-  const conversation = messages.length > 0 || !!pending;
-  const [, , , , ModeIcon] = modeInfo(activeMode);
+  const grounded = kind.id !== "free", cited = !!chatId && going && (grounded || messages.some((m) => m.citations?.length));
+  const panel = open === "sources" && !cited ? null : open;
+  const show = (to: Panel | null) => { // on to its search, or its first passage: with the keyboard it is a long way there
+    usePanel.setState({ open: to });
+    if (to) requestAnimationFrame(() => document.querySelector<HTMLElement>("#chat-panel :is(input, li a)")?.focus());
+  };
+  const close = () => { document.getElementById(`chat-${panel}`)?.focus(); show(null); };
+  const opener = (which: Panel, icon: LucideIcon, label: string) =>
+    <ToolButton id={`chat-${which}`} icon={icon} label={label} showLabel={roomy} pressed={panel === which} aria-expanded={panel === which} onClick={() => show(panel === which ? null : which)} />;
 
-  const footnote = !chatId && activeMode !== "free" && libraryDocs.isSuccess && libraryDocs.data.length === 0 ? t("noDocsYet") : conversation ? t("honesty") : null;
-  const composer = (
-    <VStack gap={2}>
-      <ChatComposer
-        value={input} onChange={setInput} onSubmit={(v) => void send(v)}
-        isStopShown={streaming} onStop={() => void job.cancel()} isDisabled={!hasModel}
-        status={job.state.status === "error" ? { type: "error", message: t("failed", { error: job.state.error }) } : undefined}
-        statusPosition="top"
-        placeholder={conversation ? t("followUp") : t("placeholder")}
-        input={<ChatComposerInput label={t("messageLabel")} className={conversation ? "sd-bare" : "sd-bare min-h-14"} />}
-        footerActions={
-          <>
-            <DropdownMenu
-              button={{ label: t(modeInfo(activeMode)[1]), variant: "ghost", size: "sm", icon: <Icon icon={ModeIcon} size="sm" />, isDisabled: !!chatId, children: t(modeInfo(activeMode)[1]) }}
-              menuWidth={300}
-            >
-              <DropdownMenuRadioGroup label={t("chatMode")} value={activeMode} onChange={(v) => setMode(v as Mode)}>
-                {MODES.map(([m, label, , desc, MIcon]) => <DropdownMenuRadioItem key={m} value={m} label={t(label)} description={t(desc)} icon={MIcon} />)}
-              </DropdownMenuRadioGroup>
-            </DropdownMenu>
-            {!chatId && activeMode !== "free" && (
-              <DropdownMenu
-                button={{ label: t("scopeMenu", { scope: scopeLabel }), variant: "ghost", size: "sm", icon: <Icon icon={Paperclip} size="sm" />, tooltip: scopeLabel, children: <Text type="inherit" maxLines={1} className="max-w-48">{scopeLabel}</Text> }}
-                menuWidth={320} menuMaxHeight={360}
-              >
-                <DropdownMenuRadioGroup label={t("scope")} value={scopeKey} onChange={setScopeKey}>
-                  {scopes.map((s) => (
-                    // Long document titles stay on one line; the full title stays the row's accessible name.
-                    <DropdownMenuRadioItem key={s.value} value={s.value} label={<Text type="inherit" maxLines={1} className="max-w-80">{s.label}</Text>} aria-label={s.label} />
-                  ))}
-                </DropdownMenuRadioGroup>
-                {hasPacks && scopeKey !== "packs" && (
-                  <>
-                    <DropdownMenuDivider />
-                    <DropdownMenuCheckboxItem label={t("alsoPacks")} value={withPacks} onChange={setWithPacks} />
-                  </>
-                )}
-              </DropdownMenu>
-            )}
-            {activeModel && <Button label={t("modelChip", { name: activeModel.name })} variant="ghost" size="sm" href="/models" icon={<Icon icon={Cpu} size="sm" />}>{activeModel.name}</Button>}
-          </>
-        }
-      />
-      {footnote && <Text type="supporting" color="secondary" justify="center">{footnote}</Text>}
-    </VStack>
-  );
-
-  const starters = (
-    <HStack gap={2} wrap="wrap" hAlign="center">
-      {modeInfo(activeMode)[5].map((key) => (
-        <Button key={key} label={t(key)} variant="secondary" size="sm" icon={<Icon icon={ModeIcon} size="sm" />} isDisabled={!hasModel} onClick={() => void send(t(key))} />
-      ))}
-    </HStack>
+  const active = model.installed.find((m) => m.active)?.name ?? (engine.data?.model_id?.startsWith("remote:") ? t("classroom:title") : null);
+  const composer = (large: boolean) => (
+    <Composer
+      large={large} value={text} onChange={setText} hint={t(going ? "followUp" : kind.hint)} trouble={trouble?.sending ? trouble.text : null}
+      onSend={() => void submit(text)} onStop={() => chatId && void stop(chatId)} ready={canAsk} busy={busy} stopping={starting || state === "stopping"} model={model} active={active}
+      onPage={going ? (by) => box.current?.scrollBy({ top: by * box.current.clientHeight * 0.85 }) : undefined}
+      start={chatId ? chat.data && <>
+        <KindMenu kind={kind} onPick={(k) => { setSetup({ kind: k, reads }); navigate("/chat"); }} />
+        {grounded && <span title={of.name} className="@container inline-flex h-tool min-w-7 flex-1 items-center gap-1.5 px-1.5 text-[0.8125rem] text-muted"><Library aria-hidden className="size-4 shrink-0" /><span className="sr-only">{t("scopeMenu", { scope: of.name })}</span><span aria-hidden className="truncate @max-[4.75rem]:hidden"><bdi>{of.name}</bdi></span></span>}
+      </> : grounded && <ReadsMenu value={reads} of={of} onChange={(to) => setSetup({ ...setup, reads: to })} />}
+    >{!chatId && <Kinds value={setup.kind} onChange={(k) => setSetup({ ...setup, kind: k })} />}</Composer>
   );
 
   return (
-    <VStack height="100%">
-      <VStack height="100%" className="min-h-0 overflow-hidden">
-        <Toolbar
-          label={t("title")}
-          startContent={
-            <HStack gap={3} vAlign="center">
-              <Button label={t("allChats")} variant="ghost" icon={<Icon icon={History} size="sm" />} isIconOnly onClick={() => setHistoryOpen(true)} />
-              {chatId && chat.data && (
-                <Text type="label" weight="medium" maxLines={1} as="h1">{chat.data.title}</Text>
-              )}
-            </HStack>
-          }
-          endContent={
-            <HStack gap={1} vAlign="center">
-              {chatId && (
-                <MoreMenu label={t("moreActions")} items={[{ label: t("deleteChat"), icon: Trash2, onClick: () => void remove(chatId) }]} />
-              )}
-            </HStack>
-          }
-        />
-        {!hasModel && installed.isSuccess && (
-          <VStack paddingInline={4} role="alert">
-            <Banner status="warning" title={t("noModel")} collapsible={false} endContent={<Button label={t("chooseModel")} variant="secondary" size="sm" href="/models" />} />
-          </VStack>
-        )}
-        <StackItem size="fill" className="flex min-h-0 flex-col overflow-hidden">
-          {conversation ? (
-            <ChatLayout density="spacious" composer={composer}>
-              <ChatMessageList isStreaming={streaming} density="spacious">
-                {messages.map((m) => <Turn key={m.id} role={m.role} text={m.content} citations={m.citations} />)}
-                {pending && <Turn role="user" text={pending} />}
-                {streaming && <Turn role="assistant" text={job.state.text} activity={job.state.message || t("thinking")} />}
-              </ChatMessageList>
-            </ChatLayout>
-          ) : (
-            <VStack height="100%" vAlign="center" hAlign="center" paddingInline={6} paddingBlockEnd={10} className="overflow-y-auto">
-              <VStack gap={6} width="100%" maxWidth={720}>
-                <Heading level={1} type="display-3" justify="center" textWrap="balance">{t("heroTitle")}</Heading>
-                {composer}
-                {starters}
-              </VStack>
-            </VStack>
-          )}
-        </StackItem>
-      </VStack>
-
-      <HistoryDrawer isOpen={historyOpen} onOpenChange={setHistoryOpen} chats={chats.data ?? []} currentId={chatId} onDelete={(id) => void remove(id)} />
-      {lastWithSources && <SourcesPanel citations={lastWithSources.citations ?? []} />}
-    </VStack>
-  );
-}
-
-/** Every conversation, searchable and grouped by age, in a drawer from the start edge. */
-function HistoryDrawer({ isOpen, onOpenChange, chats, currentId, onDelete }: {
-  isOpen: boolean; onOpenChange: (v: boolean) => void; chats: ChatSummary[]; currentId?: string; onDelete: (id: string) => void;
-}) {
-  const { t } = useTranslation("chat");
-  const navigate = useNavigate();
-  const [filter, setFilter] = useState("");
-  const now = new Date();
-  const groups = (["today", "week", "earlier"] as const)
-    .map((key) => ({ key, items: chats.filter((c) => bucket(c.created_at, now) === key && c.title.toLowerCase().includes(filter.trim().toLowerCase())) }))
-    .filter((g) => g.items.length > 0);
-  return (
-    <Drawer isOpen={isOpen} onOpenChange={onOpenChange} label={t("history")} side="start" width={360} padding={4}>
-      <VStack gap={4}>
-        <Heading level={2}>{t("allChats")}</Heading>
-        <TextInput type="search" label={t("searchChats")} isLabelHidden placeholder={t("searchChats")} value={filter} onChange={setFilter} startIcon={Search} />
-        {groups.length === 0 && <Text color="secondary">{t("noChats")}</Text>}
-        {groups.map((g) => (
-          <List key={g.key} header={<Text type="label" color="secondary">{t(`group.${g.key}`)}</Text>} edge="outset">
-            {g.items.map((c) => (
-              <ListItem
-                key={c.id} label={c.title} description={t(modeInfo(c.mode)[1])} isSelected={c.id === currentId}
-                onClick={() => { onOpenChange(false); navigate(`/chat/${c.id}`); }}
-                endContent={<Button label={`${t("deleteChat")}: ${c.title}`} variant="ghost" size="sm" icon={<Icon icon={Trash2} size="sm" />} isIconOnly onClick={(e) => { e.stopPropagation(); onDelete(c.id); }} />}
-              />
-            ))}
-          </List>
-        ))}
-      </VStack>
-    </Drawer>
-  );
-}
-
-/** The cited passages of the latest answer, shown in the layout's right-hand panel. */
-function SourcesPanel({ citations }: { citations: Citation[] }) {
-  const { t } = useTranslation("chat");
-  return (
-    <RightPanel>
-      <VStack as="section" aria-label={t("passages")} gap={4} padding={4}>
-        <VStack gap={1}>
-          <Heading level={2}>{t("sources")}</Heading>
-          <Text type="supporting" color="secondary">{t("passagesHelp")}</Text>
-        </VStack>
-        <List hasDividers edge="flush">
-          {citations.map((c) => (
-            <ListItem
-              key={c.n} align="start"
-              startContent={<Text type="label" weight="semibold" color="accent">{c.n}</Text>}
-              label={<Text type="label" weight="semibold">{c.title}</Text>}
-              description={
-                <VStack gap={2}>
-                  <Text type="supporting" color="secondary">{c.label}</Text>
-                  {c.quote && <Blockquote><Text type="inherit" dir="auto">“{c.quote}”</Text></Blockquote>}
-                  <HStack>
-                    <Button label={t("openAt", { label: c.label || String(c.n) })} variant="secondary" size="sm" href={citationLink(c)} icon={<Icon icon={BookOpenText} size="sm" />} />
-                  </HStack>
-                </VStack>
-              }
-            />
-          ))}
-        </List>
-      </VStack>
-    </RightPanel>
-  );
-}
-
-/** One turn of the conversation: the user's message in a bubble, or the assistant's answer in the reading face with
- *  its [n] markers turned into links that open the source at the cited page. */
-function Turn({ role, text, citations, activity }: { role: string; text: string; citations?: Citation[]; activity?: string }) {
-  const { t } = useTranslation("chat");
-  const [copied, setCopied] = useState(false);
-  if (role === "user") {
-    return (
-      <ChatMessage sender="user">
-        <ChatMessageBubble><Text type="inherit" dir="auto">{text}</Text></ChatMessageBubble>
-      </ChatMessage>
-    );
-  }
-  const cites = citations ?? [];
-  const byN = new Map(cites.map((c) => [c.n, c]));
-  const segments = cites.length ? splitCitations(text, new Set(byN.keys())) : null;
-  const docs = new Set(cites.map((c) => c.docId)).size;
-  const copy = () => { void navigator.clipboard?.writeText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1500); }); };
-  return (
-    <ChatMessage sender="assistant">
-      <ChatMessageBubble variant="ghost">
-        <VStack gap={3}>
-          {activity && (
-            <HStack gap={2} vAlign="center"><Spinner size="sm" aria-label={activity} /><Text type="supporting" color="secondary">{activity}</Text></HStack>
-          )}
-          <Text type="inherit" as="div" className="read whitespace-pre-wrap text-[1.0625rem] leading-relaxed" dir="auto">
-            {segments
-              ? segments.map((seg, i) => seg.kind === "text" ? <Text key={i} type="inherit">{seg.text}</Text> : <CitationLink key={i} c={byN.get(seg.n)!} compact />)
-              : text}
-          </Text>
-          {cites.length > 0 && (
-            <HStack gap={1.5} wrap="wrap" vAlign="center" aria-label={t("sources")}>
-              {cites.map((c) => <CitationLink key={c.n} c={c} />)}
-            </HStack>
-          )}
-          {!activity && (
-            <HStack gap={2} vAlign="center">
-              <Button label={copied ? t("copied") : t("copy")} variant="ghost" size="sm" icon={<Icon icon={copied ? Check : Copy} size="sm" />} isIconOnly tooltip={copied ? t("copied") : t("copy")} onClick={copy} />
-              {docs > 0 && <Text type="supporting" color="secondary">{t("fromDocs", { count: docs })}</Text>}
-            </HStack>
-          )}
-        </VStack>
-      </ChatMessageBubble>
-    </ChatMessage>
-  );
-}
-
-/** A citation: opens the source at the exact page with the passage highlighted. Compact inside the text, with the
- *  title and page in the source row under the answer. */
-function CitationLink({ c, compact }: { c: Citation; compact?: boolean }) {
-  const { t } = useTranslation("chat");
-  const inferred = Boolean((c as Citation & { inferred?: boolean }).inferred);
-  return (
-    <AxLink
-      href={citationLink(c)} label={t("openSource", { label: c.label, title: c.title })} tooltip={`${c.title}${c.label ? ` · ${c.label}` : ""}`}
-      className={`sd-cite inline-flex items-center rounded-md border px-1.5 font-sans text-xs font-medium no-underline ${compact ? "mx-0.5 align-[2px]" : "py-0.5"} ${inferred ? "border-dashed" : ""}`}
+    <Page
+      flush
+      bar={
+        <PageBar title={title}>
+          {opener("chats", MessagesSquare, t("allChats"))}
+          {cited && opener("sources", TextQuote, t("sources"))}
+          {chatId && chat.data && <ToolMenu icon={MoreHorizontal} label={t("common:actions.more")} align="end" items={[{ key: "delete", icon: Trash2, label: t("deleteChat"), danger: true, onSelect: () => void remove({ id: chatId, title }) }]} />}
+        </PageBar>
+      }
+      panel={panel && (
+        <div id="chat-panel" className="contents" onKeyDown={(e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) close(); }}>
+          {panel === "chats" ? <AllChats current={chatId} onDelete={(c) => void remove(c)} onClose={close} /> : <Sources chat={chat.data} about={about} onClose={close} />}
+        </div>
+      )}
     >
-      {compact ? c.n : `${c.n} · ${c.title}${c.label ? ` · ${c.label}` : ""}`}
-    </AxLink>
+      {trouble && !trouble.sending && <Notice tone="danger" action={<ToolButton icon={X} label={t("common:actions.close")} onClick={() => { setTrouble(null); toMessage(); }} />}>{trouble.text}</Notice>}
+      {gone ? <Empty className="my-auto" title={t("gone")} body={t("goneBody")} action={<Button onClick={() => navigate("/chat")}>{t("newChat")}</Button>} />
+        : chatId && chat.isError && !chat.data ? <div className={cn(column, "pt-8")}><Failed onRetry={() => void chat.refetch()} /></div>
+        : !chatId || (chat.data && !going) ? <NewChat kind={kind} empty={kind.id === "qa" && of.empty} canAsk={!busy} onExample={example}>{composer(true)}</NewChat>
+        : <>
+            {chat.data ? <Conversation key={chatId} id={chatId} title={title} messages={messages} grounded={grounded} canAsk={canAsk} box={box} onAgain={onAgain} onAbout={setAbout} /> : <Opening />}
+            <div className={cn(column, "shrink-0 pb-3")}>
+              <div className="-mx-3">{composer(false)}</div>
+              <p className="mt-2 text-balance text-center text-[0.78125rem] leading-[1.125rem] text-muted">{t("honesty")}</p>
+            </div>
+          </>}
+      {asking}
+    </Page>
   );
+}
+
+/** The passages behind the answer the reader is at. */
+function Sources({ chat, about, onClose }: { chat: Chat | null | undefined; about: number; onClose: () => void }) {
+  const { t } = useTranslation("chat");
+  const x = exchangesOf(chat?.messages ?? [])[about];
+  return <SidePanel title={t("sources")} onClose={onClose}>{x?.cites.length ? <Passages question={x.question ?? ""} cites={x.cites} /> : <p className="px-4 pt-1 text-[0.84375rem] leading-5 text-muted">{t("noSources")}</p>}</SidePanel>;
 }

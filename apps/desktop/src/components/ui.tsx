@@ -14,7 +14,7 @@ const button = cva(
         ghost: "text-text-2 hover:bg-fill hover:text-text",
         danger: "bg-fill text-danger hover:bg-danger-wash",
       },
-      size: { sm: "h-7 px-3 text-[13px]", md: "h-8 px-3.5", lg: "h-10 px-5 text-[15px]", icon: "size-8" },
+      size: { sm: "h-7 px-3 text-[0.8125rem]", md: "h-8 px-3.5", lg: "h-10 px-5 text-[0.9375rem]", icon: "size-8" },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },
@@ -60,31 +60,12 @@ export function Badge({ className, tone, ...props }: HTMLAttributes<HTMLSpanElem
   return <span className={cn(badge({ tone }), className)} {...props} />;
 }
 
-export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-card bg-quiet p-5", className)} {...props} />;
-}
-
-/** Page title block: a serif title, an optional one-line description, and actions at the end. */
-export function PageHeader({ title, description, actions, className }: {
-  title: string; description?: string; actions?: React.ReactNode; className?: string;
-}) {
-  return (
-    <div className={cn("mb-7 flex items-end gap-6", className)}>
-      <div className="min-w-0">
-        <h1 className="title-serif text-[1.85rem] leading-tight">{title}</h1>
-        {description && <p className="mt-1.5 max-w-[60ch] text-[15px] text-muted">{description}</p>}
-      </div>
-      {actions && <div className="ms-auto flex shrink-0 items-center gap-2">{actions}</div>}
-    </div>
-  );
-}
-
 /** Small heading row used above a group of content inside a page. */
 export function SectionHead({ title, action, className }: { title: string; action?: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("mb-3 flex items-baseline gap-3", className)}>
-      <h2 className="text-[15px] font-semibold">{title}</h2>
-      {action && <div className="ms-auto text-sm text-muted">{action}</div>}
+    <div className={cn("mb-2.5 flex min-h-tool flex-wrap items-center gap-x-3 gap-y-1", className)}>
+      <h2 className="title-serif min-w-0 text-[1.0625rem] leading-6">{title}</h2>
+      {action && <div className="ms-auto flex shrink-0 items-center gap-1 text-[0.8125rem] text-muted">{action}</div>}
     </div>
   );
 }

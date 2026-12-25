@@ -1,96 +1,175 @@
-import { Flame } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { Empty, Failed, List, Loading, Page, Row } from "@/components/page";
 import { Button, SectionHead } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { useDashboard, useDecks } from "./hooks";
+import { when } from "@/lib/when";
 import { pct } from "./format";
+import { useAttempts, useDashboard, useDecks, useNextDue, useQuizContents, useQuizzes, type Dashboard, type Deck } from "./hooks";
+import { useMaterial } from "./quiz";
+import { StudyBar } from "./StudyBar";
 
-/** Score colour: red below 60%, brass below 75%, green from 75%. */
-const tone = (score: number) => (score < 0.6 ? "bg-danger" : score < 0.75 ? "bg-brass" : "bg-ok");
+const FEW = 5; // rows a list has before "Show all" takes the place of the last one
+const some = <T,>(rows: T[], all: boolean) => (all || rows.length <= FEW ? rows : rows.slice(0, FEW - 1));
+const MAKE = { state: { make: true } }; // the page that is opened asks at once what to make
+const HALVES = "grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-x-14 max-[1000px]:gap-x-9";
 
+/** What to do now, then how it has been going: the cards that are due, the last seven days, weak topics, results. */
 export function Overview() {
   const { t } = useTranslation("study");
-  const dash = useDashboard();
-  const decks = useDecks();
+  const dash = useDashboard(), decks = useDecks();
   const d = dash.data;
-  const firstDue = decks.data?.find((x) => x.due > 0);
-  const maxWeek = Math.max(1, ...(d?.week.map((w) => w.reviews) ?? [1]));
-  if (!d) return <p role="status" className="text-muted">…</p>;
   return (
-    <div className="space-y-9">
-      <div className="grid grid-cols-2 overflow-hidden rounded-card bg-quiet sm:grid-cols-4 sm:divide-x sm:divide-border rtl:sm:divide-x-reverse">
-        <Stat label={t("overview.due")} value={d.cards_due} accent />
-        <Stat label={t("overview.streak")} value={d.streak_days} icon={<Flame className="size-3.5 text-brass" aria-hidden />} />
-        <Stat label={t("overview.today")} value={d.reviews_today} />
-        <Stat label={t("overview.total")} value={d.cards_total} />
-      </div>
-      {firstDue ? (
-        <Link to={`/study/review/${firstDue.id}`} className="inline-block"><Button size="lg">{t("overview.reviewNow")}</Button></Link>
-      ) : d.cards_total === 0 && d.recent_attempts.length === 0 ? (
-        <p className="rounded-card bg-quiet px-5 py-6 text-muted">{t("overview.empty")}</p>
-      ) : null}
-
-      <div className="grid gap-9 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <section aria-label={t("overview.week")}>
-          <SectionHead title={t("overview.week")} />
-          <div className="rounded-card bg-quiet p-5">
-            <div className="flex h-28 items-end gap-2.5 border-b border-border" role="img" aria-label={d.week.map((w) => `${w.day}: ${w.reviews}`).join(", ")}>
-              {d.week.map((w, i) => {
-                const peak = w.reviews === maxWeek && w.reviews > 0;
-                return (
-                  <div key={w.day} className="flex h-full flex-1 flex-col items-center justify-end">
-                    <div
-                      data-value={w.reviews}
-                      className={cn("relative w-full rounded-t-[3px]", i === d.week.length - 1 ? "bg-brass" : "bg-border-strong", peak && "after:absolute after:-top-5 after:inset-x-0 after:text-center after:text-xs after:font-medium after:tabular-nums after:text-text after:content-[attr(data-value)]")}
-                      style={{ height: `${(w.reviews / maxWeek) * 100}%`, minHeight: w.reviews ? 4 : 2 }} title={`${w.reviews}`}
-                    />
-                  </div>
-                );
-              })}
+    <Page bar={<StudyBar />}>
+      {(dash.isError && !d) || (decks.isError && !decks.data) ? <Failed onRetry={() => { void dash.refetch(); void decks.refetch(); }} />
+        : !d || !decks.data ? <Loading label={t("overview.loading")} className="mt-14" />
+        : d.cards_total === 0 && d.recent_attempts.length === 0 ? <FirstTime />
+        : (
+          <div className="space-y-11 pt-2">
+            <Now dash={d} decks={decks.data} />
+            <div className={HALVES}>
+              <Week days={d.week} streak={d.streak_days} />
+              <Topics dash={d} />
             </div>
-            <div className="mt-1.5 flex gap-2.5">
-              {d.week.map((w) => <span key={w.day} className="flex-1 text-center text-[11px] tabular-nums text-muted">{w.day.slice(8)}</span>)}
-            </div>
+            {d.recent_attempts.length > 0 && <Results recent={d.recent_attempts} />}
           </div>
-        </section>
-
-        <section aria-label={t("overview.weak")}>
-          <SectionHead title={t("overview.weak")} />
-          <div className="rounded-card bg-quiet p-5">
-            {d.weak_topics.length === 0 ? <p className="text-sm text-muted">{t("overview.noWeak")}</p> : (
-              <ul className="space-y-3.5">
-                {d.weak_topics.map((w) => (
-                  <li key={w.topic} className="text-sm">
-                    <div className="mb-1.5 flex items-baseline justify-between gap-3"><span className="truncate">{w.topic}</span><span className={cn("tabular-nums", w.score < 0.6 ? "text-danger" : "text-muted")}>{t("overview.scoreOf", { pct: pct(w.score) })}</span></div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={pct(w.score)} aria-valuemin={0} aria-valuemax={100} aria-label={w.topic}><div className={cn("h-full rounded-full", tone(w.score))} style={{ width: `${pct(w.score)}%` }} /></div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
-      </div>
-
-      <section aria-label={t("overview.recent")}>
-        <SectionHead title={t("overview.recent")} />
-        {d.recent_attempts.length === 0 ? <p className="text-sm text-muted">{t("overview.noRecent")}</p> : (
-          <ul className="overflow-hidden rounded-card bg-quiet text-sm">
-            {d.recent_attempts.map((a) => (
-              <li key={a.id} className="border-t border-border first:border-t-0"><Link to={`/study/attempt/${a.id}`} className="block px-[18px] py-3 hover:bg-surface-2">{a.kind === "exam" ? t("quiz.exam") : t("quiz.quiz")} · {t("overview.scoreOf", { pct: pct(a.score) })} · {a.finished_at.slice(0, 10)}</Link></li>
-            ))}
-          </ul>
         )}
-      </section>
-    </div>
+    </Page>
   );
 }
 
-function Stat({ label, value, accent, icon }: { label: string; value: number; accent?: boolean; icon?: React.ReactNode }) {
+/** Nothing made yet: where studying starts. */
+function FirstTime() {
+  const { t } = useTranslation("study");
+  const navigate = useNavigate(), { bare, busy } = useMaterial();
   return (
-    <div className="px-5 py-4">
-      <div className="flex items-center gap-1.5 text-[13px] text-muted">{icon}{label}</div>
-      <div className={cn("title-serif mt-1 text-[2.1rem] font-normal leading-none tabular-nums", accent && "text-accent")}>{value}</div>
-    </div>
+    <Empty title={t("overview.first")} body={t(!bare ? "overview.firstBody" : busy ? "scope.busy" : "overview.firstNoDocs")} action={bare
+      ? <Button variant={busy ? "secondary" : "primary"} onClick={() => navigate("/library")}>{t("scope.openLibrary")}</Button>
+      : <><Button onClick={() => navigate("/study/flashcards", MAKE)}>{t("flashcards.generate")}</Button><Button variant="secondary" onClick={() => navigate("/study/quizzes", MAKE)}>{t("overview.makeQuiz")}</Button></>} />
   );
+}
+
+/** The one thing to do now, in a sentence with its button, and the decks it is about. */
+function Now({ dash, decks }: { dash: Dashboard; decks: Deck[] }) {
+  const { t, i18n } = useTranslation("study");
+  const navigate = useNavigate();
+  const due = decks.filter((x) => x.due > 0), none = dash.cards_total === 0, done = !none && !due[0];
+  const next = useNextDue(done ? decks.map((x) => x.id) : []);
+  const [all, setAll] = useState(false);
+  return (
+    <section aria-labelledby="now" className={HALVES}>
+      <div>
+        <h2 id="now" className="title-serif text-balance text-[1.9375rem] leading-[2.375rem] max-[1099px]:text-[1.6875rem] max-[1099px]:leading-[2.0625rem]">{due[0] ? t("overview.due", { count: dash.cards_due }) : t(none ? "flashcards.none" : "overview.nothingDue")}</h2>
+        <p className="mt-1.5 text-[0.875rem] leading-[1.3125rem] text-muted">{none ? t("flashcards.noneBody") : <>
+          {dash.reviews_today > 0 && <>{t("overview.today", { count: dash.reviews_today })} </>}
+          {next ? t("overview.next", { when: when(next, i18n.language) }) : t("overview.total", { count: dash.cards_total })}
+        </>}</p>
+        <div className="mt-5">
+          {due[0] ? <Button size="lg" onClick={() => navigate(`/study/review/${due[0]!.id}`)}>{t("overview.start")}</Button>
+            : none ? <Button size="lg" onClick={() => navigate("/study/flashcards", MAKE)}>{t("flashcards.generate")}</Button>
+            : <Button size="lg" variant="secondary" onClick={() => navigate("/study/quizzes")}>{t("overview.takeQuiz")}</Button>}
+        </div>
+      </div>
+      {due[0] && (
+        <div>
+          <List label={t("overview.dueDecks")}>
+            {some(due, all).map((x) => <Row key={x.id} title={x.name} to={`/study/review/${x.id}`} sub={t("flashcards.cards", { count: x.total })} end={<Fact>{t("flashcards.due", { count: x.due })}</Fact>} />)}
+          </List>
+          {due.length > FEW && !all && <All count={due.length} onClick={() => setAll(true)} />}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** The number a row is about. */
+const Fact = ({ children }: { children: ReactNode }) => <span className="text-[0.875rem] text-text">{children}</span>;
+const All = ({ count, onClick }: { count: number; onClick: () => void }) => {
+  const { t } = useTranslation("study");
+  return <Button variant="ghost" className="mt-1.5 px-2" onClick={onClick}>{t("overview.showAll", { count })}</Button>;
+};
+
+/** Reviews on each of the last seven days: the number stands on its bar and the day under it. Today is brass, also before its first review. */
+function Week({ days, streak }: { days: Dashboard["week"]; streak: number }) {
+  const { t, i18n } = useTranslation("study");
+  const most = Math.max(...days.map((x) => x.reviews)), last = days.length - 1;
+  const name = (day: string, weekday: "short" | "long") => new Intl.DateTimeFormat(i18n.language, { weekday }).format(new Date(`${day}T00:00:00`));
+  return (
+    <section aria-label={t("overview.week")}>
+      <SectionHead title={t("overview.week")} />
+      {most === 0 ? <p className="text-[0.875rem] leading-[1.3125rem] text-muted">{t("overview.weekNone")}</p> : (
+        <ol className="flex">
+          {days.map((x, i) => (
+            <li key={x.day} className={cn("min-w-0 flex-1 text-center text-[0.78125rem] leading-[1.125rem]", i === last ? "font-medium text-text" : "text-muted")}>
+              <span className="flex h-[132px] flex-col items-center justify-end border-b border-border-strong">
+                <span className="tabular-nums">{x.reviews}</span>
+                {(x.reviews > 0 || i === last) && <i aria-hidden className={cn("mt-1 w-6 rounded-t-[4px]", i === last ? "bg-brass" : "bg-muted/45")} style={{ height: Math.max(3, Math.round((x.reviews / most) * 104)) }} />}
+              </span>
+              <span aria-hidden className={cn("mt-1.5 block", i === last && "text-brass-ink")}>{name(x.day, "short")}</span><span className="sr-only">{name(x.day, "long")}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p className="mt-3 text-[0.875rem] leading-[1.3125rem]">{streak > 1 ? t("overview.streak", { count: streak }) : t(streak ? "overview.streakFirst" : "overview.streakNone")}</p>
+    </section>
+  );
+}
+
+/** "Take “Chapter 3” again": a long name gives way, the words around it stay. */
+function Again({ name }: { name: string }) {
+  const [before, after] = useTranslation("study").t("overview.again", { name: "\n" }).split("\n");
+  return <span className="flex whitespace-pre"><span className="shrink-0">{before}</span><bdi className="truncate">{name}</bdi><span className="shrink-0">{after}</span></span>;
+}
+
+/** What went wrong most often in quizzes, weakest first. A topic opens the quiz that asks most about it. */
+function Topics({ dash }: { dash: Dashboard }) {
+  const { t } = useTranslation("study");
+  const navigate = useNavigate(), weak = dash.weak_topics;
+  const quizOf = useQuizOf(), [all, setAll] = useState(false);
+  const taken = weak.length ? [...new Set(dash.recent_attempts.flatMap((a) => quizOf(a.id)?.id ?? []))] : [];
+  const contents = useQuizContents(taken);
+  const about = (topic: string) => contents.map((q) => ({ q, asked: q.questions.filter((x) => x.topic === topic).length })).filter((x) => x.asked > 0)
+    .sort((a, b) => Number(a.q.kind === "exam") - Number(b.q.kind === "exam") || b.asked - a.asked)[0]?.q; // an exam starts its clock at once: only when nothing else asks
+  return (
+    <section aria-label={t("overview.weak")}>
+      <SectionHead title={t("overview.weak")} action={weak.length > 0 && <span className="me-2 text-[0.8125rem] text-muted">{t("overview.average")}</span>} />
+      {weak.length === 0 ? (
+        <div className="text-[0.875rem] leading-[1.3125rem] text-muted">
+          <p>{t(dash.recent_attempts.length ? "overview.noWeak" : "overview.noQuiz")}</p>
+          {dash.recent_attempts.length === 0 && <Button variant="secondary" className="mt-3" onClick={() => navigate("/study/quizzes")}>{t("overview.takeQuiz")}</Button>}
+        </div>
+      ) : (
+        <List label={t("overview.weak")}>
+          {some(weak, all).map((x) => {
+            const quiz = about(x.topic);
+            return <Row key={x.topic} title={x.topic} to={quiz && `/study/quiz/${quiz.id}`} sub={quiz && <Again name={quiz.title} />} end={<Fact>{t("overview.scoreOf", { pct: pct(x.score) })}</Fact>} />;
+          })}
+        </List>
+      )}
+      {weak.length > FEW && !all && <All count={weak.length} onClick={() => setAll(true)} />}
+    </section>
+  );
+}
+
+function Results({ recent }: { recent: Dashboard["recent_attempts"] }) {
+  const { t, i18n } = useTranslation("study");
+  const quizOf = useQuizOf();
+  return (
+    <section aria-label={t("overview.recent")}>
+      <SectionHead title={t("overview.recent")} />
+      <List label={t("overview.recent")}>
+        {recent.map((a) => {
+          const kind = t(a.kind === "exam" ? "quiz.exam" : "quiz.quiz"), name = quizOf(a.id)?.title;
+          return <Row key={a.id} title={name ?? kind} to={`/study/attempt/${a.id}`} sub={name && kind} end={<span className="flex items-baseline gap-10"><time dateTime={a.finished_at}>{when(a.finished_at, i18n.language)}</time><span className="min-w-11 text-end"><Fact>{t("overview.scoreOf", { pct: pct(a.score) })}</Fact></span></span>} />;
+        })}
+      </List>
+    </section>
+  );
+}
+
+/** The quiz a past attempt was made with. */
+function useQuizOf() {
+  const attempts = useAttempts().data, quizzes = useQuizzes().data;
+  return (attemptId: string) => quizzes?.find((q) => q.id === attempts?.find((a) => a.id === attemptId)?.quiz_id);
 }

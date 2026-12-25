@@ -1,155 +1,141 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { FolderOpen, MoreHorizontal, Trash2 } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, PageHeader, ProgressBar, SectionHead } from "@/components/ui";
-import { cn } from "@/lib/cn";
-import { api, unwrap } from "@/lib/api";
-import { isTauri } from "@/lib/backend";
-import { pickFile } from "@/lib/platform";
-import { streamJob } from "@/lib/sse";
+import { useSearchParams } from "react-router-dom";
+import { ToolMenu } from "@/components/Menu";
+import { Failed, List, Loading, Page, PageBar, useConfirm, Working } from "@/components/page";
+import { Segmented, ToolButton } from "@/components/tools";
+import { Button } from "@/components/ui";
+import { Facts, Group, Item, linkClass } from "@/features/models/rows";
+import { diskSize, errorText, jobStep, languageName } from "@/features/models/say";
 import { BrowseDialog } from "./BrowseDialog";
+import { packAbout, packName, useCatalog, useInstalled, useRefreshPacks, type CatalogPack, type InstalledPack } from "./hooks";
+import { ImportPack } from "./ImportPack";
+import { getPack, removePack, usePackJobs } from "./jobs";
+import { isolate } from "@/lib/bidi";
 
-export interface CatalogPack { id: string; title: string; language: string; language_name: string; description: string; size_bytes: number; installed: boolean; fits: boolean; license: string; filename: string }
-export interface InstalledPack { id: string; filename: string; title: string; language?: string; description?: string; articles?: number; fullText?: boolean; sizeBytes: number; broken: boolean }
-
-export const fmtSize = (b: number): string => (b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(b / 1e6))} MB`);
-
-/** Offline reference libraries (Wikipedia and subject editions): install, import from USB, browse, remove. */
+/** Real articles kept on this computer for the assistant to quote: first the packs that are here, then the ones that
+ *  can be downloaded, by language. A file from a USB stick is imported from the bar. */
 export function PacksPage() {
-  const { t } = useTranslation("packs");
-  const qc = useQueryClient();
-  const catalog = useQuery({ queryKey: ["packs-catalog"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/packs/catalog")) as unknown as CatalogPack[] });
-  const installed = useQuery({ queryKey: ["packs-installed"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/packs/installed")) as unknown as InstalledPack[] });
-  const [lang, setLang] = useState<string>("all");
-  const [busy, setBusy] = useState<Record<string, { p: number; m: string }>>({});
-  const [error, setError] = useState<string | null>(null);
-  const [path, setPath] = useState("");
-  const [browse, setBrowse] = useState<InstalledPack | null>(null);
+  const { t, i18n } = useTranslation(["packs", "models", "common"]);
+  const catalog = useCatalog(), installed = useInstalled(), refresh = useRefreshPacks();
+  const jobs = usePackJobs((s) => s.jobs), errors = usePackJobs((s) => s.errors);
+  const [filter, setFilter] = useState("all"), [importing, setImporting] = useState(false), [ask, asking] = useConfirm();
+  const [browse, setBrowse] = useState<{ pack: InstalledPack; article: string | null } | null>(null);
+  const [gone, setGone] = useState(false);
   const [params, setParams] = useSearchParams();
-  const [openPath, setOpenPath] = useState<string | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null), uid = useId(), lang = i18n.language;
+  const size = (bytes: number) => diskSize(bytes, lang, 1000);
+
   // a citation in chat links here: /packs?pack=<id>&article=<path>
   useEffect(() => {
-    const id = params.get("pack"), art = params.get("article");
+    const id = params.get("pack");
     if (!id || !installed.data) return;
-    const p = installed.data.find((x) => x.id === id && !x.broken);
-    if (p) { setBrowse(p); setOpenPath(art || null); }
+    const pack = installed.data.find((p) => p.id === id && !p.broken);
+    if (pack) setBrowse({ pack, article: params.get("article") || null });
+    setGone(!pack);
     setParams({}, { replace: true });
   }, [params, installed.data, setParams]);
-  const refresh = () => Promise.all([qc.invalidateQueries({ queryKey: ["packs-catalog"] }), qc.invalidateQueries({ queryKey: ["packs-installed"] })]);
 
-  const follow = async (key: string, jobId: string) => {
-    let failed: string | null = null;
-    setBusy((b) => ({ ...b, [key]: { p: 0, m: "" } }));
-    try {
-      await streamJob(jobId, { onProgress: (p, m) => setBusy((b) => ({ ...b, [key]: { p, m } })), onError: (e, cancelled) => { if (!cancelled) failed = e; } });
-    } finally {
-      setBusy((b) => Object.fromEntries(Object.entries(b).filter(([k]) => k !== key)));
-    }
-    setError(failed);
-    await refresh();
-  };
-  const download = async (p: CatalogPack) => {
-    setError(null);
-    try { await follow(p.id, unwrap(await (await api()).POST("/api/v1/packs/download", { body: { id: p.id } })).jobId); }
-    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
-  };
-  const importFrom = async (file: string) => {
-    setError(null);
-    try { await follow("import", unwrap(await (await api()).POST("/api/v1/packs/import", { body: { path: file } })).jobId); setPath(""); }
-    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
-  };
-  const chooseFile = async () => { const f = await pickFile(["zim"]); if (f) await importFrom(f); };
+  const page = (body: ReactNode) => (
+    <Page bar={<PageBar title={t("title")}><ToolButton icon={FolderOpen} label={t("import")} showLabel onClick={() => setImporting(true)} /></PageBar>}>
+      {body}
+      {importing && <ImportPack refresh={refresh} onClose={() => setImporting(false)} />}
+      {browse && <BrowseDialog pack={browse.pack} initialPath={browse.article} onClose={() => setBrowse(null)} />}
+      {asking}
+    </Page>
+  );
+  const unreachable = (catalog.isError || installed.isError) && <Failed onRetry={() => void refresh()} />;
+  if (!catalog.data || !installed.data) return page(unreachable || <Loading label={t("title")} rows={5} />);
+
+  const mine = installed.data;
+  const used = mine.reduce((n, p) => n + (p.broken ? 0 : p.sizeBytes), 0);
+  // the person's own language first, then the catalogue's order
+  const languages = [...new Set(catalog.data.map((p) => p.language))].sort((a, b) => Number(lang.startsWith(b)) - Number(lang.startsWith(a)));
+  const nameOfLanguage = (code: string) => catalog.data!.find((p) => p.language === code)?.language_name ?? languageName(code, lang);
+  const gettable = catalog.data.filter((p) => !p.installed);
+  const shownLanguages = languages.filter((l) => (filter === "all" || filter === l) && gettable.some((p) => p.language === l));
+  const source = catalog.data.find((p) => p.license_url)?.license_url;
+  const [before, after] = t("licence").split("CC BY-SA 4.0");
+
   const remove = async (p: InstalledPack) => {
-    if (!window.confirm(t("confirmRemove", { name: p.title }))) return;
-    await (await api()).DELETE("/api/v1/packs/{pack_id}", { params: { path: { pack_id: p.id } } });
-    await refresh();
+    const name = p.broken ? p.filename : packName(p, t);
+    const body = t(p.id.startsWith("local-") ? "removeImported" : "removeCatalog", { size: size(p.sizeBytes) });
+    if (!(await ask({ title: t("removeTitle", { name: isolate(name) }), body, action: t("removeAction"), danger: true }))) return;
+    if (await removePack(p.id, refresh)) heading.current?.focus(); // the row and its button are gone
   };
 
-  const langs = [...new Set((catalog.data ?? []).map((p) => p.language))];
-  const shown = (catalog.data ?? []).filter((p) => lang === "all" || p.language === lang);
-  const usable = (installed.data ?? []).filter((p) => !p.broken);
-  const totalBytes = usable.reduce((n, p) => n + p.sizeBytes, 0);
-  return (
-    <div className="mx-auto max-w-[1120px] px-10 pb-20 pt-9">
-      <PageHeader title={t("title")} description={t("subtitle")} />
-      <p className="mb-8 max-w-[75ch] rounded-lg border border-brass-rule bg-brass-wash px-4 py-3 text-sm text-text-2">{t("honesty")}</p>
-      {error && <p role="alert" className="mb-6 rounded-lg bg-danger-wash px-4 py-3 text-sm text-danger">{t("error", { error })}</p>}
-
-      <section aria-label={t("installed")} className="mb-10 space-y-3">
-        <SectionHead title={t("installed")} action={totalBytes > 0 ? <span className="tabular-nums" dir="auto">{t("diskUsed", { size: fmtSize(totalBytes) })}</span> : undefined} />
-        {totalBytes > 0 && (
-          <div role="img" aria-label={t("diskUsed", { size: fmtSize(totalBytes) })} className="flex h-1.5 gap-0.5 overflow-hidden rounded-full">
-            {usable.map((p, i) => <span key={p.id} className="h-full bg-brass" style={{ width: `${(p.sizeBytes / totalBytes) * 100}%`, opacity: 1 - (i % 4) * 0.22 }} />)}
-          </div>
+  const row = (p: InstalledPack) => {
+    const name = p.broken ? p.filename : packName(p, t), id = `${uid}-${p.id}`, error = errors[p.id];
+    return (
+      <Item key={p.id} id={id} name={name} note={error && (
+        <p role="alert" className="text-[0.8125rem] text-danger [overflow-wrap:anywhere]">{errorText(error, t)}</p>
+      )} actions={p.broken ? (
+        <Button size="sm" variant="secondary" aria-label={t("remove", { name })} onClick={() => void remove(p)}>{t("removeAction")}</Button>
+      ) : (
+        <>
+          <Button size="sm" variant="secondary" aria-describedby={id} onClick={() => setBrowse({ pack: p, article: null })}>{t("browse")}</Button>
+          <ToolMenu icon={MoreHorizontal} align="end" label={t("moreFor", { name: isolate(name) })} items={[{ key: "remove", icon: Trash2, label: t("removeAction"), danger: true, onSelect: () => void remove(p) }]} />
+        </>
+      )}>
+        {p.broken ? <p className="mt-0.5 text-[0.8125rem] leading-[1.1875rem] text-danger">{t("broken")}</p> : (
+          <Facts>
+            {p.language && <span>{languageName(p.language, lang)}</span>}
+            <span className="tabular-nums">{t("articles", { count: p.articles ?? 0 })}</span>
+            <span className="tabular-nums">{size(p.sizeBytes)}</span>
+          </Facts>
         )}
-        {installed.data?.length === 0 && <p className="text-sm text-muted">{t("noneInstalled")}</p>}
-        <ul className="overflow-hidden rounded-card bg-quiet empty:hidden">
-          {installed.data?.map((p) => (
-            <li key={p.id} className="flex flex-wrap items-center gap-3.5 border-t border-border px-[18px] py-3.5 first:border-t-0">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-text-2"><BookOpen className="size-4" aria-hidden /></span>
-              <div className="min-w-0 flex-1">
-                <div dir="auto" className="font-medium">{p.title}</div>
-                {p.broken ? <div className="text-[13px] text-danger">{t("broken")}</div> : (
-                  <div className="flex flex-wrap gap-x-4 text-[13px] text-muted">
-                    {p.language && <span>{p.language}</span>}
-                    <span className="tabular-nums">{t("articles", { count: p.articles ?? 0 })}</span>
-                    <span className="tabular-nums" dir="auto">{fmtSize(p.sizeBytes)}</span>
-                  </div>
-                )}
-              </div>
-              {!p.broken && <Button size="sm" variant="secondary" onClick={() => setBrowse(p)}>{t("browse")}</Button>}
-              <Button size="icon" variant="ghost" aria-label={t("remove", { name: p.title })} onClick={() => void remove(p)}><Trash2 aria-hidden /></Button>
-            </li>
-          ))}
-        </ul>
-        <div className="space-y-2 rounded-card bg-quiet p-4">
-          <h3 className="text-sm font-medium">{t("import")}</h3>
-          <p className="text-[13px] text-muted">{t("importHelp")}</p>
-          {isTauri() ? <Button size="sm" variant="secondary" disabled={!!busy.import} onClick={() => void chooseFile()}>{t("chooseFile")}</Button> : (
-            <div className="flex gap-2"><input aria-label={t("pathLabel")} value={path} onChange={(e) => setPath(e.target.value)} placeholder="/media/usb/wikipedia.zim" dir="ltr" className="h-9 flex-1 rounded-control border border-border-strong bg-surface px-3 text-sm" />
-              <Button size="sm" variant="secondary" className="h-9" disabled={!path.trim() || !!busy.import} onClick={() => void importFrom(path.trim())}>{t("importRun")}</Button></div>
-          )}
-          {busy.import && <div role="status" aria-live="polite" className="space-y-1.5 text-sm"><p>{busy.import.m || t("importing")}</p><ProgressBar value={busy.import.p} label={t("importing")} /></div>}
+      </Item>
+    );
+  };
+
+  const offer = (p: CatalogPack) => {
+    const job = jobs[p.id], name = packName(p, t), note = `${uid}-${p.id}-space`;
+    return (
+      <Item key={p.id} name={name} level={filter === "all" ? "h4" : "h3"} end={<span className="shrink-0 text-[0.8125rem] tabular-nums text-muted">{size(p.size_bytes)}</span>}
+        actions={!job && (
+          <Button size="sm" variant="secondary" disabled={!p.fits} aria-label={t("download", { name })} aria-describedby={p.fits ? undefined : note} onClick={() => void getPack(p.id, refresh)}>{t("models:download")}</Button>
+        )}
+        note={job ? <Working className="max-w-[560px]" label={jobStep(job.message, t, lang, 1000) ?? t("downloading")} value={job.progress} />
+          : errors[p.id] && <p role="alert" className="text-[0.8125rem] text-danger [overflow-wrap:anywhere]">{errorText(errors[p.id]!, t)}</p>}
+      >
+        <p className="mt-0.5 max-w-[72ch] text-[0.8125rem] leading-[1.1875rem] text-text-2"><bdi>{packAbout(p, t)}</bdi></p>
+        {!p.fits && <p id={note} className="mt-1 text-[0.78125rem] leading-[1.125rem] text-brass-ink">{t("noSpace")}</p>}
+      </Item>
+    );
+  };
+
+  return page(
+    <>
+      {unreachable && <div className="mb-5">{unreachable}</div>}
+      <p className="max-w-[72ch] text-[0.875rem] leading-[1.3125rem] text-text-2">{t("honesty")}</p>
+      {gone && <p role="alert" className="mt-4 text-[0.84375rem] text-danger">{t("gone")}</p>}
+      {!importing && jobs.import && <Working className="mt-6 max-w-[560px]" label={jobStep(jobs.import.message, t, lang, 1000) ?? t("importing")} value={jobs.import.progress} />}
+      {!importing && errors.import && <div className="mt-6"><Failed onRetry={() => setImporting(true)}>{errorText(errors.import, t)}</Failed></div>}
+
+      <section aria-label={t("installed")} className="mt-7">
+        <div className="mb-2.5 flex min-h-tool items-center gap-3">
+          <h2 ref={heading} tabIndex={-1} className="title-serif text-[1.0625rem] leading-6 outline-none">{t("installed")}</h2>
+          {used > 0 && <span className="ms-auto text-[0.8125rem] tabular-nums text-muted">{t("diskUsed", { size: size(used) })}</span>}
         </div>
+        {mine.length === 0 ? <p className="border-y border-border px-2 py-4 text-[0.84375rem] text-muted">{t("noneInstalled")}</p>
+          : <List label={t("installed")}>{mine.map(row)}</List>}
       </section>
 
-      <section aria-label={t("catalog")} className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2"><h2 className="me-auto text-[15px] font-semibold">{t("catalog")}</h2>
-          <div role="group" aria-label={t("language")} className="inline-flex gap-0.5 rounded-control bg-fill p-[3px]">
-            {["all", ...langs].map((l) => (
-              <button
-                key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}
-                className={cn("h-7 rounded-md px-3 text-[13px] text-muted", lang === l && "bg-surface font-medium text-text shadow-raised")}
-              >
-                {l === "all" ? t("allLanguages") : (catalog.data?.find((p) => p.language === l)?.language_name ?? l)}
-              </button>
-            ))}
-          </div></div>
-        <ul className="overflow-hidden rounded-card bg-quiet">
-          {shown.map((p) => {
-            const b = busy[p.id];
-            return (
-              <li key={p.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border px-[18px] py-3.5 first:border-t-0">
-                <div className="min-w-0 flex-1 basis-72">
-                  <div dir="auto" className="font-medium">{p.title}</div>
-                  <p dir="auto" className="mt-0.5 text-[13px] text-muted">{p.description}</p>
-                  <div className="mt-1 flex flex-wrap gap-x-4 text-xs text-muted"><span>{p.language_name}</span><span className="tabular-nums" dir="auto">{fmtSize(p.size_bytes)}</span></div>
-                </div>
-                <div className="flex w-52 flex-col items-end gap-1.5">
-                  {p.installed && <Badge tone="ok">{t("installedBadge")}</Badge>}
-                  {b ? <div role="status" aria-live="polite" className="w-full space-y-1.5 text-xs"><p>{b.m || t("downloading")}</p><ProgressBar value={b.p} label={t("downloading")} /></div>
-                    : !p.installed && <><Button size="sm" variant="secondary" disabled={!p.fits} onClick={() => void download(p)} aria-label={t("download", { name: p.title })}>{t("downloadSize", { size: fmtSize(p.size_bytes) })}</Button>
-                      {!p.fits && <p className="text-xs text-danger">{t("noSpace")}</p>}</>}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="text-xs text-muted">{t("licence")}</p>
-      </section>
-      {browse && <BrowseDialog pack={browse} initialPath={openPath} onClose={() => { setBrowse(null); setOpenPath(null); }} />}
-    </div>
+      <Group title={t("catalog")} action={languages.length > 1 && (
+        <Segmented label={t("language")} value={filter} onChange={setFilter} options={[{ value: "all", label: t("allLanguages") }, ...languages.map((l) => ({ value: l, label: nameOfLanguage(l) }))]} />
+      )}>
+        {shownLanguages.length === 0 && <p className="border-y border-border px-2 py-4 text-[0.84375rem] text-muted">{t("allHere")}</p>}
+        {shownLanguages.map((l) => (
+          <div key={l} className="mt-5 first:mt-0">
+            {filter === "all" && <h3 className="mb-1.5 px-2 font-sans text-[0.8125rem] font-semibold text-text-2"><bdi>{nameOfLanguage(l)}</bdi></h3>}
+            <List label={nameOfLanguage(l)}>{gettable.filter((p) => p.language === l).map(offer)}</List>
+          </div>
+        ))}
+        <p className="mt-4 text-[0.78125rem] leading-[1.125rem] text-muted">
+          {after === undefined || !source ? t("licence") : <>{before}<a href={source} target="_blank" rel="noreferrer" className={linkClass}><bdi>CC BY-SA 4.0</bdi></a>{after}</>}
+        </p>
+      </Group>
+    </>,
   );
 }

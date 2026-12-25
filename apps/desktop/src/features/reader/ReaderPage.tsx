@@ -1,135 +1,200 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, MessageSquare, ZoomIn, ZoomOut } from "lucide-react";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { RightPanel } from "@/components/RightPanel";
-import { Button } from "@/components/ui";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Empty, Page, PageBar } from "@/components/page";
+import { Notice, ToolButton } from "@/components/tools";
+import { Button, ProgressBar } from "@/components/ui";
+import type { DocRow } from "@/features/library/hooks";
+import { sayError, sayStep } from "@/features/library/text";
+import { useWork } from "@/features/library/work";
 import { api, unwrap } from "@/lib/api";
+import { cn } from "@/lib/cn";
 import { useUi } from "@/stores/ui";
-import { ReaderPanel } from "./ReaderPanel";
-import { TextViewer } from "./TextViewer";
-import type { Annotation, Chunk, SelectionInfo } from "./types";
+import { useAnswer } from "./answer";
+import { selectWithKeys } from "./keys";
+import { Notes, useHighlights } from "./Notes";
+import type { Mark, PagesHandle, Zoom } from "./PdfPages";
+import { ReaderBar } from "./ReaderBar";
+import { ReaderPanel, type Made, type Passage, type Tab } from "./ReaderPanel";
+import { byPage, usePicked } from "./selection";
+import { SelectionTools } from "./SelectionTools";
+import { OpeningSheet, SlideSheet, TextDocument } from "./TextView";
+import { HIGHLIGHT_COLORS, type Annotation, type Chunk, type ReaderDoc } from "./types";
+import "./reader.css";
 
-/** Buttons on the dark floating selection toolbar. */
-const SEL_BTN = "text-[#e9efec] hover:bg-white/10 hover:text-white";
+const PdfPages = lazy(() => import("./PdfPages"));
 
-/** The opening size is also the smallest: the document can only be zoomed in from here. */
-const MIN_SCALE = 1.25;
-const MAX_SCALE = 3;
-const clampScale = (v: number) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, v));
+type NewMark = ReturnType<typeof byPage>[number];
 
-const PdfViewer = lazy(() => import("./PdfViewer"));
+const ToLibrary = ({ quiet = false }: { quiet?: boolean }) => {
+  const { t } = useTranslation("reader");
+  const navigate = useNavigate();
+  return <Button variant={quiet ? "secondary" : "primary"} onClick={() => navigate("/library")}>{t("toLibrary")}</Button>;
+};
 
 export function ReaderPage() {
-  const { t } = useTranslation("reader");
   const { docId = "" } = useParams();
-  const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
-  const qc = useQueryClient();
-  const [scale, setScale] = useState(MIN_SCALE);
-  const scroller = useRef<HTMLDivElement>(null);
-  const [selection, setSelection] = useState<SelectionInfo | null>(null);
-  const [explainText, setExplainText] = useState<string | null>(null);
-  const [summarizeText, setSummarizeText] = useState<string | null>(null);
-  const [pdfPages, setPdfPages] = useState<number | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  return <Opening key={docId} docId={docId} />;
+}
 
+/** The document while it is not there to read yet: being opened, being prepared, damaged, or gone. */
+function Opening({ docId }: { docId: string }) {
+  const { t } = useTranslation("reader"), { t: lib } = useTranslation("library");
+  const step = useWork((s) => s.reading[docId]); // known when the file was added since the app started
+  const qc = useQueryClient();
   const doc = useQuery({
     queryKey: ["doc", docId],
-    queryFn: async () => unwrap(await (await api()).GET("/api/v1/library/{doc_id}", { params: { path: { doc_id: docId } } })) as unknown as { id: string; title: string; mime: string; pages: number | null; status: string },
+    queryFn: async () => {
+      const res = await (await api()).GET("/api/v1/library/{doc_id}", { params: { path: { doc_id: docId } } });
+      return res.response.status === 404 ? null : (unwrap(res) as unknown as ReaderDoc);
+    },
+    // the menu beside the page usually knows it already
+    placeholderData: () => qc.getQueryData<ReaderDoc[]>(["library", null])?.find((d) => d.id === docId),
+    refetchInterval: (q) => (q.state.data && !["ready", "error"].includes(q.state.data.status) ? 2000 : false),
   });
+  const d = doc.data, back = { to: "/library", label: t("back") }, says = d ? sayStep(step?.message ?? "", d.status as DocRow["status"], lib) : "";
+  if (d?.status === "ready") return <Reader doc={d} />;
+  const page = (title: string, body?: React.ReactNode) => <Page bar={<PageBar title={title} back={back} />}>{body}</Page>;
+  if (d === null) return page(t("missingBar"), <Empty title={t("missing")} body={t("missingHelp")} action={<ToLibrary />} />);
+  if (d?.status === "error") return page(d.title, (
+    <div role="alert"><Empty title={t("unreadable")} body={sayError(d.error, lib)} action={<ToLibrary />} /></div>
+  ));
+  if (d) return page(d.title, (
+    <div role="status"><Empty title={t("preparing")} body={t("preparingHelp")} action={<>
+      <div className="mb-3 w-full space-y-2 text-[0.84375rem] leading-5"><p>{says}</p>{step && <ProgressBar value={step.value} label={says} />}</div>
+      <ToLibrary quiet />
+    </>} /></div>
+  ));
+  if (doc.isError) return page(t("notOpenBar"), <div role="alert"><Empty title={t("notOpen")} body={t("notOpenHelp")} action={<><Button onClick={() => void doc.refetch()}>{t("common:actions.retry")}</Button><ToLibrary quiet /></>} /></div>);
+  return <Page flush bar={<PageBar title={t("notOpenBar")} back={back} />}><div className="min-h-0 flex-1 bg-desk"><OpeningSheet /></div></Page>;
+}
+
+/** A document of the library, to read: one bar, the document on its desk, and one panel beside it. */
+function Reader({ doc }: { doc: ReaderDoc }) {
+  const { t } = useTranslation("reader");
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const { rightPanelOpen, toggleRightPanel, openRightPanel } = useUi();
+  const isPdf = doc.mime === "application/pdf", slides = !!doc.mime?.includes("presentationml"), paged = isPdf || slides;
+
   const chunks = useQuery({
-    queryKey: ["chunks", docId], enabled: doc.data?.status === "ready",
-    queryFn: async () => unwrap(await (await api()).GET("/api/v1/library/{doc_id}/chunks", { params: { path: { doc_id: docId } } })) as unknown as Chunk[],
+    queryKey: ["chunks", doc.id],
+    queryFn: async () => unwrap(await (await api()).GET("/api/v1/library/{doc_id}/chunks", { params: { path: { doc_id: doc.id } } })) as unknown as Chunk[],
   });
-  const annotations = useQuery({
-    queryKey: ["annotations", docId],
-    queryFn: async () => unwrap(await (await api()).GET("/api/v1/library/{doc_id}/annotations", { params: { path: { doc_id: docId } } })) as unknown as Annotation[],
+  const notes = useQuery({
+    queryKey: ["annotations", doc.id],
+    queryFn: async () => unwrap(await (await api()).GET("/api/v1/library/{doc_id}/annotations", { params: { path: { doc_id: doc.id } } })) as unknown as Annotation[],
   });
+  const highlights = useHighlights(doc.id);
 
-  const isPdf = doc.data?.mime === "application/pdf";
-  // Ctrl+wheel and trackpad pinch (which browsers report as Ctrl+wheel) zoom the document, not the whole app.
-  // Needs a non-passive listener so the browser's own page zoom can be cancelled.
+  // -- where in the document: the address says it, and follows ------------------------------------------------------
+  const hl = params.get("hl"), cited = chunks.data?.find((c) => c.id === hl) ?? null;
+  const [count, setCount] = useState<number | null>(null);
+  const total = Math.max(count ?? doc.pages ?? 1, 1);
+  const wanted = Math.min(Math.max(Number(params.get("page")) || (cited?.slide ?? cited?.page) || 1, 1), total);
+  const [page, setPage] = useState(wanted);
+  const [desk, setDesk] = useState<HTMLDivElement | null>(null);
+  const pages = useRef<PagesHandle>(null), written = useRef(wanted), rest = useRef(0);
+  const address = useCallback((n: number) => { written.current = n; setParams((old) => { const p = new URLSearchParams(old); p.set("page", String(n)); return p; }, { replace: true }); }, [setParams]);
+  const go = useCallback((n: number, box?: number[]) => { window.clearTimeout(rest.current); setPage(n); address(n); if (isPdf) pages.current?.show(n, box); else desk?.scrollTo?.({ top: 0 }); }, [address, desk, isPdf]);
+  /** Reading on moves the page; the address follows when the scrolling rests. */
+  const reached = useCallback((n: number) => { setPage(n); window.clearTimeout(rest.current); rest.current = window.setTimeout(() => address(n), 250); }, [address]);
+  useEffect(() => () => window.clearTimeout(rest.current), []);
+  const citedBox = (n: number) => cited?.boxes.filter((b) => b.page === n).map((b) => b.box) ?? [];
+  const unmark = () => setParams((old) => { const p = new URLSearchParams(old); p.delete("hl"); return p; }, { replace: true });
+  const [asked, setAsked] = useState(0);
+  const showCited = () => { const n = cited?.slide ?? cited?.page; setAsked((x) => x + 1); if (paged && n) go(n, citedBox(n)[0]); };
+  // a link to another place in the document that is open
+  const from = useRef(hl);
   useEffect(() => {
-    const el = scroller.current;
-    if (!el || !isPdf) return;
-    const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      setScale((s) => clampScale(s * Math.exp(-e.deltaY * 0.01)));
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [isPdf, doc.data?.status]);
-  const paginated = isPdf || doc.data?.mime?.includes("presentationml") === true;
-  const total = pdfPages ?? doc.data?.pages ?? 1;
-  const page = Math.min(Math.max(Number(params.get("page") ?? 1) || 1, 1), Math.max(total, 1));
-  const hl = params.get("hl");
-  const hlChunk = chunks.data?.find((c) => c.id === hl) ?? null;
-  const citationBoxes = (hlChunk?.boxes ?? []).filter((b) => b.page === page).map((b) => b.box);
-  const goTo = (p: number) => setParams((old) => { const n = new URLSearchParams(old); n.set("page", String(p)); return n; }, { replace: true });
+    if (from.current !== hl && cited) { from.current = hl; showCited(); } else if (wanted !== written.current) go(wanted);
+  }, [wanted, hl, cited]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (desk) { desk.dataset.quiet = ""; desk.focus({ preventScroll: true }); } }, [desk]); // the keys scroll the document from the start
 
-  const saveHighlight = async () => {
-    if (!selection) return;
-    await (await api()).POST("/api/v1/library/{doc_id}/annotations", { params: { path: { doc_id: docId } }, body: { page: selection.page, rects: selection.rects, quote: selection.text, note: "", color: "yellow" } });
-    window.getSelection()?.removeAllRanges();
-    setSelection(null);
-    void qc.invalidateQueries({ queryKey: ["annotations", docId] });
+  // -- the pages of a PDF ---------------------------------------------------------------------------------------------
+  const [zoom, setZoom] = useState<Zoom>({ fitted: true, larger: true, smaller: true });
+  const [broken, setBroken] = useState(false);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const marks = useMemo(() => {
+    const of = new Map<number, Mark[]>(), put = (n: number, m: Mark) => of.set(n, [...(of.get(n) ?? []), m]);
+    for (const n of new Set(cited?.boxes.map((b) => b.page))) put(n, { id: "cited", rects: cited!.boxes.filter((b) => b.page === n).map((b) => b.box), color: null, chosen: false });
+    for (const a of notes.data ?? []) if (a.page !== null) put(a.page, { id: a.id, rects: a.rects, color: HIGHLIGHT_COLORS[a.color] ?? HIGHLIGHT_COLORS.yellow!, chosen: a.id === chosen });
+    return of;
+  }, [cited, notes.data, chosen]);
+
+  // -- selected words -------------------------------------------------------------------------------------------------
+  const [picked, unpick] = usePicked(desk);
+  const [said, setSaid] = useState("");
+  const [unsaved, setUnsaved] = useState<NewMark[] | null>(null);
+  const save = async (all: NewMark[]) => {
+    const left = [...all];
+    try { while (left.length) { await highlights.add({ ...left[0]!, note: "", color: "yellow" }); left.shift(); } setSaid(t("highlighted")); }
+    catch { setUnsaved((was) => [...(was ?? []), ...left]); } // earlier ones that failed stay in line
   };
+  const retry = () => { const all = unsaved ?? []; setUnsaved(null); void save(all); };
+  const highlight = () => { if (!picked || !desk) return; const all = byPage(picked.range, desk); unpick(); desk.focus({ preventScroll: true }); setSaid(""); if (all.length) void save(all); };
 
-  if (doc.isError) return <div className="p-8" role="alert">{t("couldNotOpen")}</div>;
-  if (!doc.data) return <div className="p-8" role="status">{t("loading")}</div>;
-  if (doc.data.status !== "ready") return <div className="p-8" role="status">{t("notReady", { status: doc.data.status })}</div>;
+  // -- the panel ------------------------------------------------------------------------------------------------------
+  const [chosenTab, setTab] = useState<Tab | null>(null);
+  const tab = chosenTab ?? (isPdf || notes.data?.length ? "notes" : "summary");
+  const [passage, setPassage] = useState<Passage | null>(null);
+  const wasOpen = useRef(true);
+  const ask = (what: Passage["what"], keys: boolean) => {
+    if (!picked) return;
+    if (!passage || !rightPanelOpen) wasOpen.current = rightPanelOpen; // closing the answer goes back to this
+    setPassage({ text: picked.text, what, keys }); openRightPanel(); unpick();
+  };
+  const closePassage = () => { setPassage(null); if (!wasOpen.current) toggleRightPanel(); desk?.focus({ preventScroll: true }); };
+  /** Closed with the keyboard, the panel hands it to the button that opens it again. */
+  const closePanel = (keys: boolean) => { toggleRightPanel(); if (keys) document.querySelector<HTMLElement>("[data-panel-toggle] button")?.focus({ preventScroll: true }); };
+  const summary = useAnswer(), glossary = useAnswer({ keep: true });
+  const [made, setMade] = useState<Made | null>(null);
 
+  const ready = !hl || !chunks.isPending; // where to open is known
+  const start = useRef({ page, box: undefined as number[] | undefined });
+  start.current = { page, box: hl ? citedBox(page)[0] : undefined };
+  const fail = useCallback(() => setBroken(true), []);
+  const toNote = useCallback((a: Annotation) => { setChosen(a.id); go(a.page!, a.rects[0]); }, [go]);
+  const reload = notes.refetch, again = useCallback(() => void reload(), [reload]);
+  const bar = (
+    <ReaderBar
+      title={doc.title} pages={paged ? { page, total, slides, onGo: go, onLeave: () => desk?.focus({ preventScroll: true }) } : undefined} zoom={isPdf ? zoom : undefined} onZoom={(to) => pages.current?.zoom(to)}
+      onShowMarked={cited ? showCited : undefined}
+      onAsk={() => navigate(`/chat?mode=qa&doc=${doc.id}`)} panel={rightPanelOpen} onPanel={toggleRightPanel}
+    />
+  );
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-bg px-5 py-2">
-        <Link to="/library" className="inline-flex items-center gap-1 text-sm text-muted hover:text-text"><ChevronLeft className="size-4 rtl:scale-x-[-1]" aria-hidden />{t("back")}</Link>
-        <h1 className="min-w-0 flex-1 truncate text-[15px] font-medium">{doc.data.title}</h1>
-        {hl && hlChunk && <span className="rounded border border-brass-rule bg-brass-wash px-1.5 py-0.5 text-xs font-medium text-brass-ink">{t("fromCitation")}</span>}
-        {isPdf && (
-          <>
-            <Button size="icon" variant="ghost" aria-label={t("zoomOut")} disabled={scale <= MIN_SCALE} onClick={() => setScale((s) => clampScale(s - 0.25))}><ZoomOut className="size-4" /></Button>
-            <Button size="icon" variant="ghost" aria-label={t("zoomIn")} disabled={scale >= MAX_SCALE} onClick={() => setScale((s) => clampScale(s + 0.25))}><ZoomIn className="size-4" /></Button>
-          </>
-        )}
-        <Button size="sm" variant="secondary" onClick={() => navigate(`/chat?mode=qa&doc=${docId}`)}><MessageSquare className="size-4" aria-hidden />{t("ask")}</Button>
-      </div>
-
-      <div className="relative min-h-0 flex-1">
-      <div ref={scroller} className="h-full overflow-auto bg-surface-2 p-6 pb-24">
-        {error ? <p role="alert" className="text-danger">{error}</p> : isPdf ? (
-          <Suspense fallback={<p role="status">{t("loading")}</p>}>
-            <PdfViewer docId={docId} page={page} scale={scale} citationBoxes={citationBoxes} annotations={annotations.data ?? []} onPageCount={setPdfPages} onSelect={setSelection} onError={setError} />
-          </Suspense>
-        ) : (
-          <TextViewer chunks={chunks.data ?? []} page={page} highlightId={hl} paginated={paginated} onSelect={setSelection} />
-        )}
-        {!selection && <p className="mt-4 text-center text-[13px] text-muted">{t("selectText")}</p>}
-      </div>
-      {paginated && (
-        <div role="navigation" aria-label={t(isPdf ? "pageOf" : "slideOf", { n: page, total })} className="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center">
-          <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-border-strong bg-surface p-1.5 shadow-float">
-            <Button size="icon" variant="ghost" aria-label={t("prev")} disabled={page <= 1} onClick={() => goTo(page - 1)}><ChevronLeft className="size-5 rtl:scale-x-[-1]" /></Button>
-            <span className="min-w-28 text-center text-sm font-medium tabular-nums" aria-live="polite">{t(isPdf ? "pageOf" : "slideOf", { n: page, total })}</span>
-            <Button size="icon" variant="ghost" aria-label={t("next")} disabled={page >= total} onClick={() => goTo(page + 1)}><ChevronRight className="size-5 rtl:scale-x-[-1]" /></Button>
-          </div>
+    <Page flush bar={bar} panel={(
+      <ReaderPanel
+        open={rightPanelOpen} docId={doc.id} page={paged ? page : null} slides={slides} tab={tab} onTab={setTab} passage={passage} onPassage={(p) => (p ? setPassage(p) : closePassage())} onClose={closePanel}
+        summary={{ job: summary, made, onMade: setMade }} glossary={glossary} hasNotes={!!notes.data?.length}
+        notes={<Notes all={notes.data} failed={notes.isError} onRetry={again} highlights={highlights} canHighlight={isPdf} chosen={chosen} onGo={paged ? toNote : undefined} />}
+      />
+    )}>
+      {unsaved ? <Notice tone="danger" action={<><Button size="sm" variant="secondary" onClick={retry}>{t("common:actions.retry")}</Button><ToolButton icon={X} label={t("common:actions.close")} onClick={() => setUnsaved(null)} /></>}>{t("notHighlighted")}</Notice>
+        : hl && chunks.data && !cited ? <Notice action={<ToolButton icon={X} label={t("common:actions.close")} onClick={unmark} />}>{t("citedGone")}</Notice>
+        : hl && isPdf && chunks.isError && <Notice tone="danger" action={<><Button size="sm" variant="secondary" onClick={() => void chunks.refetch()}>{t("common:actions.retry")}</Button><ToolButton icon={X} label={t("common:actions.close")} onClick={unmark} /></>}>{t("citedFailed")}</Notice>}
+      <div className="relative flex min-h-0 flex-1 flex-col bg-desk">
+        {/* one box scrolls, whatever is in it; the keyboard scrolls it and selects in it */}
+        <div ref={setDesk} tabIndex={0} role="region" aria-label={doc.title} aria-describedby="reader-keys" onMouseDown={() => setChosen(null)}
+          onKeyDown={(e) => { if (e.key === "Escape" && picked) unpick(); else selectWithKeys(e); }} onBlur={(e) => { delete e.currentTarget.dataset.quiet; }}
+          className={cn("sd-desk sd-inside min-h-0 flex-1 overflow-x-auto", isPdf ? "overflow-y-scroll" : "overflow-y-auto")}>
+          {isPdf ? (broken ? <div role="alert"><Empty title={t("notOpen")} body={t("fileFailed")} action={<Button onClick={() => { setCount(null); setBroken(false); }}>{t("common:actions.retry")}</Button>} /></div> : <>
+              {/* one sheet of blank paper until the pages are there, through all that is waited for: it does not start over */}
+              {count === null && <OpeningSheet pdf later={page > 1} />}
+              {ready && desk && <Suspense fallback={null}><PdfPages ref={pages} docId={doc.id} desk={desk} start={start} marks={marks} onCount={setCount} onPage={reached} onZoom={setZoom} onFail={fail} /></Suspense>}
+            </>)
+            : chunks.isError ? <div role="alert"><Empty title={t("notOpen")} body={t("textFailed")} action={<Button onClick={() => void chunks.refetch()}>{t("common:actions.retry")}</Button>} /></div>
+            : !chunks.data ? <OpeningSheet />
+            : slides ? <SlideSheet chunks={chunks.data} n={page} cited={cited?.id ?? null} asked={asked} />
+            : <TextDocument chunks={chunks.data} cited={cited?.id ?? null} asked={asked} photo={!!doc.mime?.startsWith("image/")} />}
         </div>
-      )}
+        {picked && desk && <SelectionTools picked={picked} desk={desk} onHighlight={isPdf ? highlight : undefined} onExplain={(keys) => ask("explain", keys)} onSummarize={(keys) => ask("summarize", keys)} onClose={unpick} />}
+        <span id="reader-keys" className="sr-only">{t("keys")}</span>
+        <span role="status" className="sr-only">{said}</span>
       </div>
-
-      {selection && (
-        <div role="toolbar" aria-label={t("highlight")} className="fixed z-40 flex -translate-x-1/2 -translate-y-full gap-0.5 rounded-xl bg-[#18211e] p-1 shadow-float" style={{ left: selection.x, top: Math.max(selection.y - 8, 8) }}>
-          {isPdf && <Button size="sm" variant="ghost" className={SEL_BTN} onClick={() => void saveHighlight()}>{t("highlight")}</Button>}
-          <Button size="sm" variant="ghost" className={SEL_BTN} onClick={() => { useUi.getState().openRightPanel(); setExplainText(selection.text); setSummarizeText(null); setSelection(null); }}>{t("explain")}</Button>
-          <Button size="sm" variant="ghost" className={SEL_BTN} onClick={() => { useUi.getState().openRightPanel(); setSummarizeText(selection.text); setExplainText(null); setSelection(null); }}>{t("summarizeSelection")}</Button>
-        </div>
-      )}
-
-      <RightPanel>
-        <ReaderPanel docId={docId} page={page} annotations={annotations.data ?? []} explainText={explainText} summarizeText={summarizeText} onGoToPage={goTo} onClearExplain={() => setExplainText(null)} onClearSummarize={() => setSummarizeText(null)} />
-      </RightPanel>
-    </div>
+    </Page>
   );
 }

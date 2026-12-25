@@ -13,9 +13,10 @@ from fastapi.testclient import TestClient
 
 from scholardesk.api.app import build_context, create_app
 from scholardesk.config import Settings
+from scholardesk.jobs.manager import JobCancelled
 from scholardesk.llm.client import LLMError, Message
 from scholardesk.llm.testing import ScriptedLLM
-from scholardesk.research import references, tables
+from scholardesk.research import references, service, tables
 
 from .conftest import TOKEN
 
@@ -632,3 +633,19 @@ def test_details_the_model_made_up_are_dropped_because_they_are_not_in_the_raw_e
     assert (
         references.ground({"title": "A completely different title about cats"}, raw) is None
     )  # not about this entry at all
+
+
+def test_stopping_the_fetch_queue_leaves_the_item_waiting(
+    api: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ctx = api.ctx  # type: ignore[attr-defined]
+    service.enqueue(ctx, "download", {"paper": {"id": "test:1", "title": "A paper"}})
+
+    def stopped(*_: object) -> dict[str, Any]:
+        raise JobCancelled()  # what a download raises when Stop is pressed
+
+    monkeypatch.setattr(service, "download", stopped)
+    job = ctx.jobs.submit("research.queue", lambda jc: service.run_queue(ctx, jc))
+    assert wait(api, job.id)["status"] == "cancelled"
+    [item] = service.queue_list(ctx)
+    assert item["status"] == "pending" and not item.get("error")

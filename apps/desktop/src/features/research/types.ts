@@ -1,3 +1,5 @@
+import type { DocRow } from "@/features/library/hooks";
+
 export interface PaperCsl { [key: string]: unknown }
 export interface Paper {
   id: string; title: string; authors: string[]; year: number | null; venue: string | null; doi: string | null;
@@ -20,3 +22,5 @@ export interface ExtractedTable { page: number; index: number; header: string[];
 export interface RefEntry { id: string; csl: { title?: string; author?: { family?: string; given?: string; literal?: string }[]; issued?: { "date-parts"?: number[][] }; DOI?: string; "container-title"?: string }; sourceDocId: string | null; raw: string | null; libraryDocId: string | null }
 export interface Citation { n: number; docId: string; title: string; label: string; page: number | null }
 export interface SavedFile { file: string; filename: string; bytes: number; format: string }
+/** A document of the library with what is known about it as a publication. */
+export type LibraryPaper = DocRow & { csl?: RefEntry["csl"] | null };

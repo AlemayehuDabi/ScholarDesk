@@ -1,76 +1,21 @@
-/* Create: the two-format carousel, the drawn slides and pages, and the studio canvas. Sizes inside the drawings
-   are in container units (cqw) so a drawing looks the same at any size. Logical properties throughout for RTL. */
+/* Create: the drawn slides and pages. Sizes inside the drawings are in container units (cqw), so a drawing looks the same
+   at any size. Logical properties throughout for RTL. */
 
-/* ---- carousel of the two formats ---- */
-.sd-carousel { position: relative; }
-.sd-viewport { overflow: hidden; border-radius: 24px; }
-.sd-rail { display: flex; gap: 22px; transition: transform 0.8s cubic-bezier(0.65, 0, 0.25, 1); will-change: transform; }
-.sd-fmt {
-  flex: 0 0 100%; position: relative; display: grid; grid-template-columns: minmax(300px, 0.85fr) 1.15fr; align-items: center; gap: 24px;
-  min-height: 480px; border-radius: 24px; overflow: hidden; cursor: pointer; background: var(--binding); color: var(--binding-text);
-  padding-block: 48px; padding-inline: 52px 0;
-}
-.sd-fmt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); pointer-events: none; }
-.sd-fbody { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; align-self: stretch; padding-block: 68px; }
-.sd-fbody h2 { font-family: var(--font-reading); font-weight: 400; font-size: 52px; line-height: 1; margin: 0; letter-spacing: -0.015em; color: #fff; }
-.sd-fbody p { margin: 0; max-width: 38ch; line-height: 1.55; font-size: 15.5px; color: var(--binding-muted); }
-.sd-frow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: auto; padding-top: 24px; }
-.sd-cta { display: inline-flex; align-items: center; gap: 9px; border: 0; border-radius: 11px; padding: 12px 18px; font-weight: 600; font-size: 14.5px; background: var(--brass); color: #1c1508; }
-.sd-cta:hover { background: #c49b4b; }
-.sd-cta svg { width: 18px; height: 18px; }
-.sd-fmeta { font-size: 13px; color: var(--binding-muted); }
-
-/* dots: the current one is a long pill whose brass fill is the timer for the next card */
-.sd-dots { position: absolute; bottom: 24px; inset-inline-end: 28px; display: flex; align-items: center; gap: 7px; z-index: 2; pointer-events: none; }
-.sd-dots i { position: relative; display: block; width: 7px; height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.28); overflow: hidden;
-  transition: width 0.8s cubic-bezier(0.65, 0, 0.25, 1), height 0.8s cubic-bezier(0.65, 0, 0.25, 1), background 0.8s; }
-.sd-dots i.on { width: 40px; height: 9px; background: rgba(255, 255, 255, 0.22); }
-.sd-dots i b { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--brass); border-radius: inherit; }
-[dir="rtl"] .sd-dots i b { transform-origin: right; }
-.sd-dots i.on b { animation: sd-fill 6s linear forwards; }
-.sd-carousel.paused .sd-dots i.on b { animation-play-state: paused; }
-@keyframes sd-fill { to { transform: scaleX(1); } }
-
-/* the pile of small slides or pages on each card; it fans out on hover */
-.sd-stack { position: relative; height: 380px; }
-.sd-stack > * { position: absolute; left: 50%; top: 50%; transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1); transform-origin: 50% 100%; }
-.sd-stack > .sd-sl, .sd-stack > .sd-paper { position: absolute; } /* .sd-sl and .sd-paper set position: relative */
-.sd-stack > .sd-sl { width: min(400px, 78%); border-radius: 8px; box-shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06); }
-.sd-stack > .sd-paper { width: min(230px, 40%); box-shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.7); }
-.sd-stack > :nth-child(1) { transform: translate(-50%, -50%) translate(26%, -26%) rotate(7deg) scale(0.86); z-index: 1; }
-.sd-stack > :nth-child(2) { transform: translate(-50%, -50%) translate(13%, -15%) rotate(3.5deg) scale(0.9); z-index: 2; }
-.sd-stack > :nth-child(3) { transform: translate(-50%, -50%) translate(-6%, -6%) rotate(-2deg) scale(0.95); z-index: 3; }
-.sd-stack > :nth-child(4) { transform: translate(-50%, -50%) translate(-14%, 10%) rotate(-5deg); z-index: 4; }
-.sd-fmt:hover .sd-stack > :nth-child(1), .sd-fmt:focus-within .sd-stack > :nth-child(1) { transform: translate(-50%, -50%) translate(46%, -30%) rotate(12deg) scale(0.86); }
-.sd-fmt:hover .sd-stack > :nth-child(2), .sd-fmt:focus-within .sd-stack > :nth-child(2) { transform: translate(-50%, -50%) translate(22%, -20%) rotate(6deg) scale(0.9); }
-.sd-fmt:hover .sd-stack > :nth-child(3), .sd-fmt:focus-within .sd-stack > :nth-child(3) { transform: translate(-50%, -50%) translate(-6%, -8%) rotate(-1deg) scale(0.95); }
-.sd-fmt:hover .sd-stack > :nth-child(4), .sd-fmt:focus-within .sd-stack > :nth-child(4) { transform: translate(-50%, -50%) translate(-30%, 12%) rotate(-8deg); }
-.sd-stack.docs > :nth-child(1) { transform: translate(-50%, -50%) translate(34%, -9%) rotate(9deg) scale(0.9); }
-.sd-stack.docs > :nth-child(2) { transform: translate(-50%, -50%) translate(17%, -5%) rotate(4deg) scale(0.94); }
-.sd-stack.docs > :nth-child(3) { transform: translate(-50%, -50%) translate(0, -1%) rotate(-1deg) scale(0.97); }
-.sd-stack.docs > :nth-child(4) { transform: translate(-50%, -50%) translate(-18%, 3%) rotate(-6deg); }
-.sd-fmt:hover .sd-stack.docs > :nth-child(1), .sd-fmt:focus-within .sd-stack.docs > :nth-child(1) { transform: translate(-50%, -50%) translate(60%, -4%) rotate(11deg) scale(0.9); }
-.sd-fmt:hover .sd-stack.docs > :nth-child(2), .sd-fmt:focus-within .sd-stack.docs > :nth-child(2) { transform: translate(-50%, -50%) translate(26%, -6%) rotate(5deg) scale(0.94); }
-.sd-fmt:hover .sd-stack.docs > :nth-child(3), .sd-fmt:focus-within .sd-stack.docs > :nth-child(3) { transform: translate(-50%, -50%) translate(-8%, -3%) rotate(-2deg) scale(0.97); }
-.sd-fmt:hover .sd-stack.docs > :nth-child(4), .sd-fmt:focus-within .sd-stack.docs > :nth-child(4) { transform: translate(-50%, -50%) translate(-44%, 4%) rotate(-9deg); }
-
-@media (max-width: 1050px) {
-  .sd-fmt { grid-template-columns: 1fr; padding: 36px; }
-  .sd-fbody { padding-block: 8px; }
-  .sd-stack { height: 300px; }
-  .sd-fbody h2 { font-size: 42px; }
-}
-
-/* ---- your documents ---- */
-.sd-mine-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 26px; }
-@media (max-width: 1250px) { .sd-mine-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 900px) { .sd-mine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.sd-md-th { display: grid; place-items: center; aspect-ratio: 16 / 11; border-radius: 14px; background: var(--surface-2); overflow: hidden; transition: background 0.2s; }
-.sd-md-open:hover .sd-md-th { background: color-mix(in srgb, var(--surface-2) 85%, var(--text) 6%); }
-.sd-md-th > .sd-sl { width: 80%; border-radius: 5px; box-shadow: 0 14px 24px -14px rgba(20, 44, 37, 0.45), 0 0 0 1px rgba(24, 33, 30, 0.06); transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.sd-md-th > .sd-paper { width: 44%; transform: translateY(14%); transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.sd-md-open:hover .sd-md-th > .sd-sl { transform: translateY(-3px); }
-.sd-md-open:hover .sd-md-th > .sd-paper { transform: translateY(9%); }
+/* ---- what can be made: three slides on the binding, three pages on the desk ---- */
+.sd-binding { --accent: #ffffff; --accent-hover: #e4ece8; --accent-contrast: #1f3d35; }
+[data-theme="dark"] .sd-binding { --accent: var(--brass); --accent-hover: #dbb76c; --accent-contrast: #17130a; background: var(--binding-active); }
+.sd-made > .sd-sl, .sd-made > .sd-leaf { position: absolute; }
+.sd-made > :nth-child(1) { top: 28px; }
+.sd-made > :nth-child(2) { top: 58px; }
+.sd-made > :nth-child(3) { top: 88px; }
+.sd-made > .sd-sl { width: 78%; border-radius: 5px; box-shadow: 0 0 0 1px rgb(255 255 255 / 8%), 0 10px 24px -10px rgb(0 0 0 / 65%); }
+.sd-made > .sd-sl:nth-child(1) { inset-inline-end: 5%; }
+.sd-made > .sd-sl:nth-child(2) { inset-inline-end: 11%; }
+.sd-made > .sd-sl:nth-child(3) { inset-inline-end: 17%; }
+.sd-made > .sd-leaf { width: 54%; }
+.sd-made > .sd-leaf:nth-child(1) { inset-inline-end: 6%; }
+.sd-made > .sd-leaf:nth-child(2) { inset-inline-end: 22%; }
+.sd-made > .sd-leaf:nth-child(3) { inset-inline-end: 38%; }
 
 /* ---- a drawn slide ---- */
 .sd-sl { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; }
@@ -82,51 +27,25 @@
 .sd-s .bl { position: absolute; inset-inline: 7cqw; top: 17cqw; font-size: 2.7cqw; line-height: 1.5; margin: 0; padding: 0; list-style: none; }
 .sd-s .bl li { padding-inline-start: 2.6cqw; position: relative; margin-bottom: 1.6cqw; }
 .sd-s .bl li::before { content: ""; position: absolute; inset-inline-start: 0; top: 1.1cqw; width: 0.9cqw; height: 0.9cqw; border-radius: 50%; background: var(--ac); }
-.sd-s .big { position: absolute; inset-inline: 7cqw; top: 26cqw; font-size: 11cqw; font-weight: 700; line-height: 1; }
-.sd-s .cap { position: absolute; inset-inline: 7cqw; top: 41cqw; font-size: 2.6cqw; }
 .sd-s .tc { position: absolute; inset: 0; padding: 0 9cqw; display: flex; flex-direction: column; justify-content: center; }
 .sd-s .ct { font-size: 5.6cqw; font-weight: 700; line-height: 1.12; }
 .sd-s .cs { font-size: 2.6cqw; opacity: 0.75; margin-top: 2.4cqw; }
 .sd-s .rule { width: 9cqw; height: 0.7cqw; background: currentColor; margin-top: 2.6cqw; opacity: 0.9; }
-.sd-s .pn { position: absolute; inset-inline-end: 4cqw; bottom: 2.2cqw; font-size: 1.5cqw; opacity: 0.5; }
 
 /* ---- a drawn page ---- */
-.sd-paper { display: block; position: relative; aspect-ratio: 1 / 1.22; background: #fff; border-radius: 3px; container-type: inline-size; overflow: hidden;
+.sd-leaf { display: block; position: relative; aspect-ratio: 1 / 1.22; background: #fff; border-radius: 3px; container-type: inline-size; overflow: hidden;
   box-shadow: 0 1px 1px rgba(24, 33, 30, 0.06), 0 2px 4px rgba(24, 33, 30, 0.06), 0 10px 18px -10px rgba(24, 33, 30, 0.25); }
 .sd-pg { position: absolute; inset: 0; padding: 10cqw 10cqw 8cqw; display: flex; flex-direction: column; gap: 2.6cqw; font-family: var(--font-reading); color: #1c1b19; text-align: start; }
 .sd-pg .h { font-size: 7.4cqw; font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .sd-pg .h.c { text-align: center; font-style: italic; font-weight: 500; }
 .sd-pg .sh { height: 2.4cqw; width: 38%; border-radius: 1cqw; background: #2b3431; margin-top: 1.6cqw; flex: none; }
 .sd-pg i { display: block; height: 1.6cqw; border-radius: 1cqw; background: #dfe3de; flex: none; }
-.sd-pg i.w9 { width: 92%; } .sd-pg i.w8 { width: 80%; } .sd-pg i.w6 { width: 60%; } .sd-pg i.w4 { width: 42%; }
+.sd-pg i.w9 { width: 92%; } .sd-pg i.w8 { width: 80%; } .sd-pg i.w6 { width: 60%; }
 .sd-pg i.ind { margin-inline-start: 7cqw; width: calc(100% - 7cqw); }
 .sd-pg i.k { width: 46%; background: #b9c0bb; }
 .sd-pg svg.ch { width: 100%; height: auto; display: block; }
 .sd-pg .tbl { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1.4cqw 2cqw; border-block: 0.6cqw solid #1c1b19; padding-block: 1.6cqw; }
 .sd-pg .tbl i { width: 80%; }
-.sd-pg .box { background: var(--brass-wash); border-inline-start: 1.2cqw solid var(--brass); padding: 2.4cqw 3cqw; display: flex; flex-direction: column; gap: 1.4cqw; }
-.sd-pg .box i { background: var(--brass-rule); }
-.sd-pg .ckl { display: flex; align-items: center; gap: 2cqw; }
-.sd-pg .ckl b { width: 3.6cqw; height: 3.6cqw; border: 0.5cqw solid #9aa39e; border-radius: 0.8cqw; flex: none; }
-.sd-pg .ckl b.on { background: var(--ok); border-color: var(--ok); }
-.sd-pg .ckl i { flex: 1; }
-.sd-pg .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
-.sd-pg .kpi span { background: #f1f3ef; border-radius: 1.4cqw; padding: 2.4cqw 2cqw; }
-.sd-pg .kpi b { display: block; height: 3.4cqw; width: 70%; border-radius: 1cqw; background: var(--binding); }
-.sd-pg .sig { font-style: italic; font-size: 7cqw; color: var(--binding); margin-top: 1cqw; }
-.sd-pg .fn { border-top: 0.4cqw solid #c9cec9; width: 34%; margin-top: auto; }
-.sd-cvm { position: absolute; inset: 0; display: grid; grid-template-columns: 36% 1fr; }
-.sd-cvm .l { background: #1f3d35; padding: 10cqw 5cqw; display: flex; flex-direction: column; gap: 2.2cqw; }
-.sd-cvm .l .av { width: 15cqw; height: 15cqw; border-radius: 50%; background: #bcd0c8; margin-bottom: 2cqw; }
-.sd-cvm .l i { display: block; height: 1.4cqw; border-radius: 1cqw; background: rgba(255, 255, 255, 0.28); }
-.sd-cvm .r { position: relative; }
-.sd-cvm .r .sd-pg { padding: 10cqw 7cqw; gap: 2.4cqw; }
 
-/* ---- studio ---- */
+/* ---- the slide on the canvas of the slide editor ---- */
 .sd-sheet { container-type: inline-size; }
-.sd-film::-webkit-scrollbar { height: 8px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .sd-rail, .sd-stack > *, .sd-md-th > *, .sd-dots i { transition: none; }
-  .sd-dots i.on b { animation: none; transform: scaleX(1); }
-}

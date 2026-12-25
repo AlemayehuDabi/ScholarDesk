@@ -1,20 +1,13 @@
 {
   "hub": {
     "title": "O que você vai criar?",
-    "subtitle": "O ScholarDesk escreve dois tipos de trabalho. Escolha um, descreva-o, escolha um modelo e edite o resultado.",
-    "carousel": "Tipos de trabalho",
-    "slideLabel": "{{name}}, {{n}} de {{total}}",
-    "templatesCount": "{{count}} modelos",
     "savedHere": "Salvos neste computador",
-    "noDocs": "Nada ainda. Escolha Apresentação ou Documento para começar.",
-    "edited": "{{kind}}, editado em {{date}}",
-    "more": "Mais ações para {{title}}",
     "presentation": {
-      "body": "Slides para uma aula, uma palestra ou um pitch, com gráficos, anotações do apresentador e um tema que você pode trocar a qualquer momento.",
+      "body": "Slides para uma aula, uma palestra ou um pitch.",
       "cta": "Nova apresentação"
     },
     "document": {
-      "body": "Relatórios, redações, currículos, cartas e mais, com títulos, tabelas, gráficos e citações dos seus próprios arquivos.",
+      "body": "Relatórios, redações, currículos, cartas e notas.",
       "cta": "Novo documento"
     },
     "sample": {
@@ -22,22 +15,25 @@
       "how1": "A luz é absorvida",
       "how2": "A água é quebrada",
       "how3": "O açúcar é produzido",
-      "numberTitle": "Um número para lembrar",
-      "numberCap": "Alunos que lembraram mais após um exemplo resolvido",
       "pitchTitle": "Quiosques solares para cidades rurais",
       "pitchSub": "Pitch, março de 2027",
       "lessonTitle": "Fotossíntese",
       "lessonSub": "Biologia 101, semana 3",
       "reportTitle": "Qualidade da água do rio"
-    }
+    },
+    "yours": "Seus trabalhos",
+    "none": "Você ainda não criou nada",
+    "noneHelp": "O que você criar aparece aqui, do mais recente ao mais antigo. Tudo fica salvo neste computador.",
+    "loading": "Carregando seus trabalhos",
+    "deleteTitle": "Excluir “{{title}}”?",
+    "deleteBody": "Será excluído deste computador junto com o histórico. Esta ação não pode ser desfeita.",
+    "deleteFailed": "“{{title}}” não foi excluído."
   },
   "studio": {
     "back": "Criar",
-    "panel": "Assistente e design",
     "assistant": "Assistente",
     "outline": "Estrutura",
     "design": "Design",
-    "template": "Modelo",
     "privacy": "Escrito neste computador. Seus documentos nunca saem dele.",
     "untitledDeck": "Apresentação sem título",
     "untitledDoc": "Documento sem título",
@@ -45,21 +41,11 @@
     "helloDeck": "Sobre o que é sua apresentação?",
     "helloDoc": "O que você precisa escrever?",
     "helloBody": "Descreva em uma frase. Você pode escolher um modelo, adicionar seus documentos como fontes e mudar tudo depois.",
-    "startBlank": "Ou comece em branco e escreva você mesmo",
-    "startWith": "Comece com um modelo",
-    "seeAll": "Ver todos",
     "words": "Cerca de {{count}} palavras",
     "remove": "Remover",
-    "noOutline": "Ainda sem estrutura",
-    "noOutlineDoc": "Descreva o que você precisa na aba Assistente e as seções aparecem aqui.",
     "canvas": "Tela",
     "slideStrip": "Slides",
-    "emptyDoc": "Suas páginas aparecem aqui",
-    "emptyDocBody": "Escolha um modelo à esquerda ou apenas descreva o que você precisa.",
-    "describeOnLeft": "Descreva o assunto à esquerda.",
     "describeDeck": "Descreva sua ideia",
-    "describeDoc": "Descreva o que você precisa, por exemplo “um relatório de laboratório sobre atividade enzimática”",
-    "working": "Trabalhando nisso",
     "outlineReady": "Sua estrutura tem {{count}} slides",
     "outlineReadyBody": "Renomeie, reordene ou remova slides e depois escreva-os.",
     "reviewOutline": "Revisar a estrutura",
@@ -92,7 +78,6 @@
     "custom": "Documento"
   },
   "gallery": {
-    "blank": "Em branco",
     "describe": "Descreva o que você quer",
     "sources": "Usar meus documentos como fontes",
     "noSources": "Ainda não há documentos na sua Biblioteca.",
@@ -100,11 +85,7 @@
     "targetWords": "Extensão (palavras)",
     "tone": "Tom",
     "level": "Nível de leitura",
-    "create": "Criar o esboço",
-    "yourDocs": "Seus documentos",
     "open": "Abrir",
-    "confirmDelete": "Excluir “{{title}}”? Esta ação não pode ser desfeita.",
-    "delete": "Excluir",
     "sourcesHelp": "Fatos e citações vêm somente destes arquivos.",
     "collections": {
       "core": "Essenciais",
@@ -239,17 +220,14 @@
   "editor": {
     "placeholder": "Escreva aqui ou digite / para blocos…",
     "label": "Documento",
-    "saved": "Todas as alterações salvas",
     "saving": "Salvando…",
     "saveError": "Não foi possível salvar",
     "conflict": "Este documento foi alterado em outro lugar. Recarregue para continuar.",
     "reload": "Recarregar",
     "undo": "Desfazer",
     "redo": "Refazer",
-    "history": "Histórico",
     "words": "{{count}} palavras",
     "title": "Título",
-    "back": "Voltar aos documentos",
     "notes": "Notas do apresentador",
     "notesPlaceholder": "O que você vai dizer neste slide?",
     "layout": "Layout",
@@ -269,16 +247,27 @@
     "dataPreview": "O slide vai ficar assim.",
     "dataPreviewEmpty": "Seus dados aparecem aqui no slide.",
     "dataInsertTable": "Inserir tabela",
-    "dataInsertChart": "Inserir gráfico"
+    "dataInsertChart": "Inserir gráfico",
+    "wordsOf": "{{done}} de {{target}} palavras",
+    "pageTitle": "Título na página",
+    "notOpened": "Não foi possível abrir este documento.",
+    "opening": "Abrindo o documento…",
+    "page": "Página",
+    "section": "Seção {{n}}",
+    "sectionOf": "Seção {{n}} de {{total}}",
+    "settingsHint": "Estas configurações orientam como a IA escreve. O texto que já existe não muda.",
+    "words_zero": "{{count}} palavra",
+    "words_one": "{{count}} palavra",
+    "words_two": "{{count}} palavras",
+    "words_few": "{{count}} palavras",
+    "words_many": "{{count}} palavras",
+    "words_other": "{{count}} palavras"
   },
   "outline": {
     "title": "Esboço",
-    "hint": "Confira o plano. Reordene, renomeie ou remova partes e depois escreva o documento.",
     "write": "Escrever o documento",
-    "writeSection": "Escrever esta seção",
     "writing": "Escrevendo…",
     "stop": "Parar",
-    "empty": "Ainda não há seções. Descreva o que você quer ou adicione uma.",
     "add": "Adicionar seção",
     "addSlide": "Adicionar slide",
     "sectionTitle": "Título da seção",
@@ -300,7 +289,19 @@
     "open": "Abrir o slide {{n}} para escrevê-lo você mesmo",
     "moveSlide": "Mover o slide {{n}}",
     "moveHint": "Arraste para mover, clique para mais",
-    "addAfter": "Adicionar um slide abaixo"
+    "addAfter": "Adicionar um slide abaixo",
+    "plan": "Planejar as seções",
+    "planHint": "Dê um título a cada seção e diga o que ela deve abordar. Depois peça para escrevê-la ou escreva você mesmo.",
+    "byHand": "Escrever você mesmo",
+    "none": "Ainda não há seções. Adicione a primeira.",
+    "noModel": "Escolha um modelo para escrever o documento. Você também pode escrevê-lo sem modelo.",
+    "noSources": "Sem fontes, o texto parte do que o modelo sabe.",
+    "needSectionTitle": "Primeiro dê um título a esta seção.",
+    "moveSection": "Mover a seção {{n}}",
+    "addBelow": "Adicionar uma seção abaixo",
+    "levelN": "Nível {{n}}",
+    "unwritten": "Seções ainda não escritas: {{count}}",
+    "stopped": "Interrompido. O esboço não foi concluído."
   },
   "layouts": {
     "title": "Título",
@@ -324,26 +325,16 @@
   },
   "history": {
     "title": "Histórico",
-    "current": "Atual",
     "restore": "Restaurar",
-    "versionLabel": "Versão {{n}}",
     "author": {
-      "user": "Você",
-      "ai_outline": "Esboço da IA",
-      "ai_write": "Escrita da IA",
-      "ai_refine": "Edição da IA",
-      "ai_proofread": "Revisão da IA"
+      "user": "Você"
     },
     "kind": {
-      "create": "Criado",
-      "edit": "Editado",
       "undo": "Desfeito",
       "redo": "Refeito",
       "revert": "Restaurado",
       "merge": "Mesclado"
     },
-    "restored": "Versão {{n}} restaurada",
-    "empty": "Ainda não há histórico.",
     "failed": "Não foi possível carregar o histórico.",
     "loading": "Carregando o histórico…",
     "now": "Agora",
@@ -384,15 +375,33 @@
       "picture": "Imagem adicionada ao slide {{n}}",
       "pictureMany": "Slides com imagem nova: {{count}}"
     },
-    "noSlides": "Ainda não havia slides."
+    "noSlides": "Ainda não havia slides.",
+    "doc": {
+      "created": "Documento criado",
+      "renamed": "Documento renomeado",
+      "written": "Seções escritas: {{count}}",
+      "rewritten": "Seção {{n}} reescrita",
+      "rewrittenMany": "Seções reescritas: {{count}}",
+      "edited": "Seção {{n}} editada",
+      "editedMany": "Seções editadas: {{count}}",
+      "added": "Seção {{n}} adicionada",
+      "addedMany": "Seções adicionadas: {{count}}",
+      "removed": "Seção excluída: {{name}}",
+      "removedMany": "Seções excluídas: {{count}}",
+      "moved": "Seção movida para a posição {{n}}",
+      "movedMany": "Seções movidas: {{count}}",
+      "chart": "Gráfico adicionado à seção {{n}}",
+      "chartMany": "Seções com gráfico novo: {{count}}",
+      "table": "Tabela adicionada à seção {{n}}",
+      "tableMany": "Seções com tabela nova: {{count}}",
+      "picture": "Imagem adicionada à seção {{n}}",
+      "pictureMany": "Seções com imagem nova: {{count}}"
+    },
+    "opening": "Abrindo a versão…"
   },
   "block": {
     "headerCell": "Cabeçalho {{n}}",
     "cell": "Linha {{row}}, coluna {{col}}",
-    "addRow": "Adicionar linha",
-    "addColumn": "Adicionar coluna",
-    "removeRow": "Remover a última linha",
-    "column": "Coluna",
     "caption": "Legenda",
     "chartType": "Tipo de gráfico",
     "chart_bar": "Barras",
@@ -400,17 +409,16 @@
     "chart_pie": "Pizza",
     "chart_scatter": "Dispersão",
     "chartTitle": "Título do gráfico",
-    "chartData": "Dados (a primeira coluna é o rótulo)",
     "equation": "Equação",
     "diagram": "Diagrama (Mermaid)",
     "diagramError": "Este diagrama tem um erro.",
     "diagramRendering": "Desenhando o diagrama…",
     "image": "Imagem",
-    "alt": "Descrição",
     "pageBreak": "Quebra de página",
     "chooseImage": "Escolher uma imagem",
     "replaceImage": "Substituir imagem",
-    "uploading": "Adicionando…"
+    "uploading": "Adicionando…",
+    "diagramPrinted": "Arquivos Word e PDF mostram este texto no lugar do desenho."
   },
   "slash": {
     "title": "Inserir bloco",
@@ -431,7 +439,8 @@
     "picture": "Imagem",
     "group": {
       "text": "Texto",
-      "insert": "Adicionar ao slide"
+      "insert": "Adicionar ao slide",
+      "page": "Adicionar à página"
     }
   },
   "export": {
@@ -519,7 +528,6 @@
       "harvard": "Autor–data · geral"
     },
     "new": "Novo",
-    "themesCount": "{{count}} temas",
     "themeNote": "Trocar o tema é instantâneo e nunca reescreve seu texto.",
     "privacy": "Criado neste computador. Nada é enviado.",
     "suggested": "Sugerido",
@@ -567,10 +575,11 @@
       "callout": "Destaque",
       "equation": "Equação",
       "diagram": "Diagrama",
-      "image": "Imagem"
+      "image": "Imagem",
+      "page_break": "Quebra de página"
     },
     "splitInto": "vira {{count}} blocos",
-    "droppedCitations": "Esta alteração remove {{count}} citação(ões).",
+    "droppedCitations": "Citações que esta alteração remove: {{count}}",
     "snippetFallback": "Sua seleção atravessa formatações, então o parágrafo inteiro foi reescrito.",
     "skipped": "Não alterado",
     "skipReason": {
@@ -612,26 +621,31 @@
     "drift": "Esta reescrita pode ter se afastado do sentido original. Confira com atenção.",
     "tryBranch": "Testar em uma ramificação",
     "branchSaved": "Salvo na ramificação “{{name}}”. Compare no Histórico e depois mescle ou exclua.",
-    "smallModel": "Sempre leia as alterações. Modelos pequenos podem perder detalhes; modelos maiores (4B ou mais) reescrevem com mais confiabilidade."
+    "smallModel": "Sempre leia as alterações. Modelos pequenos podem perder detalhes; modelos maiores (4B ou mais) reescrevem com mais confiabilidade.",
+    "applyControls": "Reescrever assim",
+    "targetSection": "Toda a seção “{{section}}”",
+    "targetPart": "{{part}} em “{{section}}”",
+    "targetParts": "{{count}} partes de “{{section}}”",
+    "wholeDocument": "Em todo o documento",
+    "acceptSome": "Aceitar escolhidas ({{count}})",
+    "noModel": "Escolha um modelo para alterar o texto com IA. Você pode escrever e editar sem ele."
   },
   "proofread": {
-    "title": "Revisão",
-    "hint": "Encontre problemas de ortografia, gramática, clareza e repetição. Você aceita ou rejeita cada sugestão.",
     "run": "Verificar o documento",
     "running": "Verificando o texto…",
     "none": "Nenhum problema encontrado.",
-    "found": "{{count}} sugestão(ões)",
     "truncated": "Somente a primeira parte do documento foi verificada.",
     "failedParts": "{{count}} parte(s) não puderam ser verificadas.",
     "skipped": "{{count}} sugestão(ões) não correspondiam mais ao texto e foram ignoradas.",
-    "accept": "Aceitar a alteração de “{{original}}”",
-    "apply": "Aplicar {{count}} selecionadas",
     "kind": {
       "spelling": "Ortografia",
       "grammar": "Gramática",
       "clarity": "Clareza",
       "repetition": "Repetição"
-    }
+    },
+    "stale": "O texto mudou desde a verificação.",
+    "failed": "Não foi possível verificar o texto: {{error}}",
+    "show": "Mostrar “{{text}}” na página"
   },
   "compare": {
     "button": "Comparar",
@@ -659,14 +673,19 @@
     "slides": "Slides diferentes",
     "text": "Texto",
     "sameBody": "Escolha outra versão para comparar.",
-    "loading": "Comparando…"
+    "loading": "Comparando…",
+    "sections": "Seções diferentes: {{count}}",
+    "noSections": "O texto é o mesmo.",
+    "differing": "Seções diferentes",
+    "document": "Título e configurações",
+    "movedFrom": "Movida da posição {{from}} para a {{to}}.",
+    "sameWords": "As palavras são as mesmas. Mudou a formatação, uma citação ou uma imagem."
   },
   "branches": {
     "title": "Ramificações",
     "compare": "Comparar com {{name}}",
     "merge": "Mesclar {{name}} ao documento",
     "mergeShort": "Mesclar",
-    "drop": "Excluir a ramificação {{name}}",
     "dropShort": "Excluir",
     "help": "Uma ramificação é uma cópia de teste. O original continua como está até você mesclar."
   },
@@ -677,7 +696,7 @@
   },
   "assistant": {
     "writingSlide": "Escrevendo o slide {{n}} de {{total}} · {{title}}",
-    "writingSection": "Escrevendo a seção {{n}} de {{total}} · {{title}}",
+    "writingSection": "Escrevendo a seção {{n}} de {{total}}: {{title}}",
     "stepsDone": "{{first}} e mais {{count}}",
     "seconds": "{{count}} s",
     "doneIn": "Pronto em {{count}} s",
@@ -824,7 +843,8 @@
     "errors": "Ortografia e gramática",
     "ideas": "Ideias de redação",
     "stale": "Os slides mudaram desde a verificação.",
-    "checkAgain": "Verificar de novo"
+    "checkAgain": "Verificar de novo",
+    "decide": "Aceite ou descarte a sugestão para continuar escrevendo."
   },
   "setup": {
     "placeholder": "O tema, para quem é e tudo o que precisa incluir",
@@ -844,7 +864,14 @@
     "previewFailed": "Não foi possível mostrar a prévia. Você pode começar sem ela.",
     "looksFailed": "Não foi possível carregar os modelos e temas. Você pode começar sem eles.",
     "noModel": "Escolha um modelo de IA para planejar a estrutura. Você pode começar em branco sem ele.",
-    "failed": "Não foi possível criar a apresentação."
+    "failed": "Não foi possível criar a apresentação.",
+    "placeholderDoc": "Sobre o que é, quem vai ler e tudo o que precisa incluir",
+    "length": "Extensão",
+    "exampleDoc": "Documento de exemplo",
+    "seeAllPages": "Ver todas as páginas",
+    "previewPages": "Pré-visualizar as páginas",
+    "failedDoc": "Não foi possível criar o documento.",
+    "page": "Página {{n}}"
   },
   "sources": {
     "add": "Adicionar fontes",

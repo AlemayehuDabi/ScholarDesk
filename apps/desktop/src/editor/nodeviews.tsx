@@ -1,156 +1,191 @@
-import { Select } from "@/components/Select";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
-import { useEffect, useRef, useState } from "react";
+import { ImagePlus, Trash2 } from "lucide-react";
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ImagePlus } from "lucide-react";
+import { ToolButton } from "@/components/tools";
+import { changeTable, type TableChange } from "@/features/create/slides/fields";
+import { Bar, ChartTools, PICTURE_TYPES, PictureTools, TableTools } from "@/features/create/slides/SlideTools";
 import { uploadAsset, useAssetUrl, useDocumentId } from "@/lib/assets";
-import { cn } from "@/lib/cn";
-import type { ChartSpec } from "@/lib/document";
-import { ChartPreview, chartToCsv, csvToChart } from "./charts";
+import type { Block, ChartSpec } from "@/lib/document";
+import { ChartFigure } from "./charts";
+import { usePaper } from "./context";
+import { Words } from "./Words";
 
-const field = "rounded-md border border-border-strong bg-surface px-2 py-1 font-sans text-sm";
+/* Tables, charts, pictures, equations, diagrams and page breaks on the page. Each stands there as it is printed and is
+   edited in its place; its tools appear right above it once it is chosen. Controls are div, span and button only: the
+   export's own rules reach every other element on the paper. */
 
-export function TableView({ node, updateAttributes, editor }: NodeViewProps) {
+/** A block is in use while it is chosen, while the keyboard is in it, or in a menu that one of its tools opened. */
+function useChosen({ selected, editor, getPos, node, deleteNode }: NodeViewProps) {
+  const { editable } = usePaper();
+  const box = useRef<HTMLDivElement>(null), [inside, setInside] = useState(false);
+  useEffect(() => {
+    if (!inside) return;
+    const away = (e: Event) => { const el = e.target as Element; if (!box.current?.contains(el) && !el.closest?.("[role=menu], [data-radix-popper-content-wrapper]")) setInside(false); };
+    for (const what of ["focusin", "pointerdown"]) document.addEventListener(what, away, true);
+    return () => { for (const what of ["focusin", "pointerdown"]) document.removeEventListener(what, away, true); };
+  }, [inside]);
+  return {
+    on: editable && (selected || inside), editable,
+    /** Delete it, and go on in the text around it. */
+    remove: () => { const at = getPos(); deleteNode(); editor.commands.focus(at); },
+    frame: {
+      ref: box, onFocus: () => { setInside(true); if (!selected && editable) editor.commands.setNodeSelection(getPos()); }, // the caret of the document is here now
+      onKeyDown: (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) { e.preventDefault(); setInside(false); editor.commands.focus(getPos() + node.nodeSize); } },
+    },
+  };
+}
+
+/** The tools of a block stand above it, and stay in view while a long block is scrolled. They read the way the app does,
+ *  not the way the document does. */
+const Tools = ({ children }: { children: ReactNode }) => <div data-tools dir={document.documentElement.dir || undefined} className="sd-tools"><div className="sd-rise">{children}</div></div>;
+const Remove = ({ label, onClick }: { label: string; onClick: () => void }) => { const { t } = useTranslation("create"); return <Tools><Bar label={label}><ToolButton icon={Trash2} label={t("outline.remove")} keys="Delete" showLabel onClick={onClick} /></Bar></Tools>; };
+
+/** The words under a figure or above a table. Their line is there when they are, and while the block is chosen. */
+function Caption({ of: { node, editor, updateAttributes }, on, editable, before }: { of: NodeViewProps; on: boolean; editable: boolean; before?: string }) {
   const { t } = useTranslation("create");
-  const header: string[] = node.attrs.header ?? [];
-  const rows: string[][] = node.attrs.rows ?? [];
-  const set = (h: string[], r: string[][]) => updateAttributes({ header: h, rows: r });
-  const editable = editor.isEditable;
+  const value = String(node.attrs.caption ?? "");
+  if (!value && !on) return null;
+  return <span className="sd-caption">{value && before && <span>{before.trim()}</span>}<Words editor={editor} label={t("block.caption")} hint={t("block.caption")} value={value} disabled={!editable} onChange={(v) => updateAttributes({ caption: v || null })} /></span>;
+}
+
+type TableBlock = Extract<Block, { type: "table" }>;
+export function TableView(props: NodeViewProps) {
+  const { node, updateAttributes, editor } = props;
+  const { t } = useTranslation("create"), { tableWord } = usePaper(), { on, editable, frame, remove } = useChosen(props);
+  const header = (node.attrs.header ?? []) as string[], rows = (node.attrs.rows ?? []) as string[][];
+  const wide = Math.max(1, header.length, ...rows.map((r) => r.length)), columns = Array.from({ length: wide }, (_, j) => j);
+  const [at, setAt] = useState({ row: 0, col: 0 });
+  const go = (row: number, col: number) => requestAnimationFrame(() => frame.ref.current?.querySelector<HTMLElement>(`[data-cell="${row}.${col}"]`)?.focus());
+  const set = (row: number, col: number, v: string) => {
+    const change = (r: string[]) => columns.map((j) => (j === col ? v : r[j] ?? ""));
+    updateAttributes(row < 0 ? { header: change(header) } : { rows: rows.map((r, i) => (i === row ? change(r) : r)) });
+  };
+  const change = (what: TableChange) => {
+    const { table, row, col } = changeTable({ id: "", type: "table", caption: null, header, rows } satisfies TableBlock, at, what);
+    updateAttributes({ header: table.header, rows: table.rows });
+    setAt({ row, col });
+    go(row, col);
+  };
+  const cell = (value: string, row: number, col: number) => (
+    <Words editor={editor} data-cell={`${row}.${col}`} disabled={!editable} value={value} onChange={(v) => set(row, col, v)} onEnter={() => { if (row + 1 < rows.length) go(row + 1, col); }}
+      label={row < 0 ? t("block.headerCell", { n: col + 1 }) : t("block.cell", { row: row + 1, col: col + 1 })} hint={row < 0 ? t("block.headerCell", { n: col + 1 }) : ""} />
+  );
   return (
-    <NodeViewWrapper className="my-4 rounded-lg border border-border bg-surface p-2 font-sans" data-block="table">
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-sm">
-          <thead><tr>{header.map((h, j) => (
-            <th key={j} className="border border-border bg-surface-2 p-0 text-start">
-              <input aria-label={t("block.headerCell", { n: j + 1 })} disabled={!editable} value={h} onChange={(e) => set(header.map((x, k) => (k === j ? e.target.value : x)), rows)} className="w-full bg-transparent px-2 py-1 font-semibold" />
-            </th>))}</tr></thead>
-          <tbody>{rows.map((r, i) => (
-            <tr key={i}>{header.map((_, j) => (
-              <td key={j} className="border border-border p-0">
-                <input aria-label={t("block.cell", { row: i + 1, col: j + 1 })} disabled={!editable} value={r[j] ?? ""} onChange={(e) => set(header, rows.map((rr, k) => (k === i ? header.map((__, c) => (c === j ? e.target.value : (rr[c] ?? ""))) : rr)))} className="w-full bg-transparent px-2 py-1" />
-              </td>))}</tr>))}</tbody>
+    <NodeViewWrapper {...frame} className="sd-block" data-block="table" data-on={on || undefined}
+      onFocus={(e: FocusEvent<HTMLElement>) => { frame.onFocus(); const [row, col] = (e.target.dataset.cell ?? "").split("."); if (col) setAt({ row: Number(row), col: Number(col) }); }}>
+      {on && <Tools><TableTools rows={rows.length} columns={wide} header={at.row < 0} onChange={change} onDelete={remove} /></Tools>}
+      <div data-scroll-x className="sd-table">
+        <table>
+          {(on || node.attrs.caption) && <caption><Caption of={props} on={on} editable={editable} before={tableWord} /></caption>}
+          <thead><tr>{columns.map((j) => <th key={j} scope="col">{cell(header[j] ?? "", -1, j)}</th>)}</tr></thead>
+          <tbody>{rows.map((r, i) => <tr key={i}>{columns.map((j) => <td key={j}>{cell(r[j] ?? "", i, j)}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      {editable && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-          <button type="button" className="underline" onClick={() => set(header, [...rows, header.map(() => "")])}>{t("block.addRow")}</button>
-          <button type="button" className="underline" onClick={() => set([...header, `${t("block.column")} ${header.length + 1}`], rows.map((r) => [...r, ""]))}>{t("block.addColumn")}</button>
-          {rows.length > 1 && <button type="button" className="underline" onClick={() => set(header, rows.slice(0, -1))}>{t("block.removeRow")}</button>}
-          <input aria-label={t("block.caption")} placeholder={t("block.caption")} value={node.attrs.caption ?? ""} onChange={(e) => updateAttributes({ caption: e.target.value || null })} className={cn(field, "ms-auto w-48")} />
-        </div>
-      )}
     </NodeViewWrapper>
   );
 }
 
-export function ChartView({ node, updateAttributes, editor }: NodeViewProps) {
-  const { t } = useTranslation("create");
-  const chart = node.attrs.chart as ChartSpec;
-  const [csv, setCsv] = useState(() => chartToCsv(chart));
-  const lastChart = useRef(chart);
-  useEffect(() => { if (lastChart.current !== chart && JSON.stringify(lastChart.current) !== JSON.stringify(chart)) setCsv(chartToCsv(chart)); lastChart.current = chart; }, [chart]);
-  const editable = editor.isEditable;
+export function ChartView(props: NodeViewProps) {
+  const { node, updateAttributes } = props;
+  const { t } = useTranslation("create"), paper = usePaper(), { on, editable, frame, remove } = useChosen(props);
+  const chart = node.attrs.chart as ChartSpec, id = String(node.attrs.blockId ?? ""), open = paper.chart === id, use = editable && (on || open);
   return (
-    <NodeViewWrapper className="my-4 rounded-lg border border-border bg-surface p-3 font-sans" data-block="chart">
-      <div className="flex flex-wrap gap-4">
-        <div className="text-text"><ChartPreview chart={chart} /></div>
-        {editable && (
-          <div className="min-w-48 flex-1 space-y-2">
-            <label className="block text-xs"><span className="mb-0.5 block text-muted">{t("block.chartType")}</span>
-              <Select
-                size="sm" className="w-full" value={chart.type as string} onChange={(type) => updateAttributes({ chart: { ...chart, type } })}
-                options={(["bar", "line", "pie", "scatter"] as const).map((x) => ({ value: x as string, label: t(`block.chart_${x}`) }))}
-              />
-            </label>
-            <input aria-label={t("block.chartTitle")} placeholder={t("block.chartTitle")} value={chart.title ?? ""} onChange={(e) => updateAttributes({ chart: { ...chart, title: e.target.value || null } })} className={cn(field, "w-full")} />
-            <label className="block text-xs"><span className="mb-0.5 block text-muted">{t("block.chartData")}</span>
-              <textarea aria-label={t("block.chartData")} rows={4} value={csv} onChange={(e) => { setCsv(e.target.value); updateAttributes({ chart: csvToChart(e.target.value, chart) }); }} className={cn(field, "w-full font-mono text-xs")} />
-            </label>
-          </div>
-        )}
-      </div>
+    <NodeViewWrapper {...frame} className="sd-block" data-block="chart" data-on={use || undefined}>
+      {use && <Tools><ChartTools chart={chart} dataOpen={open} onType={(type) => updateAttributes({ chart: { ...chart, type } })} onData={() => paper.onChart(open ? null : id)} onDelete={() => { if (open) paper.onChart(null); remove(); }} /></Tools>}
+      <figure>
+        <ChartFigure chart={chart} colours={paper.colours} label={String(node.attrs.caption || chart.title || t("slash.chart"))} />
+        {(use || node.attrs.caption) && <figcaption><Caption of={props} on={use} editable={editable} /></figcaption>}
+      </figure>
     </NodeViewWrapper>
   );
 }
 
-export function EquationView({ node, updateAttributes, editor }: NodeViewProps) {
-  const { t } = useTranslation("create");
+export function EquationView(props: NodeViewProps) {
+  const { node, updateAttributes, editor } = props;
+  const { t } = useTranslation("create"), { on, editable, frame, remove } = useChosen(props);
   return (
-    <NodeViewWrapper className="my-4 rounded-lg border border-border bg-surface p-3" data-block="equation">
-      <pre className="mb-2 overflow-x-auto text-center font-serif text-lg" dir="ltr" aria-label={t("block.equation")}>{node.attrs.latex}</pre>
-      {editor.isEditable && <input aria-label="LaTeX" dir="ltr" value={node.attrs.latex ?? ""} onChange={(e) => updateAttributes({ latex: e.target.value })} className={cn(field, "w-full font-mono")} />}
+    <NodeViewWrapper {...frame} className="sd-block" data-block="equation" data-on={on || undefined}>
+      {on && <Remove label={t("block.equation")} onClick={remove} />}
+      <pre className="equation"><Words code editor={editor} label={t("block.equation")} hint="E = mc^2" value={String(node.attrs.latex ?? "")} disabled={!editable} onChange={(latex) => updateAttributes({ latex })} /></pre>
     </NodeViewWrapper>
   );
 }
 
-export function DiagramView({ node, updateAttributes, editor }: NodeViewProps) {
-  const { t } = useTranslation("create");
-  const [svg, setSvg] = useState<string | null>(null);
-  const [error, setError] = useState(false);
+export function DiagramView(props: NodeViewProps) {
+  const { node, updateAttributes, editor } = props;
+  const { t } = useTranslation("create"), { dark } = usePaper(), { on, editable, frame, remove } = useChosen(props);
+  const code = String(node.attrs.mermaid ?? "");
+  const [svg, setSvg] = useState<string | null>(null), [bad, setBad] = useState(false);
+  const drawn = useRef(false);
   useEffect(() => {
-    let cancelled = false;
-    const id = setTimeout(() => {
-      void (async () => {
-        try {
-          const mermaid = (await import("mermaid")).default;
-          mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
-          const { svg: out } = await mermaid.render(`m${Math.random().toString(36).slice(2)}`, String(node.attrs.mermaid ?? ""));
-          if (!cancelled) { setSvg(out); setError(false); }
-        } catch { if (!cancelled) setError(true); }
-      })();
-    }, 400);
-    return () => { cancelled = true; clearTimeout(id); };
-  }, [node.attrs.mermaid]);
+    let here = true;
+    const id = setTimeout(() => void (async () => {
+      try {
+        const mermaid = (await import("mermaid")).default;
+        // labels as SVG text: HTML labels are measured outside the page and set inside it, where the paper's rules cut them off
+        mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark ? "dark" : "neutral", suppressErrorRendering: true, htmlLabels: false, flowchart: { htmlLabels: false } });
+        const { svg: out } = await mermaid.render(`m${Math.random().toString(36).slice(2)}`, code);
+        if (here) { drawn.current = true; setSvg(out); setBad(false); }
+      } catch { if (here) setBad(true); }
+    })(), drawn.current ? 400 : 0); // the drawing follows a pause in the typing
+    return () => { here = false; clearTimeout(id); };
+  }, [code, dark]);
+  const edit = on || (editable && bad);
   return (
-    <NodeViewWrapper className="my-4 rounded-lg border border-border bg-surface p-3 font-sans" data-block="diagram">
-      {svg && !error ? <div className="overflow-x-auto" dangerouslySetInnerHTML={{ __html: svg }} /> : <p className="text-xs text-muted">{error ? t("block.diagramError") : t("block.diagramRendering")}</p>}
-      {editor.isEditable && <textarea aria-label={t("block.diagram")} rows={4} dir="ltr" value={node.attrs.mermaid ?? ""} onChange={(e) => updateAttributes({ mermaid: e.target.value })} className={cn(field, "mt-2 w-full font-mono text-xs")} />}
+    <NodeViewWrapper {...frame} className="sd-block" data-block="diagram" data-on={on || undefined}>
+      {on && <Remove label={t("slash.diagram")} onClick={remove} />}
+      <figure>
+        {svg && !bad ? <div role="img" aria-label={String(node.attrs.caption || t("slash.diagram"))} className="sd-diagram" dangerouslySetInnerHTML={{ __html: svg }} />
+          : <div role="status" className="sd-note">{t(bad ? "block.diagramError" : "block.diagramRendering")}</div>}
+        {edit && <pre className="mermaid"><Words code editor={editor} label={t("block.diagram")} value={code} onChange={(mermaid) => updateAttributes({ mermaid })} /></pre>}
+        {edit && <div className="sd-note">{t("block.diagramPrinted")}</div>}
+        {(on || node.attrs.caption) && <figcaption><Caption of={props} on={on} editable={editable} /></figcaption>}
+      </figure>
     </NodeViewWrapper>
   );
 }
 
-export function ImageView({ node, updateAttributes, editor }: NodeViewProps) {
-  const { t } = useTranslation("create");
-  const docId = useDocumentId();
-  const assetId: string = node.attrs.assetId ?? "";
-  const url = useAssetUrl(docId, assetId);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const pick = async (file: File | undefined) => {
-    if (!file || !docId) return;
-    setBusy(true); setError(null);
+type Picture = Extract<Block, { type: "image" }>;
+export function ImageView(props: NodeViewProps) {
+  const { node, updateAttributes } = props;
+  const { t } = useTranslation("create"), docId = useDocumentId(), paper = usePaper(), { on, editable, frame, remove } = useChosen(props);
+  const picture: Picture = { id: "", type: "image", assetId: String(node.attrs.assetId ?? ""), alt: String(node.attrs.alt ?? ""), caption: (node.attrs.caption as string | null) ?? null };
+  const url = useAssetUrl(docId, picture.assetId), file = useRef<HTMLInputElement>(null), [busy, setBusy] = useState(false);
+  const pick = async (f: File | undefined) => {
+    if (!f || !docId) return;
+    setBusy(true); paper.onProblem(null);
     try {
-      const a = await uploadAsset(docId, file);
-      updateAttributes({ assetId: a.id, alt: node.attrs.alt || file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setBusy(false);
-    }
+      const a = await uploadAsset(docId, f);
+      updateAttributes({ assetId: a.id, alt: picture.alt || f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") });
+    } catch (e) { paper.onProblem(t("slide.pictureFailed", { error: e instanceof Error ? e.message : String(e) })); } finally { setBusy(false); }
   };
   return (
-    <NodeViewWrapper className={cn("my-3 rounded-lg p-3 text-sm", url ? "border border-border" : "border border-dashed border-border")} data-block="image">
-      {url
-        ? <figure className="m-0"><img src={url} alt={node.attrs.alt ?? ""} className="mx-auto max-h-[420px] max-w-full rounded-md object-contain" />{node.attrs.caption && <figcaption className="mt-1.5 text-center text-xs text-muted" dir="auto">{node.attrs.caption}</figcaption>}</figure>
-        : <div className="mb-2 text-muted" dir="auto">{node.attrs.alt || t("block.image")}</div>}
-      {editor.isEditable && (
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {docId && (
-            <label className={cn("inline-flex cursor-pointer items-center gap-1.5 justify-self-start rounded-md border border-border-strong bg-surface px-2.5 py-1 text-sm hover:bg-surface-2 sm:col-span-2", busy && "pointer-events-none opacity-60")}>
-              <ImagePlus className="size-4" aria-hidden />{busy ? t("block.uploading") : t(assetId ? "block.replaceImage" : "block.chooseImage")}
-              <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" className="sr-only" disabled={busy} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
-            </label>
-          )}
-          <input aria-label={t("block.alt")} placeholder={t("block.alt")} value={node.attrs.alt ?? ""} onChange={(e) => updateAttributes({ alt: e.target.value })} className={field} />
-          <input aria-label={t("block.caption")} placeholder={t("block.caption")} value={node.attrs.caption ?? ""} onChange={(e) => updateAttributes({ caption: e.target.value || null })} className={field} />
-          {error && <p role="alert" className="text-xs text-danger sm:col-span-2">{error}</p>}
-        </div>
-      )}
+    <NodeViewWrapper {...frame} className="sd-block" data-block="image" data-on={on || undefined}>
+      {on && url && <Tools><PictureTools picture={picture} busy={busy} onReplace={() => file.current?.click()} onChange={(p) => updateAttributes(p)} onDelete={remove} /></Tools>}
+      {on && !url && <Remove label={t("block.image")} onClick={remove} />}
+      <figure>
+        {url ? <img src={url} alt={picture.alt} draggable={false} /> : (
+          <div className="sd-no-picture">
+            {picture.alt && <div dir="auto">{picture.alt}</div>}
+            {editable && docId ? <button type="button" disabled={busy} onClick={() => file.current?.click()} className="inline-flex h-tool items-center gap-2 rounded-control border border-border-strong bg-surface px-3 text-[0.8125rem] font-medium text-text hover:bg-fill disabled:opacity-60"><ImagePlus aria-hidden className="size-4" />{t(busy ? "block.uploading" : "block.chooseImage")}</button>
+              : !picture.alt && t("block.image")}
+          </div>
+        )}
+        {(on || picture.caption) && <figcaption><Caption of={props} on={on} editable={editable} /></figcaption>}
+      </figure>
+      <input ref={file} type="file" accept={PICTURE_TYPES} hidden aria-label={t(picture.assetId ? "block.replaceImage" : "block.chooseImage")} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
     </NodeViewWrapper>
   );
 }
 
-export function PageBreakView() {
-  const { t } = useTranslation("create");
-  return <NodeViewWrapper className="my-4 flex items-center gap-3 text-xs text-muted" data-block="page_break"><hr className="flex-1 border-dashed border-border" />{t("block.pageBreak")}<hr className="flex-1 border-dashed border-border" /></NodeViewWrapper>;
+/** The next page starts here: the desk shows between the two sheets. */
+export function PageBreakView(props: NodeViewProps) {
+  const { t } = useTranslation("create"), { on, frame, remove } = useChosen(props);
+  return (
+    <NodeViewWrapper {...frame} className="sd-block sd-page-break" data-block="page_break" data-on={on || undefined}>
+      {on && <Remove label={t("block.pageBreak")} onClick={remove} />}
+      <span>{t("block.pageBreak")}</span>
+    </NodeViewWrapper>
+  );
 }

@@ -1,5 +1,32 @@
 {
   "subtitle": "Ayarlar yalnızca bu bilgisayarda saklanır.",
   "appearance": "Görünüm",
-  "sections": "Ayar bölümleri"
+  "sections": "Ayar bölümleri",
+  "saving": "Kaydediliyor…",
+  "saved": "Kaydedildi",
+  "notSaved": "Bu değişiklik kaydedilmedi. {{error}}",
+  "systemHelp": "Bu bilgisayara uyar",
+  "textSizeHelp": "Aşağıdaki örnek kaydırıcıyı izler.",
+  "fontHelp": "Bu bilgisayarda böyle bir yazı tipi varsa ayırt etmesi daha kolay harfler.",
+  "sample": {
+    "label": "Örnek",
+    "title": "Bitkiler nasıl şeker üretir",
+    "text": "Yapraklar ışığı yakalar ve enerjisini depolar. Calvin döngüsünde bu enerji karbondioksiti şekere dönüştürür."
+  },
+  "languageHelp": "Menüler ve iletiler hemen değişir. Asistan da bu dilde yanıt verir ve yeni çalışmaları bu dilde yazar.",
+  "onlineIntro": "Makaleleri bulur, bilgilerini getirir ve ücretsiz PDF'leri indirir. ScholarDesk'teki diğer her şey internetsiz çalışır.",
+  "onlineUse": "Araştırma için interneti kullan",
+  "emailWrong": "Bu e-posta adresi eksik olduğu için kaydedilmedi.",
+  "downloads": "Modeller, bilgi paketleri ve güncellemeler, burada ne seçerseniz seçin, yalnızca siz istediğinizde indirilir.",
+  "updates": {
+    "title": "Güncellemeler",
+    "help": "ScholarDesk yeni sürümü yalnızca siz istediğinizde arar.",
+    "what": "Denetlemek için internet gerekir. Hiçbir şey kendiliğinden indirilmez veya yüklenmez.",
+    "check": "Güncellemeleri denetle",
+    "checking": "Denetleniyor…",
+    "latest": "En son sürümü kullanıyorsunuz.",
+    "new": "{{version}} sürümü mevcut.",
+    "open": "İndirme sayfasını aç"
+  },
+  "noAnswer": "Motor yanıt vermiyor. Tekrar deneyin veya ScholarDesk'i yeniden başlatın."
 }

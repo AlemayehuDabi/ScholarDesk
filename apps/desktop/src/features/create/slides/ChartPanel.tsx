@@ -74,7 +74,7 @@ export function ChartPanel({ block, disabled, onChange }: { block: ChartBlock; d
   };
   const pie = chart.type === "pie";
   return (
-    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pb-4 pt-1 text-[13px]">
+    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pb-4 pt-1 text-[0.8125rem]">
       <div>
         <div className="overflow-x-auto rounded-tool ring-1 ring-border-strong">
           <table ref={grid} aria-label={t("slide.chartData")} onKeyDown={keys} onPaste={paste} className="w-full border-collapse">
@@ -102,7 +102,7 @@ export function ChartPanel({ block, disabled, onChange }: { block: ChartBlock; d
           <ToolButton icon={Plus} label={t("slide.table.row")} showLabel disabled={disabled} onClick={addRow} />
           {!pie && <ToolButton icon={Plus} label={t("slide.table.column")} showLabel disabled={disabled} onClick={addColumn} />}
         </div>
-        <p className="mt-1 text-[12.5px] leading-[18px] text-muted">{t(pie && chart.series.length > 1 ? "slide.pieHint" : "slide.pasteHint")}</p>
+        <p className="mt-1 text-[0.78125rem] leading-[1.125rem] text-muted">{t(pie && chart.series.length > 1 ? "slide.pieHint" : "slide.pasteHint")}</p>
       </div>
       <label className="block"><span className="mb-1 block font-medium">{t("block.chartTitle")}</span>
         <input disabled={disabled} dir="auto" value={chart.title ?? ""} onChange={(e) => set({ title: e.target.value || null })} className="h-9 w-full rounded-tool border px-2.5" /></label>
@@ -112,7 +112,7 @@ export function ChartPanel({ block, disabled, onChange }: { block: ChartBlock; d
       ))}</div>}
       <label className="block"><span className="mb-1 block font-medium">{t("block.caption")}</span>
         <textarea rows={2} disabled={disabled} dir="auto" value={block.caption ?? ""} onChange={(e) => onChange({ ...block, caption: e.target.value || null })} className="w-full resize-none rounded-tool border px-2.5 py-1.5" />
-        <span className="mt-1 block text-[12.5px] leading-[18px] text-muted">{t("slide.captionHint")}</span></label>
+        <span className="mt-1 block text-[0.78125rem] leading-[1.125rem] text-muted">{t("slide.captionHint")}</span></label>
     </div>
   );
 }

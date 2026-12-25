@@ -1,0 +1,34 @@
+/* A page of a PDF on the desk. Until it is drawn it is blank paper of the right size, a shade darker than the drawing,
+   so nothing flashes and nothing jumps. */
+.sd-paper {
+  isolation: isolate;
+  border-radius: 2px;
+  background: #f8f7f3;
+  box-shadow: 0 0 0 1px rgb(24 33 30 / 7%), 0 1px 2px rgb(24 33 30 / 6%), 0 10px 28px -18px rgb(20 44 37 / 35%);
+}
+[data-theme="dark"] .sd-paper {
+  background: #aeb1aa;
+  box-shadow: 0 12px 32px -16px rgb(0 0 0 / 80%);
+}
+.sd-picture {
+  transition: opacity 0.14s ease-out;
+}
+.sd-picture canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The words over the drawing are only there to be selected: the selection shows, in brass, and the drawing stays the
+   only text on the page. (The rules of pdf.js are not in a layer, so these name one class more.) */
+.sd-pdf .textLayer ::selection {
+  color: transparent;
+  background: rgb(180 138 58 / 34%);
+}
+.sd-pdf .textLayer br::selection {
+  background: transparent;
+}
+/* The desk has the keyboard from the start, so that the keys scroll the document; a frame round the whole page would
+   say nothing then. When the keyboard comes back to it, the ring shows. */
+.sd-desk[data-quiet]:focus-visible {
+  outline: none;
+}

@@ -158,7 +158,11 @@ def import_file(ctx: AppContext, job: JobContext, src: Path) -> dict[str, Any]:
 
 
 def remove(ctx: AppContext, pack_id: str) -> None:
-    path = path_of(ctx, pack_id)
+    # A damaged file is listed as broken and cannot be read, but deleting it is the way out.
+    pack = next((p for p in installed(ctx) if p["id"] == pack_id), None)
+    if pack is None:
+        raise PackError("That knowledge pack is not installed.")
+    path = Path(ctx.settings.packs_dir / pack["filename"])
     zim.close_zim(path)
     path.unlink()
     ctx.db.execute("DELETE FROM pack_chunks WHERE pack_id=?", (pack_id,))

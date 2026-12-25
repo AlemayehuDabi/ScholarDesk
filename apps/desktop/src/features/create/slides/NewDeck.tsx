@@ -25,7 +25,7 @@ const TONES = ["neutral", "formal", "friendly", "persuasive"] as const;
 const LEVELS = ["school", "undergrad", "graduate", "expert"] as const;
 const NO_THEMES: ThemeInfo[] = [];
 
-const Field = ({ name, children }: { name: string; children: ReactNode }) => <div className="grid gap-1"><span aria-hidden className="text-[12.5px] leading-[17px] text-muted">{name}</span>{children}</div>;
+const Field = ({ name, children }: { name: string; children: ReactNode }) => <div className="grid gap-1"><span aria-hidden className="text-[0.78125rem] leading-[1.0625rem] text-muted">{name}</span>{children}</div>;
 
 /** A presentation before it exists (D-030): what it is about on one side, how it will look on the other. Nothing is
  *  stored until the outline is planned or a blank deck is started. */
@@ -69,7 +69,7 @@ export function NewDeck() {
     <div className="rounded-[12px] bg-surface p-3 shadow-[0_0_0_1px_var(--border-strong)] transition-shadow focus-within:shadow-[0_0_0_2px_var(--brass),0_0_0_5px_var(--brass-wash)]" onClick={(e) => { if (e.target === e.currentTarget) box.current?.focus(); }}>
       <textarea ref={box} autoFocus dir="auto" value={prompt} disabled={creating} aria-label={t("gallery.describe")} placeholder={t("setup.placeholder")} onChange={(e) => setPrompt(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (ready) start(prompt); } }}
-        className="sd-bare block w-full resize-none border-0 bg-transparent px-1 py-0 text-[16px] leading-[25px] shadow-none outline-none focus:shadow-none" />
+        className="sd-bare block w-full resize-none border-0 bg-transparent px-1 py-0 text-[1rem] leading-[1.5625rem] shadow-none outline-none focus:shadow-none" />
       {chips.length > 0 && <div className="mt-2 flex max-h-[68px] flex-wrap gap-1.5 overflow-y-auto">{chips}</div>}
       <div className="mt-1.5 flex items-center gap-1">
         <SourcePicker chosen={sources} onChange={setSources} disabled={creating} />
@@ -94,8 +94,8 @@ export function NewDeck() {
     <Button key="blank" size={roomy ? "lg" : "md"} variant="secondary" disabled={creating} onClick={() => start("")}>{t("setup.blank")}</Button>,
   ];
   const notice = <ModelNotice model={model} text={t("setup.noModel")} />;
-  const trouble = error && <p role="alert" className="text-[13.5px] leading-5 text-danger [overflow-wrap:anywhere]">{t("setup.failed")} {error}</p>;
-  const heading = <h1 id="about" className="title-serif text-[29px] leading-[34px] max-[1099px]:text-[26px] max-[1099px]:leading-[31px]">{t("studio.helloDeck")}</h1>;
+  const trouble = error && <p role="alert" className="text-[0.84375rem] leading-5 text-danger [overflow-wrap:anywhere]">{t("setup.failed")} {error}</p>;
+  const heading = <h1 id="about" className="title-serif text-[1.8125rem] leading-[2.125rem] max-[1099px]:text-[1.625rem] max-[1099px]:leading-[1.9375rem]">{t("studio.helloDeck")}</h1>;
   const look = (
     <LookPicker
       templates={decks} themes={themes.data ?? NO_THEMES} loading={templates.isLoading || themes.isLoading}
@@ -108,18 +108,18 @@ export function NewDeck() {
     <div className="flex h-full flex-col bg-surface">
       <TopBar>
         <TitleField fit value={title} onChange={setTitle} placeholder={t("studio.untitledDeck")} />
-        <span className="ms-auto pe-1 text-[12.5px] text-muted">{t("studio.notSaved")}</span>
+        <span className="ms-auto pe-1 text-[0.78125rem] text-muted">{t("studio.notSaved")}</span>
       </TopBar>
       {roomy ? (
         <div className="flex min-h-0 flex-1">
           <section aria-labelledby="about" className="flex w-[clamp(440px,40vw,600px)] shrink-0 flex-col overflow-y-auto border-e border-border px-9 pb-5 pt-9">
             {heading}
             <div className="mt-5 space-y-5">{what}{options}{notice}{trouble}<div className="flex flex-wrap gap-2.5">{go}</div></div>
-            <h2 className="mb-1.5 mt-9 font-sans text-[13px] font-semibold">{t("setup.ideas")}</h2>
+            <h2 className="mb-1.5 mt-9 font-sans text-[0.8125rem] font-semibold">{t("setup.ideas")}</h2>
             <ul className="divide-y divide-border border-y border-border">{ideas.map((s) => (
-              <li key={s}><button type="button" disabled={creating} onClick={() => suggest(s)} className="flex w-full items-start gap-3 px-1 py-2.5 text-start text-[14px] leading-5 text-text-2 hover:bg-fill hover:text-text"><Plus aria-hidden className="mt-0.5 size-4 shrink-0 text-brass-ink" />{s}</button></li>
+              <li key={s}><button type="button" disabled={creating} onClick={() => suggest(s)} className="flex w-full items-start gap-3 px-1 py-2.5 text-start text-[0.875rem] leading-5 text-text-2 hover:bg-fill hover:text-text"><Plus aria-hidden className="mt-0.5 size-4 shrink-0 text-brass-ink" />{s}</button></li>
             ))}</ul>
-            <p className="mt-auto flex items-center gap-1.5 pt-6 text-[12.5px] leading-[18px] text-muted"><ShieldCheck className="size-3.5 shrink-0" aria-hidden />{t("studio.privacy")}</p>
+            <p className="mt-auto flex items-center gap-1.5 pt-6 text-[0.78125rem] leading-[1.125rem] text-muted"><ShieldCheck className="size-3.5 shrink-0" aria-hidden />{t("studio.privacy")}</p>
           </section>
           {look}
         </div>

@@ -1,15 +1,15 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Editor } from "@tiptap/core";
-import StarterKit from "@tiptap/starter-kit";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/app/App";
 import { docToContent } from "@/editor/convert";
-import { BLOCK_EXTENSIONS, SectionTitle } from "@/editor/extensions";
+import { DOCUMENT_EXTENSIONS } from "@/editor/extensions";
 import { initI18n } from "@/lib/i18n";
 import type { Block, Document, Section } from "@/lib/document";
+import { useDocumentPanel } from "@/features/create/document/panel";
 import { targetFromSelection } from "@/features/refine/target";
 import { useUi } from "@/stores/ui";
 import { mockApi, sseResponse, type Mock } from "@/test/mockApi";
@@ -22,8 +22,8 @@ function renderAt(path: string) {
     </QueryClientProvider>,
   );
 }
-// a presentation with its assistant open, in a window wide enough for the slide list next to it
-beforeEach(async () => { vi.unstubAllGlobals(); window.innerWidth = 1280; useUi.setState({ slidePanel: "assistant" }); await initI18n("en"); });
+// a presentation with its assistant open and a document with no panel open, in a window wide enough for the list next to the page
+beforeEach(async () => { vi.unstubAllGlobals(); window.innerWidth = 1280; useUi.setState({ slidePanel: "assistant" }); useDocumentPanel.setState({ panel: null }); await initI18n("en"); });
 afterEach(() => { vi.useRealTimers(); });
 
 const sec = (id: string, title: string, blocks: Block[], over: Partial<Section> = {}): Section => ({ id, title, level: 1, layout: null, blocks, notes: null, status: "done", intent: "", ...over });
@@ -55,14 +55,14 @@ const SEL = { sectionId: "p1", blockIds: ["p1a"], snippet: null };
 
 async function openRefine(user: ReturnType<typeof userEvent.setup>) {
   await user.click(await screen.findByRole("button", { name: "Refine" }));
-  return await screen.findByRole("region", { name: "Refine with AI" });
+  return await screen.findByRole("complementary", { name: "Refine" });
 }
 
 // -- what the selection means ---------------------------------------------------------------------------
 describe("selection target", () => {
   const make = () => {
     const d = doc();
-    const editor = new Editor({ extensions: [StarterKit.configure({ heading: { levels: [1, 2, 3] }, codeBlock: false }), ...BLOCK_EXTENSIONS, SectionTitle], content: docToContent(d) });
+    const editor = new Editor({ extensions: DOCUMENT_EXTENSIONS, content: docToContent(d) });
     const pos = (needle: string) => { let at = -1; editor.state.doc.descendants((n, p) => { if (at < 0 && n.isText && n.text?.includes(needle)) at = p + (n.text?.indexOf(needle) ?? 0); }); return at; };
     return { d, editor, pos, target: (from: number, to: number) => targetFromSelection(editor.state.doc, from, to, d.sections) };
   };
@@ -104,7 +104,7 @@ describe("refine panel", () => {
     const user = userEvent.setup();
     const panel = await openRefine(user);
     expect(within(panel).getByRole("status")).toHaveTextContent("Click in a paragraph or select some text");
-    expect(within(panel).getByRole("button", { name: "Refine" })).toBeDisabled();
+    expect(within(panel).getByRole("button", { name: "Send" })).toBeDisabled();
     expect(await within(panel).findByRole("button", { name: "Shorten" })).toBeDisabled();
   });
 
@@ -185,7 +185,7 @@ describe("refine panel", () => {
     renderAt("/create/doc1");
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Shorten" }));
-    expect(await screen.findByText(/removes 1 citation\(s\)/)).toBeInTheDocument();
+    expect(await screen.findByText("Citations this change removes: 1")).toBeInTheDocument();
     expect(screen.getByText(/drifted from the original meaning/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Discard" }));
     mock.routes["GET /api/v1/jobs/rf1/events"] = sseResponse([["done", { result: proposal(SEL, { changes: [], skipped: [{ blockId: "p1a", reason: "unchanged" }] }) }]]);
@@ -256,11 +256,37 @@ describe("refine panel", () => {
     const panel = await openRefine(user);
     await waitFor(() => expect(within(panel).getByRole("status")).toHaveTextContent("The selected words in “Intro”"));
     await user.click(within(panel).getByRole("radio", { name: "Whole section" }));
-    expect(within(panel).getByRole("status")).toHaveTextContent("3 block(s) in “Intro”");
+    expect(within(panel).getByRole("status")).toHaveTextContent("The whole section “Intro”");
     await user.click(within(panel).getByRole("radio", { name: "Selection" }));
     await user.click(within(panel).getByRole("button", { name: "Formalize".replace("Formalize", "Make it formal") }));
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine").length).toBe(1));
     expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ selection: { sectionId: "s1", blockIds: ["a1"], snippet: "**sugar** from" }, action: "formalize" });
+  });
+
+  it("shows a suggestion on the page of a report, keeps the old words one click away, and writes only when accepted", async () => {
+    const before = para("a2", "The Calvin cycle fixes carbon."), after = para("a2", "The cycle fixes carbon.");
+    const found = proposal({ sectionId: "s1", blockIds: ["a2"], snippet: null }, { changes: [{ blockId: "a2", before, after: [after], droppedCitations: [], inline: [] }] });
+    const mock = mockApi(base(doc(), {
+      "POST /api/v1/documents/doc1/refine": { jobId: "rf1" }, "GET /api/v1/jobs/rf1/events": sseResponse([["done", { result: found }]]),
+      "POST /api/v1/documents/doc1/refine/apply": { ...doc(), version: 4 },
+    }));
+    renderAt("/create/doc1");
+    const user = userEvent.setup();
+    await waitFor(() => expect(document.querySelector(".tiptap")).toBeTruthy());
+    const page = document.querySelector<HTMLElement>(".tiptap")!, ed = (page as unknown as { editor: Editor }).editor;
+    let at = -1;
+    ed.state.doc.descendants((n, p) => { if (at < 0 && n.isText && n.text?.startsWith("The Calvin")) at = p; });
+    act(() => { ed.commands.setTextSelection(at + 2); });
+    const panel = await openRefine(user);
+    await user.click(await within(panel).findByRole("button", { name: "Shorten" }));
+    await waitFor(() => expect(page).toHaveTextContent("The cycle fixes carbon."));
+    expect(page).toHaveAttribute("contenteditable", "false"); // decided on first
+    expect(within(panel).getByText(/Always read the changes/)).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "Before" }));
+    await waitFor(() => expect(page).toHaveTextContent("The Calvin cycle fixes carbon."));
+    expect(calls(mock, "/api/v1/documents/doc1/refine/apply").length + calls(mock, "/api/v1/documents/doc1/ops").length).toBe(0);
+    await user.click(within(panel).getByRole("button", { name: "Accept" }));
+    await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine/apply")[0]?.body).toMatchObject({ base_version: 3, changes: [{ blockId: "a2", after: [after] }] }));
   });
 
   it("shows the floating AI toolbar over selected text and starts a quick action from it", async () => {
@@ -271,7 +297,7 @@ describe("refine panel", () => {
     let from = -1;
     ed.state.doc.descendants((n, p) => { if (from < 0 && n.isText && n.text?.startsWith("The Calvin")) from = p; });
     act(() => { ed.commands.focus(); ed.commands.setTextSelection({ from, to: from + 10 }); });
-    const bar = await screen.findByRole("toolbar", { name: "AI tools for the selected text" });
+    const bar = await screen.findByRole("toolbar", { name: "Text tools" });
     await userEvent.setup().click(within(bar).getByRole("button", { name: "Shorten" }));
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/refine").length).toBe(1));
     expect(calls(mock, "/api/v1/documents/doc1/refine")[0]!.body).toMatchObject({ action: "shorten", selection: { sectionId: "s1", blockIds: ["a2"], snippet: "The Calvin" } });
@@ -286,31 +312,35 @@ describe("proofread", () => {
     { id: "a2:null:4", sectionId: "s1", blockId: "a2", index: null, original: "The the", suggestion: "The", reason: "Repeated word.", kind: "repetition" },
   ] };
 
-  it("lists suggestions, lets you reject some, and applies the rest in one go", async () => {
+  const check = async (user: ReturnType<typeof userEvent.setup>) => {
+    const panel = await openRefine(user);
+    await user.click(within(panel).getByRole("button", { name: "Check spelling" }));
+    return panel;
+  };
+
+  it("lists suggestions, lets you skip some, and applies the rest in one go", async () => {
     const mock = mockApi(base(doc(), {
       "POST /api/v1/documents/doc1/proofread": { jobId: "pf1" }, "GET /api/v1/jobs/pf1/events": sseResponse([["progress", { progress: 0.5, message: "Checking 1 of 2" }], ["done", { result: RESULT }]]),
       "POST /api/v1/documents/doc1/proofread/apply": { document: { ...doc(), version: 4 }, applied: 2, skipped: [] },
     }));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: "Refine" }));
-    const panel = await screen.findByRole("region", { name: "Proofread" });
-    await user.click(within(panel).getByRole("button", { name: "Check the document" }));
-    expect(await within(panel).findByText("3 suggestion(s)")).toBeInTheDocument();
+    const panel = await check(user);
+    expect(await within(panel).findByText("Suggestions found: 3")).toBeInTheDocument();
     expect(within(panel).getAllByText("Spelling").length).toBe(2);
-    await user.click(within(panel).getByRole("checkbox", { name: "Accept the change to “The the”" }));
-    await user.click(within(panel).getByRole("button", { name: "Apply 2 selected" }));
+    await user.click(within(within(panel).getByRole("region", { name: "Spelling and grammar" })).getByRole("button", { name: "Fix all 2" }));
     await waitFor(() => expect(calls(mock, "/api/v1/documents/doc1/proofread/apply").length).toBe(1));
     expect(calls(mock, "/api/v1/documents/doc1/proofread/apply")[0]!.body).toEqual({ accept: [{ blockId: "a1", index: null, original: "maek", suggestion: "make" }, { blockId: "a3", index: 0, original: "lite", suggestion: "light" }], base_version: 3, branch: "main" });
-    await waitFor(() => expect(within(panel).getByText("1 suggestion(s)")).toBeInTheDocument()); // the accepted ones are gone, the rejected one stays
+    expect(await within(panel).findByText("Suggestions found: 1")).toBeInTheDocument(); // the accepted ones are gone, the other one stays
+    await user.click(within(panel).getByRole("button", { name: "Skip" }));
+    expect(within(panel).getByText("No problems found.")).toBeInTheDocument();
+    expect(calls(mock, "/api/v1/documents/doc1/proofread/apply").length).toBe(1); // skipping writes nothing
   });
 
   it("says when there is nothing to fix, and shows errors", async () => {
     mockApi(base(doc(), { "POST /api/v1/documents/doc1/proofread": { jobId: "pf1" }, "GET /api/v1/jobs/pf1/events": sseResponse([["done", { result: { ...RESULT, suggestions: [] } }]]) }));
     renderAt("/create/doc1");
-    const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: "Refine" }));
-    await user.click(await screen.findByRole("button", { name: "Check the document" }));
+    await check(userEvent.setup());
     expect(await screen.findByText("No problems found.")).toBeInTheDocument();
   });
 
@@ -318,59 +348,52 @@ describe("proofread", () => {
     mockApi(base(doc(), { "POST /api/v1/documents/doc1/proofread": { jobId: "pf1" }, "GET /api/v1/jobs/pf1/events": sseResponse([["error", { error: "There is no text to check yet." }]]) }));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: "Refine" }));
-    await user.click(await screen.findByRole("button", { name: "Check the document" }));
-    expect(await screen.findByText(/Could not refine: There is no text to check yet/)).toBeInTheDocument();
+    const panel = await check(user);
+    expect(await screen.findByText("The text could not be checked: There is no text to check yet.")).toBeInTheDocument();
+    await user.click(within(screen.getByRole("alert")).getByRole("button", { name: "Close" })); // the way back to the other actions
+    expect(within(panel).getByRole("button", { name: "Check spelling" })).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
 
 // -- compare -----------------------------------------------------------------------------------------------------
 describe("compare versions", () => {
-  const DIFF = {
-    from: 2, to: 3, wordsBefore: 10, wordsAfter: 9, meta: {}, summary: { added: 1, removed: 0, changed: 1, moved: 0 },
-    sections: [
-      { sectionId: "s1", title: "Intro", status: "changed", blocks: [
-        { blockId: "a1", status: "changed", before: para("a1", "Plants make **sugar** from light."), after: para("a1", "Plants make glucose."), inline: [{ op: "equal", text: "Plants make" }, { op: "delete", text: "sugar from light." }, { op: "insert", text: "glucose." }] },
-        { blockId: "n1", status: "added", after: para("n1", "A brand new paragraph.") },
-        { blockId: "a2", status: "unchanged" },
-      ] },
-      { sectionId: "s2", title: "Method", status: "unchanged", blocks: [{ blockId: "b1", status: "unchanged" }] },
-    ],
-  };
+  const before = () => doc({ version: 2 });
+  const after = () => doc({ sections: [sec("s1", "Intro", [para("a1", "Plants make glucose."), ...doc().sections[0]!.blocks.slice(1), para("n1", "A brand new paragraph.")]), doc().sections[1]!] });
+  const versions = () => ({ "GET /api/v1/documents/doc1": ({ url }: { url: URL }) => (url.searchParams.get("version") === "2" ? before() : after()) });
 
   it("compares the previous version with the current one by default and shows what changed", async () => {
-    const mock = mockApi(base(doc(), { "GET /api/v1/documents/doc1/diff": DIFF }));
+    mockApi(base(after(), versions()));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: "Compare" }));
+    await user.click(await screen.findByRole("button", { name: "Compare versions" }));
     const dlg = await screen.findByRole("dialog", { name: "Compare versions" });
-    expect(await within(dlg).findByText(/1 added, 0 removed, 1 changed/)).toBeInTheDocument();
-    expect(within(dlg).getByText("glucose.").closest("ins")).not.toBeNull();
+    expect(await within(dlg).findByText("Sections that differ: 1")).toBeInTheDocument();
+    expect(within(dlg).getByText("glucose").closest("ins")).not.toBeNull();
+    expect(within(dlg).getByText("sugar from light").closest("del")).not.toBeNull();
     expect(within(dlg).getByText("A brand new paragraph.")).toBeInTheDocument();
     expect(within(dlg).queryByRole("region", { name: "Method" })).not.toBeInTheDocument(); // unchanged sections are not listed
-    const q = mock.calls.find((c) => c.path.endsWith("/diff"));
-    expect(q).toBeTruthy();
     await user.click(within(dlg).getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog", { name: "Compare versions" })).not.toBeInTheDocument();
   });
 
   it("can be opened from a version in the history, comparing that version with the current one", async () => {
-    const mock = mockApi(base(doc(), { "GET /api/v1/documents/doc1/diff": DIFF }));
+    mockApi(base(after(), versions()));
     renderAt("/create/doc1");
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: "Settings" }));
-    await user.click(await screen.findByRole("button", { name: "History" })); // back to the history tab
-    await user.click(await screen.findByRole("button", { name: "Compare version 2 with the current one" }));
-    await screen.findByRole("dialog", { name: "Compare versions" });
-    await waitFor(() => expect(mock.calls.some((c) => c.path.endsWith("/diff"))).toBe(true));
-    const url = mock.calls.filter((c) => c.path.endsWith("/diff")).length;
-    expect(url).toBeGreaterThan(0);
+    await user.click(await screen.findByRole("button", { name: "History" }));
+    const panel = await screen.findByRole("complementary", { name: "History" });
+    await user.click((await within(panel).findAllByRole("button", { pressed: false }))[0]!); // the version before this one
+    const bar = await screen.findByRole("toolbar", { name: "Older version" });
+    await user.click(within(bar).getByRole("button", { name: "Compare" }));
+    const dlg = await screen.findByRole("dialog", { name: "Compare versions" });
+    expect(await within(dlg).findByText("Sections that differ: 1")).toBeInTheDocument();
   });
 
   it("says when two versions are the same", async () => {
-    mockApi(base(doc(), { "GET /api/v1/documents/doc1/diff": { ...DIFF, summary: { added: 0, removed: 0, changed: 0, moved: 0 }, sections: [] } }));
+    mockApi(base(doc()));
     renderAt("/create/doc1");
-    await userEvent.setup().click(await screen.findByRole("button", { name: "Compare" }));
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Compare versions" }));
     expect(await screen.findByText(/These two versions are the same/)).toBeInTheDocument();
   });
 });

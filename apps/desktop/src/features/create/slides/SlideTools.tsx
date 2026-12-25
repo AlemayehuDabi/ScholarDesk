@@ -26,8 +26,8 @@ function Drop({ label, icon: Icon, value, width, disabled, children }: { label: 
   const [open, setOpen] = useState(false);
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger disabled={disabled} aria-label={`${label}: ${value}`} className="inline-flex h-tool shrink-0 items-center gap-1.5 whitespace-nowrap rounded-tool px-2.5 text-[13px] text-text-2 transition-colors hover:bg-fill hover:text-text disabled:opacity-40 data-[state=open]:bg-fill [&_svg]:size-4">
-        <Icon aria-hidden /><span className="@max-[600px]/stage:hidden">{value}</span><ChevronDown aria-hidden className="!size-3.5 text-muted" />
+      <Popover.Trigger disabled={disabled} aria-label={`${label}: ${value}`} className="inline-flex h-tool shrink-0 items-center gap-1.5 whitespace-nowrap rounded-tool px-2.5 text-[0.8125rem] text-text-2 transition-colors hover:bg-fill hover:text-text disabled:opacity-40 data-[state=open]:bg-fill [&_svg]:size-4">
+        <Icon aria-hidden /><span className="@max-[37.5rem]/stage:hidden">{value}</span><ChevronDown aria-hidden className="!size-3.5 text-muted" />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content align="end" sideOffset={8} collisionPadding={8} aria-label={label} style={{ width }}
@@ -134,7 +134,7 @@ export function PictureTools({ picture, busy, onReplace, onChange, onDelete }: {
       <ToolSeparator />
       <Drop label={t("slide.describe")} icon={Captions} value={t("slide.describe")} width="300px">
         {(close) => (
-          <form className="space-y-3 text-[13px]" onSubmit={(e) => { e.preventDefault(); close(); }}>
+          <form className="space-y-3 text-[0.8125rem]" onSubmit={(e) => { e.preventDefault(); close(); }}>
             <label className="block"><span className="mb-1 block font-medium">{t("block.caption")}</span><input value={picture.caption ?? ""} dir="auto" onChange={(e) => onChange({ caption: e.target.value || null })} className="h-9 w-full rounded-tool border px-2.5" /></label>
             <label className="block"><span className="mb-1 block font-medium">{t("slide.forScreenReaders")}</span><textarea rows={3} value={picture.alt} dir="auto" onChange={(e) => onChange({ alt: e.target.value })} className="w-full resize-none rounded-tool border px-2.5 py-1.5" /></label>
             <button type="submit" className="sr-only">{t("export.close")}</button>
@@ -148,7 +148,7 @@ export function PictureTools({ picture, busy, onReplace, onChange, onDelete }: {
 }
 
 /** The AI is writing: what it is doing, how far it is, and Stop. */
-const Seconds = ({ since }: { since: number }) => { const { t } = useTranslation("create"); return <span aria-hidden className="shrink-0 text-[12.5px] tabular-nums text-muted">{t("assistant.seconds", { count: useSeconds(since) })}</span>; };
+const Seconds = ({ since }: { since: number }) => { const { t } = useTranslation("create"); return <span aria-hidden className="shrink-0 text-[0.78125rem] tabular-nums text-muted">{t("assistant.seconds", { count: useSeconds(since) })}</span>; };
 
 export function WritingTools({ label, progress, since, onStop }: { label: string; /** From 0 to 1, or null when nothing says how far it is. */ progress: number | null; /** Show how long it has been going on. */ since?: number; onStop: () => void }) {
   const { t } = useTranslation("create");
@@ -160,7 +160,7 @@ export function WritingTools({ label, progress, since, onStop }: { label: string
         <circle cx="10" cy="10" r="8" fill="none" strokeWidth="3" className="stroke-border-strong" />
         <circle cx="10" cy="10" r="8" fill="none" strokeWidth="3" strokeLinecap="round" className="stroke-brass transition-[stroke-dashoffset] duration-500" strokeDasharray={turn} strokeDashoffset={turn * (1 - Math.max(0.04, Math.min(1, progress)))} />
       </svg>}
-      <span role="status" aria-live="polite" dir="auto" className="min-w-0 truncate text-[13.5px]">{stopping ? t("slide.stopping") : label}</span>
+      <span role="status" aria-live="polite" dir="auto" className="min-w-0 truncate text-[0.84375rem]">{stopping ? t("slide.stopping") : label}</span>
       {since !== undefined && <Seconds since={since} />}
       <ToolButton icon={Square} label={t("outline.stop")} showLabel disabled={stopping} className="[&_svg]:size-3 [&_svg]:fill-current shadow-[inset_0_0_0_1px_var(--border-strong)]" onClick={() => { if (asked.current) return; asked.current = true; setStopping(true); onStop(); }} />
     </div>

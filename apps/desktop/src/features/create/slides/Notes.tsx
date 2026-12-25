@@ -23,10 +23,10 @@ export function Notes({ value, editable, position, words, crowded, onChange, chi
             onPointerUp={() => { from.current = null; }}
             onKeyDown={(e) => { const by = e.key === "ArrowUp" ? 16 : e.key === "ArrowDown" ? -16 : 0; if (by) { e.preventDefault(); size(height + by); } }} />
           <textarea aria-label={t("editor.notes")} disabled={!editable} placeholder={t("editor.notesPlaceholder")} value={value} dir="auto" onChange={(e) => onChange(e.target.value)}
-            style={{ height }} className="sd-notes block max-h-[40vh] w-full resize-none border-0 bg-transparent px-4 py-2.5 text-[14px] leading-[21px]" />
+            style={{ height }} className="sd-notes block max-h-[40vh] w-full resize-none border-0 bg-transparent px-4 py-2.5 text-[0.875rem] leading-[1.3125rem]" />
         </div>
       )}
-      <div className="flex h-status items-center gap-2 pe-4 ps-2 text-[12.5px] text-muted">
+      <div className="flex h-status items-center gap-2 pe-4 ps-2 text-[0.78125rem] text-muted">
         <ToolButton icon={StickyNote} label={t("studio.notes")} showLabel pressed={open} aria-expanded={open} className="h-7" onClick={() => setNotes({ notesOpen: !open })} />
         <span className="min-w-0 flex-1 truncate" dir="auto">{open ? "" : value.trim().replace(/\s+/g, " ")}</span>
         {crowded && <span role="status" className="shrink-0 truncate text-brass-ink">{t("slide.crowded")}</span>}

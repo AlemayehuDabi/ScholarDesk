@@ -1,20 +1,13 @@
 {
   "hub": {
     "title": "What are you making?",
-    "subtitle": "ScholarDesk writes two kinds of work. Pick one, then describe it, choose a template and edit the result.",
-    "carousel": "Kinds of work",
-    "slideLabel": "{{name}}, {{n}} of {{total}}",
-    "templatesCount": "{{count}} templates",
     "savedHere": "Saved on this computer",
-    "noDocs": "Nothing yet. Pick Presentation or Document to begin.",
-    "edited": "{{kind}}, edited {{date}}",
-    "more": "More actions for {{title}}",
     "presentation": {
-      "body": "Slides for a class, a talk or a pitch, with charts, speaker notes and a theme you can switch at any time.",
+      "body": "Slides for a class, a talk or a pitch.",
       "cta": "New presentation"
     },
     "document": {
-      "body": "Reports, essays, CVs, letters and more, with headings, tables, charts and citations from your own files.",
+      "body": "Reports, essays, CVs, letters and notes.",
       "cta": "New document"
     },
     "sample": {
@@ -22,22 +15,25 @@
       "how1": "Light is absorbed",
       "how2": "Water is split",
       "how3": "Sugar is made",
-      "numberTitle": "One number to remember",
-      "numberCap": "Students who recalled more after a worked example",
       "pitchTitle": "Solar kiosks for rural towns",
       "pitchSub": "Pitch, March 2027",
       "lessonTitle": "Photosynthesis",
       "lessonSub": "Biology 101, week 3",
       "reportTitle": "Water quality in the river"
-    }
+    },
+    "yours": "Your work",
+    "none": "Nothing made yet",
+    "noneHelp": "What you make is listed here, newest first. It is saved on this computer.",
+    "loading": "Loading your work",
+    "deleteTitle": "Delete “{{title}}”?",
+    "deleteBody": "It is deleted from this computer, with its history. This cannot be undone.",
+    "deleteFailed": "“{{title}}” was not deleted."
   },
   "studio": {
     "back": "Create",
-    "panel": "Assistant and design",
     "assistant": "Assistant",
     "outline": "Outline",
     "design": "Design",
-    "template": "Template",
     "privacy": "Written on this computer. Your documents never leave it.",
     "untitledDeck": "Untitled presentation",
     "untitledDoc": "Untitled document",
@@ -45,21 +41,11 @@
     "helloDeck": "What's your presentation about?",
     "helloDoc": "What do you need to write?",
     "helloBody": "Describe it in a sentence. You can pick a template, add your own documents as sources, and change anything afterwards.",
-    "startBlank": "Or start blank and write it yourself",
-    "startWith": "Start with a template",
-    "seeAll": "See all",
     "words": "About {{count}} words",
     "remove": "Remove",
-    "noOutline": "No outline yet",
-    "noOutlineDoc": "Describe what you need in the Assistant tab and the sections appear here.",
     "canvas": "Canvas",
     "slideStrip": "Slides",
-    "emptyDoc": "Your pages appear here",
-    "emptyDocBody": "Pick a template on the left, or just describe what you need.",
-    "describeOnLeft": "Describe what it is about on the left.",
     "describeDeck": "Describe your idea",
-    "describeDoc": "Describe what you need, for example “a lab report on enzyme activity”",
-    "working": "Working on it",
     "outlineReady": "Your outline has {{count}} slides",
     "outlineReadyBody": "Rename, reorder or remove slides, then write them.",
     "reviewOutline": "Review the outline",
@@ -92,7 +78,6 @@
     "custom": "Document"
   },
   "gallery": {
-    "blank": "Blank",
     "describe": "Describe what you want",
     "sources": "Use my documents as sources",
     "noSources": "No documents in your Library yet.",
@@ -100,11 +85,7 @@
     "targetWords": "Length (words)",
     "tone": "Tone",
     "level": "Reading level",
-    "create": "Draft the outline",
-    "yourDocs": "Your documents",
     "open": "Open",
-    "confirmDelete": "Delete “{{title}}”? This cannot be undone.",
-    "delete": "Delete",
     "sourcesHelp": "Facts and citations come only from these files.",
     "collections": {
       "core": "Core",
@@ -239,17 +220,14 @@
   "editor": {
     "placeholder": "Write here, or type / for blocks…",
     "label": "Document",
-    "saved": "All changes saved",
     "saving": "Saving…",
     "saveError": "Could not save",
     "conflict": "This document was changed elsewhere. Reload to continue.",
     "reload": "Reload",
     "undo": "Undo",
     "redo": "Redo",
-    "history": "History",
     "words": "{{count}} words",
     "title": "Title",
-    "back": "Back to documents",
     "notes": "Speaker notes",
     "notesPlaceholder": "What will you say on this slide?",
     "layout": "Layout",
@@ -269,16 +247,27 @@
     "dataPreview": "This is how the slide will look.",
     "dataPreviewEmpty": "Your data appears on the slide here.",
     "dataInsertTable": "Insert table",
-    "dataInsertChart": "Insert chart"
+    "dataInsertChart": "Insert chart",
+    "wordsOf": "{{done}} of {{target}} words",
+    "pageTitle": "Title on the page",
+    "notOpened": "This document could not be opened.",
+    "opening": "Opening the document…",
+    "page": "Page",
+    "section": "Section {{n}}",
+    "sectionOf": "Section {{n}} of {{total}}",
+    "settingsHint": "These guide how the AI writes. Text that is already there does not change.",
+    "words_zero": "{{count}} words",
+    "words_one": "{{count}} word",
+    "words_two": "{{count}} words",
+    "words_few": "{{count}} words",
+    "words_many": "{{count}} words",
+    "words_other": "{{count}} words"
   },
   "outline": {
     "title": "Outline",
-    "hint": "Check the plan. Reorder, rename or remove parts, then write the document.",
     "write": "Write the document",
-    "writeSection": "Write this section",
     "writing": "Writing…",
     "stop": "Stop",
-    "empty": "No sections yet. Describe what you want, or add one.",
     "add": "Add section",
     "addSlide": "Add slide",
     "sectionTitle": "Section title",
@@ -300,7 +289,19 @@
     "open": "Open slide {{n}} to write it yourself",
     "moveSlide": "Move slide {{n}}",
     "moveHint": "Drag to move, click for more",
-    "addAfter": "Add a slide below"
+    "addAfter": "Add a slide below",
+    "plan": "Plan the sections",
+    "planHint": "Give each section a title and say what it should cover. Then have it written, or write it yourself.",
+    "byHand": "Write it yourself",
+    "none": "No sections yet. Add the first one.",
+    "noModel": "Choose a model to have the document written. You can write it yourself without one.",
+    "noSources": "Without sources, the text comes from what the model knows.",
+    "needSectionTitle": "Give this section a title first.",
+    "moveSection": "Move section {{n}}",
+    "addBelow": "Add a section below",
+    "levelN": "Level {{n}}",
+    "unwritten": "Sections not written yet: {{count}}",
+    "stopped": "Stopped. The outline was not finished."
   },
   "layouts": {
     "title": "Title",
@@ -324,26 +325,16 @@
   },
   "history": {
     "title": "History",
-    "current": "Current",
     "restore": "Restore",
-    "versionLabel": "Version {{n}}",
     "author": {
-      "user": "You",
-      "ai_outline": "AI outline",
-      "ai_write": "AI writing",
-      "ai_refine": "AI edit",
-      "ai_proofread": "AI proofreading"
+      "user": "You"
     },
     "kind": {
-      "create": "Created",
-      "edit": "Edited",
       "undo": "Undone",
       "redo": "Redone",
       "revert": "Restored",
       "merge": "Merged"
     },
-    "restored": "Restored version {{n}}",
-    "empty": "No history yet.",
     "failed": "The history could not be loaded.",
     "loading": "Loading the history…",
     "now": "Now",
@@ -384,15 +375,33 @@
       "picture": "Picture added to slide {{n}}",
       "pictureMany": "Pictures added to slides: {{count}}"
     },
-    "noSlides": "There were no slides yet."
+    "noSlides": "There were no slides yet.",
+    "doc": {
+      "created": "Document created",
+      "renamed": "Document renamed",
+      "written": "Sections written: {{count}}",
+      "rewritten": "Section {{n}} rewritten",
+      "rewrittenMany": "Sections rewritten: {{count}}",
+      "edited": "Section {{n}} edited",
+      "editedMany": "Sections edited: {{count}}",
+      "added": "Section {{n}} added",
+      "addedMany": "Sections added: {{count}}",
+      "removed": "Section deleted: {{name}}",
+      "removedMany": "Sections deleted: {{count}}",
+      "moved": "Section moved to place {{n}}",
+      "movedMany": "Sections moved: {{count}}",
+      "chart": "Chart added to section {{n}}",
+      "chartMany": "Charts added to sections: {{count}}",
+      "table": "Table added to section {{n}}",
+      "tableMany": "Tables added to sections: {{count}}",
+      "picture": "Picture added to section {{n}}",
+      "pictureMany": "Pictures added to sections: {{count}}"
+    },
+    "opening": "Opening that version…"
   },
   "block": {
     "headerCell": "Header {{n}}",
     "cell": "Row {{row}}, column {{col}}",
-    "addRow": "Add row",
-    "addColumn": "Add column",
-    "removeRow": "Remove last row",
-    "column": "Column",
     "caption": "Caption",
     "chartType": "Chart type",
     "chart_bar": "Bar",
@@ -400,17 +409,16 @@
     "chart_pie": "Pie",
     "chart_scatter": "Scatter",
     "chartTitle": "Chart title",
-    "chartData": "Data (first column is the label)",
     "equation": "Equation",
     "diagram": "Diagram (Mermaid)",
     "diagramError": "This diagram has an error.",
     "diagramRendering": "Drawing the diagram…",
     "image": "Image",
-    "alt": "Description",
     "pageBreak": "Page break",
     "chooseImage": "Choose a picture",
     "replaceImage": "Replace picture",
-    "uploading": "Adding…"
+    "uploading": "Adding…",
+    "diagramPrinted": "Word and PDF files show this text instead of the drawing."
   },
   "slash": {
     "title": "Insert block",
@@ -431,7 +439,8 @@
     "picture": "Picture",
     "group": {
       "text": "Text",
-      "insert": "Add to the slide"
+      "insert": "Add to the slide",
+      "page": "Add to the page"
     }
   },
   "export": {
@@ -519,7 +528,6 @@
       "harvard": "Author–date · general"
     },
     "new": "New",
-    "themesCount": "{{count}} themes",
     "themeNote": "Switching theme is instant and never rewrites your text.",
     "privacy": "Created on this computer. Nothing is uploaded.",
     "suggested": "Suggested",
@@ -567,10 +575,11 @@
       "callout": "Callout",
       "equation": "Equation",
       "diagram": "Diagram",
-      "image": "Image"
+      "image": "Image",
+      "page_break": "Page break"
     },
     "splitInto": "becomes {{count}} blocks",
-    "droppedCitations": "This change removes {{count}} citation(s).",
+    "droppedCitations": "Citations this change removes: {{count}}",
     "snippetFallback": "Your selection crosses formatting, so the whole paragraph was rewritten.",
     "skipped": "Not changed",
     "skipReason": {
@@ -612,26 +621,31 @@
     "drift": "This rewrite may have drifted from the original meaning. Check it carefully.",
     "tryBranch": "Try on a branch",
     "branchSaved": "Saved to the branch “{{name}}”. Compare it in History, then merge it or delete it.",
-    "smallModel": "Always read the changes. Small models can miss details; larger models (4B and up) rewrite more reliably."
+    "smallModel": "Always read the changes. Small models can miss details; larger models (4B and up) rewrite more reliably.",
+    "applyControls": "Rewrite this way",
+    "targetSection": "The whole section “{{section}}”",
+    "targetPart": "{{part}} in “{{section}}”",
+    "targetParts": "{{count}} parts of “{{section}}”",
+    "wholeDocument": "In the whole document",
+    "acceptSome": "Accept chosen ({{count}})",
+    "noModel": "Choose a model to change text with AI. You can write and edit without one."
   },
   "proofread": {
-    "title": "Proofread",
-    "hint": "Find spelling, grammar, clarity and repetition problems. You accept or reject each suggestion.",
     "run": "Check the document",
     "running": "Checking the text…",
     "none": "No problems found.",
-    "found": "{{count}} suggestion(s)",
     "truncated": "Only the first part of the document was checked.",
     "failedParts": "{{count}} part(s) could not be checked.",
     "skipped": "{{count}} suggestion(s) no longer matched the text and were skipped.",
-    "accept": "Accept the change to “{{original}}”",
-    "apply": "Apply {{count}} selected",
     "kind": {
       "spelling": "Spelling",
       "grammar": "Grammar",
       "clarity": "Clarity",
       "repetition": "Repetition"
-    }
+    },
+    "stale": "The text changed since it was checked.",
+    "failed": "The text could not be checked: {{error}}",
+    "show": "Show “{{text}}” on the page"
   },
   "compare": {
     "button": "Compare",
@@ -659,14 +673,19 @@
     "slides": "Slides that differ",
     "text": "Text",
     "sameBody": "Choose another version to compare.",
-    "loading": "Comparing…"
+    "loading": "Comparing…",
+    "sections": "Sections that differ: {{count}}",
+    "noSections": "The text is the same.",
+    "differing": "Sections that differ",
+    "document": "Title and settings",
+    "movedFrom": "Moved from place {{from}} to place {{to}}.",
+    "sameWords": "The words are the same. The formatting, a citation or a picture changed."
   },
   "branches": {
     "title": "Branches",
     "compare": "Compare with {{name}}",
     "merge": "Merge {{name}} into the document",
     "mergeShort": "Merge",
-    "drop": "Delete the branch {{name}}",
     "dropShort": "Delete",
     "help": "A branch is a trial copy. Your original stays as it is until you merge."
   },
@@ -677,7 +696,7 @@
   },
   "assistant": {
     "writingSlide": "Writing slide {{n}} of {{total}} · {{title}}",
-    "writingSection": "Writing section {{n}} of {{total}} · {{title}}",
+    "writingSection": "Writing section {{n}} of {{total}}: {{title}}",
     "stepsDone": "{{first}}, then {{count}} more",
     "seconds": "{{count}}s",
     "doneIn": "Done in {{count}}s",
@@ -824,7 +843,8 @@
     "errors": "Spelling and grammar",
     "ideas": "Wording ideas",
     "stale": "The slides changed since they were checked.",
-    "checkAgain": "Check again"
+    "checkAgain": "Check again",
+    "decide": "Accept or discard the suggestion to go on writing."
   },
   "setup": {
     "placeholder": "The topic, who it is for, and anything it must cover",
@@ -844,7 +864,14 @@
     "previewFailed": "The preview could not be drawn. You can start without it.",
     "looksFailed": "The templates and themes could not be loaded. You can start without them.",
     "noModel": "Choose a model to plan the outline. You can start blank without one.",
-    "failed": "The presentation could not be created."
+    "failed": "The presentation could not be created.",
+    "placeholderDoc": "What it is about, who will read it, and anything it must cover",
+    "length": "Length",
+    "exampleDoc": "Example document",
+    "seeAllPages": "See all pages",
+    "previewPages": "Preview the pages",
+    "failedDoc": "The document could not be created.",
+    "page": "Page {{n}}"
   },
   "sources": {
     "add": "Add sources",

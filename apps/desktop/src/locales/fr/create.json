@@ -1,20 +1,13 @@
 {
   "hub": {
     "title": "Que voulez-vous créer ?",
-    "subtitle": "ScholarDesk rédige deux types de travaux. Choisissez-en un, décrivez-le, choisissez un modèle et modifiez le résultat.",
-    "carousel": "Types de travaux",
-    "slideLabel": "{{name}}, {{n}} sur {{total}}",
-    "templatesCount": "{{count}} modèles",
     "savedHere": "Enregistrés sur cet ordinateur",
-    "noDocs": "Rien pour l’instant. Choisissez Présentation ou Document pour commencer.",
-    "edited": "{{kind}}, modifié le {{date}}",
-    "more": "Plus d’actions pour {{title}}",
     "presentation": {
-      "body": "Des diapositives pour un cours, un exposé ou une présentation, avec graphiques, notes de l’orateur et un thème modifiable à tout moment.",
+      "body": "Des diapositives pour un cours, un exposé ou un pitch.",
       "cta": "Nouvelle présentation"
     },
     "document": {
-      "body": "Rapports, dissertations, CV, lettres et plus, avec titres, tableaux, graphiques et citations tirées de vos propres fichiers.",
+      "body": "Rapports, dissertations, CV, lettres et notes.",
       "cta": "Nouveau document"
     },
     "sample": {
@@ -22,22 +15,25 @@
       "how1": "La lumière est absorbée",
       "how2": "L’eau est scindée",
       "how3": "Le sucre est produit",
-      "numberTitle": "Un chiffre à retenir",
-      "numberCap": "Élèves ayant mieux retenu après un exemple résolu",
       "pitchTitle": "Kiosques solaires pour les villages",
       "pitchSub": "Présentation, mars 2027",
       "lessonTitle": "La photosynthèse",
       "lessonSub": "Biologie 101, semaine 3",
       "reportTitle": "Qualité de l’eau de la rivière"
-    }
+    },
+    "yours": "Vos travaux",
+    "none": "Rien de créé pour l’instant",
+    "noneHelp": "Ce que vous créez apparaît ici, du plus récent au plus ancien. Tout est enregistré sur cet ordinateur.",
+    "loading": "Chargement de vos travaux",
+    "deleteTitle": "Supprimer « {{title}} » ?",
+    "deleteBody": "Il sera supprimé de cet ordinateur avec son historique. Cette action est irréversible.",
+    "deleteFailed": "« {{title}} » n’a pas été supprimé."
   },
   "studio": {
     "back": "Créer",
-    "panel": "Assistant et apparence",
     "assistant": "Assistant",
     "outline": "Plan",
     "design": "Apparence",
-    "template": "Modèle",
     "privacy": "Rédigé sur cet ordinateur. Vos documents ne le quittent jamais.",
     "untitledDeck": "Présentation sans titre",
     "untitledDoc": "Document sans titre",
@@ -45,21 +41,11 @@
     "helloDeck": "Quel est le sujet de votre présentation ?",
     "helloDoc": "Que devez-vous rédiger ?",
     "helloBody": "Décrivez-le en une phrase. Vous pouvez choisir un modèle, ajouter vos propres documents comme sources et tout modifier ensuite.",
-    "startBlank": "Ou commencez vierge et rédigez vous-même",
-    "startWith": "Commencer avec un modèle",
-    "seeAll": "Tout voir",
     "words": "Environ {{count}} mots",
     "remove": "Retirer",
-    "noOutline": "Pas encore de plan",
-    "noOutlineDoc": "Décrivez votre besoin dans l’onglet Assistant et les sections apparaîtront ici.",
     "canvas": "Canevas",
     "slideStrip": "Diapositives",
-    "emptyDoc": "Vos pages apparaîtront ici",
-    "emptyDocBody": "Choisissez un modèle à gauche ou décrivez simplement votre besoin.",
-    "describeOnLeft": "Décrivez le sujet à gauche.",
     "describeDeck": "Décrivez votre idée",
-    "describeDoc": "Décrivez votre besoin, par exemple « un rapport de TP sur l’activité enzymatique »",
-    "working": "En cours",
     "outlineReady": "Votre plan compte {{count}} diapositives",
     "outlineReadyBody": "Renommez, réordonnez ou supprimez des diapositives, puis rédigez-les.",
     "reviewOutline": "Revoir le plan",
@@ -92,7 +78,6 @@
     "custom": "Document"
   },
   "gallery": {
-    "blank": "Vide",
     "describe": "Décrivez ce que vous voulez",
     "sources": "Utiliser mes documents comme sources",
     "noSources": "Aucun document dans votre bibliothèque pour l'instant.",
@@ -100,11 +85,7 @@
     "targetWords": "Longueur (mots)",
     "tone": "Ton",
     "level": "Niveau de lecture",
-    "create": "Préparer le plan",
-    "yourDocs": "Vos documents",
     "open": "Ouvrir",
-    "confirmDelete": "Supprimer « {{title}} » ? Cette action est irréversible.",
-    "delete": "Supprimer",
     "sourcesHelp": "Les faits et les citations viennent uniquement de ces fichiers.",
     "collections": {
       "core": "Essentiels",
@@ -239,17 +220,14 @@
   "editor": {
     "placeholder": "Écrivez ici, ou tapez / pour insérer des blocs…",
     "label": "Document",
-    "saved": "Toutes les modifications sont enregistrées",
     "saving": "Enregistrement…",
     "saveError": "Enregistrement impossible",
     "conflict": "Ce document a été modifié ailleurs. Rechargez pour continuer.",
     "reload": "Recharger",
     "undo": "Annuler",
     "redo": "Rétablir",
-    "history": "Historique",
     "words": "{{count}} mots",
     "title": "Titre",
-    "back": "Retour aux documents",
     "notes": "Notes de l'intervenant",
     "notesPlaceholder": "Que direz-vous sur cette diapositive ?",
     "layout": "Disposition",
@@ -269,16 +247,27 @@
     "dataPreview": "Voici à quoi ressemblera la diapositive.",
     "dataPreviewEmpty": "Vos données apparaissent ici sur la diapositive.",
     "dataInsertTable": "Insérer le tableau",
-    "dataInsertChart": "Insérer le graphique"
+    "dataInsertChart": "Insérer le graphique",
+    "wordsOf": "{{done}} mots sur {{target}}",
+    "pageTitle": "Titre sur la page",
+    "notOpened": "Ce document n’a pas pu être ouvert.",
+    "opening": "Ouverture du document…",
+    "page": "Page",
+    "section": "Section {{n}}",
+    "sectionOf": "Section {{n}} sur {{total}}",
+    "settingsHint": "Ces réglages guident la rédaction par l’IA. Le texte déjà présent ne change pas.",
+    "words_zero": "{{count}} mot",
+    "words_one": "{{count}} mot",
+    "words_two": "{{count}} mots",
+    "words_few": "{{count}} mots",
+    "words_many": "{{count}} mots",
+    "words_other": "{{count}} mots"
   },
   "outline": {
     "title": "Plan",
-    "hint": "Vérifiez le plan. Réordonnez, renommez ou supprimez des parties, puis rédigez le document.",
     "write": "Rédiger le document",
-    "writeSection": "Rédiger cette section",
     "writing": "Rédaction…",
     "stop": "Arrêter",
-    "empty": "Aucune section. Décrivez ce que vous voulez, ou ajoutez-en une.",
     "add": "Ajouter une section",
     "addSlide": "Ajouter une diapositive",
     "sectionTitle": "Titre de la section",
@@ -300,7 +289,19 @@
     "open": "Ouvrir la diapositive {{n}} pour la rédiger vous-même",
     "moveSlide": "Déplacer la diapositive {{n}}",
     "moveHint": "Glisser pour déplacer, cliquer pour plus d'options",
-    "addAfter": "Ajouter une diapositive dessous"
+    "addAfter": "Ajouter une diapositive dessous",
+    "plan": "Planifier les sections",
+    "planHint": "Donnez un titre à chaque section et dites ce qu’elle doit couvrir. Faites-la ensuite rédiger, ou rédigez-la vous-même.",
+    "byHand": "Le rédiger vous-même",
+    "none": "Aucune section pour l’instant. Ajoutez la première.",
+    "noModel": "Choisissez un modèle pour faire rédiger le document. Vous pouvez aussi le rédiger vous-même sans modèle.",
+    "noSources": "Sans sources, le texte s’appuie sur les connaissances du modèle.",
+    "needSectionTitle": "Donnez d’abord un titre à cette section.",
+    "moveSection": "Déplacer la section {{n}}",
+    "addBelow": "Ajouter une section dessous",
+    "levelN": "Niveau {{n}}",
+    "unwritten": "Sections pas encore rédigées : {{count}}",
+    "stopped": "Arrêté. Le plan n’est pas terminé."
   },
   "layouts": {
     "title": "Titre",
@@ -324,26 +325,16 @@
   },
   "history": {
     "title": "Historique",
-    "current": "Actuelle",
     "restore": "Restaurer",
-    "versionLabel": "Version {{n}}",
     "author": {
-      "user": "Vous",
-      "ai_outline": "Plan par l'IA",
-      "ai_write": "Rédaction par l'IA",
-      "ai_refine": "Modification par l'IA",
-      "ai_proofread": "Relecture IA"
+      "user": "Vous"
     },
     "kind": {
-      "create": "Créé",
-      "edit": "Modifié",
       "undo": "Annulé",
       "redo": "Rétabli",
       "revert": "Restauré",
       "merge": "Fusionné"
     },
-    "restored": "Version {{n}} restaurée",
-    "empty": "Pas encore d'historique.",
     "failed": "L’historique n’a pas pu être chargé.",
     "loading": "Chargement de l’historique…",
     "now": "Maintenant",
@@ -384,15 +375,33 @@
       "picture": "Image ajoutée à la diapositive {{n}}",
       "pictureMany": "Images ajoutées, diapositives : {{count}}"
     },
-    "noSlides": "Il n’y avait pas encore de diapositives."
+    "noSlides": "Il n’y avait pas encore de diapositives.",
+    "doc": {
+      "created": "Document créé",
+      "renamed": "Document renommé",
+      "written": "Sections rédigées : {{count}}",
+      "rewritten": "Section {{n}} reformulée",
+      "rewrittenMany": "Sections reformulées : {{count}}",
+      "edited": "Section {{n}} modifiée",
+      "editedMany": "Sections modifiées : {{count}}",
+      "added": "Section {{n}} ajoutée",
+      "addedMany": "Sections ajoutées : {{count}}",
+      "removed": "Section supprimée : {{name}}",
+      "removedMany": "Sections supprimées : {{count}}",
+      "moved": "Section déplacée en position {{n}}",
+      "movedMany": "Sections déplacées : {{count}}",
+      "chart": "Graphique ajouté à la section {{n}}",
+      "chartMany": "Graphiques ajoutés, sections : {{count}}",
+      "table": "Tableau ajouté à la section {{n}}",
+      "tableMany": "Tableaux ajoutés, sections : {{count}}",
+      "picture": "Image ajoutée à la section {{n}}",
+      "pictureMany": "Images ajoutées, sections : {{count}}"
+    },
+    "opening": "Ouverture de la version…"
   },
   "block": {
     "headerCell": "En-tête {{n}}",
     "cell": "Ligne {{row}}, colonne {{col}}",
-    "addRow": "Ajouter une ligne",
-    "addColumn": "Ajouter une colonne",
-    "removeRow": "Supprimer la dernière ligne",
-    "column": "Colonne",
     "caption": "Légende",
     "chartType": "Type de graphique",
     "chart_bar": "Barres",
@@ -400,17 +409,16 @@
     "chart_pie": "Secteurs",
     "chart_scatter": "Nuage de points",
     "chartTitle": "Titre du graphique",
-    "chartData": "Données (la première colonne sert d'étiquette)",
     "equation": "Équation",
     "diagram": "Diagramme (Mermaid)",
     "diagramError": "Ce diagramme contient une erreur.",
     "diagramRendering": "Dessin du diagramme…",
     "image": "Image",
-    "alt": "Description",
     "pageBreak": "Saut de page",
     "chooseImage": "Choisir une image",
     "replaceImage": "Remplacer l’image",
-    "uploading": "Ajout…"
+    "uploading": "Ajout…",
+    "diagramPrinted": "Les fichiers Word et PDF affichent ce texte à la place du dessin."
   },
   "slash": {
     "title": "Insérer un bloc",
@@ -431,7 +439,8 @@
     "picture": "Image",
     "group": {
       "text": "Texte",
-      "insert": "Ajouter à la diapositive"
+      "insert": "Ajouter à la diapositive",
+      "page": "Ajouter à la page"
     }
   },
   "export": {
@@ -519,7 +528,6 @@
       "harvard": "Auteur–date · général"
     },
     "new": "Nouveau",
-    "themesCount": "{{count}} thèmes",
     "themeNote": "Changer de thème est instantané et ne réécrit jamais votre texte.",
     "privacy": "Créé sur cet ordinateur. Rien n’est envoyé.",
     "suggested": "Conseillé",
@@ -567,10 +575,11 @@
       "callout": "Encadré",
       "equation": "Équation",
       "diagram": "Diagramme",
-      "image": "Image"
+      "image": "Image",
+      "page_break": "Saut de page"
     },
     "splitInto": "devient {{count}} blocs",
-    "droppedCitations": "Ce changement supprime {{count}} citation(s).",
+    "droppedCitations": "Citations supprimées par ce changement : {{count}}",
     "snippetFallback": "Votre sélection traverse une mise en forme : le paragraphe entier a été réécrit.",
     "skipped": "Non modifié",
     "skipReason": {
@@ -612,26 +621,31 @@
     "drift": "Cette réécriture s’éloigne peut-être du sens d’origine. Vérifiez-la attentivement.",
     "tryBranch": "Essayer sur une branche",
     "branchSaved": "Enregistré dans la branche « {{name}} ». Comparez-la dans l’historique, puis fusionnez-la ou supprimez-la.",
-    "smallModel": "Relisez toujours les changements. Les petits modèles peuvent manquer des détails ; les plus grands (4B et plus) réécrivent plus fidèlement."
+    "smallModel": "Relisez toujours les changements. Les petits modèles peuvent manquer des détails ; les plus grands (4B et plus) réécrivent plus fidèlement.",
+    "applyControls": "Réécrire ainsi",
+    "targetSection": "Toute la section « {{section}} »",
+    "targetPart": "{{part}} dans « {{section}} »",
+    "targetParts": "{{count}} parties de « {{section}} »",
+    "wholeDocument": "Dans tout le document",
+    "acceptSome": "Accepter la sélection ({{count}})",
+    "noModel": "Choisissez un modèle pour modifier le texte avec l’IA. Vous pouvez écrire et corriger sans modèle."
   },
   "proofread": {
-    "title": "Relecture",
-    "hint": "Repère les fautes d’orthographe, de grammaire, de clarté et les répétitions. Vous acceptez ou refusez chaque suggestion.",
     "run": "Vérifier le document",
     "running": "Vérification du texte…",
     "none": "Aucun problème trouvé.",
-    "found": "{{count}} suggestion(s)",
     "truncated": "Seule la première partie du document a été vérifiée.",
     "failedParts": "{{count}} partie(s) n’ont pas pu être vérifiées.",
     "skipped": "{{count}} suggestion(s) ne correspondaient plus au texte et ont été ignorées.",
-    "accept": "Accepter le changement de « {{original}} »",
-    "apply": "Appliquer la sélection ({{count}})",
     "kind": {
       "spelling": "Orthographe",
       "grammar": "Grammaire",
       "clarity": "Clarté",
       "repetition": "Répétition"
-    }
+    },
+    "stale": "Le texte a changé depuis la vérification.",
+    "failed": "Le texte n’a pas pu être vérifié : {{error}}",
+    "show": "Montrer « {{text}} » sur la page"
   },
   "compare": {
     "button": "Comparer",
@@ -659,14 +673,19 @@
     "slides": "Diapositives différentes",
     "text": "Texte",
     "sameBody": "Choisissez une autre version à comparer.",
-    "loading": "Comparaison…"
+    "loading": "Comparaison…",
+    "sections": "Sections différentes : {{count}}",
+    "noSections": "Le texte est identique.",
+    "differing": "Sections différentes",
+    "document": "Titre et réglages",
+    "movedFrom": "Déplacée de la position {{from}} à la position {{to}}.",
+    "sameWords": "Les mots sont identiques. La mise en forme, une citation ou une image a changé."
   },
   "branches": {
     "title": "Branches",
     "compare": "Comparer avec {{name}}",
     "merge": "Fusionner {{name}} dans le document",
     "mergeShort": "Fusionner",
-    "drop": "Supprimer la branche {{name}}",
     "dropShort": "Supprimer",
     "help": "Une branche est une copie d’essai. Votre original reste intact jusqu’à la fusion."
   },
@@ -677,7 +696,7 @@
   },
   "assistant": {
     "writingSlide": "Rédaction de la diapositive {{n}} sur {{total}} · {{title}}",
-    "writingSection": "Rédaction de la section {{n}} sur {{total}} · {{title}}",
+    "writingSection": "Rédaction de la section {{n}} sur {{total}} : {{title}}",
     "stepsDone": "{{first}}, puis {{count}} de plus",
     "seconds": "{{count}} s",
     "doneIn": "Terminé en {{count}} s",
@@ -824,7 +843,8 @@
     "errors": "Orthographe et grammaire",
     "ideas": "Idées de formulation",
     "stale": "Les diapositives ont changé depuis la vérification.",
-    "checkAgain": "Vérifier à nouveau"
+    "checkAgain": "Vérifier à nouveau",
+    "decide": "Acceptez ou annulez la suggestion pour continuer à écrire."
   },
   "setup": {
     "placeholder": "Le sujet, le public, et ce qu'il faut absolument aborder",
@@ -844,7 +864,14 @@
     "previewFailed": "L'aperçu n'a pas pu être affiché. Vous pouvez commencer sans.",
     "looksFailed": "Les modèles et les thèmes n'ont pas pu être chargés. Vous pouvez commencer sans.",
     "noModel": "Choisissez un modèle d'IA pour préparer le plan. Vous pouvez partir de zéro sans modèle.",
-    "failed": "La présentation n'a pas pu être créée."
+    "failed": "La présentation n'a pas pu être créée.",
+    "placeholderDoc": "Le sujet, qui le lira, et ce qu'il faut absolument aborder",
+    "length": "Longueur",
+    "exampleDoc": "Exemple de document",
+    "seeAllPages": "Voir toutes les pages",
+    "previewPages": "Aperçu des pages",
+    "failedDoc": "Le document n'a pas pu être créé.",
+    "page": "Page {{n}}"
   },
   "sources": {
     "add": "Ajouter des sources",

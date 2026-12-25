@@ -1,205 +1,126 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { FileText, MoreHorizontal, Presentation, Trash2, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { FileText, MoreHorizontal, Presentation, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { ToolMenu } from "@/components/Menu";
+import { Empty, Failed, Page, PageBar, useConfirm } from "@/components/page";
+import { Button, SectionHead } from "@/components/ui";
 import { api, unwrap } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import { useDocuments, useTemplates, type DocSummary } from "./hooks";
-import { MiniPage, MiniSlide, PAGE_FOR_KIND, PALETTES } from "./minis";
-import type { ThemeInfo } from "./ThemeThumb";
+import { when } from "@/lib/when";
+import { useDocuments, type DocSummary } from "./hooks";
+import { MiniPage, MiniSlide, PALETTES } from "./minis";
+import { reason } from "./useDocumentSession";
+import { WorkPicture } from "./WorkPicture";
 
-export type WorkKind = "presentation" | "document";
-const KINDS: WorkKind[] = ["presentation", "document"];
-const GAP = 22; // px between cards on the rail; matches .sd-rail
+const GRID = "grid grid-cols-[repeat(auto-fill,minmax(212px,1fr))] gap-x-5 gap-y-7";
 
-const reducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
-
-/** Create: pick what to make (a carousel of the two kinds), or open something already made. */
+/** Create: the two things that can be made, then what was made already, newest first. */
 export function CreatePage() {
   const { t } = useTranslation("create");
-  const navigate = useNavigate();
-  const documents = useDocuments();
-  const templates = useTemplates();
-  const themes = useQuery({ queryKey: ["themes"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/themes")) as unknown as ThemeInfo[] });
-  const open = (k: WorkKind) => navigate(`/create/new/${k}`);
-  const themeCount = (themes.data ?? []).filter((x) => x.kinds.length === 0 || x.kinds.includes("slides")).length;
-  const templateCount = (templates.data ?? []).filter((x) => x.kind !== "slides").length;
-  const docs = [...(documents.data ?? [])].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  const documents = useDocuments(), qc = useQueryClient();
+  const [ask, asking] = useConfirm();
+  const [trouble, setTrouble] = useState<{ work: DocSummary; why: string } | null>(null);
+  const [going, setGoing] = useState<string[]>([]); // being deleted: not to be asked for twice
+  const make = useRef<HTMLElement>(null), list = useRef<HTMLUListElement>(null), gone = useRef(-1);
+  const works = useMemo(() => [...(documents.data ?? [])].sort((a, b) => b.updated_at.localeCompare(a.updated_at)), [documents.data]);
 
-  return (
-    <div className="mx-auto max-w-[1340px] px-9 pb-24 pt-10">
-      <header className="mb-[30px]">
-        <h1 className="title-serif text-[44px] font-normal leading-[1.05] tracking-[-0.015em]">{t("hub.title")}</h1>
-        <p className="mt-2.5 max-w-[52ch] text-[15px] leading-normal text-muted">{t("hub.subtitle")}</p>
-      </header>
-
-      <Carousel onOpen={open} meta={{ presentation: themeCount ? t("export.themesCount", { count: themeCount }) : "", document: templateCount ? t("hub.templatesCount", { count: templateCount }) : "" }} />
-
-      <section aria-labelledby="your-docs" className="mt-[52px]">
-        <div className="mb-[18px] flex items-baseline gap-3.5">
-          <h2 id="your-docs" className="title-serif text-[28px] font-normal tracking-[-0.01em]">{t("gallery.yourDocs")}</h2>
-          <span className="text-[13px] text-muted">{t("hub.savedHere")}</span>
-        </div>
-        {documents.data?.length === 0 && <p className="text-sm text-muted">{t("hub.noDocs")}</p>}
-        {docs.length > 0 && <ul className="sd-mine-grid">{docs.map((d) => <li key={d.id}><DocCard d={d} /></li>)}</ul>}
-      </section>
-    </div>
-  );
-}
-
-/** Two big cards that slide one way, one at a time. The brass fill in the current dot is the timer; pointing at
- *  the carousel or focusing inside it pauses both. Keyboard users reach both cards: focusing one brings it in. */
-function Carousel({ onOpen, meta }: { onOpen: (k: WorkKind) => void; meta: Record<WorkKind, string> }) {
-  const { t } = useTranslation("create");
-  const N = KINDS.length;
-  const [i, setI] = useState(0);
-  const [animate, setAnimate] = useState(true);
-  const [paused, setPaused] = useState(false);
-  const reduced = useRef(reducedMotion()).current;
-  const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
-
-  // After passing the originals the rail is on the copies: jump back without animating, which nobody can see.
+  // The keyboard was on what is deleted now: it goes on from the one that took its place, or from the start when none is left.
   useEffect(() => {
-    if (animate) return;
-    const id = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
-    return () => cancelAnimationFrame(id);
-  }, [animate]);
-  const settle = () => { if (i >= N) { setAnimate(false); setI(i - N); } };
-  const current = i % N;
+    if (gone.current < 0) return;
+    const left = list.current?.querySelectorAll("a");
+    if (document.activeElement === document.body) (left?.[Math.min(gone.current, left.length - 1)] ?? make.current?.querySelector("button"))?.focus();
+    gone.current = -1;
+  }, [works]);
 
-  const cards = [...KINDS, ...KINDS];
+  const erase = async (work: DocSummary) => {
+    setTrouble(null);
+    setGoing((ids) => [...ids, work.id]);
+    try {
+      unwrap(await (await api()).DELETE("/api/v1/documents/{doc_id}", { params: { path: { doc_id: work.id } } }));
+      gone.current = works.findIndex((x) => x.id === work.id);
+      qc.setQueryData<DocSummary[]>(["documents"], (all) => all?.filter((x) => x.id !== work.id));
+      void qc.invalidateQueries({ queryKey: ["documents"] });
+    } catch (e) { setTrouble({ work, why: reason(e, t) }); }
+    finally { setGoing((ids) => ids.filter((x) => x !== work.id)); }
+  };
+  const remove = async (work: DocSummary) => { if (await ask({ title: t("hub.deleteTitle", { title: work.title }), body: t("hub.deleteBody"), action: t("common:actions.delete"), danger: true })) await erase(work); };
+
   return (
-    <div
-      className={cn("sd-carousel", paused && "paused")} role="region" aria-roledescription="carousel" aria-label={t("hub.carousel")}
-      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false); }}
-    >
-      <div className="sd-viewport">
-        <div
-          className="sd-rail" onTransitionEnd={(e) => { if (e.target === e.currentTarget) settle(); }}
-          style={{ transform: `translateX(calc(${rtl ? 1 : -1} * ${i} * (100% + ${GAP}px)))`, transition: animate ? undefined : "none" }}
-        >
-          {cards.map((k, n) => {
-            const copy = n >= N;
-            return (
-              <FormatCard key={`${k}-${n}`} kind={k} pos={n % N} total={N} copy={copy} meta={meta[k]} onOpen={() => onOpen(k)}
-                onFocusCard={() => { if (!copy && current !== n % N) { setAnimate(true); setI(n % N); } }} />
-            );
-          })}
-        </div>
-      </div>
-      <div className="sd-dots" aria-hidden onAnimationEnd={() => { if (!reduced) { setAnimate(true); setI((x) => x + 1); } }}>
-        {KINDS.map((k, n) => <i key={k} className={cn(n === current && "on")}><b /></i>)}
-      </div>
-    </div>
+    <Page bar={<PageBar title={t("common:nav.create")} />}>
+      <section ref={make} aria-label={t("hub.title")} className="grid grid-cols-2 gap-4"><MakeSlides /><MakePages /></section>
+      <SectionHead title={t("hub.yours")} action={works.length > 0 && t("hub.savedHere")} className="mt-8" />
+      {/* stays in view: the work that was not deleted may be far down the list */}
+      {trouble && <div className="sticky top-0 z-20 -mt-2 mb-2 bg-bg py-2"><Failed onRetry={() => void erase(trouble.work)}>{t("hub.deleteFailed", { title: trouble.work.title })} {trouble.why}</Failed></div>}
+      {documents.isError && !documents.data ? <Failed onRetry={() => void documents.refetch()} />
+        : documents.isLoading ? <div role="status" aria-label={t("hub.loading")} className={cn("sd-late", GRID)}>{Array.from({ length: 4 }, (_, i) => <i key={i} aria-hidden className="block aspect-[16/11] rounded-[10px] bg-fill" />)}</div>
+        : works.length === 0 ? <Empty title={t("hub.none")} body={t("hub.noneHelp")} className="py-12" />
+        : <ul ref={list} aria-label={t("hub.yours")} className={GRID}>{works.map((w) => <Work key={w.id} work={w} going={going.includes(w.id)} onDelete={() => void remove(w)} />)}</ul>}
+      {asking}
+    </Page>
   );
 }
 
-const ICON: Record<WorkKind, LucideIcon> = { presentation: Presentation, document: FileText };
-
-function FormatCard({ kind, pos, total, copy, meta, onOpen, onFocusCard }: { kind: WorkKind; pos: number; total: number; copy: boolean; meta: string; onOpen: () => void; onFocusCard: () => void }) {
+/** One of the two things to make. The whole of it opens the setup screen; the button is what the keyboard reaches. */
+function Make({ kind, className, children }: { kind: "presentation" | "document"; className: string; children: ReactNode }) {
   const { t } = useTranslation("create");
-  const Icon = ICON[kind];
-  const name = t(`kinds.${kind}`);
+  const navigate = useNavigate();
   return (
-    <section
-      className="sd-fmt" onClick={onOpen} onFocus={onFocusCard}
-      aria-roledescription="slide" aria-label={t("hub.slideLabel", { name, n: pos + 1, total })}
-      aria-hidden={copy || undefined} ref={(el) => { el?.toggleAttribute("inert", copy); }}
-    >
-      <div className="sd-fbody">
-        <h2>{name}</h2>
-        <p>{t(`hub.${kind}.body`)}</p>
-        <div className="sd-frow">
-          <button type="button" className="sd-cta" onClick={(e) => { e.stopPropagation(); onOpen(); }}><Icon aria-hidden />{t(`hub.${kind}.cta`)}</button>
-          {meta && <span className="sd-fmeta">{meta}</span>}
-        </div>
+    // at least this tall: with larger text it grows rather than squeezing the button
+    <section className={cn("relative flex min-h-[232px] overflow-hidden rounded-2xl max-[1099px]:min-h-[212px]", className)}>
+      <div className="flex w-min min-w-[45%] shrink-0 flex-col items-start py-6 ps-6">
+        <h2 className="title-serif text-[1.625rem] leading-8 text-inherit">{t(`kinds.${kind}`)}</h2>
+        <p className="mb-4 mt-1 text-balance text-[0.875rem] leading-5 text-inherit opacity-80">{t(`hub.${kind}.body`)}</p>
+        <Button size="lg" onClick={() => navigate(`/create/new/${kind}`)} className="mt-auto shrink-0 px-4 text-[0.90625rem] after:absolute after:inset-0">{t(`hub.${kind}.cta`)}</Button>
       </div>
-      {kind === "presentation" ? <SlidePile /> : <PagePile />}
+      <div aria-hidden className="sd-made pointer-events-none relative min-w-0 flex-1">{children}</div>
     </section>
   );
 }
 
-function SlidePile() {
+function MakeSlides() {
   const { t } = useTranslation("create");
   return (
-    <div className="sd-stack" aria-hidden>
-      <MiniSlide p={PALETTES.modern} s={{ t: "bullets", title: t("hub.sample.howTitle"), items: [t("hub.sample.how1"), t("hub.sample.how2"), t("hub.sample.how3")] }} />
-      <MiniSlide p={PALETTES.editorial} s={{ t: "big", title: t("hub.sample.numberTitle"), big: "3/4", cap: t("hub.sample.numberCap") }} />
+    <Make kind="presentation" className="sd-binding bg-binding text-binding-text">
       <MiniSlide p={PALETTES.boldPitch} s={{ t: "title", title: t("hub.sample.pitchTitle"), sub: t("hub.sample.pitchSub") }} />
+      <MiniSlide p={PALETTES.modern} s={{ t: "bullets", title: t("hub.sample.howTitle"), items: [t("hub.sample.how1"), t("hub.sample.how2"), t("hub.sample.how3")] }} />
       <MiniSlide p={PALETTES.obsidian} s={{ t: "title", title: t("hub.sample.lessonTitle"), sub: t("hub.sample.lessonSub") }} />
-    </div>
+    </Make>
   );
 }
 
-function PagePile() {
+function MakePages() {
   const { t } = useTranslation("create");
-  const label = (id: string, fallback: string) => t(`templates.${id}.label`, { defaultValue: fallback });
   return (
-    <div className="sd-stack docs" aria-hidden>
-      <MiniPage v="letter" title={label("cover_letter", "Cover letter")} />
-      <MiniPage v="cv" title={label("cv", "CV")} />
-      <MiniPage v="lab" title={label("lab_report", "Lab report")} />
+    <Make kind="document" className="bg-desk">
+      <MiniPage v="text" title={t("templates.essay.label")} />
+      <MiniPage v="lab" title={t("templates.lab_report.label")} />
       <MiniPage v="report" title={t("hub.sample.reportTitle")} />
-    </div>
+    </Make>
   );
 }
 
-/** One of the user's documents: a drawn thumbnail in its shape, the title, what it is and when it changed. */
-function DocCard({ d }: { d: DocSummary }) {
+/** A piece of work: its picture, its title, what it is and when it was changed. */
+function Work({ work, going, onDelete }: { work: DocSummary; going: boolean; onDelete: () => void }) {
   const { t, i18n } = useTranslation("create");
   const navigate = useNavigate();
-  const qc = useQueryClient();
-  const [menu, setMenu] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!menu) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !menuRef.current?.contains(e.target as Node)) setMenu(false);
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", close);
-    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", close); };
-  }, [menu]);
-  const remove = async () => {
-    setMenu(false);
-    if (!window.confirm(t("gallery.confirmDelete", { title: d.title }))) return;
-    await (await api()).DELETE("/api/v1/documents/{doc_id}", { params: { path: { doc_id: d.id } } });
-    void qc.invalidateQueries({ queryKey: ["documents"] });
-  };
-  const date = new Date(d.updated_at);
-  const when = Number.isNaN(date.getTime()) ? d.updated_at.slice(0, 10) : new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" }).format(date);
-  const slides = d.kind === "slides";
+  const slides = work.kind === "slides", to = `/create/${work.id}`;
   return (
-    <article className="flex flex-col gap-3">
-      <button type="button" className="sd-md-open block rounded-[14px] text-start" onClick={() => navigate(`/create/${d.id}`)} aria-label={d.title}>
-        <span className="sd-md-th">
-          {slides ? <MiniSlide p={PALETTES.obsidian} s={{ t: "title", title: d.title }} /> : <MiniPage v={PAGE_FOR_KIND[d.kind] ?? "report"} title={d.title} />}
-        </span>
-      </button>
-      <div className="flex items-start gap-2">
+    <li aria-busy={going || undefined} className={cn("group relative min-w-0 rounded-[10px] outline-offset-4 transition-opacity has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-brass", going && "pointer-events-none opacity-50")}>
+      <WorkPicture work={work} />
+      <div className="mt-2.5 flex items-start gap-1">
         <div className="min-w-0 flex-1">
-          <b className="block truncate text-[14.5px] font-semibold leading-tight" dir="auto">{d.title}</b>
-          <span className="text-[12.5px] text-muted">{t("hub.edited", { kind: t(`docKind.${d.kind}`), date: when })}</span>
+          <Link to={to} dir="auto" title={work.title} className="sd-bare -me-3 line-clamp-2 pe-3 text-[0.90625rem] font-medium leading-5 [overflow-wrap:anywhere] [text-align:-webkit-match-parent] after:absolute after:inset-0">{work.title}</Link>
+          <p className="mt-0.5 flex gap-2.5 text-[0.8125rem] leading-[1.125rem] text-muted"><span>{slides ? t("kinds.presentation") : t(`docKind.${work.kind}`)}</span><time dateTime={work.updated_at}>{when(work.updated_at, i18n.language)}</time></p>
         </div>
-        <div className="relative" ref={menuRef}>
-          <button type="button" aria-label={t("hub.more", { title: d.title })} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((x) => !x)}
-            className="-mt-1 grid size-[30px] place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-text">
-            <MoreHorizontal className="size-4" aria-hidden />
-          </button>
-          {menu && (
-            <div role="menu" className="sd-rise absolute end-0 top-[calc(100%+4px)] z-30 min-w-[180px] rounded-xl bg-surface p-1.5 shadow-float">
-              <button type="button" role="menuitem" onClick={() => { setMenu(false); navigate(`/create/${d.id}`); }} className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm hover:bg-surface-2">
-                {slides ? <Presentation className="size-4" aria-hidden /> : <FileText className="size-4" aria-hidden />}{t("gallery.open")}
-              </button>
-              <button type="button" role="menuitem" onClick={() => void remove()} className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm text-danger hover:bg-danger-wash">
-                <Trash2 className="size-4" aria-hidden />{t("gallery.delete")}
-              </button>
-            </div>
-          )}
+        <div role="group" aria-label={work.title} className="relative z-10 -me-1.5 -mt-1.5">
+          <ToolMenu icon={MoreHorizontal} label={t("common:actions.more")} align="end" items={[
+            { key: "open", label: t("gallery.open"), icon: slides ? Presentation : FileText, onSelect: () => navigate(to) }, null,
+            { key: "delete", label: t("common:actions.delete"), icon: Trash2, danger: true, disabled: going, onSelect: onDelete },
+          ]} />
         </div>
       </div>
-    </article>
+    </li>
   );
 }

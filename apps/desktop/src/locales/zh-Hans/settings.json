@@ -1,5 +1,32 @@
 {
   "subtitle": "设置仅保存在本机。",
   "appearance": "外观",
-  "sections": "设置分区"
+  "sections": "设置分区",
+  "saving": "保存中…",
+  "saved": "已保存",
+  "notSaved": "此更改未保存。{{error}}",
+  "systemHelp": "与这台电脑的设置一致",
+  "textSizeHelp": "下方的示例会随滑块变化。",
+  "fontHelp": "如果这台电脑装有此类字体，会使用更容易分辨的字形。",
+  "sample": {
+    "label": "示例",
+    "title": "植物如何制造糖",
+    "text": "叶片捕获光并储存其能量。在卡尔文循环中，这些能量把二氧化碳转化为糖。"
+  },
+  "languageHelp": "菜单和消息会立即切换。助手也会用这种语言回答并撰写新内容。",
+  "onlineIntro": "用于查找论文、查询论文信息并获取免费 PDF。ScholarDesk 的其他功能都无需联网。",
+  "onlineUse": "使用互联网进行研究",
+  "emailWrong": "此邮箱地址不完整，因此未保存。",
+  "downloads": "无论您在此如何选择，模型、知识包和更新都只在您要求时才会下载。",
+  "updates": {
+    "title": "更新",
+    "help": "只有在您要求时，ScholarDesk 才会查找新版本。",
+    "what": "检查需要联网。不会自动下载或安装任何内容。",
+    "check": "检查更新",
+    "checking": "正在检查…",
+    "latest": "您使用的已是最新版本。",
+    "new": "有新版本 {{version}} 可用。",
+    "open": "打开下载页面"
+  },
+  "noAnswer": "引擎没有响应。请重试，或重新启动 ScholarDesk。"
 }

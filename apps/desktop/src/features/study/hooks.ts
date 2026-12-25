@@ -1,4 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { api, unwrap } from "@/lib/api";
 import type { Citation } from "@/lib/citations";
 import { useCollections, useDocs } from "../library/hooks";
@@ -32,8 +33,21 @@ export const useDecks = () =>
   useQuery({ queryKey: ["study", "decks"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/decks", { params: { query: {} } })) as unknown as Deck[] });
 export const useQuizzes = () =>
   useQuery({ queryKey: ["study", "quizzes"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/quizzes", { params: { query: {} } })) as unknown as QuizSummary[] });
+export interface AttemptLine { id: string; quiz_id: string; score: number; finished_at: string }
+export const fetchAttempts = async (quiz_id?: string) => unwrap(await (await api()).GET("/api/v1/attempts", { params: { query: { quiz_id } } })) as unknown as AttemptLine[];
+/** The latest attempts, newest first: which quiz each belongs to, and when (the dashboard has only the scores). */
+export const useAttempts = () => useQuery({ queryKey: ["study", "attempts"], queryFn: () => fetchAttempts() });
 export const useQuestionTypes = () =>
   useQuery({ queryKey: ["study", "qtypes"], queryFn: async () => unwrap(await (await api()).GET("/api/v1/study/question-types")) as unknown as { key: string; label: string }[] });
+
+/** What these quizzes ask. The same cache entries as the page that takes a quiz. */
+export const useQuizContents = (ids: string[]) =>
+  useQueries({ queries: ids.map((id) => ({ queryKey: ["study", "quiz", id], queryFn: async () => unwrap(await (await api()).GET("/api/v1/quizzes/{quiz_id}", { params: { path: { quiz_id: id } } })) as unknown as QuizForTaking })) }).flatMap((q) => q.data ?? []);
+/** When the next card of these decks will be due, once all of them have answered. */
+export function useNextDue(deckIds: string[]): string | null {
+  const decks = useQueries({ queries: deckIds.map((id) => ({ queryKey: ["study", "deck", id], queryFn: async () => unwrap(await (await api()).GET("/api/v1/decks/{deck_id}", { params: { path: { deck_id: id } } })) as unknown as { cards: { due_at: string }[] } })) });
+  return decks.some((d) => !d.data) ? null : decks.flatMap((d) => d.data!.cards.map((c) => c.due_at)).filter((x) => Date.parse(x) > Date.now()).sort()[0] ?? null;
+}
 
 export function sourceLink(s: Source | Citation): string {
   const q = new URLSearchParams();
@@ -51,15 +65,19 @@ export function useScopeOptions() {
   const ready = (docs.data ?? []).filter((d) => d.status === "ready");
   const toBody = (key: string): ScopeBody =>
     key.startsWith("doc:") ? { doc_ids: [key.slice(4)] } : key.startsWith("col:") ? { collection_id: key.slice(4) } : {};
-  return { docs: ready, collections: collections.data ?? [], toBody, hasDocs: ready.length > 0, loaded: docs.isSuccess };
+  /** What the choice is called; nothing for the whole library. */
+  const nameOf = (key: string) => (key.startsWith("doc:") ? ready.find((d) => d.id === key.slice(4))?.title : collections.data?.find((c) => c.id === key.slice(4))?.name) ?? null;
+  return { docs: ready, collections: collections.data ?? [], toBody, nameOf, hasDocs: ready.length > 0, loaded: docs.isSuccess, failed: docs.isError && !docs.data, retry: () => void docs.refetch() };
 }
 
 /** Quizzes and flashcard decks, for the sidebar: the latest quizzes first, then the decks. */
 export function useRecentStudy(): RecentItem[] {
+  const { t } = useTranslation("study");
   const quizzes = useQuizzes();
   const decks = useDecks();
+  // a quiz and a deck often carry the same name: each says what it is
   return [
-    ...(quizzes.data ?? []).slice(0, 3).map((q) => ({ id: `q-${q.id}`, title: q.title, to: `/study/quiz/${q.id}` })),
-    ...(decks.data ?? []).slice(0, 3).map((d) => ({ id: `d-${d.id}`, title: d.name, to: `/study/review/${d.id}` })),
+    ...(quizzes.data ?? []).slice(0, 3).map((q) => ({ id: `q-${q.id}`, title: q.title, to: `/study/quiz/${q.id}`, thumb: "quiz" as const, hint: t(q.kind === "exam" ? "quiz.exam" : "quiz.quiz") })),
+    ...(decks.data ?? []).slice(0, 3).map((d) => ({ id: `d-${d.id}`, title: d.name, to: `/study/review/${d.id}`, thumb: "deck" as const, hint: t("tabs.flashcards") })),
   ].slice(0, 5);
 }

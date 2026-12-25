@@ -1,73 +1,77 @@
+import type { CSSProperties, ReactNode } from "react";
 import type { ChartSpec } from "@/lib/document";
 
-const COLORS = ["#3b5bdb", "#e8590c", "#2b8a3e", "#ae3ec9", "#c92a2a", "#0c8599"];
+/* A chart as the export prints it on a page (render/charts.py): 6 × 3.3 inches, 10 point text, the theme's colours. The
+   numbers behind it are always one click away, and every mark says its value under the pointer. */
 
-/** A small, dependency-free SVG preview of a chart block (the exported chart is rendered by the backend). */
-export function ChartPreview({ chart, width = 360, height = 200 }: { chart: ChartSpec; width?: number; height?: number }) {
-  const series = chart.series.filter((s) => s.values.length > 0);
-  if (series.length === 0 || chart.categories.length === 0) return <div className="text-xs text-muted">—</div>;
-  const pad = { l: 36, r: 8, t: 16, b: 28 };
-  const w = width - pad.l - pad.r;
-  const h = height - pad.t - pad.b;
+const W = 432, H = 237.6, EDGE = 10.8; // points
+const wide = (text: string) => [...text].reduce((n, c) => n + (c > "\u2e80" ? 10 : 5.5), 0); // about the length of a line of text
+const PLAIN = ["#4c78a8", "#f58518", "#54a24b", "#b279a2", "#e45756", "#72b7b2"];
+
+/** The scale beside a chart, as the export draws it: a little room around the values, bars from zero, at most nine lines. */
+export function valueAxis(values: number[], fromZero: boolean): { lo: number; hi: number; ticks: string[] } {
+  const all = fromZero ? [0, ...values] : values, min = Math.min(...all), max = Math.max(...all), span = max - min || Math.abs(max) || 1;
+  const lo = fromZero && min === 0 ? 0 : min - span * 0.05, hi = fromZero && max === 0 && min < 0 ? 0 : max + span * 0.05;
+  const raw = (hi - lo) / 8, base = 10 ** Math.floor(Math.log10(raw)), step = ([1, 2, 2.5, 5].find((m) => m * base >= raw * 0.999) ?? 10) * base;
+  const digits = Math.max(0, step / base === 2.5 ? 1 - Math.log10(base) : -Math.floor(Math.log10(step) + 1e-9));
+  const first = Math.ceil(lo / step - 1e-9);
+  return { lo, hi, ticks: Array.from({ length: Math.floor(hi / step + 1e-9) - first + 1 }, (_, i) => ((first + i) * step).toFixed(Math.round(digits)).replace(/^-(0(\.0+)?)$/, "$1")) };
+}
+
+export function ChartFigure({ chart, colours, label }: { chart: ChartSpec; colours: string[]; label: string }) {
+  const palette = colours.length ? colours : PLAIN;
+  const colour = (i: number) => ({ "--c": `color-mix(in oklab, ${palette[i % palette.length]} var(--p-keep, 100%), white)` }) as CSSProperties;
+  const cats = chart.categories, series = chart.series, title = chart.title ?? "";
+  const frame = (children: ReactNode) => (
+    <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`} className="sd-chart">{title && <text x={W / 2} y={21} className="t">{title}</text>}{children}</svg>
+  );
+  const top = title ? 30 : EDGE;
 
   if (chart.type === "pie") {
-    const vals = series[0]!.values.map((v) => Math.max(0, v));
-    const total = vals.reduce((a, b) => a + b, 0) || 1;
-    let angle = -Math.PI / 2;
-    const r = Math.min(w, h) / 2;
-    const cx = pad.l + w / 2, cy = pad.t + h / 2;
-    return (
-      <svg role="img" aria-label={chart.title ?? "pie chart"} viewBox={`0 0 ${width} ${height}`} className="max-w-full">
-        {vals.map((v, i) => {
-          const a2 = angle + (v / total) * Math.PI * 2;
-          const large = a2 - angle > Math.PI ? 1 : 0;
-          const d = `M ${cx} ${cy} L ${cx + r * Math.cos(angle)} ${cy + r * Math.sin(angle)} A ${r} ${r} 0 ${large} 1 ${cx + r * Math.cos(a2)} ${cy + r * Math.sin(a2)} Z`;
-          angle = a2;
-          return <path key={i} d={d} fill={COLORS[i % COLORS.length]} stroke="white" />;
-        })}
-      </svg>
-    );
+    const values = cats.map((_, i) => Math.max(0, series[0]?.values[i] ?? 0)), sum = values.reduce((a, b) => a + b, 0);
+    const r = (H - top - EDGE) * 0.42, cx = W / 2, cy = top + (H - top - EDGE) / 2;
+    const at = (a: number, d: number) => [cx + d * Math.cos(a), cy - d * Math.sin(a)] as const; // counted against the clock from the top, as the export does
+    let turn = Math.PI / 2;
+    return frame(sum > 0 && values.map((v, i) => {
+      const from = turn, to = (turn += (v / sum) * Math.PI * 2), [x1, y1] = at(from, r), [x2, y2] = at(to, r), mid = (from + to) / 2, [lx, ly] = at(mid, r * 1.12);
+      if (!v) return null;
+      return (
+        <g key={i} style={colour(i)}>
+          {v === sum ? <circle cx={cx} cy={cy} r={r} className="f" /> : <path d={`M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 ${to - from > Math.PI ? 1 : 0} 0 ${x2} ${y2}Z`} className="f p" />}
+          <text x={lx} y={ly + 3.5} textAnchor={Math.cos(mid) < -0.05 ? "end" : Math.cos(mid) > 0.05 ? "start" : "middle"}>{cats[i]}</text>
+          <title>{`${cats[i]}: ${v}`}</title>
+        </g>
+      );
+    }));
   }
 
-  const all = series.flatMap((s) => s.values);
-  const max = Math.max(...all, 0), min = Math.min(...all, 0);
-  const span = max - min || 1;
-  const y = (v: number) => pad.t + h - ((v - min) / span) * h;
-  const n = chart.categories.length;
-  const x = (i: number) => pad.l + (n === 1 ? w / 2 : (i / (n - 1)) * w);
-  const bw = (w / n) * 0.7 / series.length;
-  return (
-    <svg role="img" aria-label={chart.title ?? `${chart.type} chart`} viewBox={`0 0 ${width} ${height}`} className="max-w-full">
-      <line x1={pad.l} x2={pad.l} y1={pad.t} y2={pad.t + h} stroke="currentColor" opacity={0.3} />
-      <line x1={pad.l} x2={pad.l + w} y1={y(0)} y2={y(0)} stroke="currentColor" opacity={0.3} />
-      <text x={pad.l - 4} y={pad.t + 4} fontSize={9} textAnchor="end" fill="currentColor">{Math.round(max * 100) / 100}</text>
-      <text x={pad.l - 4} y={pad.t + h} fontSize={9} textAnchor="end" fill="currentColor">{Math.round(min * 100) / 100}</text>
-      {chart.type === "bar" && series.map((s, si) => s.values.map((v, i) => {
-        const slot = pad.l + (i + 0.5) * (w / n);
-        return <rect key={`${si}-${i}`} x={slot - (bw * series.length) / 2 + si * bw} y={Math.min(y(v), y(0))} width={bw} height={Math.abs(y(v) - y(0))} fill={COLORS[si % COLORS.length]} />;
-      }))}
-      {chart.type !== "bar" && series.map((s, si) => (
-        <g key={si}>
-          {chart.type === "line" && <polyline fill="none" stroke={COLORS[si % COLORS.length]} strokeWidth={2} points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />}
-          {s.values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={3} fill={COLORS[si % COLORS.length]} />)}
-        </g>
-      ))}
-      {chart.categories.map((c, i) => <text key={i} x={chart.type === "bar" ? pad.l + (i + 0.5) * (w / n) : x(i)} y={height - 10} fontSize={9} textAnchor="middle" fill="currentColor">{c.slice(0, 10)}</text>)}
-    </svg>
+  const all = series.flatMap((s) => cats.map((_, i) => s.values[i] ?? 0)), axis = valueAxis(all.length ? all : [0, 1], chart.type === "bar");
+  const many = cats.length >= 8, longest = Math.max(0, ...cats.map(wide)), named = series.length > 1;
+  const l = EDGE + 8 + Math.max(...axis.ticks.map(wide)) + (chart.yLabel ? 15 : 0), y0 = top + (named ? 16 : 0);
+  const b = H - EDGE - (many ? Math.min(60, longest * 0.58 + 14) : 17) - (chart.xLabel ? 15 : 0), w = W - EDGE - l;
+  const y = (v: number) => b - ((v - axis.lo) / (axis.hi - axis.lo)) * (b - y0);
+  const slot = w / Math.max(cats.length, 1), x = (i: number) => l + slot * (i + 0.5), bar = (slot * 0.8) / Math.max(series.length, 1), zero = y(Math.max(axis.lo, Math.min(0, axis.hi)));
+  const legend = series.map((s) => wide(s.name) + 22), start = W - EDGE - legend.reduce((a, n) => a + n, 0);
+  return frame(
+    <>
+      {axis.ticks.map((v) => <g key={v}><line x1={l} x2={W - EDGE} y1={y(Number(v))} y2={y(Number(v))} className="g" /><text x={l - 6} y={y(Number(v)) + 3.5} textAnchor="end" className="q">{v}</text></g>)}
+      <path d={`M${l} ${y0}V${b}H${W - EDGE}`} className="a" />
+      {cats.map((c, i) => <text key={i} className="q" {...(many ? { textAnchor: "end", transform: `translate(${x(i) + 4} ${b + 12}) rotate(-35)` } : { textAnchor: "middle", x: x(i), y: b + 14 })}>{c}</text>)}
+      {chart.xLabel && <text x={l + w / 2} y={H - 9} textAnchor="middle">{chart.xLabel}</text>}
+      {chart.yLabel && <text textAnchor="middle" transform={`translate(${EDGE + 5} ${(y0 + b) / 2}) rotate(-90)`}>{chart.yLabel}</text>}
+      {named && series.map((s, i) => { const at = start + legend.slice(0, i).reduce((a, n) => a + n, 0); return <g key={i} style={colour(i)}><rect x={at} y={top + 1} width={10} height={7} className="f" /><text x={at + 14} y={top + 8}>{s.name}</text></g>; })}
+      {series.map((s, i) => {
+        const values = cats.map((_, k) => s.values[k] ?? 0);
+        return (
+          <g key={i} style={colour(i)}>
+            {chart.type === "line" && <polyline points={values.map((v, k) => `${x(k)},${y(v)}`).join(" ")} className="l" />}
+            {values.map((v, k) => (
+              <g key={k}>{chart.type === "bar" ? <rect x={x(k) - (bar * series.length) / 2 + bar * i + bar * 0.04} width={bar * 0.92} y={Math.min(y(v), zero)} height={Math.abs(y(v) - zero)} className="f" /> : <circle cx={x(k)} cy={y(v)} r={3} className="f" />}
+                <title>{`${cats[k]}${named ? `, ${s.name}` : ""}: ${v}`}</title></g>
+            ))}
+          </g>
+        );
+      })}
+    </>,
   );
-}
-
-/** Chart data as CSV text, and back (the same shape the backend's CSV import produces). */
-export function chartToCsv(chart: ChartSpec): string {
-  const head = [chart.xLabel ?? "", ...chart.series.map((s) => s.name)];
-  const rows = chart.categories.map((c, i) => [c, ...chart.series.map((s) => String(s.values[i] ?? ""))]);
-  return [head, ...rows].map((r) => r.join(",")).join("\n");
-}
-
-export function csvToChart(csv: string, base: ChartSpec): ChartSpec {
-  const rows = csv.trim().split(/\r?\n/).map((r) => r.split(",").map((c) => c.trim())).filter((r) => r.some(Boolean));
-  if (rows.length < 2) return base;
-  const [head = [], ...body] = rows;
-  const series = head.slice(1).map((name, j) => ({ name: name || `Series ${j + 1}`, values: body.map((r) => Number(r[j + 1]) || 0) }));
-  return { ...base, xLabel: head[0] || base.xLabel, categories: body.map((r) => r[0] ?? ""), series };
 }

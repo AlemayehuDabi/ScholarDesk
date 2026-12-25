@@ -1,20 +1,13 @@
 {
   "hub": {
     "title": "Ne oluşturuyorsunuz?",
-    "subtitle": "ScholarDesk iki tür çalışma yazar. Birini seçin, tanımlayın, bir şablon seçin ve sonucu düzenleyin.",
-    "carousel": "Çalışma türleri",
-    "slideLabel": "{{name}}, {{n}} / {{total}}",
-    "templatesCount": "{{count}} şablon",
-    "savedHere": "Bu bilgisayara kaydedildi",
-    "noDocs": "Henüz bir şey yok. Başlamak için Sunum veya Belge seçin.",
-    "edited": "{{kind}}, {{date}} tarihinde düzenlendi",
-    "more": "{{title}} için diğer işlemler",
+    "savedHere": "Bu bilgisayarda kayıtlı",
     "presentation": {
-      "body": "Bir ders, konuşma veya sunum için grafikler, konuşmacı notları ve istediğiniz zaman değiştirebileceğiniz bir temayla slaytlar.",
+      "body": "Ders, konuşma veya proje tanıtımı için slaytlar.",
       "cta": "Yeni sunum"
     },
     "document": {
-      "body": "Raporlar, denemeler, özgeçmişler, mektuplar ve daha fazlası; başlıklar, tablolar, grafikler ve kendi dosyalarınızdan alıntılarla.",
+      "body": "Raporlar, denemeler, özgeçmişler, mektuplar ve notlar.",
       "cta": "Yeni belge"
     },
     "sample": {
@@ -22,22 +15,25 @@
       "how1": "Işık emilir",
       "how2": "Su ayrışır",
       "how3": "Şeker üretilir",
-      "numberTitle": "Akılda kalacak bir sayı",
-      "numberCap": "Çözümlü örnekten sonra daha çok hatırlayan öğrenciler",
       "pitchTitle": "Kırsal kasabalar için güneş kioskları",
       "pitchSub": "Sunum, Mart 2027",
       "lessonTitle": "Fotosentez",
       "lessonSub": "Biyoloji 101, 3. hafta",
       "reportTitle": "Nehirde su kalitesi"
-    }
+    },
+    "yours": "Çalışmalarınız",
+    "none": "Henüz bir şey oluşturmadınız",
+    "noneHelp": "Oluşturduklarınız burada listelenir, en yenisi başta. Bu bilgisayara kaydedilir.",
+    "loading": "Çalışmalarınız yükleniyor",
+    "deleteTitle": "“{{title}}” silinsin mi?",
+    "deleteBody": "Geçmişiyle birlikte bu bilgisayardan silinir. Bu işlem geri alınamaz.",
+    "deleteFailed": "“{{title}}” silinmedi."
   },
   "studio": {
     "back": "Oluştur",
-    "panel": "Asistan ve tasarım",
     "assistant": "Asistan",
     "outline": "Taslak",
     "design": "Tasarım",
-    "template": "Şablon",
     "privacy": "Bu bilgisayarda yazılır. Belgeleriniz asla dışarı çıkmaz.",
     "untitledDeck": "Adsız sunum",
     "untitledDoc": "Adsız belge",
@@ -45,21 +41,11 @@
     "helloDeck": "Sunumunuz ne hakkında?",
     "helloDoc": "Ne yazmanız gerekiyor?",
     "helloBody": "Bir cümleyle tanımlayın. Bir şablon seçebilir, kendi belgelerinizi kaynak olarak ekleyebilir ve sonra her şeyi değiştirebilirsiniz.",
-    "startBlank": "Ya da boş başlayıp kendiniz yazın",
-    "startWith": "Bir şablonla başlayın",
-    "seeAll": "Tümünü gör",
     "words": "Yaklaşık {{count}} kelime",
     "remove": "Kaldır",
-    "noOutline": "Henüz taslak yok",
-    "noOutlineDoc": "İhtiyacınızı Asistan sekmesinde tanımlayın, bölümler burada görünür.",
     "canvas": "Tuval",
     "slideStrip": "Slaytlar",
-    "emptyDoc": "Sayfalarınız burada görünür",
-    "emptyDocBody": "Soldan bir şablon seçin ya da yalnızca ihtiyacınızı tanımlayın.",
-    "describeOnLeft": "Konusunu solda tanımlayın.",
     "describeDeck": "Fikrinizi tanımlayın",
-    "describeDoc": "İhtiyacınızı tanımlayın, örneğin “enzim etkinliği üzerine bir laboratuvar raporu”",
-    "working": "Üzerinde çalışılıyor",
     "outlineReady": "Taslağınızda {{count}} slayt var",
     "outlineReadyBody": "Slaytları yeniden adlandırın, sıralayın veya kaldırın, sonra yazdırın.",
     "reviewOutline": "Taslağı incele",
@@ -92,7 +78,6 @@
     "custom": "Belge"
   },
   "gallery": {
-    "blank": "Boş",
     "describe": "Ne istediğinizi anlatın",
     "sources": "Belgelerimi kaynak olarak kullan",
     "noSources": "Kitaplığınızda henüz belge yok.",
@@ -100,11 +85,7 @@
     "targetWords": "Uzunluk (sözcük)",
     "tone": "Üslup",
     "level": "Okuma düzeyi",
-    "create": "Taslağı hazırla",
-    "yourDocs": "Belgeleriniz",
     "open": "Aç",
-    "confirmDelete": "“{{title}}” silinsin mi? Bu işlem geri alınamaz.",
-    "delete": "Sil",
     "sourcesHelp": "Bilgiler ve alıntılar yalnızca bu dosyalardan gelir.",
     "collections": {
       "core": "Temel",
@@ -239,17 +220,14 @@
   "editor": {
     "placeholder": "Buraya yazın veya bloklar için / yazın…",
     "label": "Belge",
-    "saved": "Tüm değişiklikler kaydedildi",
     "saving": "Kaydediliyor…",
     "saveError": "Kaydedilemedi",
     "conflict": "Bu belge başka bir yerde değiştirildi. Devam etmek için yeniden yükleyin.",
     "reload": "Yeniden yükle",
     "undo": "Geri al",
     "redo": "Yinele",
-    "history": "Geçmiş",
     "words": "{{count}} sözcük",
     "title": "Başlık",
-    "back": "Belgelere dön",
     "notes": "Konuşmacı notları",
     "notesPlaceholder": "Bu slaytta ne söyleyeceksiniz?",
     "layout": "Düzen",
@@ -269,16 +247,27 @@
     "dataPreview": "Slayt böyle görünecek.",
     "dataPreviewEmpty": "Verileriniz burada slaytta görünür.",
     "dataInsertTable": "Tabloyu ekle",
-    "dataInsertChart": "Grafiği ekle"
+    "dataInsertChart": "Grafiği ekle",
+    "wordsOf": "{{done}} / {{target}} sözcük",
+    "pageTitle": "Sayfadaki başlık",
+    "notOpened": "Bu belge açılamadı.",
+    "opening": "Belge açılıyor…",
+    "page": "Sayfa",
+    "section": "Bölüm {{n}}",
+    "sectionOf": "Bölüm {{n}} / {{total}}",
+    "settingsHint": "Bu ayarlar yapay zekânın nasıl yazacağını belirler. Var olan metin değişmez.",
+    "words_zero": "{{count}} sözcük",
+    "words_one": "{{count}} sözcük",
+    "words_two": "{{count}} sözcük",
+    "words_few": "{{count}} sözcük",
+    "words_many": "{{count}} sözcük",
+    "words_other": "{{count}} sözcük"
   },
   "outline": {
     "title": "Taslak",
-    "hint": "Planı kontrol edin. Bölümleri yeniden sıralayın, yeniden adlandırın veya kaldırın, sonra belgeyi yazın.",
     "write": "Belgeyi yaz",
-    "writeSection": "Bu bölümü yaz",
     "writing": "Yazılıyor…",
     "stop": "Durdur",
-    "empty": "Henüz bölüm yok. Ne istediğinizi anlatın veya bir tane ekleyin.",
     "add": "Bölüm ekle",
     "addSlide": "Slayt ekle",
     "sectionTitle": "Bölüm başlığı",
@@ -300,7 +289,19 @@
     "open": "Kendiniz yazmak için {{n}}. slaytı açın",
     "moveSlide": "{{n}}. slaytı taşı",
     "moveHint": "Taşımak için sürükleyin, diğerleri için tıklayın",
-    "addAfter": "Altına slayt ekle"
+    "addAfter": "Altına slayt ekle",
+    "plan": "Bölümleri planla",
+    "planHint": "Her bölüme bir başlık verin ve neyi kapsayacağını belirtin. Sonra yazdırın ya da kendiniz yazın.",
+    "byHand": "Kendiniz yazın",
+    "none": "Henüz bölüm yok. İlkini ekleyin.",
+    "noModel": "Belgeyi yazdırmak için bir model seçin. Model olmadan kendiniz de yazabilirsiniz.",
+    "noSources": "Kaynak seçilmezse metin, modelin bildiklerinden yazılır.",
+    "needSectionTitle": "Önce bu bölüme bir başlık verin.",
+    "moveSection": "{{n}}. bölümü taşı",
+    "addBelow": "Altına bölüm ekle",
+    "levelN": "Düzey {{n}}",
+    "unwritten": "Henüz yazılmamış bölümler: {{count}}",
+    "stopped": "Durduruldu. Taslak tamamlanmadı."
   },
   "layouts": {
     "title": "Başlık",
@@ -324,26 +325,16 @@
   },
   "history": {
     "title": "Geçmiş",
-    "current": "Geçerli",
     "restore": "Geri yükle",
-    "versionLabel": "Sürüm {{n}}",
     "author": {
-      "user": "Siz",
-      "ai_outline": "YZ taslağı",
-      "ai_write": "YZ yazımı",
-      "ai_refine": "YZ düzenlemesi",
-      "ai_proofread": "YZ yazım denetimi"
+      "user": "Siz"
     },
     "kind": {
-      "create": "Oluşturuldu",
-      "edit": "Düzenlendi",
       "undo": "Geri alındı",
       "redo": "Yinelendi",
       "revert": "Geri yüklendi",
       "merge": "Birleştirildi"
     },
-    "restored": "{{n}}. sürüm geri yüklendi",
-    "empty": "Henüz geçmiş yok.",
     "failed": "Geçmiş yüklenemedi.",
     "loading": "Geçmiş yükleniyor…",
     "now": "Şimdi",
@@ -384,15 +375,33 @@
       "picture": "{{n}}. slayta resim eklendi",
       "pictureMany": "Resim eklenen slaytlar: {{count}}"
     },
-    "noSlides": "Henüz slayt yoktu."
+    "noSlides": "Henüz slayt yoktu.",
+    "doc": {
+      "created": "Belge oluşturuldu",
+      "renamed": "Belgenin adı değişti",
+      "written": "Yazılan bölümler: {{count}}",
+      "rewritten": "{{n}}. bölüm yeniden yazıldı",
+      "rewrittenMany": "Yeniden yazılan bölümler: {{count}}",
+      "edited": "{{n}}. bölüm düzenlendi",
+      "editedMany": "Düzenlenen bölümler: {{count}}",
+      "added": "{{n}}. bölüm eklendi",
+      "addedMany": "Eklenen bölümler: {{count}}",
+      "removed": "Bölüm silindi: {{name}}",
+      "removedMany": "Silinen bölümler: {{count}}",
+      "moved": "Bölüm {{n}}. sıraya taşındı",
+      "movedMany": "Taşınan bölümler: {{count}}",
+      "chart": "{{n}}. bölüme grafik eklendi",
+      "chartMany": "Grafik eklenen bölümler: {{count}}",
+      "table": "{{n}}. bölüme tablo eklendi",
+      "tableMany": "Tablo eklenen bölümler: {{count}}",
+      "picture": "{{n}}. bölüme resim eklendi",
+      "pictureMany": "Resim eklenen bölümler: {{count}}"
+    },
+    "opening": "Sürüm açılıyor…"
   },
   "block": {
     "headerCell": "Başlık {{n}}",
     "cell": "{{row}}. satır, {{col}}. sütun",
-    "addRow": "Satır ekle",
-    "addColumn": "Sütun ekle",
-    "removeRow": "Son satırı kaldır",
-    "column": "Sütun",
     "caption": "Açıklama",
     "chartType": "Grafik türü",
     "chart_bar": "Çubuk",
@@ -400,17 +409,16 @@
     "chart_pie": "Pasta",
     "chart_scatter": "Serpme",
     "chartTitle": "Grafik başlığı",
-    "chartData": "Veri (ilk sütun etikettir)",
     "equation": "Denklem",
     "diagram": "Diyagram (Mermaid)",
     "diagramError": "Bu diyagramda bir hata var.",
     "diagramRendering": "Diyagram çiziliyor…",
     "image": "Görsel",
-    "alt": "Açıklama",
     "pageBreak": "Sayfa sonu",
     "chooseImage": "Resim seç",
     "replaceImage": "Resmi değiştir",
-    "uploading": "Ekleniyor…"
+    "uploading": "Ekleniyor…",
+    "diagramPrinted": "Word ve PDF dosyaları çizim yerine bu metni gösterir."
   },
   "slash": {
     "title": "Blok ekle",
@@ -431,7 +439,8 @@
     "picture": "Resim",
     "group": {
       "text": "Metin",
-      "insert": "Slayta ekle"
+      "insert": "Slayta ekle",
+      "page": "Sayfaya ekle"
     }
   },
   "export": {
@@ -519,7 +528,6 @@
       "harvard": "Yazar–yıl · genel"
     },
     "new": "Yeni",
-    "themesCount": "{{count}} tema",
     "themeNote": "Tema değiştirmek anında olur ve metninizi asla yeniden yazmaz.",
     "privacy": "Bu bilgisayarda oluşturuldu. Hiçbir şey yüklenmez.",
     "suggested": "Önerilen",
@@ -567,10 +575,11 @@
       "callout": "Vurgu kutusu",
       "equation": "Denklem",
       "diagram": "Diyagram",
-      "image": "Görsel"
+      "image": "Görsel",
+      "page_break": "Sayfa sonu"
     },
     "splitInto": "{{count}} bloğa bölünür",
-    "droppedCitations": "Bu değişiklik {{count}} alıntıyı kaldırır.",
+    "droppedCitations": "Bu değişikliğin kaldırdığı alıntı sayısı: {{count}}",
     "snippetFallback": "Seçiminiz biçimlendirmeyi aşıyor; bu yüzden paragrafın tamamı yeniden yazıldı.",
     "skipped": "Değiştirilmedi",
     "skipReason": {
@@ -612,26 +621,31 @@
     "drift": "Bu yeniden yazım özgün anlamdan sapmış olabilir. Dikkatle kontrol edin.",
     "tryBranch": "Bir dalda dene",
     "branchSaved": "“{{name}}” dalına kaydedildi. Geçmiş'te karşılaştırın, sonra birleştirin veya silin.",
-    "smallModel": "Değişiklikleri her zaman okuyun. Küçük modeller ayrıntıları kaçırabilir; daha büyük modeller (4B ve üzeri) daha güvenilir yeniden yazar."
+    "smallModel": "Değişiklikleri her zaman okuyun. Küçük modeller ayrıntıları kaçırabilir; daha büyük modeller (4B ve üzeri) daha güvenilir yeniden yazar.",
+    "applyControls": "Bu şekilde yeniden yaz",
+    "targetSection": "“{{section}}” bölümünün tamamı",
+    "targetPart": "“{{section}}” içinde: {{part}}",
+    "targetParts": "“{{section}}” bölümünden {{count}} parça",
+    "wholeDocument": "Belgenin tamamında",
+    "acceptSome": "Seçilenleri kabul et ({{count}})",
+    "noModel": "Metni yapay zekâyla değiştirmek için bir model seçin. Model olmadan da yazıp düzenleyebilirsiniz."
   },
   "proofread": {
-    "title": "Yazım denetimi",
-    "hint": "Yazım, dil bilgisi, anlaşılırlık ve tekrar sorunlarını bulun. Her öneriyi kabul eder veya reddedersiniz.",
     "run": "Belgeyi denetle",
     "running": "Metin denetleniyor…",
     "none": "Sorun bulunamadı.",
-    "found": "{{count}} öneri",
     "truncated": "Belgenin yalnızca ilk bölümü denetlendi.",
     "failedParts": "{{count}} bölüm denetlenemedi.",
     "skipped": "{{count}} öneri artık metinle eşleşmediği için atlandı.",
-    "accept": "“{{original}}” değişikliğini kabul et",
-    "apply": "Seçilen {{count}} değişikliği uygula",
     "kind": {
       "spelling": "Yazım",
       "grammar": "Dil bilgisi",
       "clarity": "Anlaşılırlık",
       "repetition": "Tekrar"
-    }
+    },
+    "stale": "Metin denetimden sonra değişti.",
+    "failed": "Metin denetlenemedi: {{error}}",
+    "show": "“{{text}}” metnini sayfada göster"
   },
   "compare": {
     "button": "Karşılaştır",
@@ -659,14 +673,19 @@
     "slides": "Farklı slaytlar",
     "text": "Metin",
     "sameBody": "Karşılaştırmak için başka bir sürüm seçin.",
-    "loading": "Karşılaştırılıyor…"
+    "loading": "Karşılaştırılıyor…",
+    "sections": "Farklı bölümler: {{count}}",
+    "noSections": "Metin aynı.",
+    "differing": "Farklı bölümler",
+    "document": "Başlık ve ayarlar",
+    "movedFrom": "{{from}}. sıradan {{to}}. sıraya taşındı.",
+    "sameWords": "Sözcükler aynı. Biçimlendirme, bir alıntı ya da bir resim değişti."
   },
   "branches": {
     "title": "Dallar",
     "compare": "{{name}} ile karşılaştır",
     "merge": "{{name}} dalını belgeyle birleştir",
     "mergeShort": "Birleştir",
-    "drop": "{{name}} dalını sil",
     "dropShort": "Sil",
     "help": "Dal, deneme amaçlı bir kopyadır. Birleştirene kadar özgün belgeniz olduğu gibi kalır."
   },
@@ -677,7 +696,7 @@
   },
   "assistant": {
     "writingSlide": "Slayt {{n}}/{{total}} yazılıyor · {{title}}",
-    "writingSection": "Bölüm {{n}}/{{total}} yazılıyor · {{title}}",
+    "writingSection": "Bölüm {{n}}/{{total}} yazılıyor: {{title}}",
     "stepsDone": "{{first}}, ardından {{count}} adım daha",
     "seconds": "{{count}} sn",
     "doneIn": "{{count}} sn'de bitti",
@@ -824,7 +843,8 @@
     "errors": "Yazım ve dil bilgisi",
     "ideas": "İfade önerileri",
     "stale": "Slaytlar denetimden sonra değişti.",
-    "checkAgain": "Yeniden denetle"
+    "checkAgain": "Yeniden denetle",
+    "decide": "Yazmaya devam etmek için öneriyi kabul edin ya da vazgeçin."
   },
   "setup": {
     "placeholder": "Konu, kimler için olduğu ve mutlaka yer alması gerekenler",
@@ -844,7 +864,14 @@
     "previewFailed": "Önizleme gösterilemedi. Onsuz da başlayabilirsiniz.",
     "looksFailed": "Şablonlar ve temalar yüklenemedi. Onlarsız da başlayabilirsiniz.",
     "noModel": "Taslağı planlamak için bir yapay zekâ modeli seçin. Model olmadan da boş başlayabilirsiniz.",
-    "failed": "Sunum oluşturulamadı."
+    "failed": "Sunum oluşturulamadı.",
+    "placeholderDoc": "Konusu, kimin okuyacağı ve mutlaka yer alması gerekenler",
+    "length": "Uzunluk",
+    "exampleDoc": "Örnek belge",
+    "seeAllPages": "Tüm sayfaları gör",
+    "previewPages": "Sayfaları önizle",
+    "failedDoc": "Belge oluşturulamadı.",
+    "page": "Sayfa {{n}}"
   },
   "sources": {
     "add": "Kaynak ekle",

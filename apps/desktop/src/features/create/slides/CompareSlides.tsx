@@ -57,32 +57,32 @@ export function CompareSlides({ docId, current, themes, initialFrom, initialTo, 
 
   const side = (key: "from" | "to", doc: Document | undefined, index: number) => (
     <div className="min-w-0">
-      <label className="mb-2 flex items-center gap-2 text-[13px]"><span className="shrink-0 text-muted">{t(`compare.${key}`)}</span>
+      <label className="mb-2 flex items-center gap-2 text-[0.8125rem]"><span className="shrink-0 text-muted">{t(`compare.${key}`)}</span>
         <Select size="sm" aria-label={t(`compare.${key}`)} className="min-w-0 flex-1" value={key === "from" ? from : to} onChange={(v) => setPicked((p) => ({ ...p, [key]: v }))} options={options} /></label>
       <div className="rounded-[3px] shadow-raised ring-1 ring-border">
-        {doc && at && index < 0 ? <div className="grid aspect-video place-items-center rounded-[3px] bg-desk px-4 text-center text-[13px] text-muted">{t(key === "from" ? "compare.notYet" : "compare.gone")}</div>
+        {doc && at && index < 0 ? <div className="grid aspect-video place-items-center rounded-[3px] bg-desk px-4 text-center text-[0.8125rem] text-muted">{t(key === "from" ? "compare.notYet" : "compare.gone")}</div>
           : <OneSlide doc={at ? doc ?? null : null} index={index} label={`${t(`compare.${key}`)}: ${t("editor.slide", { n: index + 1 })}`} sheet={sheet(doc)} />}
       </div>
-      {doc && at && index >= 0 && <p className="mt-1.5 text-[12.5px] text-muted">{t("editor.slideOf", { n: index + 1, total: doc.sections.length })}</p>}
+      {doc && at && index >= 0 && <p className="mt-1.5 text-[0.78125rem] text-muted">{t("editor.slideOf", { n: index + 1, total: doc.sections.length })}</p>}
     </div>
   );
   return (
     <Dialog label={t("compare.title")} onClose={onClose} className="sd-rise flex h-[min(780px,100%)] w-[min(1160px,100%)] flex-col overflow-hidden rounded-2xl bg-surface shadow-float">
       <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border pe-3 ps-5">
-        <h2 className="title-serif text-[21px] leading-none">{t("compare.title")}</h2>
-        <p role="status" className="flex min-w-0 gap-4 truncate text-[13px] text-muted">{!all && !failed && <span>{t("compare.loading")}</span>}{all && !failed && (differ.length > 0 || !theme) && <span>{differ.length ? t("compare.differ", { count: differ.length }) : t("compare.same")}</span>}{theme && <span>{t("compare.theme", { from: nameOf(theme[0]!), to: nameOf(theme[1]!) })}</span>}</p>
+        <h2 className="title-serif text-[1.3125rem] leading-none">{t("compare.title")}</h2>
+        <p role="status" className="flex min-w-0 gap-4 truncate text-[0.8125rem] text-muted">{!all && !failed && <span>{t("compare.loading")}</span>}{all && !failed && (differ.length > 0 || !theme) && <span>{differ.length ? t("compare.differ", { count: differ.length }) : t("compare.same")}</span>}{theme && <span>{t("compare.theme", { from: nameOf(theme[0]!), to: nameOf(theme[1]!) })}</span>}</p>
         <span className="ms-auto" /><ToolButton icon={X} label={t("export.close")} onClick={onClose} />
       </header>
       {failed ? (
-        <div role="alert" className="grid flex-1 place-items-center p-6 text-center text-[14px]"><div className="space-y-3"><p>{t("compare.error")}</p><Button size="sm" variant="secondary" onClick={() => { void versions.refetch(); void a.refetch(); void b.refetch(); }}>{t("slide.tryAgain")}</Button></div></div>
+        <div role="alert" className="grid flex-1 place-items-center p-6 text-center text-[0.875rem]"><div className="space-y-3"><p>{t("compare.error")}</p><Button size="sm" variant="secondary" onClick={() => { void versions.refetch(); void a.refetch(); void b.refetch(); }}>{t("slide.tryAgain")}</Button></div></div>
       ) : (
         <div className="flex min-h-0 flex-1">
           {shown.length > 0 && (
             <ol aria-label={t("compare.slides")} className="w-[210px] shrink-0 space-y-0.5 overflow-y-auto border-e border-border p-2 max-[1000px]:w-[160px]">
               {shown.map((x) => (
-                <li key={x.id}><button type="button" aria-current={x.id === at?.id} onClick={() => setId(x.id)} className={cn("grid w-full grid-cols-[20px_minmax(0,1fr)] gap-x-2 rounded-tool px-2 py-1.5 text-start text-[13px] leading-[18px]", x.id === at?.id ? "bg-brass-wash" : "hover:bg-fill")}>
+                <li key={x.id}><button type="button" aria-current={x.id === at?.id} onClick={() => setId(x.id)} className={cn("grid w-full grid-cols-[20px_minmax(0,1fr)] gap-x-2 rounded-tool px-2 py-1.5 text-start text-[0.8125rem] leading-[1.125rem]", x.id === at?.id ? "bg-brass-wash" : "hover:bg-fill")}>
                   <span aria-hidden className="text-end tabular-nums text-muted">{(x.after >= 0 ? x.after : x.before) + 1}</span><span className="line-clamp-2" dir="auto">{titleOf(x)}</span>
-                  {x.what !== "same" && <span className={cn("col-start-2 text-[12px]", TONES[x.what])}>{t(`compare.status.${x.what}`)}</span>}
+                  {x.what !== "same" && <span className={cn("col-start-2 text-[0.75rem]", TONES[x.what])}>{t(`compare.status.${x.what}`)}</span>}
                 </button></li>
               ))}
             </ol>
@@ -91,12 +91,12 @@ export function CompareSlides({ docId, current, themes, initialFrom, initialTo, 
             <div className="grid grid-cols-2 gap-5">{side("from", a.data, at?.before ?? 0)}{side("to", b.data, at?.after ?? 0)}</div>
             {pairs && (
               <div className="mt-5 max-w-[760px] space-y-5">
-                {layouts && layouts[0] !== layouts[1] && <p className="text-[13.5px]"><span className="text-muted">{t("editor.layout")}: </span>{t("compare.fromTo", { from: t(`layouts.${layouts[0] ?? "title_bullets"}`), to: t(`layouts.${layouts[1] ?? "title_bullets"}`) })}</p>}
-                {pairs.text.length > 0 && <section><h3 className="mb-2 font-sans text-[13px] font-semibold">{t("compare.text")}</h3><ChangePairs pairs={pairs.text} /></section>}
-                {pairs.notes.length > 0 && <section><h3 className="mb-2 font-sans text-[13px] font-semibold">{t("editor.notes")}</h3><ChangePairs pairs={pairs.notes} /></section>}
+                {layouts && layouts[0] !== layouts[1] && <p className="text-[0.84375rem]"><span className="text-muted">{t("editor.layout")}: </span>{t("compare.fromTo", { from: t(`layouts.${layouts[0] ?? "title_bullets"}`), to: t(`layouts.${layouts[1] ?? "title_bullets"}`) })}</p>}
+                {pairs.text.length > 0 && <section><h3 className="mb-2 font-sans text-[0.8125rem] font-semibold">{t("compare.text")}</h3><ChangePairs pairs={pairs.text} /></section>}
+                {pairs.notes.length > 0 && <section><h3 className="mb-2 font-sans text-[0.8125rem] font-semibold">{t("editor.notes")}</h3><ChangePairs pairs={pairs.notes} /></section>}
               </div>
             )}
-            {all && shown.length === 0 && <p className="mt-6 text-center text-[14px] text-muted">{t("compare.sameBody")}</p>}
+            {all && shown.length === 0 && <p className="mt-6 text-center text-[0.875rem] text-muted">{t("compare.sameBody")}</p>}
           </div>
         </div>
       )}

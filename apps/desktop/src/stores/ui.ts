@@ -7,6 +7,9 @@ export type ThemeMode = "light" | "dark" | "system";
 /** The side panel of the slide editor. */
 export type SlidePanel = "assistant" | "design" | "history";
 
+/** Below this width the app's menu folds to icons. */
+export const NARROW = 1100;
+
 interface UiState {
   language: Language;
   theme: ThemeMode;
@@ -58,7 +61,8 @@ export const useUi = create<UiState>()(
       setTheme: (theme) => set({ theme }),
       setTextScale: (textScale) => set({ textScale: Math.min(1.5, Math.max(0.9, textScale)) }),
       setDyslexiaFont: (dyslexiaFont) => set({ dyslexiaFont }),
-      toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
+      // where the menu is folded by the page or by a narrow window, it opens over the page instead
+      toggleSidebar: () => set((s) => (s.wide || window.innerWidth < NARROW ? { menuOpen: !s.menuOpen } : { sidebarOpen: !s.sidebarOpen })),
       toggleRightPanel: () => set((s) => ({ rightPanelOpen: !s.rightPanelOpen })),
       openRightPanel: () => set({ rightPanelOpen: true }),
       setPaletteOpen: (paletteOpen) => set({ paletteOpen }),

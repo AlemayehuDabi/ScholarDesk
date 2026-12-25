@@ -6,7 +6,7 @@ import type { Command } from "@/lib/commands";
 /** A feature is a self-contained slice of the app. Dropping a folder with an `index.ts(x)` that
  *  registers a FeatureModule adds its route, sidebar entry and palette commands. */
 /** One piece of recent work shown under a sidebar tab. `thumb` draws a tiny slide or page in front of the title. */
-export interface RecentItem { id: string; title: string; to: string; thumb?: "slide" | "page" }
+export interface RecentItem { id: string; title: string; to: string; thumb?: "slide" | "page" | "quiz" | "deck"; /** What it is, in words, where two things can have the same name. */ hint?: string }
 
 export interface FeatureModule {
   id: string;

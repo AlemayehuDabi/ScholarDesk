@@ -22,7 +22,7 @@ export function HistoryPanel({ docId, current, stamp, viewing, disabled, onView,
   const { data, isError, refetch } = useVersions(docId, current, stamp);
   const [open, setOpen] = useState<number | null>(null); // the joined line whose single changes are shown
   if (isError && !data) return (
-    <div role="alert" className="space-y-3 px-4 py-2 text-[13.5px] text-text-2"><p>{t("history.failed")}</p><Button size="sm" variant="secondary" onClick={() => void refetch()}>{t("slide.tryAgain")}</Button></div>
+    <div role="alert" className="space-y-3 px-4 py-2 text-[0.84375rem] text-text-2"><p>{t("history.failed")}</p><Button size="sm" variant="secondary" onClick={() => void refetch()}>{t("slide.tryAgain")}</Button></div>
   );
   if (!data) return (
     <div role="status" className="space-y-4 px-4 py-2"><span className="sr-only">{t("history.loading")}</span>
@@ -36,13 +36,13 @@ export function HistoryPanel({ docId, current, stamp, viewing, disabled, onView,
         {icon}
         <div className="min-w-0">
           {/* the whole line is the button; what else it holds lies above it */}
-          <button type="button" aria-pressed={shown} onClick={() => onView(now ? null : v)} className="block w-full text-start text-[13.5px] leading-5 text-text after:absolute after:inset-0 after:rounded-lg">{text}</button>
-          <div className="text-[12.5px] leading-[18px] text-muted">{under}</div>
+          <button type="button" aria-pressed={shown} onClick={() => onView(now ? null : v)} className="block w-full text-start text-[0.84375rem] leading-5 text-text after:absolute after:inset-0 after:rounded-lg">{text}</button>
+          <div className="text-[0.78125rem] leading-[1.125rem] text-muted">{under}</div>
           {more}
         </div>
-        {now ? <span className="pt-px text-[12.5px] leading-5 text-brass-ink">{t("history.now")}</span>
+        {now ? <span className="pt-px text-[0.78125rem] leading-5 text-brass-ink">{t("history.now")}</span>
           : <button type="button" disabled={disabled} aria-current={shown || undefined} aria-label={t("history.restoreAt", { when: clock(v.created_at, i18n.language) })} onClick={() => onRestore(v.version)}
-              className="relative z-[1] h-7 rounded-tool bg-surface opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100 aria-[current]:opacity-100 px-2.5 text-[12.5px] font-medium text-text shadow-[inset_0_0_0_1px_var(--border-strong)] hover:bg-fill disabled:pointer-events-none disabled:!opacity-0">{t("history.restore")}</button>}
+              className="relative z-[1] h-7 rounded-tool bg-surface opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100 aria-[current]:opacity-100 px-2.5 text-[0.78125rem] font-medium text-text shadow-[inset_0_0_0_1px_var(--border-strong)] hover:bg-fill disabled:pointer-events-none disabled:!opacity-0">{t("history.restore")}</button>}
       </div>
     );
   };
@@ -66,7 +66,7 @@ export function HistoryPanel({ docId, current, stamp, viewing, disabled, onView,
       <div className="px-2 pb-4">
         {[...days].map(([name, of]) => (
           <section key={name} aria-label={name}>
-            <h3 className="px-2 pb-1 pt-3 font-sans text-[12.5px] font-medium text-muted">{name}</h3>
+            <h3 className="px-2 pb-1 pt-3 font-sans text-[0.78125rem] font-medium text-muted">{name}</h3>
             <ol className="space-y-0.5">{of.map(line)}</ol>
           </section>
         ))}

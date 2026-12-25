@@ -57,7 +57,7 @@ export function OpeningDeck({ failed, onRetry }: { failed: string | null; onRetr
       <TopBar />
       {failed ? (
         <div role="alert" className="grid min-h-0 flex-1 place-items-center bg-desk p-6 pb-20 text-center">
-          <div><h1 className="title-serif text-[24px] leading-tight">{t("slide.notOpened")}</h1><Button className="mt-5" onClick={onRetry}>{t("slide.tryAgain")}</Button></div>
+          <div><h1 className="title-serif text-[1.5rem] leading-tight">{t("slide.notOpened")}</h1><Button className="mt-5" onClick={onRetry}>{t("slide.tryAgain")}</Button></div>
         </div>
       ) : <div className="flex min-h-0 flex-1">
         <div aria-hidden className="w-list shrink-0 space-y-3 border-e border-border bg-surface py-4 pe-2.5 ps-7">{[1, 2, 3, 4].map((n) => <i key={n} className="block aspect-video rounded bg-desk" />)}</div>
@@ -308,7 +308,7 @@ export function SlideEditor({ session, doc, sources, onSources, request, onReque
   const tools = running ? <WritingTools label={running} progress={busy && !planning ? busy.progress : null} since={planning?.since} onStop={stop} key={busy ? "job" : "ask"} />
     : past && old ? (
       <Bar label={t("history.looking")}>
-        <span className="whitespace-nowrap px-2.5 text-[13px]">{t("history.asOf", { when: moment(past.at, i18n.language) })}</span><ToolSeparator />
+        <span className="whitespace-nowrap px-2.5 text-[0.8125rem]">{t("history.asOf", { when: moment(past.at, i18n.language) })}</span><ToolSeparator />
         <ToolButton icon={GitCompare} label={t("compare.button")} showLabel="wide" onClick={() => setCompare({ from: past.version })} />
         <ToolButton icon={RotateCcw} label={t("history.restore")} showLabel disabled={locked} onClick={() => void session.restore(past.version)} /><ToolSeparator />
         <ToolButton icon={X} label={t("history.backToNow")} keys="Escape" onClick={() => setPast(null)} />
@@ -316,8 +316,8 @@ export function SlideEditor({ session, doc, sources, onSources, request, onReque
     ) : reviewing || !open ? null
     : onSuggestion ? (
       <Bar label={t("suggest.title")}>
-        <span className="whitespace-nowrap ps-2.5 pe-2 text-[13px]">{t("suggest.title")}</span>
-        <Segmented label={t("suggest.view")} value={side} onChange={setSide} className="h-7 self-center" options={[{ value: "before", label: t("suggest.before") }, { value: "after", label: t("suggest.after") }]} />
+        <span className="whitespace-nowrap ps-2.5 pe-2 text-[0.8125rem]">{t("suggest.title")}</span>
+        <Segmented label={t("suggest.view")} value={side} onChange={setSide} className="h-7 min-h-0 self-center" options={[{ value: "before", label: t("suggest.before") }, { value: "after", label: t("suggest.after") }]} />
         {panel !== "assistant" && <><ToolSeparator /><ToolButton icon={Check} label={t("assistant.accept")} showLabel onClick={() => chat.current?.accept()} /><ToolButton icon={X} label={t("refine.discard")} showLabel onClick={() => chat.current?.discard()} /></>}
       </Bar>
     )
@@ -342,7 +342,7 @@ export function SlideEditor({ session, doc, sources, onSources, request, onReque
     const Icon = icon;
     return (
       <button type="button" onClick={go} className="flex w-full items-center gap-3 rounded-[10px] bg-surface px-4 py-3 text-start shadow-[0_0_0_1px_var(--border)] hover:shadow-[0_0_0_1.5px_var(--brass)]">
-        <Icon aria-hidden className="size-5 shrink-0 text-brass-ink" /><span><b className="block text-[14px] font-semibold">{title}</b><span className="block text-[13px] text-muted">{body}</span></span>
+        <Icon aria-hidden className="size-5 shrink-0 text-brass-ink" /><span><b className="block text-[0.875rem] font-semibold">{title}</b><span className="block text-[0.8125rem] text-muted">{body}</span></span>
       </button>
     );
   };
@@ -353,7 +353,7 @@ export function SlideEditor({ session, doc, sources, onSources, request, onReque
     <div className="flex h-full flex-col bg-surface">
       <TopBar>
         <TitleField fit value={doc.title} disabled={locked} placeholder={t("studio.untitledDeck")} onChange={(x) => session.edit({ ...deck(), title: x })} />
-        <span role="status" aria-live="polite" className={cn("inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap ps-1 text-[12.5px]", save === "error" || save === "conflict" ? "font-medium text-danger" : "text-muted")}>
+        <span role="status" aria-live="polite" className={cn("inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap ps-1 text-[0.78125rem]", save === "error" || save === "conflict" ? "font-medium text-danger" : "text-muted")}>
           {save === "saved" && <Check className="size-3.5 text-ok" aria-hidden />}{t(save === "saving" ? "editor.saving" : save === "saved" ? "slide.saved" : "slide.notSaved")}
         </span>
         <span className="flex-1" />
@@ -407,11 +407,11 @@ export function SlideEditor({ session, doc, sources, onSources, request, onReque
               ) : busy ? (
                 <Desk><div className="relative aspect-video [container-type:inline-size]" style={sheet}><span className="sd-lines" aria-hidden><i style={{ width: "72%" }} /><i style={{ width: "58%" }} /><i style={{ width: "64%" }} /></span></div></Desk>
               ) : old ? (
-                <p className="grid min-h-0 flex-1 place-items-center px-6 pb-10 text-[14px] text-muted">{t("history.noSlides")}</p>
+                <p className="grid min-h-0 flex-1 place-items-center px-6 pb-10 text-[0.875rem] text-muted">{t("history.noSlides")}</p>
               ) : (
                 <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto px-6 pb-10">
                   <div className="w-full max-w-[420px]">
-                    <h2 className="title-serif mb-4 text-center text-[26px] leading-tight">{t("slide.emptyTitle")}</h2>
+                    <h2 className="title-serif mb-4 text-center text-[1.625rem] leading-tight">{t("slide.emptyTitle")}</h2>
                     <div className="space-y-2.5">
                       {start(MessageSquareText, t("slide.startAsk"), t("slide.startAskBody"), () => { setSlidePanel("assistant"); requestAnimationFrame(() => document.querySelector<HTMLElement>("#slide-panel [contenteditable=true], #slide-panel textarea")?.focus()); })}
                       {start(Plus, t("slide.startAdd"), t("slide.startAddBody"), () => addSlide(-1))}
@@ -447,9 +447,9 @@ export function SlideEditor({ session, doc, sources, onSources, request, onReque
           </div>
           {panel === "design" && (
             <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-4 pt-1">
-              {open && <section><h3 className="mb-2.5 font-sans text-[13px] font-semibold">{t("slide.layoutOf", { n: pos + 1 })}</h3>
+              {open && <section><h3 className="mb-2.5 font-sans text-[0.8125rem] font-semibold">{t("slide.layoutOf", { n: pos + 1 })}</h3>
                 <LayoutPicker value={(open.layout ?? "title_bullets") as SlideLayout} disabled={frozen} onPick={(layout) => session.patchSection(open.id, { layout }, "step")} /></section>}
-              <section><h3 className="mb-1 font-sans text-[13px] font-semibold">{t("slide.themeOfAll")}</h3><p className="mb-2.5 text-[12.5px] leading-[18px] text-muted">{t("export.themeNote")}</p>
+              <section><h3 className="mb-1 font-sans text-[0.8125rem] font-semibold">{t("slide.themeOfAll")}</h3><p className="mb-2.5 text-[0.78125rem] leading-[1.125rem] text-muted">{t("export.themeNote")}</p>
                 <ThemeGallery themes={themes.data ?? []} value={doc.themeId} onPick={(id) => void session.applyTheme(id)} slides disabled={frozen} /></section>
             </div>
           )}
@@ -461,7 +461,7 @@ export function SlideEditor({ session, doc, sources, onSources, request, onReque
       </div>
 
       {removed && (
-        <div role="status" className="sd-rise fixed bottom-14 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-[10px] bg-text py-1.5 pe-1.5 ps-4 text-[13.5px] text-bg shadow-float">
+        <div role="status" className="sd-rise fixed bottom-14 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-[10px] bg-text py-1.5 pe-1.5 ps-4 text-[0.84375rem] text-bg shadow-float">
           {removed.slides.length === 1 ? t("slide.deleted") : t("slide.deletedMany", { count: removed.slides.length })}
           <button type="button" onClick={putBack} className="rounded-tool px-2.5 py-1 font-semibold hover:bg-bg/15">{t("editor.undo")}</button>
         </div>

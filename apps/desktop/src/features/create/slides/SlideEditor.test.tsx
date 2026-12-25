@@ -118,6 +118,7 @@ describe("the slide editor", () => {
     open().view.unmount();
     for (const path of ["/create/doc1", "/create/new/presentation"]) {
       const view = renderAt(path), user = userEvent.setup();
+      if (path === "/create/doc1") await thumb("Slide 1: Photosynthesis"); // the bar shown while it opens has a lamp of its own
       const lamp = await screen.findByRole("button", { name: "Menu" });
       expect(screen.queryByRole("navigation", { name: "Main" })).not.toBeInTheDocument();
       await user.click(lamp);

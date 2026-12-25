@@ -68,8 +68,8 @@ export function RichSelect<T extends string>({ value, onChange, options, label, 
       >
         {selected && <span className="shrink-0" aria-hidden>{selected.triggerThumb ?? selected.thumb}</span>}
         <span className="flex min-w-0 flex-1 flex-col leading-tight">
-          <span className="flex items-center gap-2 text-[15px] font-semibold"><span className="truncate">{selected?.label}</span>{selected?.badge && <Tag>{selected.badge}</Tag>}</span>
-          {selected?.hint && <span className="truncate text-[12.5px] text-muted">{selected.hint}</span>}
+          <span className="flex items-center gap-2 text-[0.9375rem] font-semibold"><span className="truncate">{selected?.label}</span>{selected?.badge && <Tag>{selected.badge}</Tag>}</span>
+          {selected?.hint && <span className="truncate text-[0.78125rem] text-muted">{selected.hint}</span>}
         </span>
         <RadixSelect.Icon asChild>
           <ChevronDown aria-hidden className="size-[18px] shrink-0 text-muted transition-transform duration-150 [[data-state=open]>&]:rotate-180" />
@@ -84,7 +84,7 @@ export function RichSelect<T extends string>({ value, onChange, options, label, 
           )}
         >
           <RadixSelect.Viewport onKeyDown={onGridKey} className={cn(grid ? "p-3.5" : "p-2")}>
-            {head && <div className="px-1 pb-2.5 text-[12.5px] text-muted">{head}</div>}
+            {head && <div className="px-1 pb-2.5 text-[0.78125rem] text-muted">{head}</div>}
             <div className={cn(grid ? "grid gap-2.5" : "grid gap-0.5")} style={grid ? { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` } : undefined}>
               {options.map((o) => (
                 <RadixSelect.Item
@@ -102,8 +102,8 @@ export function RichSelect<T extends string>({ value, onChange, options, label, 
                       <RadixSelect.ItemText>{o.label}</RadixSelect.ItemText>
                       {o.badge && <Tag>{o.badge}</Tag>}
                     </span>
-                    {o.hint && <span className="text-[12px] font-normal text-muted">{o.hint}</span>}
-                    {o.sample && <span className="mt-0.5 truncate font-serif text-[12.5px] font-normal italic text-text-2">{o.sample}</span>}
+                    {o.hint && <span className="text-[0.75rem] font-normal text-muted">{o.hint}</span>}
+                    {o.sample && <span className="mt-0.5 truncate font-serif text-[0.78125rem] font-normal italic text-text-2">{o.sample}</span>}
                   </span>
                   <RadixSelect.ItemIndicator className={cn("grid size-[22px] shrink-0 place-items-center rounded-full bg-brass text-white", grid && "absolute end-3 top-3 shadow")}>
                     <Check aria-hidden className="size-3" strokeWidth={3.2} />
@@ -119,5 +119,5 @@ export function RichSelect<T extends string>({ value, onChange, options, label, 
 }
 
 function Tag({ children }: { children: ReactNode }) {
-  return <span className="rounded-full border border-brass-rule bg-brass-wash px-[7px] text-[9.5px] font-semibold uppercase leading-4 tracking-[.07em] text-brass-ink">{children}</span>;
+  return <span className="rounded-full border border-brass-rule bg-brass-wash px-[7px] text-[0.59375rem] font-semibold uppercase leading-4 tracking-[.07em] text-brass-ink">{children}</span>;
 }

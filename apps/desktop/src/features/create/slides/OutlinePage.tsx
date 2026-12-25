@@ -20,7 +20,7 @@ function Line({ part, value, label, hint, strong = false, bad = false, disabled,
   part: Part; value: string; label: string; hint: string; strong?: boolean; bad?: boolean; disabled: boolean; onChange: (v: string) => void; onKeyDown?: (e: KeyboardEvent) => void;
 }) {
   return (
-    <span className={cn("grid", strong ? "text-[15px] font-semibold leading-[21px]" : "text-[13.5px] leading-[19px]")}>
+    <span className={cn("grid", strong ? "text-[0.9375rem] font-semibold leading-[1.3125rem]" : "text-[0.84375rem] leading-[1.1875rem]")}>
       <span aria-hidden className="invisible col-start-1 row-start-1 min-w-0 whitespace-pre-wrap px-1.5 py-0.5 [overflow-wrap:anywhere]">{value || hint}</span>
       <textarea rows={1} data-part={part} dir="auto" aria-label={label} aria-invalid={bad || undefined} placeholder={hint} disabled={disabled} value={value} onChange={(e) => onChange(e.target.value.replace(/\n/g, " "))} onKeyDown={onKeyDown}
         className={cn("col-start-1 row-start-1 h-full w-full resize-none overflow-hidden rounded-tool border-0 bg-transparent px-1.5 py-0.5 shadow-none [font:inherit] [overflow-wrap:anywhere] hover:bg-fill focus:bg-surface", !strong && "text-muted", bad && "bg-danger-wash")} />
@@ -88,7 +88,7 @@ export function OutlinePage({ doc, drawn, locked, onType, onReorder, onAdd, onRe
     <div ref={page} className="min-h-0 flex-1 overflow-y-auto bg-surface">
       <div className={frame}>
         <div className="sticky top-0 z-10 flex flex-wrap items-end gap-x-4 gap-y-3 border-b border-border bg-surface pb-3.5 pt-7">
-          <div className="min-w-0 flex-1 basis-[260px]"><h1 className="title-serif text-[27px] leading-[33px]">{t("outline.check")}</h1><p className="mt-0.5 text-[14px] leading-5 text-muted">{t("outline.checkHint")}</p></div>
+          <div className="min-w-0 flex-1 basis-[260px]"><h1 className="title-serif text-[1.6875rem] leading-[2.0625rem]">{t("outline.check")}</h1><p className="mt-0.5 text-[0.875rem] leading-5 text-muted">{t("outline.checkHint")}</p></div>
           <div className="flex gap-2">
             <Button variant="secondary" disabled={locked} onClick={() => add(last)}><Plus aria-hidden />{t("outline.addSlide")}</Button>
             {model.none && !model.loading ? <span className="[&_button]:h-8 [&_button]:px-3.5 [&_button]:text-sm"><ChooseModel model={model} /></span>
@@ -101,24 +101,24 @@ export function OutlinePage({ doc, drawn, locked, onType, onReorder, onAdd, onRe
             const slide = drawn.slide(i), n = i + 1, name = s.title.trim() || t("refine.untitled"), miss = bad === s.id && !s.title.trim();
             return (
               <li key={s.id} data-index={i} data-row={s.id} onKeyDown={keys(i)}
-                className={cn("relative grid grid-cols-[24px_24px_minmax(0,1fr)_auto_32px] items-center gap-x-2.5 py-2 focus-within:bg-brass-wash/60 @min-[620px]/outline:grid-cols-[24px_24px_104px_minmax(0,1fr)_auto_32px]",
+                className={cn("relative grid grid-cols-[24px_24px_minmax(0,1fr)_auto_32px] items-center gap-x-2.5 py-2 focus-within:bg-brass-wash/60 @min-[38.75rem]/outline:grid-cols-[24px_24px_104px_minmax(0,1fr)_auto_32px]",
                   drag.drag?.from === i && "opacity-40", drag.drag?.to === i && "before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:rounded before:bg-brass", drag.drag?.to === n && i === last && "after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded after:bg-brass")}>
                 <Tip label={t("outline.moveHint")} keys="alt+up" side="top">
                   <button type="button" data-part="handle" disabled={locked} aria-label={t("outline.moveSlide", { n })} aria-haspopup="menu" onPointerDown={drag.start(i)}
                     onClick={(e) => { if (drag.justMoved()) return; const r = e.currentTarget.getBoundingClientRect(); acted.current = false; setMenu({ x: r.left, y: r.bottom, at: i }); }}
                     className="grid h-8 w-6 cursor-grab touch-none select-none place-items-center rounded-tool text-muted hover:bg-fill hover:text-text disabled:opacity-40"><GripVertical aria-hidden className="size-4" /></button>
                 </Tip>
-                <span aria-hidden className="text-center text-[13.5px] tabular-nums text-muted">{n}</span>
-                <button type="button" aria-label={t("outline.open", { n })} title={t("outline.open", { n })} onClick={() => onOpen(i)} className="hidden overflow-hidden rounded-[4px] ring-1 ring-border-strong hover:ring-2 hover:ring-brass @min-[620px]/outline:block">
+                <span aria-hidden className="text-center text-[0.84375rem] tabular-nums text-muted">{n}</span>
+                <button type="button" aria-label={t("outline.open", { n })} title={t("outline.open", { n })} onClick={() => onOpen(i)} className="hidden overflow-hidden rounded-[4px] ring-1 ring-border-strong hover:ring-2 hover:ring-brass @min-[38.75rem]/outline:block">
                   {slide ? <SlideFrame html={slide.html} css={drawn.css} rtl={drawn.rtl} docId={doc.id} className="pointer-events-none" /> : <span className="block aspect-video bg-fill" />}
                 </button>
                 <span className="min-w-0">
                   <Line part="title" strong value={s.title} label={`${t("editor.slide", { n })}, ${t("slide.part.title")}`} hint={t("refine.untitled")} bad={miss} disabled={locked} onChange={(title) => onType(s.id, { title })}
                     onKeyDown={(e) => { if (e.key !== "Enter") return; e.preventDefault(); page.current?.querySelector<HTMLElement>(`[data-index="${n}"] [data-part=title]`)?.focus(); }} />
-                  {miss && <span role="alert" className="block px-1.5 text-[12.5px] leading-[18px] text-danger">{t("outline.needTitle")}</span>}
+                  {miss && <span role="alert" className="block px-1.5 text-[0.78125rem] leading-[1.125rem] text-danger">{t("outline.needTitle")}</span>}
                   <Line part="intent" value={s.intent} label={`${t("editor.slide", { n })}, ${t("outline.intent")}`} hint={t("outline.intent")} disabled={locked} onChange={(intent) => onType(s.id, { intent })} onKeyDown={(e) => { if (e.key === "Enter") e.preventDefault(); }} />
                 </span>
-                <Select size="sm" className="h-8 w-[150px] @min-[620px]/outline:w-[168px]" aria-label={`${t("editor.layout")}, ${t("editor.slide", { n })}`} disabled={locked} value={s.layout ?? "title_bullets"} onChange={(l) => onType(s.id, { layout: l as SlideLayout })} options={LAYOUTS.map((l) => ({ value: l as string, label: t(`layouts.${l}`) }))} />
+                <Select size="sm" className="h-8 w-[150px] @min-[38.75rem]/outline:w-[168px]" aria-label={`${t("editor.layout")}, ${t("editor.slide", { n })}`} disabled={locked} value={s.layout ?? "title_bullets"} onChange={(l) => onType(s.id, { layout: l as SlideLayout })} options={LAYOUTS.map((l) => ({ value: l as string, label: t(`layouts.${l}`) }))} />
                 <span className="[&_button]:text-muted [&_button:hover]:text-danger"><ToolButton data-part="delete" icon={Trash2} label={`${t("outline.remove")}: ${name}`} side="left" disabled={locked} onClick={() => remove(i)} /></span>
               </li>
             );
@@ -140,11 +140,11 @@ export function OutlinePlanning({ request, count }: { request: string; count: nu
   return (
     <div className="min-h-0 flex-1 overflow-hidden bg-surface">
       <div className={frame}>
-        <p dir="auto" className="title-serif line-clamp-3 border-b border-border pb-4 pt-4 text-[24px] leading-[31px]">{request}</p>
+        <p dir="auto" className="title-serif line-clamp-3 border-b border-border pb-4 pt-4 text-[1.5rem] leading-[1.9375rem]">{request}</p>
         <ol aria-hidden className="sd-wait divide-y divide-border">
           {Array.from({ length: Math.min(12, Math.max(3, count)) }, (_, i) => (
             <li key={i} className="grid grid-cols-[24px_24px_104px_minmax(0,1fr)_168px] items-center gap-x-2.5 py-2">
-              <span /><span className="text-center text-[13.5px] tabular-nums text-muted">{i + 1}</span><i className="block aspect-video rounded-[4px] bg-fill-strong" />
+              <span /><span className="text-center text-[0.84375rem] tabular-nums text-muted">{i + 1}</span><i className="block aspect-video rounded-[4px] bg-fill-strong" />
               <span className="space-y-2.5 ps-1.5"><i className="block h-3 rounded-full bg-fill-strong" style={{ width: `${34 + ((i * 17) % 28)}%` }} /><i className="block h-2.5 rounded-full bg-fill" style={{ width: `${56 + ((i * 23) % 32)}%` }} /></span>
               <i className="block h-8 rounded-control bg-fill" />
             </li>

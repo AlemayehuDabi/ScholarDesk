@@ -1,20 +1,13 @@
 {
   "hub": {
     "title": "Was möchten Sie erstellen?",
-    "subtitle": "ScholarDesk schreibt zwei Arten von Arbeiten. Wählen Sie eine, beschreiben Sie sie, wählen Sie eine Vorlage und bearbeiten Sie das Ergebnis.",
-    "carousel": "Arten von Arbeiten",
-    "slideLabel": "{{name}}, {{n}} von {{total}}",
-    "templatesCount": "{{count}} Vorlagen",
     "savedHere": "Auf diesem Computer gespeichert",
-    "noDocs": "Noch nichts da. Wählen Sie Präsentation oder Dokument, um zu beginnen.",
-    "edited": "{{kind}}, bearbeitet am {{date}}",
-    "more": "Weitere Aktionen für {{title}}",
     "presentation": {
-      "body": "Folien für eine Unterrichtsstunde, einen Vortrag oder einen Pitch, mit Diagrammen, Sprechernotizen und einem jederzeit wechselbaren Design.",
+      "body": "Folien für Unterricht, Vortrag oder Pitch.",
       "cta": "Neue Präsentation"
     },
     "document": {
-      "body": "Berichte, Aufsätze, Lebensläufe, Briefe und mehr, mit Überschriften, Tabellen, Diagrammen und Zitaten aus Ihren eigenen Dateien.",
+      "body": "Berichte, Aufsätze, Lebensläufe, Briefe und Notizen.",
       "cta": "Neues Dokument"
     },
     "sample": {
@@ -22,22 +15,25 @@
       "how1": "Licht wird absorbiert",
       "how2": "Wasser wird gespalten",
       "how3": "Zucker entsteht",
-      "numberTitle": "Eine Zahl zum Merken",
-      "numberCap": "Lernende, die sich nach einem Lösungsbeispiel mehr merkten",
       "pitchTitle": "Solarkioske für ländliche Orte",
       "pitchSub": "Pitch, März 2027",
       "lessonTitle": "Fotosynthese",
       "lessonSub": "Biologie 101, Woche 3",
       "reportTitle": "Wasserqualität im Fluss"
-    }
+    },
+    "yours": "Ihre Arbeiten",
+    "none": "Noch nichts erstellt",
+    "noneHelp": "Was Sie erstellen, erscheint hier, das Neueste zuerst. Es wird auf diesem Computer gespeichert.",
+    "loading": "Ihre Arbeiten werden geladen",
+    "deleteTitle": "„{{title}}“ löschen?",
+    "deleteBody": "Die Arbeit wird samt Verlauf von diesem Computer gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteFailed": "„{{title}}“ wurde nicht gelöscht."
   },
   "studio": {
     "back": "Erstellen",
-    "panel": "Assistent und Gestaltung",
     "assistant": "Assistent",
     "outline": "Gliederung",
     "design": "Design",
-    "template": "Vorlage",
     "privacy": "Auf diesem Computer geschrieben. Ihre Dokumente verlassen ihn nie.",
     "untitledDeck": "Unbenannte Präsentation",
     "untitledDoc": "Unbenanntes Dokument",
@@ -45,21 +41,11 @@
     "helloDeck": "Worum geht es in Ihrer Präsentation?",
     "helloDoc": "Was müssen Sie schreiben?",
     "helloBody": "Beschreiben Sie es in einem Satz. Sie können eine Vorlage wählen, eigene Dokumente als Quellen hinzufügen und später alles ändern.",
-    "startBlank": "Oder leer beginnen und selbst schreiben",
-    "startWith": "Mit einer Vorlage beginnen",
-    "seeAll": "Alle ansehen",
     "words": "Etwa {{count}} Wörter",
     "remove": "Entfernen",
-    "noOutline": "Noch keine Gliederung",
-    "noOutlineDoc": "Beschreiben Sie im Tab Assistent, was Sie brauchen, dann erscheinen die Abschnitte hier.",
     "canvas": "Arbeitsfläche",
     "slideStrip": "Folien",
-    "emptyDoc": "Hier erscheinen Ihre Seiten",
-    "emptyDocBody": "Wählen Sie links eine Vorlage oder beschreiben Sie einfach, was Sie brauchen.",
-    "describeOnLeft": "Beschreiben Sie links, worum es geht.",
     "describeDeck": "Beschreiben Sie Ihre Idee",
-    "describeDoc": "Beschreiben Sie, was Sie brauchen, zum Beispiel „ein Laborbericht über Enzymaktivität“",
-    "working": "Wird bearbeitet",
     "outlineReady": "Ihre Gliederung hat {{count}} Folien",
     "outlineReadyBody": "Benennen Sie Folien um, ordnen oder entfernen Sie sie und schreiben Sie sie dann.",
     "reviewOutline": "Gliederung prüfen",
@@ -92,7 +78,6 @@
     "custom": "Dokument"
   },
   "gallery": {
-    "blank": "Leer",
     "describe": "Beschreiben Sie, was Sie möchten",
     "sources": "Meine Dokumente als Quellen verwenden",
     "noSources": "Noch keine Dokumente in Ihrer Bibliothek.",
@@ -100,11 +85,7 @@
     "targetWords": "Länge (Wörter)",
     "tone": "Tonfall",
     "level": "Leseniveau",
-    "create": "Gliederung entwerfen",
-    "yourDocs": "Ihre Dokumente",
     "open": "Öffnen",
-    "confirmDelete": "„{{title}}“ löschen? Das lässt sich nicht rückgängig machen.",
-    "delete": "Löschen",
     "sourcesHelp": "Fakten und Quellenangaben stammen nur aus diesen Dateien.",
     "collections": {
       "core": "Grundlagen",
@@ -239,17 +220,14 @@
   "editor": {
     "placeholder": "Hier schreiben oder / für Blöcke eingeben…",
     "label": "Dokument",
-    "saved": "Alle Änderungen gespeichert",
     "saving": "Wird gespeichert…",
     "saveError": "Speichern nicht möglich",
     "conflict": "Dieses Dokument wurde anderswo geändert. Zum Fortfahren neu laden.",
     "reload": "Neu laden",
     "undo": "Rückgängig",
     "redo": "Wiederholen",
-    "history": "Verlauf",
     "words": "{{count}} Wörter",
     "title": "Titel",
-    "back": "Zurück zu den Dokumenten",
     "notes": "Sprechernotizen",
     "notesPlaceholder": "Was sagen Sie auf dieser Folie?",
     "layout": "Layout",
@@ -269,16 +247,27 @@
     "dataPreview": "So wird die Folie aussehen.",
     "dataPreviewEmpty": "Ihre Daten erscheinen hier auf der Folie.",
     "dataInsertTable": "Tabelle einfügen",
-    "dataInsertChart": "Diagramm einfügen"
+    "dataInsertChart": "Diagramm einfügen",
+    "wordsOf": "{{done}} von {{target}} Wörtern",
+    "pageTitle": "Titel auf der Seite",
+    "notOpened": "Dieses Dokument konnte nicht geöffnet werden.",
+    "opening": "Dokument wird geöffnet…",
+    "page": "Seite",
+    "section": "Abschnitt {{n}}",
+    "sectionOf": "Abschnitt {{n}} von {{total}}",
+    "settingsHint": "Diese Einstellungen bestimmen, wie die KI schreibt. Vorhandener Text ändert sich nicht.",
+    "words_zero": "{{count}} Wörter",
+    "words_one": "{{count}} Wort",
+    "words_two": "{{count}} Wörter",
+    "words_few": "{{count}} Wörter",
+    "words_many": "{{count}} Wörter",
+    "words_other": "{{count}} Wörter"
   },
   "outline": {
     "title": "Gliederung",
-    "hint": "Prüfen Sie den Plan. Ordnen Sie Teile um, benennen Sie sie um oder entfernen Sie sie, und lassen Sie dann das Dokument schreiben.",
     "write": "Dokument schreiben",
-    "writeSection": "Diesen Abschnitt schreiben",
     "writing": "Wird geschrieben…",
     "stop": "Stopp",
-    "empty": "Noch keine Abschnitte. Beschreiben Sie, was Sie möchten, oder fügen Sie einen hinzu.",
     "add": "Abschnitt hinzufügen",
     "addSlide": "Folie hinzufügen",
     "sectionTitle": "Titel des Abschnitts",
@@ -300,7 +289,19 @@
     "open": "Folie {{n}} öffnen und selbst schreiben",
     "moveSlide": "Folie {{n}} verschieben",
     "moveHint": "Ziehen zum Verschieben, klicken für mehr",
-    "addAfter": "Folie darunter einfügen"
+    "addAfter": "Folie darunter einfügen",
+    "plan": "Abschnitte planen",
+    "planHint": "Geben Sie jedem Abschnitt einen Titel und sagen Sie, worum es darin gehen soll. Lassen Sie ihn dann schreiben oder schreiben Sie ihn selbst.",
+    "byHand": "Selbst schreiben",
+    "none": "Noch keine Abschnitte. Fügen Sie den ersten hinzu.",
+    "noModel": "Wählen Sie ein Modell, um das Dokument schreiben zu lassen. Selbst schreiben können Sie auch ohne Modell.",
+    "noSources": "Ohne Quellen beruht der Text auf dem Wissen des Modells.",
+    "needSectionTitle": "Geben Sie diesem Abschnitt zuerst einen Titel.",
+    "moveSection": "Abschnitt {{n}} verschieben",
+    "addBelow": "Abschnitt darunter einfügen",
+    "levelN": "Ebene {{n}}",
+    "unwritten": "Noch nicht geschriebene Abschnitte: {{count}}",
+    "stopped": "Angehalten. Die Gliederung ist nicht fertig."
   },
   "layouts": {
     "title": "Titel",
@@ -324,26 +325,16 @@
   },
   "history": {
     "title": "Verlauf",
-    "current": "Aktuell",
     "restore": "Wiederherstellen",
-    "versionLabel": "Version {{n}}",
     "author": {
-      "user": "Sie",
-      "ai_outline": "KI-Gliederung",
-      "ai_write": "KI-Text",
-      "ai_refine": "KI-Bearbeitung",
-      "ai_proofread": "KI-Korrektur"
+      "user": "Sie"
     },
     "kind": {
-      "create": "Erstellt",
-      "edit": "Bearbeitet",
       "undo": "Rückgängig gemacht",
       "redo": "Wiederholt",
       "revert": "Wiederhergestellt",
       "merge": "Zusammengeführt"
     },
-    "restored": "Version {{n}} wiederhergestellt",
-    "empty": "Noch kein Verlauf.",
     "failed": "Der Verlauf konnte nicht geladen werden.",
     "loading": "Verlauf wird geladen…",
     "now": "Jetzt",
@@ -384,15 +375,33 @@
       "picture": "Bild auf Folie {{n}} eingefügt",
       "pictureMany": "Folien mit neuem Bild: {{count}}"
     },
-    "noSlides": "Es gab noch keine Folien."
+    "noSlides": "Es gab noch keine Folien.",
+    "doc": {
+      "created": "Dokument erstellt",
+      "renamed": "Dokument umbenannt",
+      "written": "Geschriebene Abschnitte: {{count}}",
+      "rewritten": "Abschnitt {{n}} umgeschrieben",
+      "rewrittenMany": "Umgeschriebene Abschnitte: {{count}}",
+      "edited": "Abschnitt {{n}} bearbeitet",
+      "editedMany": "Bearbeitete Abschnitte: {{count}}",
+      "added": "Abschnitt {{n}} hinzugefügt",
+      "addedMany": "Hinzugefügte Abschnitte: {{count}}",
+      "removed": "Abschnitt gelöscht: {{name}}",
+      "removedMany": "Gelöschte Abschnitte: {{count}}",
+      "moved": "Abschnitt an Position {{n}} verschoben",
+      "movedMany": "Verschobene Abschnitte: {{count}}",
+      "chart": "Diagramm in Abschnitt {{n}} eingefügt",
+      "chartMany": "Abschnitte mit neuem Diagramm: {{count}}",
+      "table": "Tabelle in Abschnitt {{n}} eingefügt",
+      "tableMany": "Abschnitte mit neuer Tabelle: {{count}}",
+      "picture": "Bild in Abschnitt {{n}} eingefügt",
+      "pictureMany": "Abschnitte mit neuem Bild: {{count}}"
+    },
+    "opening": "Version wird geöffnet…"
   },
   "block": {
     "headerCell": "Kopf {{n}}",
     "cell": "Zeile {{row}}, Spalte {{col}}",
-    "addRow": "Zeile hinzufügen",
-    "addColumn": "Spalte hinzufügen",
-    "removeRow": "Letzte Zeile entfernen",
-    "column": "Spalte",
     "caption": "Beschriftung",
     "chartType": "Diagrammtyp",
     "chart_bar": "Balken",
@@ -400,17 +409,16 @@
     "chart_pie": "Kreis",
     "chart_scatter": "Streuung",
     "chartTitle": "Diagrammtitel",
-    "chartData": "Daten (erste Spalte ist die Beschriftung)",
     "equation": "Formel",
     "diagram": "Diagramm (Mermaid)",
     "diagramError": "Dieses Diagramm enthält einen Fehler.",
     "diagramRendering": "Diagramm wird gezeichnet…",
     "image": "Bild",
-    "alt": "Beschreibung",
     "pageBreak": "Seitenumbruch",
     "chooseImage": "Bild auswählen",
     "replaceImage": "Bild ersetzen",
-    "uploading": "Wird hinzugefügt…"
+    "uploading": "Wird hinzugefügt…",
+    "diagramPrinted": "Word- und PDF-Dateien zeigen diesen Text statt der Zeichnung."
   },
   "slash": {
     "title": "Block einfügen",
@@ -431,7 +439,8 @@
     "picture": "Bild",
     "group": {
       "text": "Text",
-      "insert": "Zur Folie hinzufügen"
+      "insert": "Zur Folie hinzufügen",
+      "page": "Zur Seite hinzufügen"
     }
   },
   "export": {
@@ -519,7 +528,6 @@
       "harvard": "Autor–Jahr · allgemein"
     },
     "new": "Neu",
-    "themesCount": "{{count}} Designs",
     "themeNote": "Das Design lässt sich sofort wechseln, ohne Ihren Text neu zu schreiben.",
     "privacy": "Auf diesem Computer erstellt. Nichts wird hochgeladen.",
     "suggested": "Empfohlen",
@@ -567,10 +575,11 @@
       "callout": "Hinweisbox",
       "equation": "Formel",
       "diagram": "Diagramm",
-      "image": "Bild"
+      "image": "Bild",
+      "page_break": "Seitenumbruch"
     },
     "splitInto": "wird zu {{count}} Blöcken",
-    "droppedCitations": "Diese Änderung entfernt {{count}} Quellenangabe(n).",
+    "droppedCitations": "Quellenangaben, die diese Änderung entfernt: {{count}}",
     "snippetFallback": "Ihre Auswahl umfasst mehrere Formatierungen, deshalb wurde der ganze Absatz umgeschrieben.",
     "skipped": "Nicht geändert",
     "skipReason": {
@@ -612,26 +621,31 @@
     "drift": "Diese Überarbeitung könnte vom ursprünglichen Sinn abweichen. Prüfen Sie sie sorgfältig.",
     "tryBranch": "In einem Zweig ausprobieren",
     "branchSaved": "Im Zweig „{{name}}“ gespeichert. Vergleichen Sie ihn im Verlauf und führen Sie ihn dann zusammen oder löschen Sie ihn.",
-    "smallModel": "Lesen Sie die Änderungen immer durch. Kleine Modelle übersehen Details; größere Modelle (ab 4B) schreiben zuverlässiger um."
+    "smallModel": "Lesen Sie die Änderungen immer durch. Kleine Modelle übersehen Details; größere Modelle (ab 4B) schreiben zuverlässiger um.",
+    "applyControls": "So umschreiben",
+    "targetSection": "Der ganze Abschnitt „{{section}}“",
+    "targetPart": "{{part}} in „{{section}}“",
+    "targetParts": "{{count}} Teile von „{{section}}“",
+    "wholeDocument": "Im ganzen Dokument",
+    "acceptSome": "Ausgewählte übernehmen ({{count}})",
+    "noModel": "Wählen Sie ein Modell, um Text mit KI zu ändern. Schreiben und bearbeiten können Sie auch ohne Modell."
   },
   "proofread": {
-    "title": "Korrekturlesen",
-    "hint": "Finden Sie Rechtschreib-, Grammatik-, Verständlichkeits- und Wiederholungsprobleme. Sie übernehmen oder verwerfen jeden Vorschlag.",
     "run": "Dokument prüfen",
     "running": "Text wird geprüft…",
     "none": "Keine Probleme gefunden.",
-    "found": "{{count}} Vorschlag/Vorschläge",
     "truncated": "Nur der erste Teil des Dokuments wurde geprüft.",
     "failedParts": "{{count}} Teil(e) konnten nicht geprüft werden.",
     "skipped": "{{count}} Vorschlag/Vorschläge passten nicht mehr zum Text und wurden übersprungen.",
-    "accept": "Änderung an „{{original}}“ übernehmen",
-    "apply": "{{count}} ausgewählte übernehmen",
     "kind": {
       "spelling": "Rechtschreibung",
       "grammar": "Grammatik",
       "clarity": "Verständlichkeit",
       "repetition": "Wiederholung"
-    }
+    },
+    "stale": "Der Text hat sich seit der Prüfung geändert.",
+    "failed": "Der Text konnte nicht geprüft werden: {{error}}",
+    "show": "„{{text}}“ auf der Seite zeigen"
   },
   "compare": {
     "button": "Vergleichen",
@@ -659,14 +673,19 @@
     "slides": "Unterschiedliche Folien",
     "text": "Text",
     "sameBody": "Wählen Sie eine andere Version zum Vergleichen.",
-    "loading": "Wird verglichen…"
+    "loading": "Wird verglichen…",
+    "sections": "Unterschiedliche Abschnitte: {{count}}",
+    "noSections": "Der Text ist identisch.",
+    "differing": "Unterschiedliche Abschnitte",
+    "document": "Titel und Einstellungen",
+    "movedFrom": "Von Position {{from}} an Position {{to}} verschoben.",
+    "sameWords": "Die Wörter sind gleich. Die Formatierung, eine Quellenangabe oder ein Bild hat sich geändert."
   },
   "branches": {
     "title": "Zweige",
     "compare": "Mit {{name}} vergleichen",
     "merge": "{{name}} in das Dokument zusammenführen",
     "mergeShort": "Zusammenführen",
-    "drop": "Zweig {{name}} löschen",
     "dropShort": "Löschen",
     "help": "Ein Zweig ist eine Probekopie. Ihr Original bleibt unverändert, bis Sie zusammenführen."
   },
@@ -677,7 +696,7 @@
   },
   "assistant": {
     "writingSlide": "Folie {{n}} von {{total}} wird geschrieben · {{title}}",
-    "writingSection": "Abschnitt {{n}} von {{total}} wird geschrieben · {{title}}",
+    "writingSection": "Abschnitt {{n}} von {{total}} wird geschrieben: {{title}}",
     "stepsDone": "{{first}}, dann {{count}} weitere",
     "seconds": "{{count}} s",
     "doneIn": "Fertig in {{count}} s",
@@ -824,7 +843,8 @@
     "errors": "Rechtschreibung und Grammatik",
     "ideas": "Ideen zur Formulierung",
     "stale": "Die Folien haben sich seit der Prüfung geändert.",
-    "checkAgain": "Erneut prüfen"
+    "checkAgain": "Erneut prüfen",
+    "decide": "Übernehmen oder verwerfen Sie den Vorschlag, um weiterzuschreiben."
   },
   "setup": {
     "placeholder": "Das Thema, das Publikum und alles, was vorkommen muss",
@@ -844,7 +864,14 @@
     "previewFailed": "Die Vorschau konnte nicht angezeigt werden. Sie können ohne sie beginnen.",
     "looksFailed": "Vorlagen und Designs konnten nicht geladen werden. Sie können ohne sie beginnen.",
     "noModel": "Wählen Sie ein KI-Modell, um die Gliederung zu planen. Leer beginnen können Sie auch ohne.",
-    "failed": "Die Präsentation konnte nicht erstellt werden."
+    "failed": "Die Präsentation konnte nicht erstellt werden.",
+    "placeholderDoc": "Worum es geht, wer es liest und alles, was vorkommen muss",
+    "length": "Länge",
+    "exampleDoc": "Beispieldokument",
+    "seeAllPages": "Alle Seiten ansehen",
+    "previewPages": "Seiten ansehen",
+    "failedDoc": "Das Dokument konnte nicht erstellt werden.",
+    "page": "Seite {{n}}"
   },
   "sources": {
     "add": "Quellen hinzufügen",

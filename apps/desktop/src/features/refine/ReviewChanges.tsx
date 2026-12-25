@@ -1,63 +1,42 @@
-import { useState } from "react";
+import { TriangleAlert } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui";
-import type { ApplyProblem } from "./useRefine";
-import type { InlinePart, Proposal } from "./types";
+import { cn } from "@/lib/cn";
+import type { Block } from "@/lib/document";
+import { ChangePairs } from "./ChangePairs";
+import { blockLines, blockPairs } from "./lines";
+import type { InlinePart, Proposal, RefineChange } from "./types";
 
-export function DiffText({ parts }: { parts: InlinePart[] }) {
-  const { t } = useTranslation("create");
-  return (
-    <p className="read whitespace-pre-wrap text-[15px]">
-      {parts.map((p, i) => p.op === "equal" ? <span key={i}>{p.text} </span>
-        : p.op === "delete" ? <del key={i} className="rounded-sm bg-danger-wash px-0.5 text-danger"><span className="sr-only">{t("refine.removed")}: </span>{p.text} </del>
-        : <ins key={i} className="rounded-sm bg-ok-wash px-0.5 no-underline"><span className="sr-only">{t("refine.added")}: </span><span className="underline decoration-ok">{p.text}</span> </ins>)}
-    </p>
-  );
-}
+const Warn = ({ children }: { children: ReactNode }) => <p role="note" className="mt-2 flex gap-2 text-[0.78125rem] leading-[1.125rem] text-brass-ink"><TriangleAlert aria-hidden className="mt-px size-3.5 shrink-0" /><span>{children}</span></p>;
+/** The words are the same (only their formatting changed): both versions, with nothing marked. */
+const same = (blocks: Block[]): InlinePart[] => [{ op: "equal", text: blocks.flatMap(blockLines).join("\n") }];
 
-/** The AI's proposal as a diff: nothing is changed until the user accepts, and each change can be refused. */
-export function ReviewChanges({ proposal, problem, onApply, onDiscard, onRetry }: {
-  proposal: Proposal;
-  problem: ApplyProblem | null;
-  onApply: (blockIds: string[], toBranch?: string) => void;
-  onDiscard: () => void;
-  onRetry: () => void;
-}) {
+/** What a suggestion changes, old and new under each other. With several changes each has a tick, and what is not ticked
+ *  stays as it was; the page shows the same choice. */
+export function ReviewChanges({ proposal, kept, onToggle }: { proposal: Proposal; kept: RefineChange[]; onToggle: (blockId: string) => void }) {
   const { t } = useTranslation("create");
-  const [picked, setPicked] = useState<Set<string>>(() => new Set(proposal.changes.map((c) => c.blockId)));
-  const toggle = (id: string) => setPicked((p) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const none = proposal.changes.length === 0;
+  const several = proposal.changes.length > 1;
   return (
-    <section aria-label={t("refine.review")} className="space-y-3 border-t border-border pt-5">
-      <h3 className="text-[15px] font-semibold">{t("refine.review")}</h3>
-      {none && <p role="status" className="text-sm text-muted">{t("refine.nothingChanged")}</p>}
-      <ol className="space-y-2">
-        {proposal.changes.map((c, i) => (
-          <li key={c.blockId} className="rounded-card bg-quiet p-3">
-            <label className="mb-2 flex items-center gap-2 text-[13px] font-medium text-text-2">
-              <input type="checkbox" className="accent-accent" checked={picked.has(c.blockId)} onChange={() => toggle(c.blockId)} aria-label={t("refine.acceptChange", { n: i + 1 })} />
-              {t("refine.change", { n: i + 1 })} · {t(`refine.blockType.${c.before.type}`, { defaultValue: c.before.type })}
-              {c.after.length > 1 && <span className="text-muted">({t("refine.splitInto", { count: c.after.length })})</span>}
-            </label>
-            <DiffText parts={c.inline} />
-            {c.droppedCitations.length > 0 && <p role="note" className="mt-1 text-xs text-danger">{t("refine.droppedCitations", { count: c.droppedCitations.length })}</p>}
-            {c.drift && <p role="note" className="mt-1 text-xs text-danger">{t("refine.drift")}</p>}
-            {c.snippetFallback && <p role="note" className="mt-1 text-xs text-muted">{t("refine.snippetFallback")}</p>}
-          </li>
-        ))}
+    <>
+      <ol aria-label={t("refine.review")} className="divide-y divide-border border-y border-border">
+        {proposal.changes.map((c, i) => {
+          const pairs = blockPairs([c.before], c.after), on = kept.includes(c);
+          return (
+            <li key={c.blockId} className="py-3">
+              {several && (
+                <label className="mb-2 flex cursor-pointer items-center gap-2 text-[0.8125rem] font-medium">
+                  <input type="checkbox" checked={on} onChange={() => onToggle(c.blockId)} aria-label={t("refine.acceptChange", { n: i + 1 })} className="size-4 accent-accent" />{t(`refine.blockType.${c.before.type}`)}
+                </label>
+              )}
+              <ChangePairs className={cn(!on && "opacity-50")} pairs={pairs.length ? pairs : [{ before: same([c.before]), after: same(c.after) }]} />
+              {c.droppedCitations.length > 0 && <Warn>{t("refine.droppedCitations", { count: c.droppedCitations.length })}</Warn>}
+              {c.drift && <Warn>{t("refine.drift")}</Warn>}
+              {c.snippetFallback && <p role="note" className="mt-2 text-[0.78125rem] leading-[1.125rem] text-muted">{t("refine.snippetFallback")}</p>}
+            </li>
+          );
+        })}
       </ol>
-      {proposal.skipped.length > 0 && (
-        <ul className="space-y-0.5 text-xs text-muted" aria-label={t("refine.skipped")}>
-          {proposal.skipped.map((s) => <li key={s.blockId}>{t(`refine.skipReason.${s.reason}`)}</li>)}
-        </ul>
-      )}
-      {problem?.kind === "conflict" && <div role="alert" className="space-y-2 text-sm text-danger"><p>{t("refine.conflict")}</p><Button size="sm" onClick={onRetry}>{t("refine.again")}</Button></div>}
-      {problem?.kind === "error" && <p role="alert" className="text-sm text-danger">{t("refine.failed", { error: problem.message })}</p>}
-      <div className="flex flex-wrap gap-2">
-        <Button disabled={picked.size === 0 || none || problem?.kind === "conflict"} onClick={() => onApply([...picked])}>{t("refine.apply", { count: picked.size })}</Button>
-        <Button variant="secondary" disabled={picked.size === 0 || none || problem?.kind === "conflict"} onClick={() => onApply([...picked], `try-${new Date().toISOString().slice(5, 16).replace(/[:T]/g, "-")}`)}>{t("refine.tryBranch")}</Button>
-        <Button variant="ghost" onClick={onDiscard}>{none ? t("refine.close") : t("refine.discard")}</Button>
-      </div>
-    </section>
+      {proposal.skipped.filter((s) => s.reason !== "unchanged").map((s) => <p key={s.blockId} className="text-[0.78125rem] leading-[1.125rem] text-muted">{t(`refine.skipReason.${s.reason}`)}</p>)}
+    </>
   );
 }

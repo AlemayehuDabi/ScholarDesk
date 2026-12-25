@@ -4,7 +4,8 @@ import type { InlinePart } from "./types";
 /** One line of a change: the old words, the new words, or both. */
 export interface LinePair { before: InlinePart[] | null; after: InlinePart[] | null }
 
-const plain = (s: string) => s.replace(/\[@cite:[\w-]+\]/g, "").replace(/(\*\*|`)/g, "").replace(/(^|\W)\*(\S[^*]*)\*/g, "$1$2").replace(/ {2,}/g, " ").trim();
+// a citation mark goes with the space before it, so no gap is left in front of a full stop
+const plain = (s: string) => s.replace(/ *\[@cite:[\w-]+\]/g, "").replace(/(\*\*|`)/g, "").replace(/(^|\W)\*(\S[^*]*)\*/g, "$1$2").replace(/ {2,}/g, " ").trim();
 
 /** A block as the lines a reader sees: a list has one per item, a table one per row. */
 export function blockLines(b: Block): string[] {

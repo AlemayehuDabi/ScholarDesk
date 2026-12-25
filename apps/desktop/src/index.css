@@ -160,6 +160,9 @@
   --spacing-status: 2.25rem;
   --spacing-list: 11rem;
   --spacing-panel: 20rem;
+  /* The app's own menu, open and folded to icons (D-031). */
+  --spacing-menu: 15rem;
+  --spacing-rail: 3.75rem;
   --radius-tool: 6px;
   --radius-control: var(--radius-element, 10px);
   --radius-card: var(--radius-container, 12px);
@@ -202,9 +205,9 @@ body {
   content: "";
   position: absolute;
   inset-inline-start: -12px;
-  top: -3px;
-  width: 6px;
-  height: calc(100% + 10px);
+  top: 0;
+  width: 5px;
+  height: calc(100% + 5px);
   background: var(--brass);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
 }
@@ -223,11 +226,23 @@ body {
 @keyframes sd-drop {
   from { opacity: 0; transform: translateY(-4px); }
 }
+/* Shown only when loading takes more than a moment, so a fast page never flashes. */
+.sd-late {
+  animation: sd-late 0.2s 0.25s ease-out both;
+}
+@keyframes sd-late {
+  from { opacity: 0; }
+}
 @keyframes sd-rise {
   from { opacity: 0; transform: translateY(6px) scale(0.99); }
 }
 .sd-rise {
   animation: sd-rise 0.16s ease-out;
+}
+/* A box that fills its place shows the keyboard's ring inside itself; outside, the edges around it would cut it off. */
+.sd-inside:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
 }
 /* A field whose surrounding box shows the focus (focus-within): it must not also draw its own ring. The global
    :focus-visible rule is unlayered, so Tailwind's outline-none cannot override it. */

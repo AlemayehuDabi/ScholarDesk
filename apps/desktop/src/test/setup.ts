@@ -26,3 +26,6 @@ if (!("text" in Blob.prototype)) {
     value(this: Blob) { return new Promise<string>((done, fail) => { const r = new FileReader(); r.onload = () => done(String(r.result)); r.onerror = () => fail(r.error); r.readAsText(this); }); },
   });
 }
+
+// The window as the app opens it (tauri.conf.json). jsdom's own 1024x768 would fold the menu to icons.
+Object.assign(window, { innerWidth: 1280, innerHeight: 800 });

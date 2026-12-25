@@ -46,7 +46,7 @@ export function LayoutPicker({ value, onPick, disabled, columns = 4, className }
       {LAYOUTS.map((l) => {
         const on = l === value;
         return (
-          <button key={l} type="button" role="radio" aria-checked={on} aria-label={t(`layouts.${l}`)} tabIndex={on ? 0 : -1} disabled={disabled} onClick={() => onPick(l)} className="group flex min-w-0 flex-col items-center text-center text-[11.5px] leading-[14px] text-text-2 disabled:opacity-50">
+          <button key={l} type="button" role="radio" aria-checked={on} aria-label={t(`layouts.${l}`)} tabIndex={on ? 0 : -1} disabled={disabled} onClick={() => onPick(l)} className="group flex min-w-0 flex-col items-center text-center text-[0.71875rem] leading-[0.875rem] text-text-2 disabled:opacity-50">
             <svg viewBox="0 0 64 36" aria-hidden className={cn("mb-1 block w-full rounded bg-surface ring-1 ring-border-strong group-hover:ring-muted", on && "ring-2 ring-brass group-hover:ring-brass")}>{SKETCHES[l]}</svg>
             <span aria-hidden className={cn("line-clamp-2", on && "font-semibold text-text")}>{t(`layouts.${l}`)}</span>
           </button>

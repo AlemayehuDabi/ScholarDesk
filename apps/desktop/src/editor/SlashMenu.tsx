@@ -1,39 +1,20 @@
 import type { Editor } from "@tiptap/core";
-import { BarChart3, Heading1, Heading2, Heading3, Info, List, ListOrdered, Quote, Scissors, Sigma, Table, Workflow, type LucideIcon } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { LucideIcon } from "lucide-react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
-import { blockToNode, emptyBlock } from "./convert";
-import type { BlockType } from "@/lib/document";
 
 export interface SlashItem { id: string; group: "text" | "insert"; icon: LucideIcon; labelKey: string; keywords: string; run: (editor: Editor) => void }
-
-const insert = (type: BlockType, patch?: Record<string, unknown>) => (editor: Editor) =>
-  editor.chain().focus().insertContent(blockToNode({ ...emptyBlock(type), ...(patch ?? {}) } as never)).run();
-
-/** Everything reachable with "/" in the document editor. A registry-style list: adding a command is adding an item. */
-export const SLASH_ITEMS: SlashItem[] = [
-  { id: "h1", group: "text", icon: Heading1, labelKey: "slash.heading1", keywords: "heading title h1", run: (e) => e.chain().focus().setNode("heading", { level: 1 }).run() },
-  { id: "h2", group: "text", icon: Heading2, labelKey: "slash.heading2", keywords: "heading h2", run: (e) => e.chain().focus().setNode("heading", { level: 2 }).run() },
-  { id: "h3", group: "text", icon: Heading3, labelKey: "slash.heading3", keywords: "heading h3", run: (e) => e.chain().focus().setNode("heading", { level: 3 }).run() },
-  { id: "bullets", group: "text", icon: List, labelKey: "slash.bullets", keywords: "list bullet ul", run: (e) => e.chain().focus().toggleBulletList().run() },
-  { id: "numbered", group: "text", icon: ListOrdered, labelKey: "slash.numbered", keywords: "list numbered ol", run: (e) => e.chain().focus().toggleOrderedList().run() },
-  { id: "quote", group: "text", icon: Quote, labelKey: "slash.quote", keywords: "quote blockquote", run: (e) => e.chain().focus().toggleBlockquote().run() },
-  { id: "callout", group: "text", icon: Info, labelKey: "slash.callout", keywords: "callout note info tip warning", run: insert("callout", { text: "" }) },
-  { id: "table", group: "insert", icon: Table, labelKey: "slash.table", keywords: "table grid", run: insert("table") },
-  { id: "chart", group: "insert", icon: BarChart3, labelKey: "slash.chart", keywords: "chart graph plot bar line pie", run: insert("chart") },
-  { id: "equation", group: "insert", icon: Sigma, labelKey: "slash.equation", keywords: "equation math latex formula", run: insert("equation") },
-  { id: "diagram", group: "insert", icon: Workflow, labelKey: "slash.diagram", keywords: "diagram flowchart mermaid", run: insert("diagram") },
-  { id: "pagebreak", group: "insert", icon: Scissors, labelKey: "slash.pageBreak", keywords: "page break divider", run: insert("page_break") },
-];
 
 interface State { query: string; from: number; to: number; x: number; top: number; bottom: number }
 const EDGE = 8, WIDTH = 248;
 
-/** The "/" menu: opens when the current line starts with "/", filters while typing, and always fits in the window. */
-export function SlashMenu({ editor, items = SLASH_ITEMS }: { editor: Editor | null; items?: SlashItem[] }) {
+/** The "/" menu: opens when the current line starts with "/", filters while typing, and always fits in the window.
+ *  `insertTitle` names the things that are not text by the place they go to. */
+export function SlashMenu({ editor, items, insertTitle = "slash.group.insert" }: { editor: Editor | null; items: SlashItem[]; insertTitle?: string }) {
   const { t } = useTranslation("create");
+  const id = useId();
   const [state, setState] = useState<State | null>(null);
   const [index, setIndex] = useState(0);
   const [height, setHeight] = useState(0);
@@ -53,10 +34,18 @@ export function SlashMenu({ editor, items = SLASH_ITEMS }: { editor: Editor | nu
 
   useEffect(() => {
     if (!editor) return;
-    editor.on("update", refresh);
-    editor.on("selectionUpdate", refresh);
-    return () => { editor.off("update", refresh); editor.off("selectionUpdate", refresh); };
+    const away = () => setState(null);
+    editor.on("update", refresh).on("selectionUpdate", refresh).on("focus", refresh).on("blur", away);
+    return () => { editor.off("update", refresh).off("selectionUpdate", refresh).off("focus", refresh).off("blur", away); };
   }, [editor, refresh]);
+  const open = !!state;
+  useEffect(() => { // the menu stays at its line while the page is scrolled
+    if (!open) return;
+    const follow = (e: Event) => { if (!box.current?.contains(e.target as Node)) refresh(); };
+    window.addEventListener("scroll", follow, { capture: true, passive: true });
+    window.addEventListener("resize", follow);
+    return () => { window.removeEventListener("scroll", follow, true); window.removeEventListener("resize", follow); };
+  }, [open, refresh]);
 
   const filtered = useMemo(() => {
     if (!state) return [];
@@ -74,6 +63,14 @@ export function SlashMenu({ editor, items = SLASH_ITEMS }: { editor: Editor | nu
   useEffect(() => { setIndex(0); }, [state?.query]);
   useLayoutEffect(() => { setHeight(box.current?.scrollHeight ?? 0); }, [filtered]);
   useEffect(() => { box.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" }); }, [index]);
+  const active = filtered[index]?.id;
+  useEffect(() => { // the text keeps the focus, so it says which line of the menu is the current one
+    if (!editor || !active) return;
+    const { dom } = editor.view;
+    dom.setAttribute("aria-controls", id);
+    dom.setAttribute("aria-activedescendant", `${id}-${active}`);
+    return () => { dom.removeAttribute("aria-controls"); dom.removeAttribute("aria-activedescendant"); };
+  }, [editor, active, id]);
   useEffect(() => {
     if (!editor || !state) return;
     const dom = editor.view.dom;
@@ -95,18 +92,19 @@ export function SlashMenu({ editor, items = SLASH_ITEMS }: { editor: Editor | nu
   const up = height > below && above > below;
   const top = up ? Math.max(EDGE, state.top - 6 - Math.min(height, above)) : state.bottom + 6;
   return createPortal(
-    <div ref={box} role="listbox" aria-label={t("slash.title")} dir={rtl ? "rtl" : "ltr"} className="sd-menu fixed z-50 overflow-y-auto rounded-[10px] bg-surface p-1 shadow-float" style={{ left, top, width: WIDTH, maxHeight: Math.max(120, Math.min(360, up ? above : below)) }}>
+    <div ref={box} id={id} role="listbox" aria-label={t("slash.title")} dir={rtl ? "rtl" : "ltr"} className="sd-menu fixed z-50 overflow-y-auto rounded-[10px] bg-surface p-1 shadow-float" style={{ left, top, width: WIDTH, maxHeight: Math.max(120, Math.min(460, up ? above : below)) }}>
       {(["text", "insert"] as const).map((g) => {
         const rows = filtered.filter((i) => i.group === g);
         if (rows.length === 0) return null;
+        const title = t(g === "text" ? "slash.group.text" : insertTitle);
         return (
-          <div key={g} role="group" aria-label={t(`slash.group.${g}`)}>
-            <div aria-hidden className="px-2.5 pb-0.5 pt-1.5 text-[12px] text-muted">{t(`slash.group.${g}`)}</div>
+          <div key={g} role="group" aria-label={title}>
+            <div aria-hidden className="px-2.5 pb-0.5 pt-1.5 text-[0.78125rem] text-muted">{title}</div>
             {rows.map((item) => {
               const on = filtered[index] === item;
               return (
-                <button key={item.id} type="button" role="option" aria-selected={on} onMouseDown={(e) => { e.preventDefault(); run(item); }} onMouseMove={() => setIndex(filtered.indexOf(item))}
-                  className={cn("flex h-8 w-full items-center gap-2.5 rounded-tool px-2.5 text-start text-[13.5px] text-text-2", on && "bg-fill text-text")}>
+                <button key={item.id} id={`${id}-${item.id}`} type="button" role="option" tabIndex={-1} aria-selected={on} onMouseDown={(e) => { e.preventDefault(); run(item); }} onMouseMove={() => setIndex(filtered.indexOf(item))}
+                  className={cn("flex h-8 w-full items-center gap-2.5 rounded-tool px-2.5 text-start text-[0.84375rem] text-text-2", on && "bg-fill text-text")}>
                   <item.icon aria-hidden className="size-4 shrink-0 text-muted" /><span className="truncate">{t(item.labelKey)}</span>
                 </button>
               );

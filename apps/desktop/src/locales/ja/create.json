@@ -1,20 +1,13 @@
 {
   "hub": {
     "title": "何を作りますか？",
-    "subtitle": "ScholarDesk は 2 種類の作品を作成します。どちらかを選び、内容を説明し、テンプレートを選んで結果を編集しましょう。",
-    "carousel": "作品の種類",
-    "slideLabel": "{{name}}、{{total}} 件中 {{n}} 件目",
-    "templatesCount": "テンプレート {{count}} 件",
     "savedHere": "このコンピューターに保存済み",
-    "noDocs": "まだ何もありません。プレゼンテーションか文書を選んで始めましょう。",
-    "edited": "{{kind}}、{{date}} に編集",
-    "more": "{{title}} のその他の操作",
     "presentation": {
-      "body": "授業、講演、ピッチ用のスライド。グラフ、発表者ノート、いつでも切り替えられるテーマ付き。",
+      "body": "授業、講演、ピッチのためのスライド。",
       "cta": "新しいプレゼンテーション"
     },
     "document": {
-      "body": "レポート、エッセイ、履歴書、手紙など。見出し、表、グラフ、自分のファイルからの引用付き。",
+      "body": "レポート、エッセイ、履歴書、手紙、ノート。",
       "cta": "新しい文書"
     },
     "sample": {
@@ -22,22 +15,25 @@
       "how1": "光を吸収する",
       "how2": "水が分解される",
       "how3": "糖がつくられる",
-      "numberTitle": "覚えておきたい数字",
-      "numberCap": "例題のあとでより多く覚えていた学生",
       "pitchTitle": "農村のためのソーラーキオスク",
       "pitchSub": "ピッチ、2027 年 3 月",
       "lessonTitle": "光合成",
       "lessonSub": "生物学 101、第 3 週",
       "reportTitle": "川の水質"
-    }
+    },
+    "yours": "作成したもの",
+    "none": "まだ何も作成していません",
+    "noneHelp": "作成したものが新しい順にここに並びます。このコンピューターに保存されます。",
+    "loading": "読み込んでいます",
+    "deleteTitle": "「{{title}}」を削除しますか？",
+    "deleteBody": "履歴とともにこのコンピューターから削除されます。この操作は取り消せません。",
+    "deleteFailed": "「{{title}}」を削除できませんでした。"
   },
   "studio": {
     "back": "作成",
-    "panel": "アシスタントとデザイン",
     "assistant": "アシスタント",
     "outline": "アウトライン",
     "design": "デザイン",
-    "template": "テンプレート",
     "privacy": "このコンピューターで作成されます。文書が外に出ることはありません。",
     "untitledDeck": "無題のプレゼンテーション",
     "untitledDoc": "無題の文書",
@@ -45,21 +41,11 @@
     "helloDeck": "プレゼンテーションのテーマは何ですか？",
     "helloDoc": "何を書く必要がありますか？",
     "helloBody": "1 文で説明してください。テンプレートを選び、自分の文書を出典として追加し、あとから何でも変更できます。",
-    "startBlank": "または白紙から自分で書く",
-    "startWith": "テンプレートから始める",
-    "seeAll": "すべて表示",
     "words": "約 {{count}} 語",
     "remove": "削除",
-    "noOutline": "まだアウトラインはありません",
-    "noOutlineDoc": "アシスタントタブで必要なものを説明すると、ここにセクションが表示されます。",
     "canvas": "キャンバス",
     "slideStrip": "スライド",
-    "emptyDoc": "ここにページが表示されます",
-    "emptyDocBody": "左でテンプレートを選ぶか、必要なものを説明してください。",
-    "describeOnLeft": "左で内容を説明してください。",
     "describeDeck": "アイデアを説明",
-    "describeDoc": "必要なものを説明してください（例：「酵素の活性に関する実験レポート」）",
-    "working": "作業中",
     "outlineReady": "アウトラインにはスライドが {{count}} 枚あります",
     "outlineReadyBody": "スライドの名前や順番を変えたり削除したりしてから、作成してください。",
     "reviewOutline": "アウトラインを確認",
@@ -76,7 +62,7 @@
     }
   },
   "kinds": {
-    "document": "ドキュメント",
+    "document": "文書",
     "presentation": "プレゼンテーション"
   },
   "docKind": {
@@ -92,7 +78,6 @@
     "custom": "ドキュメント"
   },
   "gallery": {
-    "blank": "白紙",
     "describe": "内容を説明してください",
     "sources": "自分のドキュメントを出典として使う",
     "noSources": "ライブラリにドキュメントがまだありません。",
@@ -100,11 +85,7 @@
     "targetWords": "長さ（語数）",
     "tone": "トーン",
     "level": "読解レベル",
-    "create": "構成を作成",
-    "yourDocs": "ドキュメント",
     "open": "開く",
-    "confirmDelete": "「{{title}}」を削除しますか？この操作は取り消せません。",
-    "delete": "削除",
     "sourcesHelp": "事実と引用は、これらのファイルからのみ取り込まれます。",
     "collections": {
       "core": "定番",
@@ -239,17 +220,14 @@
   "editor": {
     "placeholder": "ここに入力、または / でブロックを挿入…",
     "label": "ドキュメント",
-    "saved": "すべての変更を保存しました",
     "saving": "保存中…",
     "saveError": "保存できませんでした",
     "conflict": "このドキュメントは別の場所で変更されました。続けるには再読み込みしてください。",
     "reload": "再読み込み",
     "undo": "元に戻す",
     "redo": "やり直し",
-    "history": "履歴",
     "words": "{{count}}語",
     "title": "タイトル",
-    "back": "ドキュメント一覧に戻る",
     "notes": "スピーカーノート",
     "notesPlaceholder": "このスライドで何を話しますか？",
     "layout": "レイアウト",
@@ -269,16 +247,27 @@
     "dataPreview": "スライドはこのようになります。",
     "dataPreviewEmpty": "データはここのスライドに表示されます。",
     "dataInsertTable": "表を挿入",
-    "dataInsertChart": "グラフを挿入"
+    "dataInsertChart": "グラフを挿入",
+    "wordsOf": "{{done}} / {{target}} 語",
+    "pageTitle": "ページ上のタイトル",
+    "notOpened": "このドキュメントを開けませんでした。",
+    "opening": "ドキュメントを開いています…",
+    "page": "ページ",
+    "section": "セクション {{n}}",
+    "sectionOf": "セクション {{n}} / {{total}}",
+    "settingsHint": "AI の書き方を決める設定です。すでにある文章は変わりません。",
+    "words_zero": "{{count}}語",
+    "words_one": "{{count}}語",
+    "words_two": "{{count}}語",
+    "words_few": "{{count}}語",
+    "words_many": "{{count}}語",
+    "words_other": "{{count}}語"
   },
   "outline": {
     "title": "構成",
-    "hint": "構成を確認してください。並べ替え、名前の変更、削除をしてから、ドキュメントを執筆します。",
     "write": "ドキュメントを執筆",
-    "writeSection": "このセクションを執筆",
     "writing": "執筆中…",
     "stop": "停止",
-    "empty": "セクションはまだありません。内容を説明するか、追加してください。",
     "add": "セクションを追加",
     "addSlide": "スライドを追加",
     "sectionTitle": "セクションのタイトル",
@@ -300,7 +289,19 @@
     "open": "スライド {{n}} を開いて自分で書く",
     "moveSlide": "スライド {{n}} を移動",
     "moveHint": "ドラッグで移動、クリックでその他",
-    "addAfter": "下にスライドを追加"
+    "addAfter": "下にスライドを追加",
+    "plan": "セクションを計画",
+    "planHint": "各セクションにタイトルを付け、何を扱うかを書いてください。そのあと執筆を任せるか、自分で書きます。",
+    "byHand": "自分で書く",
+    "none": "まだセクションがありません。最初のセクションを追加してください。",
+    "noModel": "ドキュメントを書かせるにはモデルを選んでください。モデルがなくても自分で書けます。",
+    "noSources": "資料がない場合は、モデルの知識をもとに書きます。",
+    "needSectionTitle": "先にこのセクションにタイトルを付けてください。",
+    "moveSection": "セクション {{n}} を移動",
+    "addBelow": "下にセクションを追加",
+    "levelN": "レベル {{n}}",
+    "unwritten": "まだ書かれていないセクション: {{count}}",
+    "stopped": "停止しました。構成は完成していません。"
   },
   "layouts": {
     "title": "タイトル",
@@ -324,26 +325,16 @@
   },
   "history": {
     "title": "履歴",
-    "current": "現在",
     "restore": "復元",
-    "versionLabel": "バージョン {{n}}",
     "author": {
-      "user": "あなた",
-      "ai_outline": "AIによる構成",
-      "ai_write": "AIによる執筆",
-      "ai_refine": "AIによる編集",
-      "ai_proofread": "AIによる校正"
+      "user": "あなた"
     },
     "kind": {
-      "create": "作成",
-      "edit": "編集",
       "undo": "元に戻した",
       "redo": "やり直した",
       "revert": "復元",
       "merge": "マージ"
     },
-    "restored": "バージョン {{n}} を復元しました",
-    "empty": "履歴はまだありません。",
     "failed": "履歴を読み込めませんでした。",
     "loading": "履歴を読み込んでいます…",
     "now": "現在",
@@ -384,15 +375,33 @@
       "picture": "スライド {{n}} に画像を追加",
       "pictureMany": "画像を追加したスライド: {{count}}"
     },
-    "noSlides": "まだスライドはありませんでした。"
+    "noSlides": "まだスライドはありませんでした。",
+    "doc": {
+      "created": "ドキュメントを作成",
+      "renamed": "ドキュメントの名前を変更",
+      "written": "作成したセクション: {{count}}",
+      "rewritten": "セクション {{n}} を書き直し",
+      "rewrittenMany": "書き直したセクション: {{count}}",
+      "edited": "セクション {{n}} を編集",
+      "editedMany": "編集したセクション: {{count}}",
+      "added": "セクション {{n}} を追加",
+      "addedMany": "追加したセクション: {{count}}",
+      "removed": "セクションを削除: {{name}}",
+      "removedMany": "削除したセクション: {{count}}",
+      "moved": "セクションを {{n}} 番目に移動",
+      "movedMany": "移動したセクション: {{count}}",
+      "chart": "セクション {{n}} にグラフを追加",
+      "chartMany": "グラフを追加したセクション: {{count}}",
+      "table": "セクション {{n}} に表を追加",
+      "tableMany": "表を追加したセクション: {{count}}",
+      "picture": "セクション {{n}} に画像を追加",
+      "pictureMany": "画像を追加したセクション: {{count}}"
+    },
+    "opening": "バージョンを開いています…"
   },
   "block": {
     "headerCell": "見出し {{n}}",
     "cell": "{{row}}行目、{{col}}列目",
-    "addRow": "行を追加",
-    "addColumn": "列を追加",
-    "removeRow": "最後の行を削除",
-    "column": "列",
     "caption": "キャプション",
     "chartType": "グラフの種類",
     "chart_bar": "棒",
@@ -400,17 +409,16 @@
     "chart_pie": "円",
     "chart_scatter": "散布図",
     "chartTitle": "グラフのタイトル",
-    "chartData": "データ（1列目がラベル）",
     "equation": "数式",
     "diagram": "図（Mermaid）",
     "diagramError": "この図にエラーがあります。",
     "diagramRendering": "図を描画中…",
     "image": "画像",
-    "alt": "説明",
     "pageBreak": "改ページ",
     "chooseImage": "画像を選ぶ",
     "replaceImage": "画像を置き換える",
-    "uploading": "追加しています…"
+    "uploading": "追加しています…",
+    "diagramPrinted": "Word と PDF のファイルでは、図の代わりにこのテキストが表示されます。"
   },
   "slash": {
     "title": "ブロックを挿入",
@@ -431,7 +439,8 @@
     "picture": "画像",
     "group": {
       "text": "テキスト",
-      "insert": "スライドに追加"
+      "insert": "スライドに追加",
+      "page": "ページに追加"
     }
   },
   "export": {
@@ -519,7 +528,6 @@
       "harvard": "著者・年方式 · 一般"
     },
     "new": "新規",
-    "themesCount": "{{count}}個のテーマ",
     "themeNote": "テーマはすぐに切り替えられ、文章が書き換えられることはありません。",
     "privacy": "このコンピューター上で作成されます。何もアップロードされません。",
     "suggested": "おすすめ",
@@ -567,10 +575,11 @@
       "callout": "コールアウト",
       "equation": "数式",
       "diagram": "図",
-      "image": "画像"
+      "image": "画像",
+      "page_break": "改ページ"
     },
     "splitInto": "{{count}}個のブロックに分割されます",
-    "droppedCitations": "この変更により、{{count}}件の引用が削除されます。",
+    "droppedCitations": "この変更で削除される引用: {{count}}件",
     "snippetFallback": "選択範囲が書式をまたいでいるため、段落全体を書き換えました。",
     "skipped": "変更なし",
     "skipReason": {
@@ -612,26 +621,31 @@
     "drift": "この書き換えは、元の意味から外れている可能性があります。注意して確認してください。",
     "tryBranch": "ブランチで試す",
     "branchSaved": "ブランチ「{{name}}」に保存しました。履歴で比較し、マージするか削除してください。",
-    "smallModel": "必ず変更内容を確認してください。小さなモデルは細部を見落とすことがあり、大きなモデル（4B以上）のほうが安定して書き換えられます。"
+    "smallModel": "必ず変更内容を確認してください。小さなモデルは細部を見落とすことがあり、大きなモデル（4B以上）のほうが安定して書き換えられます。",
+    "applyControls": "この設定で書き直す",
+    "targetSection": "「{{section}}」全体",
+    "targetPart": "「{{section}}」の{{part}}",
+    "targetParts": "「{{section}}」の {{count}} か所",
+    "wholeDocument": "ドキュメント全体",
+    "acceptSome": "選択した変更を承認（{{count}}）",
+    "noModel": "AI で文章を変更するにはモデルを選んでください。モデルがなくても書いたり編集したりできます。"
   },
   "proofread": {
-    "title": "校正",
-    "hint": "スペル、文法、明瞭さ、重複の問題を見つけます。提案ごとに承認または却下できます。",
     "run": "ドキュメントをチェック",
     "running": "テキストをチェック中…",
     "none": "問題は見つかりませんでした。",
-    "found": "{{count}}件の提案",
     "truncated": "ドキュメントの前半のみチェックしました。",
     "failedParts": "{{count}}件の箇所をチェックできませんでした。",
     "skipped": "{{count}}件の提案はテキストと一致しなくなったため、スキップしました。",
-    "accept": "「{{original}}」の変更を承認",
-    "apply": "選択した{{count}}件を適用",
     "kind": {
       "spelling": "スペル",
       "grammar": "文法",
       "clarity": "明瞭さ",
       "repetition": "重複"
-    }
+    },
+    "stale": "確認した後で文章が変更されました。",
+    "failed": "文章を確認できませんでした：{{error}}",
+    "show": "「{{text}}」をページ上で表示"
   },
   "compare": {
     "button": "比較",
@@ -659,14 +673,19 @@
     "slides": "異なるスライド",
     "text": "テキスト",
     "sameBody": "比較する別のバージョンを選んでください。",
-    "loading": "比較しています…"
+    "loading": "比較しています…",
+    "sections": "異なるセクション: {{count}}",
+    "noSections": "本文は同じです。",
+    "differing": "異なるセクション",
+    "document": "タイトルと設定",
+    "movedFrom": "{{from}} 番目から {{to}} 番目に移動しました。",
+    "sameWords": "言葉は同じです。書式、引用、または画像が変わりました。"
   },
   "branches": {
     "title": "ブランチ",
     "compare": "{{name}}と比較",
     "merge": "{{name}}をドキュメントにマージ",
     "mergeShort": "マージ",
-    "drop": "ブランチ{{name}}を削除",
     "dropShort": "削除",
     "help": "ブランチは試用のコピーです。マージするまで、元のドキュメントはそのまま残ります。"
   },
@@ -677,7 +696,7 @@
   },
   "assistant": {
     "writingSlide": "スライド {{n}}/{{total}} を作成中 · {{title}}",
-    "writingSection": "セクション {{n}}/{{total}} を作成中 · {{title}}",
+    "writingSection": "セクション {{n}}/{{total}} を作成中: {{title}}",
     "stepsDone": "{{first}}、ほか {{count}} 件",
     "seconds": "{{count}}秒",
     "doneIn": "{{count}}秒で完了",
@@ -824,7 +843,8 @@
     "errors": "スペルと文法",
     "ideas": "表現の提案",
     "stale": "確認した後でスライドが変更されました。",
-    "checkAgain": "もう一度確認"
+    "checkAgain": "もう一度確認",
+    "decide": "続けて書くには、提案を承認するか破棄してください。"
   },
   "setup": {
     "placeholder": "テーマ、対象者、必ず取り上げたいこと",
@@ -844,7 +864,14 @@
     "previewFailed": "プレビューを表示できませんでした。なくても始められます。",
     "looksFailed": "テンプレートとテーマを読み込めませんでした。なくても始められます。",
     "noModel": "アウトラインを作るには AI モデルを選んでください。モデルがなくても白紙から始められます。",
-    "failed": "プレゼンテーションを作成できませんでした。"
+    "failed": "プレゼンテーションを作成できませんでした。",
+    "placeholderDoc": "何について書くか、誰が読むか、必ず取り上げたいこと",
+    "length": "長さ",
+    "exampleDoc": "文書の例",
+    "seeAllPages": "すべてのページを見る",
+    "previewPages": "ページをプレビュー",
+    "failedDoc": "文書を作成できませんでした。",
+    "page": "{{n}} ページ"
   },
   "sources": {
     "add": "資料を追加",

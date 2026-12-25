@@ -1,5 +1,32 @@
 {
   "subtitle": "Einstellungen werden nur auf diesem Computer gespeichert.",
   "appearance": "Darstellung",
-  "sections": "Einstellungsbereiche"
+  "sections": "Einstellungsbereiche",
+  "saving": "Wird gespeichert…",
+  "saved": "Gespeichert",
+  "notSaved": "Diese Änderung wurde nicht gespeichert. {{error}}",
+  "systemHelp": "Wie dieser Computer",
+  "textSizeHelp": "Das Beispiel unten folgt dem Regler.",
+  "fontHelp": "Buchstaben, die leichter zu unterscheiden sind, falls dieser Computer eine solche Schrift hat.",
+  "sample": {
+    "label": "Beispiel",
+    "title": "Wie Pflanzen Zucker herstellen",
+    "text": "Blätter fangen Licht ein und speichern seine Energie. Im Calvin-Zyklus wird mit dieser Energie aus Kohlendioxid Zucker."
+  },
+  "languageHelp": "Menüs und Meldungen ändern sich sofort. Auch der Assistent antwortet in dieser Sprache und schreibt neue Texte darin.",
+  "onlineIntro": "Findet Arbeiten, schlägt ihre Angaben nach und lädt kostenlose PDFs. Alles andere in ScholarDesk funktioniert ohne Internet.",
+  "onlineUse": "Internet für die Recherche nutzen",
+  "emailWrong": "Diese E-Mail-Adresse ist unvollständig und wurde deshalb nicht gespeichert.",
+  "downloads": "Modelle, Wissenspakete und Updates werden nur heruntergeladen, wenn Sie es verlangen, egal was Sie hier wählen.",
+  "updates": {
+    "title": "Updates",
+    "help": "ScholarDesk sucht nur dann nach einer neuen Version, wenn Sie es verlangen.",
+    "what": "Die Suche braucht Internet. Nichts wird von selbst heruntergeladen oder installiert.",
+    "check": "Nach Updates suchen",
+    "checking": "Suche läuft…",
+    "latest": "Sie haben die neueste Version.",
+    "new": "Version {{version}} ist verfügbar.",
+    "open": "Download-Seite öffnen"
+  },
+  "noAnswer": "Die Engine antwortet nicht. Versuchen Sie es noch einmal oder starten Sie ScholarDesk neu."
 }

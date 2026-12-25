@@ -1,68 +1,187 @@
-/* Typography for the document editor (TipTap). Documents are read, so they are set in the serif. Text on a slide has its
-   own styles, the drawing's (features/create/slides/slides.css), so nothing here may reach it. */
-.prose-doc {
-  color: var(--text);
+/* The page of a document. It is set by the style sheet of the web export (features/create/document/paper.ts), in the
+   export's own elements, class names and points, so a paper looks here the way it is printed. This file has what a browser
+   gives a plain page and the app's reset takes away, the marks that are only shown while writing, and the tools of the
+   blocks. Text on a slide has its own styles (features/create/slides/slides.css), so nothing here may reach it. */
+
+/* -- the sheet on the desk ------------------------------------------------------------------------------------------- */
+.sd-doc-desk {
+  container-type: inline-size;
 }
-/* The design system's reset gives every <p> the app's own text colour. */
-.prose-doc > p,
-.prose-doc li > p,
-.prose-doc blockquote > p {
+.sd-doc {
+  --k: calc(1.1 * var(--font-scale)); /* a little larger than on paper, and as large as the reader's text size */
+  --pt: calc(1.33333px * var(--k));
+  --mm: calc(3.77953px * var(--k));
+  --sheet: min(100cqw - 2rem, 210 * var(--mm));
+  --margin: max(1.75rem, (var(--sheet) - (210 - 2 * var(--p-side, 22)) * var(--mm)) / 2); /* the sheet gives way before the lines do */
+  position: relative;
+  width: var(--sheet);
+  min-height: calc(var(--sheet) * 1.414);
+  margin: 1.5rem auto 3rem;
+  padding: calc(16 * var(--mm)) var(--margin) calc(24 * var(--mm));
+  border-radius: 2px;
+  background: var(--p-paper, var(--surface));
+  color: var(--p-ink, var(--text));
+  box-shadow: 0 0 0 1px rgb(24 33 30 / 6%), 0 1px 2px rgb(24 33 30 / 6%), 0 14px 36px -22px rgb(20 44 37 / 40%);
+  overflow-wrap: break-word;
+  cursor: text;
+}
+@media (min-width: 1600px) {
+  .sd-doc { --k: calc(1.2 * var(--font-scale)); }
+}
+@media (max-width: 1099px) {
+  .sd-doc { margin-top: 1rem; padding-top: calc(12 * var(--mm)); }
+}
+/* Its look is on the way: nothing is drawn for a moment, so the page does not change under the reader's eyes. */
+.sd-doc[data-waiting] > * {
+  animation: sd-doc-shown 1ms 0.7s both;
+}
+@keyframes sd-doc-shown {
+  from { opacity: 0; }
+}
+
+/* -- a plain page: also the look when the theme's did not come ------------------------------------------------------- */
+:where(.sd-doc) {
+  font: 400 calc(11 * var(--pt)) / 1.45 var(--font-reading);
+}
+:where(.sd-doc) :is(p, li, ul, ol, blockquote, figure, figcaption, table, caption, th, td, strong, em, i, h1, h2, h3, h4, h5) {
   color: inherit;
+  font-family: inherit;
+  letter-spacing: normal;
 }
-.prose-doc {
+:where(.sd-doc) :is(p, li, ul, ol, blockquote, figure, table, td) {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+:where(.sd-doc) :is(h1, h2, h3, h4, h5) {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+:where(.sd-doc) h1 { font-size: calc(30 * var(--pt)); }
+:where(.sd-doc) h2.sec { margin: 1.6em 0 0.83em; font-size: calc(20 * var(--pt)); }
+:where(.sd-doc) h3.sec { margin: 1.4em 0 1em; font-size: calc(15 * var(--pt)); }
+:where(.sd-doc) h4.sec { margin: 1.2em 0 1.1em; font-size: calc(12.5 * var(--pt)); }
+:where(.sd-doc) header.cover { margin-bottom: 2.5em; }
+:where(.sd-doc) p { margin: 0 0 calc(6 * var(--pt)); }
+:where(.sd-doc) :is(ul, ol) { margin: 1em 0; padding: 0; padding-inline-start: 2.4em; }
+:where(.sd-doc) ul { list-style: disc outside; }
+:where(.sd-doc) ol { list-style: decimal outside; }
+:where(.sd-doc) blockquote { margin: 1em 0; padding: 0.4em 1em; border-inline-start: 4px solid var(--border-strong); }
+:where(.sd-doc) figure { margin: 1.2em 0; text-align: center; }
+:where(.sd-doc) table { width: 100%; margin: 1em 0; border-collapse: collapse; }
+:where(.sd-doc) :is(th, td) { padding: 0.4em 0.6em; border: 1px solid var(--border-strong); text-align: start; }
+:where(.sd-doc) :is(caption, figcaption) { font-size: calc(9 * var(--pt)); font-weight: 400; text-align: center; }
+:where(.sd-doc) .callout { margin: 1em 0; padding: 0.6em 1em; border-inline-start: 5px solid var(--border-strong); background: var(--surface-2); }
+:where(.sd-doc) pre { margin: 1em 0; padding: 0.8em; background: var(--surface-2); font: 400 calc(9.5 * var(--pt)) / 1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-align: start; }
+:where(.sd-doc) strong, :where(.sd-doc) th { font-weight: 700; }
+:where(.sd-doc) :is(em, i) { font-style: italic; }
+[data-font="dyslexia"] .sd-doc, [data-font="dyslexia"] .sd-doc :is(h1, h2, h3, h4, h5) {
   font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.65;
 }
-.prose-doc > * + * {
-  margin-top: 0.85em;
+/* A narrow desk with large text: the title gives way, so that the page still shows what stands under it. */
+.sd-doc.sd-doc header.cover h1 { font-size: min(calc(var(--p-h0, 30) * var(--pt)), max(9cqi, calc(18 * var(--pt)))); }
+
+/* -- the text while it is written ------------------------------------------------------------------------------------- */
+.sd-doc .tiptap {
+  outline: none;
+  font-variant-ligatures: normal;
+  font-feature-settings: normal;
 }
-.prose-doc h1,
-.prose-doc h2,
-.prose-doc h3 {
-  font-family: var(--font-reading);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.005em;
-  margin-top: 1.3em;
+.sd-doc .tiptap > :first-child { margin-top: 0; }
+.sd-doc .tiptap :is(p, h2, h3, h4, h5, .callout) { unicode-bidi: plaintext; text-align: start; } /* each line runs the way its words do */
+.sd-doc :is(li > p, blockquote > p:last-child) { margin: 0; }
+.sd-doc [data-section-title], .sd-doc [data-heading], .sd-doc .sd-block { scroll-margin-block: 3.5rem; }
+.sd-doc [data-heading] { margin: 1.1em 0 0.5em; }
+.sd-doc [data-heading="1"] { font-size: calc(var(--p-h1, 20) * var(--pt)); }
+.sd-doc [data-heading="2"] { font-size: calc(var(--p-h2, 15) * var(--pt)); }
+.sd-doc [data-heading="3"] { font-size: inherit; }
+.sd-doc [data-number]::before { content: attr(data-number) " "; }
+.sd-doc .is-empty::before { content: attr(data-placeholder); float: inline-start; height: 0; color: var(--p-quiet, var(--muted)); opacity: 0.75; pointer-events: none; }
+.sd-doc .is-empty[data-number]::before { content: attr(data-number) " " attr(data-placeholder); }
+.sd-doc p.is-empty::before { font-style: italic; }
+.sd-doc .callout::before { content: attr(data-before) " "; font-weight: 700; }
+.sd-doc blockquote[data-source]::after { content: "\2014\00a0" attr(data-source); display: block; font-size: calc(9 * var(--pt)); }
+.sd-doc .cite { padding: 0 0.12em; margin: 0 -0.12em; border-radius: 3px; background: color-mix(in oklab, var(--brass) 13%, transparent); cursor: default; }
+.sd-doc .cite:hover, .sd-doc .cite.ProseMirror-selectednode { background: color-mix(in oklab, var(--brass) 32%, transparent); outline: none; }
+.sd-doc ::selection { background: color-mix(in oklab, var(--brass) 32%, transparent); color: inherit; }
+.sd-doc .ProseMirror-gapcursor::after { border-color: var(--p-ink, var(--text)); }
+
+/* what the next change is about, what a suggestion changes, and words with a spelling suggestion */
+.sd-doc .sd-target, .sd-doc .sd-changed { box-shadow: -8px 0 0 0 var(--p-paper, var(--surface)), -10px 0 0 0 var(--brass); }
+.sd-doc[dir="rtl"] .sd-target, .sd-doc[dir="rtl"] .sd-changed { box-shadow: 8px 0 0 0 var(--p-paper, var(--surface)), 10px 0 0 0 var(--brass); }
+.sd-doc span.sd-target { box-shadow: none; background: color-mix(in oklab, var(--brass) 26%, transparent); }
+.sd-doc .sd-issue { text-decoration: underline wavy var(--danger); text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
+.sd-doc .sd-writing i { display: block; height: 0.6em; margin: 0.85em 0; border-radius: 0.3em; background: currentColor; opacity: 0.13; }
+.sd-doc .sd-writing i:nth-child(2) { width: 94%; }
+.sd-doc .sd-writing i:nth-child(3) { width: 58%; }
+
+/* The side panel takes the keyboard when it is opened with it: its ring is drawn inside, where nothing cuts it off. */
+.sd-doc-panel:focus-visible { outline-offset: -2px; border-radius: 0; }
+
+/* -- blocks: tables, charts, pictures… ------------------------------------------------------------------------------- */
+.sd-doc .sd-block { position: relative; cursor: default; }
+.sd-doc .ProseMirror-selectednode { outline: none; }
+.sd-doc .sd-block[data-on] > :is(figure, pre, .sd-table) { outline: 2px solid var(--brass); outline-offset: 6px; border-radius: 1px; }
+/* The tools stand above the block, over the line before it, and stay in view while a long block is scrolled. */
+.sd-doc .sd-tools { position: sticky; top: 3.25rem; z-index: 10; height: 0; color: var(--text); font: 400 0.8125rem/1.25 var(--font-body); text-align: start; }
+.sd-doc .sd-tools > div { position: absolute; bottom: 0.75rem; inset-inline-start: 0; width: max-content; max-width: 100%; border-radius: 8px; box-shadow: var(--elev-float); }
+/* Text that is edited where it stands. An invisible copy of it gives the size, the field lies on top. */
+.sd-doc .sd-words { display: block; position: relative; min-width: 1ch; margin-bottom: -0.2em; font-weight: inherit; text-align: inherit; }
+.sd-doc .sd-words > * { font: inherit; letter-spacing: inherit; text-align: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* a field cuts off what stands below its last line: the tails of letters get room of their own */
+.sd-doc .sd-words > * { padding-bottom: 0.2em; }
+.sd-doc .sd-words > span { display: block; visibility: hidden; }
+.sd-doc .sd-words > textarea { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: none; box-shadow: none; background: none; color: inherit; resize: none; overflow: hidden; }
+.sd-doc .sd-words > textarea::placeholder { color: currentColor; opacity: 0.45; }
+.sd-doc .sd-words > textarea:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
+/* the line that has the keyboard (in a table it is the cell) */
+.sd-doc .sd-words:focus-within { border-radius: 3px; background: color-mix(in oklab, var(--brass) 9%, transparent); box-shadow: 0 0 0 2px color-mix(in oklab, var(--brass) 70%, transparent); }
+.sd-doc .sd-table .sd-words:focus-within { border-radius: 0; background: none; box-shadow: none; }
+.sd-doc .sd-caption { display: flex; justify-content: center; gap: 0.3em; }
+.sd-doc .sd-table { overflow-x: auto; }
+.sd-doc .sd-table :is(th, td) { padding: 0; }
+.sd-doc .sd-table .sd-words { margin: 0; }
+.sd-doc .sd-table :is(th, td) .sd-words > * { padding: 0.4em 0.6em; overflow-wrap: break-word; } /* a column never breaks a word to make room */
+.sd-doc .sd-table :is(th, td):focus-within { box-shadow: inset 0 0 0 2px var(--brass); }
+.sd-doc .sd-chart { display: block; width: calc(432 * var(--pt)); margin: 0 auto; }
+.sd-chart text { font-size: 10px; fill: currentColor; }
+.sd-chart .t { font-size: 12px; fill: var(--p-title, currentColor); text-anchor: middle; }
+.sd-chart .q { fill: var(--p-quiet, var(--muted)); }
+.sd-chart :is(.g, .a) { fill: none; stroke: var(--p-line, var(--border-strong)); stroke-width: 0.8; }
+.sd-chart .g { stroke-width: 0.6; opacity: 0.6; }
+.sd-chart .f { fill: var(--c); }
+.sd-chart .p { stroke: var(--p-paper, var(--surface)); stroke-width: 1.5; }
+.sd-chart .l { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sd-chart g:hover > :is(rect, circle, path) { filter: brightness(1.08); }
+.sd-doc .sd-diagram { overflow-x: auto; }
+.sd-doc figure pre { margin-top: 0.8em; }
+.sd-doc .sd-block > pre { overflow: visible; }
+.sd-doc .sd-note { padding: 0.4rem 0; color: var(--p-quiet, var(--muted)); font: 400 0.78125rem/1.4 var(--font-body); }
+.sd-doc .sd-no-picture { display: grid; justify-items: center; gap: 0.75rem; padding: 2.5em 1em; border-radius: 6px; background: var(--p-code, var(--surface-2)); color: var(--p-quiet, var(--muted)); }
+.sd-doc .sd-no-picture button { font: 500 0.8125rem/1 var(--font-body); }
+.sd-doc figure img { margin: 0 auto; border-radius: 0; }
+/* A page break: the desk shows between two sheets. */
+.sd-doc .sd-page-break { display: grid; place-items: center; height: 2.25rem; margin: 2rem calc(-1 * var(--margin)); background: var(--desk); box-shadow: inset 0 1px 0 rgb(24 33 30 / 9%), inset 0 -1px 0 rgb(24 33 30 / 9%); color: var(--muted); font: 400 12.5px/1 var(--font-body); }
+.sd-doc .sd-page-break[data-on] { box-shadow: inset 0 0 0 2px var(--brass); }
+.sd-doc .sd-page-break .sd-tools { justify-self: start; margin-inline-start: var(--margin); }
+
+/* -- the dark app: light paper becomes dark paper, with the theme's colours in light tints. Exports stay as they are. -- */
+[data-theme="dark"] .sd-doc {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 5%), 0 18px 44px -24px rgb(0 0 0 / 80%);
 }
-.prose-doc h1 { font-size: 1.6rem; }
-.prose-doc h2 { font-size: 1.35rem; }
-.prose-doc h3 { font-size: 1.15rem; font-weight: 600; }
-.prose-doc ul,
-.prose-doc ol {
-  padding-inline-start: 1.4em;
+[data-theme="dark"] .sd-doc[data-light] {
+  --p-keep: 62%;
+  --p-paper: var(--surface);
+  --p-ink: #e2e7e4;
+  --p-title: color-mix(in oklab, var(--p-accent) 38%, white);
+  --p-mark: color-mix(in oklab, var(--p-accent) 45%, white);
+  --p-quiet: #9aa7a2;
+  --p-line: #3a4a44;
+  --p-stripe: #1e2a25;
+  --p-code: #212d28;
+  --p-info: color-mix(in oklab, #3f7fd0 24%, var(--surface));
+  --p-warning: color-mix(in oklab, #d0574c 24%, var(--surface));
+  --p-tip: color-mix(in oklab, #3f9c62 24%, var(--surface));
 }
-.prose-doc ul { list-style: disc; }
-.prose-doc ol { list-style: decimal; }
-.prose-doc li + li { margin-top: 0.3em; }
-.prose-doc li > p { margin: 0; }
-.prose-doc blockquote {
-  border-inline-start: 3px solid var(--brass-rule);
-  padding-inline-start: 1em;
-  font-style: italic;
-  color: var(--text-2);
-}
-.prose-doc code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.88em;
-  padding: 0.1em 0.3em;
-  border-radius: 4px;
-  background: var(--surface-2);
-}
-.prose-doc a { color: var(--accent); text-decoration: underline; }
-.prose-doc .is-empty::before {
-  content: attr(data-placeholder);
-  float: inline-start;
-  height: 0;
-  color: var(--muted);
-  pointer-events: none;
-}
-.prose-doc ::selection {
-  background: color-mix(in oklab, var(--brass) 30%, transparent);
-}
-.prose-doc .ProseMirror-selectednode {
-  outline: 2px solid var(--brass);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
+[data-theme="dark"] .sd-doc[data-light] th { color: var(--surface); }
