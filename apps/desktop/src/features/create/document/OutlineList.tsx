@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ToolButton } from "@/components/tools";
 import { cn } from "@/lib/cn";
 import type { Section } from "@/lib/document";
-import { nameOf } from "./paper";
+import { nameOf } from "./printed";
 
 /** Which section is being read: the last one whose title is in the upper part of the page. A section that was chosen in
  *  the list stays the current one until the reader moves the page. `watch` changes with the sections on the page. */

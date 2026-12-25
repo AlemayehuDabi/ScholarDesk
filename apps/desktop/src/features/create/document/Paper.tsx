@@ -5,7 +5,7 @@ import { Words } from "@/editor/Words";
 import type { Document } from "@/lib/document";
 import { directionFor } from "@/lib/i18n";
 import { TopBar } from "../slides/TopBar";
-import type { Look, Printed } from "./paper";
+import type { Look, Printed } from "./printed";
 
 /** The sheet that a document is written on. The title, the names under it and the list of sources stand where the export
  *  prints them; the text (`children`) goes between them. */

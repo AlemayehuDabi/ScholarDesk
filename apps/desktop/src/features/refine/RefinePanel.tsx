@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ToolMenu } from "@/components/Menu";
 import { Segmented } from "@/components/tools";
 import { Button } from "@/components/ui";
-import { nameOf } from "@/features/create/document/paper";
+import { nameOf } from "@/features/create/document/printed";
 import type { Suggested } from "@/features/create/document/useSuggestion";
 import { PromptBox } from "@/features/create/PromptBox";
 import { ChooseModel, ModelNotice, useModel } from "@/features/models/ChooseModel";
