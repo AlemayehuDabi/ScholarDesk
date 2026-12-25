@@ -1,7 +1,8 @@
-//! ScholarDesk desktop shell: spawns and supervises the Python backend sidecar, hands the UI its
+//! ScholarDesk desktop shell: spawns and supervises the Python backend (the "engine"), hands the UI its
 //! URL + per-launch token, and provides native dialogs. All heavy logic lives in the backend.
 
 use scholardesk_core::{generate_token, parse_ready_line, BackendInfo, RestartPolicy};
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use tauri::{Manager, State};
 use tauri_plugin_shell::{process::CommandEvent, ShellExt};
@@ -32,16 +33,21 @@ async fn backend_info(state: State<'_, Backend>) -> Result<BackendInfo, String> 
     }
 }
 
+/// The engine is a folder, the launcher and its `_internal` libraries, so it ships whole as a bundled resource.
+/// (`externalBin` carries one file, and the launcher cannot start on its own.)
+fn engine_path(app: &tauri::AppHandle) -> Option<PathBuf> {
+    let name = if cfg!(windows) { "scholardesk-backend.exe" } else { "scholardesk-backend" };
+    app.path().resource_dir().ok().map(|dir| dir.join("engine").join(name))
+}
+
 fn spawn_backend(app: tauri::AppHandle, token: String, tx: watch::Sender<Option<BackendInfo>>, child_slot: Arc<Mutex<Option<tauri_plugin_shell::process::CommandChild>>>) {
     tauri::async_runtime::spawn(async move {
         let policy = RestartPolicy::default();
         let mut attempt = 0u32;
         loop {
             let data_dir = app.path().app_data_dir().ok();
-            let mut cmd = match app.shell().sidecar("scholardesk-backend") {
-                Ok(c) => c.env("SCHOLARDESK_TOKEN", &token),
-                Err(_) => return,
-            };
+            let Some(engine) = engine_path(&app) else { return };
+            let mut cmd = app.shell().command(engine).env("SCHOLARDESK_TOKEN", &token);
             if let Some(d) = data_dir {
                 cmd = cmd.args(["--data-dir", &d.to_string_lossy()]);
             }
